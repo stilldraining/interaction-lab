@@ -1,0 +1,17 @@
+---
+description: "Server-first component strategy — when to use server vs client components"
+alwaysApply: true
+---
+
+# Server-First Components
+
+Default to Server Components. Only add `"use client"` when the component needs:
+
+- Event listeners (onClick, onChange, onSubmit)
+- React hooks (useState, useEffect, useRef)
+- Motion animations
+- Browser APIs (localStorage, window, navigator)
+
+If a component just displays data, it stays on the server. Moving to client later is one line — start server, promote when needed.
+
+Never fetch data in client components. Use Server Components or Server Actions.

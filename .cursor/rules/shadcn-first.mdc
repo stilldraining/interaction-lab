@@ -1,0 +1,12 @@
+---
+description: "Shadcn-first component strategy — always check shadcn before building custom"
+alwaysApply: true
+---
+
+# Shadcn First
+
+Before building any UI component, check the shadcn registry via MCP. If a component exists, use it. Do not build custom versions of components shadcn already provides.
+
+No raw HTML elements where a shadcn equivalent exists. No custom CSS. No inline styles. Tailwind utility classes only.
+
+When changing visual properties that should be consistent across components (spacing, padding, sizing, border radius), add CSS variables to `globals.css` rather than editing individual component files.

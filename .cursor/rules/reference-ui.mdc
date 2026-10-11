@@ -1,0 +1,27 @@
+---
+description: "Workflow for recreating a UI from reference screenshots"
+alwaysApply: true
+---
+
+# Recreating a UI from a reference
+
+Reference images live in `reference/`. Treat them as the source of truth for look and feel.
+
+## Before writing code
+1. Read every image in `reference/`. Write `reference/SPEC.md` covering:
+   - Layout: grid, regions, alignment, max widths
+   - Spacing scale and border radius
+   - Typography: sizes, weights, line height, letter spacing
+   - Colours: background, surface, text, accent, borders, shadows
+   - Components visible, mapped to shadcn components where one exists
+   - Interactions: what the user expects to happen on hover, press, scroll and navigation
+2. Where the images cannot show behaviour (motion, timing, easing), state your assumption in `SPEC.md` as a guess to be tuned.
+
+## Building
+- Follow the shadcn-first and server-first rules. Put theme values in CSS variables in `globals.css`.
+- Use Motion for animation. Search Motion's docs and examples through the Motion MCP before inventing an approach.
+- Animated components are client components. Keep each one in its own small file so the animation can be edited in isolation.
+
+## Verifying
+- Run the dev server and screenshot the result at the same viewport size as the reference, using whichever browser tool is available (the chrome-devtools MCP in Cursor, the built-in browser in the Claude desktop app).
+- Compare against the reference and list the differences (spacing, size, colour, alignment) before fixing them. Repeat until the differences are minor.

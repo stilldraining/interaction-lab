@@ -1,0 +1,17 @@
+---
+description: "Library stack priority - which libraries to use and in what order"
+alwaysApply: true
+---
+
+# Library Stack
+
+Reach for libraries in this order. Start at the top, only go deeper when the layer above can't do it.
+
+| Priority | Library | Role |
+|---|---|---|
+| 1 (always) | **Shadcn UI** | Components, icons, toasts. Install via shadcn MCP or `npx shadcn@latest add <component>` |
+| 2 (always) | **nuqs** | URL state management |
+| 3 (selective) | **Motion** | Animations. Import from `motion/react` |
+| 4 (selective) | **Magic UI** | Landing pages and marketing sections. Install via `npx magicui-cli add <component>` |
+
+No auth and no database in this project. Look up current library APIs with the context7 MCP rather than relying on memory.
