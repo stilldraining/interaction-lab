@@ -1,0 +1,789 @@
+<title>Jelly Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow column; the live demo leads, the spec sheet follows as label/value rows. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1a1a19;
+    --muted: #6b6b66;
+    --line: #e2e1dc;
+    --panel: #ffffff;
+    --accent: #2f6fde;
+    --ok: #2f8a4c;
+    --warn: #a86a12;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-demo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Component tokens, copied from app/globals.css. The control is light in both themes. */
+    --jelly-stage: #f5f5f4;
+    --jelly-track: #e4e4e2;
+    --jelly-pill: #ffffff;
+    --jelly-ink: #0b0b0b;
+    --jelly-muted: #8d8d8b;
+    --jelly-glass-stage: #08080b;
+    --jelly-glass-violet: #6d4cff;
+    --jelly-glass-pink: #ff4f8b;
+    --jelly-glass-teal: #17c3b2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+      --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+    --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-inline: 16px;
+    padding-block: 32px 56px;
+  }
+  .wrap { max-width: 640px; margin-inline: auto; display: grid; gap: 32px; }
+
+  header { display: grid; gap: 10px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 60ch; }
+  .lede a { color: inherit; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .chip.ok { color: var(--ok); }
+
+  /* Demo */
+  .demo { display: grid; gap: 12px; }
+  .stage {
+    background: var(--jelly-stage);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    min-height: 280px;
+    max-width: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .motion-note {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  }
+  .motion-note p { margin: 0; flex: 1 1 16rem; font-size: 13px; color: var(--warn); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--muted);
+    background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The component itself, mirroring components/jelly-control/ */
+  .jc-fit { transform-origin: center; }
+  /* Glass look: dark stage with colour behind the bar, frosted track and pill, white buttons. */
+  .stage { position: relative; isolation: isolate; transition: background-color 300ms; }
+  .stage.glass { background: var(--jelly-glass-stage); }
+  .stage.glass::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; filter: blur(40px);
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--jelly-glass-violet) 70%, transparent), transparent) 18% 32% / 46% 70% no-repeat,
+      radial-gradient(closest-side, color-mix(in srgb, var(--jelly-glass-pink) 60%, transparent), transparent) 58% 62% / 36% 56% no-repeat,
+      radial-gradient(closest-side, color-mix(in srgb, var(--jelly-glass-teal) 50%, transparent), transparent) 84% 28% / 32% 50% no-repeat;
+  }
+  .glass .jc-track {
+    background: rgb(255 255 255 / 0.06); -webkit-backdrop-filter: blur(40px) saturate(1.5); backdrop-filter: blur(40px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 40px rgb(0 0 0 / 0.45);
+  }
+  .glass .jc-blob { background: rgb(255 255 255 / 0.16); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 4px 14px rgb(0 0 0 / 0.25); }
+  .glass .jc-disc, .glass .jc-try { background: #fff; }
+  .glass .jc-circle, .glass .jc-try { color: var(--jelly-ink); }
+  .glass .jc-option { color: rgb(255 255 255 / 0.55); }
+  .glass .jc-option:hover, .glass .jc-option[aria-checked="true"], .glass .jc-label { color: #fff; }
+  .jc-track {
+    position: relative; display: flex; align-items: center; justify-content: flex-start; overflow: hidden;
+    background: var(--jelly-track); box-shadow: 0 4px 18px rgb(0 0 0 / 0.07);
+    font-family: var(--font-demo); color: var(--jelly-ink);
+  }
+  /* Closed, the pill is the whole control: the track drops its fill and inner edge so there is one shape. */
+  .jc-track { transition: background-color 200ms, box-shadow 200ms; }
+  .jc-track.bare { background: rgb(228 228 226 / 0); }
+  .glass .jc-track.bare { background: rgb(255 255 255 / 0); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0), inset 0 0 0 1px rgb(255 255 255 / 0), 0 12px 40px rgb(0 0 0 / 0.45); }
+  .jc-row { position: relative; display: flex; flex-shrink: 0; align-items: center; width: max-content; }
+  .jc-row.open { gap: 6px; padding: 6px; }
+  .jc-row.closed { gap: 16px; padding: 10px 28px 10px 10px; }
+  .jc-blob { position: absolute; border-radius: 999px; background: var(--jelly-pill); pointer-events: none; }
+  .jc-circle {
+    position: relative; z-index: 1; display: grid; flex: none; place-items: center; border: 0; padding: 0;
+    background: none; color: #fff; cursor: pointer;
+  }
+  .jc-circle.open { width: 44px; height: 44px; }
+  .jc-circle.closed { width: 28px; height: 28px; }
+  .jc-disc { position: absolute; inset: 0; border-radius: 999px; background: var(--jelly-ink); }
+  .jc-icon { position: relative; display: grid; place-items: center; }
+  .jc-icon > * { grid-area: 1 / 1; display: grid; }
+  .jc-options { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; }
+  .jc-option {
+    display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+    background: none; color: var(--jelly-muted); font: 500 15px/1 var(--font-demo); white-space: nowrap; cursor: pointer;
+    transition: color 200ms;
+  }
+  .jc-option:hover, .jc-option[aria-checked="true"] { color: var(--jelly-ink); }
+  .jc-try {
+    height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--jelly-ink); color: #fff;
+    font: 500 15px/1 var(--font-demo); white-space: nowrap; cursor: pointer;
+  }
+  .jc-label {
+    position: relative; z-index: 1; border: 0; padding: 0; background: none; color: var(--jelly-ink);
+    font: 400 16px/1 var(--font-demo); white-space: nowrap; cursor: pointer;
+  }
+  form.jc-options { margin: 0; }
+  .jc-field { display: flex; align-items: center; width: 436px; height: 44px; border-radius: 999px; }
+  .jc-field input {
+    width: 100%; height: 44px; border: 0; padding: 0 20px; border-radius: 999px; background: none; outline: none;
+    color: var(--jelly-ink); font: 500 15px/1 var(--font-demo);
+  }
+  .jc-field input::placeholder { color: var(--jelly-muted); }
+  .jc-send {
+    display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 0; padding: 0; border-radius: 999px;
+    background: var(--jelly-ink); color: #fff; cursor: pointer; transition: opacity 200ms;
+  }
+  .jc-send:disabled { opacity: 0.4; cursor: default; }
+  .jc-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .glass .jc-field input { color: #fff; caret-color: #fff; }
+  .glass .jc-field input::placeholder { color: rgb(255 255 255 / 0.45); }
+  .glass .jc-send { background: #fff; color: var(--jelly-ink); }
+  .jc-circle:focus-visible, .jc-option:focus-visible, .jc-try:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    font: 600 14px/1.2 var(--font-body); text-decoration: none;
+    background: var(--fg); color: var(--bg);
+  }
+  .btn.quiet { background: var(--panel); color: var(--fg); border-color: var(--line); }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn:hover { opacity: 0.88; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Composer: the page's second state, a preview of the post being written */
+  .composer { display: grid; gap: 16px; }
+  .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .composer-head h2 { color: var(--fg); }
+  .post-card {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px;
+    padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--line); color: var(--muted);
+  }
+  .avatar svg { width: 20px; height: 20px; }
+  .post-body { display: grid; gap: 12px; min-width: 0; }
+  .post-body textarea {
+    width: 100%; min-height: 96px; resize: none; overflow: hidden; padding: 6px 0 0;
+    font: 400 16px/1.45 var(--font-body); color: var(--fg); background: none; border: 0;
+  }
+  .post-body textarea:focus-visible { outline: none; }
+  .post-card:focus-within { border-color: var(--accent); }
+  .post-video {
+    width: 100%; aspect-ratio: 1600 / 500; max-width: 100%; display: block;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--jelly-stage);
+  }
+  .post-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .post-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--warn); }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 0; }
+  .note[data-tone="ok"] { color: var(--ok); }
+  .note[data-tone="warn"] { color: var(--warn); }
+
+  .enter { animation: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+  /* Spec sheet */
+  section { display: grid; gap: 12px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 16px;
+    padding-block: 10px; border-bottom: 1px solid var(--line);
+  }
+  dt { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; min-width: 0; font-size: 14px; }
+  code, .mono { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch b { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Replica · my-first-replica</div>
+    <h1>Jelly Control</h1>
+    <p class="lede">A play pill that opens into a segmented control. The pill moves like jelly: its leading edge springs ahead and the trailing edge catches up, and its height answers the stretch, so it thins as it reaches across, bulges as it lands and wobbles to rest. Shown on a dark stage with a frosted glass bar; the light look is the original. Rebuilt from <a href="https://x.com/lorenzodossi/status/2105219302504669671" target="_blank" rel="noopener noreferrer">a post by @lorenzodossi</a>, with sizes and timings measured from its video.</p>
+    <div class="status">
+      <span class="chip ok"><i></i>Built in project</span>
+      <span class="chip ok"><i></i>Compared frame by frame with the original</span>
+    </div>
+  </header>
+
+  <div class="demo" id="demo">
+    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Motion" id="variant">
+        <button type="button" data-variant="jelly" aria-pressed="true">Jelly</button>
+        <button type="button" data-variant="stretch" aria-pressed="false">Stretch</button>
+      </div>
+      <div class="seg" role="group" aria-label="Look" id="look">
+        <button type="button" data-look="glass" aria-pressed="true">Glass</button>
+        <button type="button" data-look="light" aria-pressed="false">Light</button>
+      </div>
+      <div class="seg" role="group" aria-label="Animation speed" id="speed">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="0.25" aria-pressed="false">¼× slow</button>
+      </div>
+      <button type="button" class="btn" id="open-composer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Post
+      </button>
+    </div>
+    <span class="hint">Tap the pill to open it. Tap an option to play it, tap it again to pause. Try it turns the bar into a text field; send to hear it. The X closes.</span>
+    <div class="motion-note" id="motion-note" hidden>
+      <p>Reduce Motion is on for this device, so the pill jumps without stretching.</p>
+      <button type="button" class="btn quiet" id="force-motion" aria-pressed="false">Play animations anyway</button>
+    </div>
+  </div>
+
+  <form class="composer" id="composer" hidden>
+    <div class="composer-head">
+      <h2>Post preview</h2>
+      <button type="button" class="btn quiet" id="close-composer">Back to demo</button>
+    </div>
+
+    <div class="post-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="post-body">
+        <label class="note" for="post-text">Your post (edit it here)</label>
+        <textarea id="post-text" rows="3">Rebuilt this jelly segmented control with shadcn/ui and Motion: the pill squashes and stretches like jelly between options, on a frosted glass bar. Its Try it turns the bar into a text field. Original by @lorenzodossi.</textarea>
+        <video class="post-video" id="post-video" src="media/jelly-control.mp4" muted loop playsinline preload="metadata" aria-label="Recording of the jelly control: opening, switching between options, pausing and closing"></video>
+        <div class="post-foot">
+          <span class="count" id="post-count" aria-live="polite"></span>
+          <div class="post-actions">
+            <button type="button" class="btn quiet" id="save-video">Save video</button>
+            <a class="btn" id="post-link" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Open in X
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Save the video. It's an MP4 in a format X accepts.</li>
+      <li>Tap Open in X. Your text is already filled in there.</li>
+      <li>Attach the video in X, then post.</li>
+    </ol>
+    <p class="note" id="save-note" aria-live="polite" hidden></p>
+  </form>
+
+  <section>
+    <h2>Measurements</h2>
+    <dl>
+      <div class="row"><dt>Closed pill</dt><dd class="mono">48px tall · 28px play circle · 10px inset · 16px gap · label 16px / 400 · 28px right padding</dd></div>
+      <div class="row"><dt>Open bar</dt><dd class="mono">56px tall · 6px padding and gaps · 44px close circle</dd></div>
+      <div class="row"><dt>Options</dt><dd class="mono">44px tall · 20px side padding · 10px icon gap · 15px / 500</dd></div>
+      <div class="row"><dt>Try it</dt><dd class="mono">44px tall · 20px side padding · 15px / 500</dd></div>
+      <div class="row"><dt>Radius</dt><dd class="mono">fully rounded throughout</dd></div>
+      <div class="row"><dt>Glass</dt><dd class="mono">track white 6% · 40px backdrop blur, saturate 1.5 · pill white 16% · 1px inner highlight</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Colours</h2>
+    <dl>
+      <div class="row"><dt><code>--jelly-track</code></dt><dd><span class="swatch"><b style="background:var(--jelly-track)"></b><code>#e4e4e2</code></span></dd></div>
+      <div class="row"><dt><code>--jelly-pill</code></dt><dd><span class="swatch"><b style="background:var(--jelly-pill)"></b><code>#ffffff</code></span></dd></div>
+      <div class="row"><dt><code>--jelly-ink</code></dt><dd><span class="swatch"><b style="background:var(--jelly-ink)"></b><code>#0b0b0b</code></span></dd></div>
+      <div class="row"><dt><code>--jelly-muted</code></dt><dd><span class="swatch"><b style="background:var(--jelly-muted)"></b><code>#8d8d8b</code></span></dd></div>
+      <div class="row"><dt>Glass stage</dt><dd><span class="swatch"><b style="background:var(--jelly-glass-stage)"></b><b style="background:var(--jelly-glass-violet)"></b><b style="background:var(--jelly-glass-pink)"></b><b style="background:var(--jelly-glass-teal)"></b></span> <span class="mono">#08080b with violet, pink and teal glows</span></dd></div>
+      <div class="row"><dt><code>--jelly-stage</code></dt><dd><span class="swatch"><b style="background:var(--jelly-stage)"></b><code>#f5f5f4</code></span></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <dl>
+      <div class="row"><dt>Switch option</dt><dd>The pill's leading edge springs to the new option and its trailing edge follows on a slower spring. Its height follows the stretch: stretched to 2.5× it thins to about 60%, and squeezed as the tail lands it bulges to about 115%, then wobbles to rest. <span class="mono">Jelly: lead 0.2s, bounce 0.3 · trail 0.5s, bounce 0.35 · squash (length ÷ rest)^−0.75, held to 0.62–1.2</span></dd></div>
+      <div class="row"><dt>Stretch</dt><dd>The first version: the same two-edge stretch with the height fixed. <span class="mono">lead 0.18s · trail 0.4s · bounce 0.25</span></dd></div>
+      <div class="row"><dt>Open</dt><dd>The play circle stays put, grows and turns into an X; the label blurs out; the white pill shrinks into Realism while the grey track grows out to the right; then the options and Try it blur in. <span class="mono">track spring 0.6s, bounce 0.15 · content in 0.3s after 0.2s</span></dd></div>
+      <div class="row"><dt>Close</dt><dd>Two steps. First the options (or text field) blur out while the pill stretches to fill the whole bar. Then the pill gathers in onto the play button as the only shape: the bar drops its fill and edge while the pill swallows it, so nothing hugs the pill on the way in. The label returns. <span class="mono">swallow 0.22s · then track spring 0.6s, bounce 0.15</span></dd></div>
+      <div class="row"><dt>Try it</dt><dd>The options blur out and the pill stretches from the chosen option across into a text field, with a send button where Try it was. Sending (or Escape) goes back to the options, playing the chosen one. <span class="mono">same pill springs · field 436px · send 44px</span></dd></div>
+      <div class="row"><dt>Play and pause</dt><dd>Tapping the playing option again pauses it; the icons swap with a blur. <span class="mono">0.2s</span></dd></div>
+      <div class="row"><dt>Reduced motion</dt><dd>No stretch or blur; the pill jumps to the chosen option</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <dl>
+      <div class="row"><dt>Structure</dt><dd>shadcn <code>ToggleGroup</code> (single) for the options, <code>Button</code> for the circle, Try it and send, <code>Input</code> for the text field</dd></div>
+      <div class="row"><dt>Icons</dt><dd>lucide <code>X</code> and <code>ArrowUp</code>, plus rounded play and pause glyphs drawn to match</dd></div>
+      <div class="row"><dt>Animation</dt><dd>Motion (free): four motion values (one per edge), each driven by <code>animate()</code> with its own spring, and <code>useTransform</code> for the squash; <code>AnimatePresence</code>, <code>layout</code>, animated width and height</dd></div>
+      <div class="row"><dt>Source</dt><dd><code>components/jelly-control/</code>, the pill in <code>jelly-blob.tsx</code>, motion settings in <code>jelly-control-motion.ts</code>, looks in <code>jelly-control-theme.ts</code> (<code>?motion=jelly|stretch</code>, <code>?theme=glass|light</code>), spec in <code>reference/jelly-control/SPEC.md</code></dd></div>
+    </dl>
+  </section>
+
+  <footer>This page is a standalone copy of the project component, for previewing and sharing. The project files are the source of truth. The original design and video belong to @lorenzodossi; this page doesn't include them.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@13.4.4/dist/framer-motion.js"></script>
+<script>
+  const h = React.createElement
+  const { motion, MotionConfig, AnimatePresence, animate, useMotionValue, useTransform } = Motion
+
+  // Motion settings, mirroring components/jelly-control/jelly-control-motion.ts
+  // jelly: squash and stretch (thinner while stretched, a bulge as it lands, a wobble)
+  // stretch: the first version, edges only
+  const V = {
+    jelly: { lead: { type: "spring", visualDuration: 0.2, bounce: 0.3 }, trail: { type: "spring", visualDuration: 0.5, bounce: 0.35 }, squash: 0.75, range: [0.62, 1.2] },
+    stretch: { lead: { type: "spring", visualDuration: 0.18, bounce: 0.25 }, trail: { type: "spring", visualDuration: 0.4, bounce: 0.25 }, squash: 0, range: [1, 1] },
+  }
+  const M = {
+    track: { type: "spring", visualDuration: 0.6, bounce: 0.15 },
+    hidden: { opacity: 0, filter: "blur(6px)" },
+    shown: { opacity: 1, filter: "blur(0px)" },
+    in: { duration: 0.3, ease: "easeOut", delay: 0.2 },
+    // Closing, step one (content blurs out, the pill fills the bar) lasts this long;
+    // then the pill and the track gather in together on the track spring.
+    swallowMs: 220,
+    out: { duration: 0.15, ease: "easeIn" },
+    iconHidden: { opacity: 0, scale: 0.6, filter: "blur(3px)" },
+    iconShown: { opacity: 1, scale: 1, filter: "blur(0px)" },
+    iconSwap: { duration: 0.2, ease: "easeOut" },
+    press: { scale: 0.96 },
+  }
+
+  const options = [
+    { id: "realism", label: "Realism" },
+    { id: "multi", label: "Multi-speaker" },
+    { id: "native", label: "Native" },
+  ]
+
+  // Slow motion stretches every duration and delay.
+  function slow(t, speed) {
+    const out = { ...t }
+    for (const key of ["visualDuration", "duration", "delay"]) if (key in out) out[key] = out[key] / speed
+    return out
+  }
+
+  // Rounded play and pause glyphs, and lucide X.
+  const playIcon = (size) => h("svg", { viewBox: "0 0 24 24", width: size, height: size, "aria-hidden": true },
+    h("path", { d: "M7.5 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.1 4.3c-.7-.4-1.6.1-1.6.9Z", fill: "currentColor" }))
+  const pauseIcon = (size) => h("svg", { viewBox: "0 0 24 24", width: size, height: size, "aria-hidden": true },
+    h("rect", { x: 5.5, y: 4, width: 4.5, height: 16, rx: 1.5, fill: "currentColor" }),
+    h("rect", { x: 14, y: 4, width: 4.5, height: 16, rx: 1.5, fill: "currentColor" }))
+  const xIcon = h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 2.75, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+    h("path", { d: "M18 6 6 18" }), h("path", { d: "m6 6 12 12" }))
+
+  function Swap({ id, size, speed, children }) {
+    return h("span", { className: "jc-icon", style: { width: size, height: size } },
+      h(AnimatePresence, { mode: "popLayout", initial: false },
+        h(motion.span, { key: id, initial: M.iconHidden, animate: M.iconShown, exit: M.iconHidden, transition: slow(M.iconSwap, speed) }, children)))
+  }
+
+  // The pill, mirroring jelly-blob.tsx: one motion value per edge, the leading edge on a
+  // quick spring and the trailing edge on a slower one. Its height answers the stretch.
+  function Blob({ getTarget, watch, instant, speed, settings, whole }) {
+    const left = useMotionValue(0), right = useMotionValue(0), top = useMotionValue(0), bottom = useMotionValue(0)
+    const width = useTransform(() => right.get() - left.get())
+    const move = React.useRef({ fromCenter: 0, toCenter: 0, fromWidth: 0, toWidth: 0 })
+    // Resting length at this point in the move, eased from the old target's to the new one's.
+    const restWidth = () => {
+      const { fromCenter, toCenter, fromWidth, toWidth } = move.current
+      const travel = toCenter - fromCenter
+      if (Math.abs(travel) < 2 || !fromWidth) return toWidth
+      const progress = Math.min(1, Math.max(0, ((left.get() + right.get()) / 2 - fromCenter) / travel))
+      return fromWidth + (toWidth - fromWidth) * progress
+    }
+    // Squash strength: eased out while the pill moves as one with the track.
+    const strength = useMotionValue(1)
+    const squash = useTransform(() => {
+      const rest = restWidth(), now = width.get()
+      if (!settings.squash || rest <= 0 || now <= 0) return 1
+      return Math.min(settings.range[1], Math.max(settings.range[0], (now / rest) ** -settings.squash)) ** strength.get()
+    })
+    const height = useTransform(() => (bottom.get() - top.get()) * squash.get())
+    const y = useTransform(() => (top.get() + bottom.get()) / 2 - height.get() / 2)
+    const ref = React.useRef(null)
+    const placed = React.useRef(false)
+    const goal = React.useRef({ left: 0, right: 0, top: 0, bottom: 0 })
+
+    React.useLayoutEffect(() => {
+      const container = ref.current && ref.current.parentElement
+      if (!container) return
+      const target = getTarget(container)
+      if (!target) return
+      const edges = { left, right, top, bottom }
+      let springs
+      if (whole) animate(strength, 0, { duration: 0.2, ease: "easeOut" })
+      else strength.set(1)
+      const go = () => {
+        const base = container.getBoundingClientRect(), box = target.getBoundingClientRect()
+        // On this page the control may be scaled down to fit; measure in its own pixels.
+        const k = base.width / container.offsetWidth || 1
+        const next = { left: (box.left - base.left) / k, right: (box.right - base.left) / k, top: (box.top - base.top) / k, bottom: (box.bottom - base.top) / k }
+        if (!placed.current || instant) {
+          placed.current = true
+          for (const edge in edges) edges[edge].set(next[edge])
+          goal.current = next
+          move.current = { fromCenter: 0, fromWidth: 0, toCenter: (next.left + next.right) / 2, toWidth: next.right - next.left }
+          return
+        }
+        if (!springs) {
+          const headingRight = next.left + next.right > left.get() + right.get()
+          const w = whole && slow(whole, speed)
+          springs = whole ? { left: w, right: w, top: w, bottom: w } : { left: headingRight ? settings.trail : settings.lead, right: headingRight ? settings.lead : settings.trail, top: settings.trail, bottom: settings.trail }
+          move.current.fromCenter = (left.get() + right.get()) / 2
+          move.current.fromWidth = right.get() - left.get()
+        }
+        move.current.toCenter = (next.left + next.right) / 2
+        move.current.toWidth = next.right - next.left
+        for (const edge in edges) {
+          if (Math.abs(next[edge] - goal.current[edge]) < 0.25) continue
+          goal.current[edge] = next[edge]
+          animate(edges[edge], next[edge], whole ? springs[edge] : slow(springs[edge], speed))
+        }
+      }
+      go()
+      const observer = new ResizeObserver(go)
+      observer.observe(target)
+      if (target !== container) observer.observe(container)
+      return () => observer.disconnect()
+    }, [watch, !!whole])
+
+    return h(motion.div, { ref, "aria-hidden": true, className: "jc-blob", style: { left, top: y, width, height } })
+  }
+
+  // Try it, mirroring jelly-control-compose.tsx: a text field on the pill and a send button.
+  function Compose({ label, fieldRef, speed, onSend, onCancel, hidden }) {
+    const [text, setText] = React.useState("")
+    const ready = text.trim().length > 0
+    return h(motion.form, {
+      className: "jc-options",
+      initial: M.hidden, animate: hidden ? M.hidden : M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow(hidden ? M.out : M.in, speed),
+      onSubmit: (event) => { event.preventDefault(); if (ready) onSend(text.trim()) },
+    },
+      h("div", { ref: fieldRef, className: "jc-field" },
+        h("input", {
+          autoFocus: true, value: text, onChange: (event) => setText(event.target.value),
+          onKeyDown: (event) => { if (event.key === "Escape") onCancel() },
+          "aria-label": "Text to hear in " + label, placeholder: "Type something to hear it in " + label + "…",
+        })),
+      h(motion.button, { type: "submit", className: "jc-send", "aria-label": "Send", disabled: !ready, whileTap: ready ? M.press : undefined },
+        h("svg", { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+          h("path", { d: "m5 12 7-7 7 7" }), h("path", { d: "M12 19V5" }))))
+  }
+
+  function JellyControl({ speed, force, variant }) {
+    const [open, setOpen] = React.useState(false)
+    const [composing, setComposing] = React.useState(false)
+    const [closing, setClosing] = React.useState(false)
+    const closeTimer = React.useRef()
+    React.useEffect(() => () => clearTimeout(closeTimer.current), [])
+    const fieldRef = React.useRef(null)
+    const [active, setActive] = React.useState("realism")
+    const [playing, setPlaying] = React.useState(true)
+    const [size, setSize] = React.useState()
+    const rowRef = React.useRef(null)
+    const optionRefs = React.useRef({})
+    const toggled = React.useRef(false)
+    const instant = !force && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    React.useLayoutEffect(() => {
+      const el = rowRef.current
+      const observer = new ResizeObserver(() => setSize({ width: el.offsetWidth, height: el.offsetHeight }))
+      observer.observe(el)
+      return () => observer.disconnect()
+    }, [])
+
+    // Close in two steps: blur the content out while the pill fills the bar, then close.
+    const close = () => {
+      if (closing) return
+      toggled.current = true
+      setClosing(true)
+      closeTimer.current = setTimeout(() => { setClosing(false); setComposing(false); setOpen(false) }, instant ? 0 : M.swallowMs / speed)
+    }
+    const showX = open && !closing
+    const show = () => { toggled.current = true; setComposing(false); setActive("realism"); setPlaying(true); setOpen(true) }
+    const choose = (id) => {
+      if (id === active) return setPlaying((on) => !on)
+      setActive(id)
+      setPlaying(true)
+    }
+    // Arrow keys move between options, as in the shadcn ToggleGroup.
+    const onKeyDown = (event) => {
+      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0
+      if (!step) return
+      event.preventDefault()
+      const index = options.findIndex((o) => o.id === document.activeElement?.dataset.option)
+      const next = options[(Math.max(index, 0) + step + options.length) % options.length]
+      optionRefs.current[next.id]?.focus()
+    }
+
+    return h(MotionConfig, { reducedMotion: force ? "never" : "user" },
+      h(motion.div, {
+        className: "jc-track" + (open && !closing ? "" : " bare"), style: { borderRadius: 999 }, initial: false,
+        animate: { width: size ? size.width : "auto", height: size ? size.height : "auto" },
+        transition: slow(M.track, speed),
+      },
+        h("div", { ref: rowRef, className: "jc-row " + (open ? "open" : "closed") },
+          // Play when closed, close when open. Its box changes size at once; the disc scales
+          // from the old size, so the options land in place and the white pill has one target.
+          h(motion.button, {
+            type: "button", className: "jc-circle " + (open ? "open" : "closed"),
+            "aria-label": open ? "Close samples" : "Play Eleven v4 samples",
+            onClick: open ? close : show, whileTap: M.press,
+          },
+            h(motion.span, {
+              key: open ? "open" : "closed", className: "jc-disc",
+              initial: toggled.current ? { scale: open ? 28 / 44 : 44 / 28 } : false,
+              animate: { scale: 1 }, transition: slow(M.track, speed),
+            }),
+            h(Swap, { id: showX ? "close" : "play", size: 16, speed }, showX ? xIcon : h("span", { style: { display: "grid", width: 12, height: 12 } }, playIcon(12)))),
+
+          h(AnimatePresence, { mode: "popLayout", initial: false },
+            open && composing
+              ? h(Compose, {
+                  key: "compose", label: options.find((o) => o.id === active).label, fieldRef, speed,
+                  onSend: () => { setPlaying(true); setComposing(false) },
+                  onCancel: () => setComposing(false), hidden: closing,
+                })
+              : open
+              ? h(motion.div, {
+                  key: "open", className: "jc-options",
+                  initial: M.hidden, animate: closing ? M.hidden : M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow(closing ? M.out : M.in, speed),
+                },
+                  h("div", { role: "radiogroup", "aria-label": "Voice sample", className: "jc-options", onKeyDown },
+                    options.map((option) => {
+                      const isActive = option.id === active
+                      return h("button", {
+                        key: option.id, type: "button", role: "radio", className: "jc-option",
+                        "data-option": option.id, "aria-checked": String(isActive), tabIndex: isActive ? 0 : -1,
+                        "aria-label": option.label + (isActive && playing ? ", playing" : ""),
+                        ref: (el) => { optionRefs.current[option.id] = el },
+                        onClick: () => choose(option.id),
+                      },
+                        h(Swap, { id: isActive && playing ? "pause" : "play", size: 14, speed }, isActive && playing ? pauseIcon(14) : playIcon(14)),
+                        option.label)
+                    })),
+                  h("button", { type: "button", className: "jc-try", onClick: () => setComposing(true) }, "Try it"))
+              : h(motion.button, {
+                  key: "closed", type: "button", className: "jc-label", tabIndex: -1, "aria-hidden": true, onClick: show,
+                  initial: M.hidden, animate: M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow(M.in, speed),
+                }, "Play Eleven v4 samples")),
+
+          // Last, so the option refs are attached before it measures.
+          h(Blob, {
+            watch: !open ? "closed" : closing ? "closing" : composing ? "compose" : "open-" + active, instant, speed, settings: V[variant],
+            getTarget: (row) => (!open || closing ? row : composing ? fieldRef.current : optionRefs.current[active]),
+            // Closed, the pill is the whole control: it moves with the track.
+            whole: open ? undefined : M.track,
+          }))))
+  }
+
+  // Scale the control down when the stage is narrower than the open bar.
+  function Fit({ children }) {
+    const ref = React.useRef(null)
+    const [scale, setScale] = React.useState(1)
+    React.useLayoutEffect(() => {
+      const stage = document.getElementById("stage")
+      const fit = () => setScale(Math.min(1, (stage.clientWidth - 32) / 560))
+      fit()
+      const observer = new ResizeObserver(fit)
+      observer.observe(stage)
+      return () => observer.disconnect()
+    }, [])
+    // The box takes the scaled size; the control is centred in it and scaled about its centre.
+    return h("div", { ref, style: { position: "relative", width: 560 * scale, height: 80 * scale } },
+      h("div", { className: "jc-fit", style: { position: "absolute", left: "50%", top: "50%", width: 560, display: "flex", justifyContent: "center", transform: `translate(-50%, -50%) scale(${scale})` } }, children))
+  }
+
+  // A segmented control in the page markup.
+  function useSegment(id, attribute, initial, parse) {
+    const [value, setValue] = React.useState(initial)
+    React.useEffect(() => {
+      const group = document.getElementById(id)
+      const onClick = (event) => {
+        const button = event.target.closest(`button[${attribute}]`)
+        if (!button) return
+        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)))
+        setValue(parse(button.getAttribute(attribute)))
+      }
+      group.addEventListener("click", onClick)
+      return () => group.removeEventListener("click", onClick)
+    }, [])
+    return value
+  }
+
+  // Respect Reduce Motion, but say so and let the viewer preview the motion on request.
+  function useForceMotion() {
+    const [force, setForce] = React.useState(false)
+    React.useEffect(() => {
+      const note = document.getElementById("motion-note")
+      const button = document.getElementById("force-motion")
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+      const sync = () => { note.hidden = !query.matches }
+      const toggle = () => setForce((on) => {
+        button.setAttribute("aria-pressed", String(!on))
+        button.textContent = on ? "Play animations anyway" : "Respect Reduce Motion again"
+        return !on
+      })
+      sync()
+      query.addEventListener("change", sync)
+      button.addEventListener("click", toggle)
+      return () => { query.removeEventListener("change", sync); button.removeEventListener("click", toggle) }
+    }, [])
+    return force
+  }
+
+  function App() {
+    const force = useForceMotion()
+    const speed = useSegment("speed", "data-speed", 1, Number)
+    const variant = useSegment("variant", "data-variant", "jelly", String)
+    const look = useSegment("look", "data-look", "glass", String)
+    // The look styles the stage; the post preview shows the matching clip.
+    React.useEffect(() => {
+      document.getElementById("stage").classList.toggle("glass", look === "glass")
+      document.getElementById("post-video").src = look === "glass" ? "media/jelly-control.mp4" : "media/jelly-control-light.mp4"
+    }, [look])
+    // Remount when the speed or motion setting changes, so timers start fresh.
+    return h(Fit, null, h(JellyControl, { key: `${speed}-${force}-${variant}`, speed, force, variant }))
+  }
+
+  ReactDOM.createRoot(document.getElementById("stage")).render(h(App))
+
+  // Post flow: the Post button swaps the demo for a preview of the post (text + recorded clip).
+  ;(() => {
+    const demo = document.getElementById("demo")
+    const composer = document.getElementById("composer")
+    const text = document.getElementById("post-text")
+    const video = document.getElementById("post-video")
+    const link = document.getElementById("post-link")
+    const count = document.getElementById("post-count")
+    const save = document.getElementById("save-video")
+    const note = document.getElementById("save-note")
+    const limit = 280
+
+    function show(composing) {
+      demo.hidden = composing
+      composer.hidden = !composing
+      const shown = composing ? composer : demo
+      shown.classList.remove("enter")
+      void shown.offsetWidth // restart the entrance animation
+      shown.classList.add("enter")
+      if (composing) {
+        fit()
+        video.play().catch(() => {})
+        text.focus({ preventScroll: true })
+      } else {
+        video.pause()
+        document.getElementById("open-composer").focus({ preventScroll: true })
+      }
+    }
+
+    // Grow the textarea with its content, like a post composer.
+    function fit() {
+      text.style.height = "auto"
+      text.style.height = text.scrollHeight + "px"
+    }
+
+    // X counts every link as 23 characters.
+    function sync() {
+      const value = text.value.trim()
+      const length = value.replace(/https?:\/\/\S+/g, "x".repeat(23)).length
+      const over = length > limit
+      count.textContent = over ? `${length - limit} over the ${limit} limit` : `${length} / ${limit}`
+      count.classList.toggle("over", over)
+      link.href = "https://x.com/intent/post?text=" + encodeURIComponent(value)
+      link.setAttribute("aria-disabled", String(!value || over))
+    }
+
+    function say(message, tone) {
+      note.textContent = message
+      note.dataset.tone = tone || ""
+      note.hidden = !message
+    }
+
+    // Saving goes through the viewer's download capability; without it, fall back to the video's own menu.
+    const downloads = window.claude?.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null)
+    downloads.then((api) => {
+      if (api) return
+      save.hidden = true
+      say("Saving isn't available in this view. Long-press or right-click the video to save it.")
+    })
+
+    save.addEventListener("click", async () => {
+      const api = await downloads
+      if (!api) return
+      save.disabled = true
+      say("")
+      try {
+        const blob = await fetch(video.currentSrc || video.src).then((response) => {
+          if (!response.ok) throw new Error("The video file could not be loaded.")
+          return response.blob()
+        })
+        await api.save({ filename: video.src.includes("light") ? "jelly-control-light.mp4" : "jelly-control.mp4", data: blob })
+        say("Video saved. Attach it to your post in X.", "ok")
+      } catch (error) {
+        if (error?.code === "declined") say("")
+        else if (error?.code === "rate_limited") say("A save prompt is already open. Finish that one first.", "warn")
+        else say(error?.message || "The video couldn't be saved.", "warn")
+      } finally {
+        save.disabled = false
+      }
+    })
+
+    document.getElementById("open-composer").addEventListener("click", () => show(true))
+    document.getElementById("close-composer").addEventListener("click", () => show(false))
+    composer.addEventListener("submit", (event) => event.preventDefault())
+    text.addEventListener("input", () => { fit(); sync() })
+    sync()
+  })()
+</script>

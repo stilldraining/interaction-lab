@@ -1,0 +1,784 @@
+<title>Create Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow column; the live demo leads, the spec sheet follows as label/value rows. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1a1a19;
+    --muted: #6b6b66;
+    --line: #e2e1dc;
+    --panel: #ffffff;
+    --accent: #2f6fde;
+    --ok: #2f8a4c;
+    --warn: #a86a12;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-demo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Component tokens, copied from app/globals.css. The flow is light in both themes. */
+    --group-stage: #f6f4f0;
+    --group-shell: #ffffff;
+    --group-fill: #ecebe4;
+    --group-ink: #1d1c19;
+    --group-muted: #8b8981;
+    --group-ring: #aba9a5;
+    --group-disabled: #c7c3b9;
+    --group-success: #26bc4e;
+    --group-shell-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 6px 14px rgb(0 0 0 / 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+      --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+    --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-inline: 16px;
+    padding-block: 32px 56px;
+  }
+  .wrap { max-width: 640px; margin-inline: auto; display: grid; gap: 32px; }
+
+  header { display: grid; gap: 10px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 60ch; }
+  .lede a { color: inherit; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .chip.ok { color: var(--ok); }
+
+  /* Demo */
+  .demo { display: grid; gap: 12px; }
+  .stage {
+    background: var(--group-stage);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    aspect-ratio: 1 / 1;
+    min-height: 420px;
+    max-width: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .motion-note {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  }
+  .motion-note p { margin: 0; flex: 1 1 16rem; font-size: 13px; color: var(--warn); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--muted);
+    background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The component itself, mirroring components/create-group/ */
+  .cg-shell {
+    position: relative; display: flex; align-items: flex-start; justify-content: center; overflow: hidden;
+    background: var(--group-shell); box-shadow: var(--group-shell-shadow);
+    font-family: var(--font-demo); color: var(--group-ink);
+  }
+  .cg-cell { display: grid; flex-shrink: 0; }
+  .cg-cell > * { grid-column: 1; grid-row: 1; align-self: start; justify-self: center; }
+  .cg-new {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding-inline: 16px; border: 0; border-radius: 999px;
+    background: var(--group-fill); color: var(--group-ink); font: 600 14px/1 var(--font-demo); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cg-card { position: relative; display: flex; flex-direction: column; gap: 12px; }
+  .cg-card.open { width: 264px; padding: 8px; }
+  .cg-card.done { min-width: 188px; max-width: 264px; padding: 5px; }
+  .cg-header { display: flex; align-items: center; gap: 8px; }
+  .cg-chip {
+    position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; height: 40px; padding: 0 8px 0 12px;
+    overflow: hidden; background: var(--group-fill); color: var(--group-ink); transition: background-color 300ms, color 300ms;
+  }
+  .cg-chip { flex: 1; }
+  .cg-chip.done { background: var(--group-success); color: #fff; }
+  .cg-icon { position: relative; display: grid; width: 16px; height: 16px; flex: none; place-items: center; }
+  .cg-icon > *, .cg-label > * { display: block; }
+  .cg-label { position: relative; height: 20px; min-width: 0; overflow: hidden; font: 600 14px/20px var(--font-demo); white-space: nowrap; }
+  .cg-label { flex: 1; }
+  .cg-stack { display: flex; flex: none; }
+  .cg-stack > * + * { margin-left: -8px; }
+  .cg-card.done .cg-stack { margin-left: 12px; }
+  .cg-avatar {
+    display: grid; width: 24px; height: 24px; place-items: center; border-radius: 999px; flex: none;
+    font: 600 10px/1 var(--font-demo); color: rgb(29 28 25 / 0.6); transition: background-color 300ms;
+  }
+  .cg-ringed { border-radius: 999px; box-shadow: 0 0 0 2px var(--group-shell); }
+  .cg-round {
+    display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 0; border-radius: 999px;
+    background: var(--group-fill); color: var(--group-ink); cursor: pointer;
+  }
+  .cg-rows { display: flex; flex-direction: column; }
+  .cg-row {
+    position: relative; display: flex; align-items: center; gap: 10px; height: 42px; padding-inline: 8px;
+    cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .cg-hover { position: absolute; inset: 0; background: var(--group-fill); }
+  .cg-name { position: relative; font: 500 13px/1 var(--font-demo); }
+  .cg-role { position: relative; margin-left: -4px; font: 400 12px/1 var(--font-demo); color: var(--group-muted); }
+  .cg-radio {
+    position: relative; display: grid; width: 20px; height: 20px; margin-left: auto; place-items: center; padding: 0;
+    border: 1.5px solid var(--group-ring); border-radius: 999px; background: none; color: #fff; cursor: pointer;
+    transition: background-color 200ms, border-color 200ms;
+  }
+  .cg-radio[aria-checked="true"] { border-color: var(--group-ink); background: var(--group-ink); }
+  .cg-radio svg { width: 12px; height: 12px; }
+  .cg-field { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--group-fill); }
+  .cg-field input {
+    flex: 1; min-width: 0; border: 0; padding: 0; background: none; outline: none;
+    font: 400 16px/1 var(--font-demo); color: var(--group-ink);
+  }
+  .cg-field input::placeholder { color: var(--group-muted); }
+  .cg-field .cg-avatar { width: 30px; height: 30px; font-size: 11px; }
+  .cg-swatches { display: flex; align-items: center; justify-content: space-between; padding-inline: 4px; }
+  .cg-swatch { position: relative; display: grid; width: 34px; height: 34px; place-items: center; }
+  .cg-swatch button { width: 23px; height: 23px; border: 0; border-radius: 999px; padding: 0; cursor: pointer; }
+  .cg-swatch-ring { position: absolute; inset: 0; border: 2px solid var(--group-ink); border-radius: 999px; pointer-events: none; }
+  .cg-footer { display: flex; }
+  .cg-back-wrap { flex: none; overflow: hidden; }
+  .cg-back {
+    display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 999px;
+    background: var(--group-fill); color: var(--group-ink); font: 600 14px/1 var(--font-demo); cursor: pointer; white-space: nowrap;
+  }
+  .cg-primary {
+    position: relative; display: grid; flex: 1; height: 40px; place-items: center; overflow: hidden; border: 0; border-radius: 999px;
+    background: var(--group-ink); color: #fff; font: 600 14px/1 var(--font-demo); cursor: pointer; transition: background-color 300ms;
+  }
+  .cg-primary:disabled { background: var(--group-disabled); cursor: default; }
+  .cg-primary > * { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; }
+  .cg-count { position: relative; display: grid; width: 18px; height: 18px; place-items: center; overflow: hidden; border-radius: 999px; background: rgb(255 255 255 / 0.15); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .cg-sheen { position: absolute; inset-block: 0; left: 0; width: 50%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent); }
+  .cg-restart { position: absolute; inset: 0; border: 0; padding: 0; background: none; border-radius: 999px; cursor: pointer; }
+  .cg-new:focus-visible, .cg-round:focus-visible, .cg-radio:focus-visible, .cg-swatch button:focus-visible,
+  .cg-back:focus-visible, .cg-primary:focus-visible, .cg-restart:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cg-field:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+  .spin { animation: spin 800ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg) } }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    font: 600 14px/1.2 var(--font-body); text-decoration: none;
+    background: var(--fg); color: var(--bg);
+  }
+  .btn.quiet { background: var(--panel); color: var(--fg); border-color: var(--line); }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn:hover { opacity: 0.88; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Composer: the page's second state, a preview of the post being written */
+  .composer { display: grid; gap: 16px; }
+  .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .composer-head h2 { color: var(--fg); }
+  .post-card {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px;
+    padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--line); color: var(--muted);
+  }
+  .avatar svg { width: 20px; height: 20px; }
+  .post-body { display: grid; gap: 12px; min-width: 0; }
+  .post-body textarea {
+    width: 100%; min-height: 96px; resize: none; overflow: hidden; padding: 6px 0 0;
+    font: 400 16px/1.45 var(--font-body); color: var(--fg); background: none; border: 0;
+  }
+  .post-body textarea:focus-visible { outline: none; }
+  .post-card:focus-within { border-color: var(--accent); }
+  .post-video {
+    width: 100%; aspect-ratio: 1360 / 1052; max-width: 100%; display: block;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--group-stage);
+  }
+  .post-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .post-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--warn); }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 0; }
+  .note[data-tone="ok"] { color: var(--ok); }
+  .note[data-tone="warn"] { color: var(--warn); }
+
+  .enter { animation: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+  /* Spec sheet */
+  section { display: grid; gap: 12px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 16px;
+    padding-block: 10px; border-bottom: 1px solid var(--line);
+  }
+  dt { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; min-width: 0; font-size: 14px; }
+  code, .mono { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch b { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Replica · my-first-replica</div>
+    <h1>Create Group</h1>
+    <p class="lede">A create-a-group flow in one shell: a button opens into a people picker, then a naming step, and finishes as a green pill. Chosen avatars fly up into the header. Rebuilt from <a href="https://x.com/sucodeee/status/2107788162982695007" target="_blank" rel="noopener noreferrer">a post by @sucodeee</a>, with sizes and timings measured from its video.</p>
+    <div class="status">
+      <span class="chip ok"><i></i>Built in project</span>
+      <span class="chip ok"><i></i>Compared frame by frame with the original</span>
+    </div>
+  </header>
+
+  <div class="demo" id="demo">
+    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Animation speed" id="speed">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="0.25" aria-pressed="false">¼× slow</button>
+      </div>
+      <button type="button" class="btn" id="open-composer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Post
+      </button>
+    </div>
+    <span class="hint">Tap New group, choose people, then Next. Name the group, pick a colour and tap Create group. Tap the finished pill to start again.</span>
+    <div class="motion-note" id="motion-note" hidden>
+      <p>Reduce Motion is on for this device, so the flow changes step without animating.</p>
+      <button type="button" class="btn quiet" id="force-motion" aria-pressed="false">Play animations anyway</button>
+    </div>
+  </div>
+
+  <form class="composer" id="composer" hidden>
+    <div class="composer-head">
+      <h2>Post preview</h2>
+      <button type="button" class="btn quiet" id="close-composer">Back to demo</button>
+    </div>
+
+    <div class="post-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="post-body">
+        <label class="note" for="post-text">Your post (edit it here)</label>
+        <textarea id="post-text" rows="3">Rebuilt this create-a-group flow with shadcn/ui and Motion: a button that opens into a people picker, avatars that fly into the header, and a finish that shrinks into a green pill. Original by @sucodeee.</textarea>
+        <video class="post-video" id="post-video" src="media/create-group.mp4" muted loop playsinline preload="metadata" aria-label="Recording of the create group flow: choosing three people, naming the group and creating it"></video>
+        <div class="post-foot">
+          <span class="count" id="post-count" aria-live="polite"></span>
+          <div class="post-actions">
+            <button type="button" class="btn quiet" id="save-video">Save video</button>
+            <a class="btn" id="post-link" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Open in X
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Save the video. It's an MP4 in a format X accepts.</li>
+      <li>Tap Open in X. Your text is already filled in there.</li>
+      <li>Attach the video in X, then post.</li>
+    </ol>
+    <p class="note" id="save-note" aria-live="polite" hidden></p>
+  </form>
+
+  <section>
+    <h2>Measurements</h2>
+    <dl>
+      <div class="row"><dt>Shell</dt><dd class="mono">white · 50px pill, 264px card (8px padding, 26px radius), 50px result pill</dd></div>
+      <div class="row"><dt>Chips and buttons</dt><dd class="mono">40px tall · fully rounded</dd></div>
+      <div class="row"><dt>People rows</dt><dd class="mono">42px · 24px avatar · name 13px / 500 · role 12px · 20px radio</dd></div>
+      <div class="row"><dt>Header stack</dt><dd class="mono">24px avatars · 2px white ring · 8px overlap · clipped by the chip</dd></div>
+      <div class="row"><dt>Swatches</dt><dd class="mono">6 × 23px · selected ring 34px, 2px</dd></div>
+      <div class="row"><dt>Type</dt><dd class="mono">titles and buttons Inter 14px / 600</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Colours</h2>
+    <dl>
+      <div class="row"><dt><code>--group-fill</code></dt><dd><span class="swatch"><b style="background:var(--group-fill)"></b><code>#ecebe4</code></span></dd></div>
+      <div class="row"><dt><code>--group-ink</code></dt><dd><span class="swatch"><b style="background:var(--group-ink)"></b><code>#1d1c19</code></span></dd></div>
+      <div class="row"><dt><code>--group-muted</code></dt><dd><span class="swatch"><b style="background:var(--group-muted)"></b><code>#8b8981</code></span></dd></div>
+      <div class="row"><dt><code>--group-disabled</code></dt><dd><span class="swatch"><b style="background:var(--group-disabled)"></b><code>#c7c3b9</code></span></dd></div>
+      <div class="row"><dt><code>--group-success</code></dt><dd><span class="swatch"><b style="background:var(--group-success)"></b><code>#26bc4e</code></span></dd></div>
+      <div class="row"><dt>Pastels</dt><dd><span class="swatch"><b style="background:#e1d2bc"></b><b style="background:#caddc9"></b><b style="background:#d6caea"></b><b style="background:#c7d9e8"></b><b style="background:#eac8c6"></b><b style="background:#e8ddb1"></b></span> <span class="mono">avatars and swatches</span></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <dl>
+      <div class="row"><dt>Open</dt><dd>The shell widens, then grows tall; the header chip arrives first, rows blur in top to bottom, then Next. <span class="mono">width spring 0.5s · height 0.6s · rows from 0.22s, 0.05s apart</span></dd></div>
+      <div class="row"><dt>Choose someone</dt><dd>A copy of their avatar flies from the row into the header stack; Next's count swaps digits. <span class="mono">flight spring 0.38s, bounce 0.15</span></dd></div>
+      <div class="row"><dt>Next</dt><dd>The list blurs out, the card shrinks with the header pinned and the footer gliding up, Back grows in, then the name field and swatches arrive. <span class="mono">body in after 0.15s · footer spring 0.35s</span></dd></div>
+      <div class="row"><dt>Swatch</dt><dd>The ring slides to the chosen colour; the initials avatar recolours. <span class="mono">ring spring 0.3s</span></dd></div>
+      <div class="row"><dt>Create</dt><dd>Back folds away and the button becomes Creating; after 1.2s the header chip turns green with the name and stays full width, everything else blurs out, and the card shrinks round the chip in one smooth movement before a sheen sweeps across. <span class="mono">finish spring 0.55s, bounce 0.05</span></dd></div>
+      <div class="row"><dt>Reduced motion</dt><dd>No animation, but Creating still waits its full time</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <dl>
+      <div class="row"><dt>Structure</dt><dd>shadcn <code>Button</code>, <code>Avatar</code> and <code>AvatarGroup</code>, <code>Checkbox</code> (styled round), <code>Input</code> and <code>RadioGroup</code></dd></div>
+      <div class="row"><dt>Icons</dt><dd>lucide <code>Users</code>, <code>X</code>, <code>Check</code>, <code>Pencil</code>, <code>ChevronLeft</code>, plus a ring spinner</dd></div>
+      <div class="row"><dt>Animation</dt><dd>Motion (free): <code>AnimatePresence</code>, <code>layout</code>, <code>layoutId</code>, animated width and height, <code>whileTap</code></dd></div>
+      <div class="row"><dt>Source</dt><dd><code>components/create-group/</code>, motion settings in <code>create-group-motion.ts</code>, spec in <code>reference/create-group/SPEC.md</code></dd></div>
+    </dl>
+  </section>
+
+  <footer>This page is a standalone copy of the project component, for previewing and sharing. The project files are the source of truth. The original design and video belong to @sucodeee; this page doesn't include them.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@13.4.4/dist/framer-motion.js"></script>
+<script>
+  const h = React.createElement
+  const { motion, MotionConfig, AnimatePresence } = Motion
+
+  // Motion settings, mirroring components/create-group/create-group-motion.ts
+  const M = {
+    shell: { type: "spring", visualDuration: 0.5, bounce: 0.22 },
+    shellHeight: { type: "spring", visualDuration: 0.6, bounce: 0.2 },
+    viewHidden: { opacity: 0, filter: "blur(6px)", scale: 0.92 },
+    viewShown: { opacity: 1, filter: "blur(0px)", scale: 1 },
+    viewIn: { duration: 0.3, ease: "easeOut" },
+    viewOut: { duration: 0.15, ease: "easeIn" },
+    bodyHidden: { opacity: 0, filter: "blur(6px)" },
+    bodyShown: { opacity: 1, filter: "blur(0px)" },
+    bodyIn: { duration: 0.25, ease: "easeOut", delay: 0.15 },
+    bodyOut: { duration: 0.15, ease: "easeIn" },
+    rowHidden: { opacity: 0, filter: "blur(4px)", y: 4 },
+    rowShown: { opacity: 1, filter: "blur(0px)", y: 0 },
+    rowDelay: 0.22,
+    rowStagger: 0.05,
+    closeDelay: 0.15,
+    footerDelay: 0.42,
+    swapHidden: { opacity: 0, filter: "blur(4px)", y: 4 },
+    swapShown: { opacity: 1, filter: "blur(0px)", y: 0 },
+    swap: { duration: 0.2, ease: "easeOut" },
+    fly: { type: "spring", visualDuration: 0.38, bounce: 0.15 },
+    slide: { type: "spring", visualDuration: 0.28, bounce: 0.15 },
+    backWidth: 88,
+    footer: { type: "spring", visualDuration: 0.35, bounce: 0.1 },
+    ring: { type: "spring", visualDuration: 0.3, bounce: 0.2 },
+    finish: { type: "spring", visualDuration: 0.55, bounce: 0.05 },
+    creatingMs: 1200,
+    sheen: { duration: 0.9, delay: 0.35, ease: "easeInOut" },
+    press: 0.97,
+  }
+
+  // Data, mirroring components/create-group/create-group-data.ts
+  const palette = ["#e1d2bc", "#caddc9", "#d6caea", "#c7d9e8", "#eac8c6", "#e8ddb1"]
+  const people = [
+    { id: "ac", name: "Ava Chen", role: "Design", color: 0 },
+    { id: "mr", name: "Marco Rossi", role: "Engineering", color: 1 },
+    { id: "lp", name: "Lena Park", role: "Product", color: 2 },
+    { id: "so", name: "Sam Okafor", role: "Marketing", color: 5 },
+    { id: "nh", name: "Noor Haddad", role: "Sales", color: 3 },
+  ]
+  const personById = (id) => people.find((p) => p.id === id)
+  function initials(text) {
+    const words = text.trim().split(/\s+/).filter(Boolean)
+    if (words.length === 0) return ""
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase()
+    return (words[0][0] + words[1][0]).toUpperCase()
+  }
+  const defaultColor = 4
+
+  // Slow motion stretches every duration and delay.
+  function slow(t, speed) {
+    const out = { ...t }
+    for (const key of ["visualDuration", "duration", "delay"]) if (key in out) out[key] = out[key] / speed
+    return out
+  }
+
+  // lucide icon geometry
+  const icon = (paths, size = 16, width = 2.25) => h("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: width, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+    paths.map((d, i) => typeof d === "string" ? h("path", { key: i, d }) : h(d[0], { key: i, ...d[1] })))
+  const usersIcon = icon(["M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", ["circle", { cx: 9, cy: 7, r: 4 }], "M22 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"])
+  const xIcon = icon(["M18 6 6 18", "m6 6 12 12"])
+  const checkIcon = (size = 16, width = 2.75) => icon(["M20 6 9 17l-5-5"], size, width)
+  const pencilIcon = icon(["M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z", "m15 5 4 4"], 16, 2)
+  const chevronIcon = icon(["m15 18-6-6 6-6"], 16, 2.5)
+  const spinner = h("svg", { viewBox: "0 0 16 16", width: 16, height: 16, className: "spin", "aria-hidden": true },
+    h("circle", { cx: 8, cy: 8, r: 6, fill: "none", stroke: "currentColor", strokeOpacity: 0.3, strokeWidth: 2 }),
+    h("path", { d: "M8 2a6 6 0 0 1 6 6", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" }))
+
+  function Avatar({ text, tone, ...rest }) {
+    return h("span", { className: "cg-avatar", style: { backgroundColor: palette[tone] }, ...rest }, text)
+  }
+
+  function Stack({ ids, landed, speed }) {
+    return h("div", { className: "cg-stack" },
+      h(AnimatePresence, { initial: false },
+        ids.map((id) => {
+          const p = personById(id), shown = landed.includes(id)
+          return h(motion.div, {
+            key: id, layout: "position", "data-stack-avatar": id, className: "cg-ringed",
+            initial: false, animate: { opacity: shown ? 1 : 0, scale: shown ? 1 : 0.6 },
+            exit: { opacity: 0, scale: 0.6 }, transition: slow(M.slide, speed),
+          }, h(Avatar, { text: initials(p.name), tone: p.color }))
+        })))
+  }
+
+  const swapProps = (speed) => ({ initial: M.swapHidden, animate: M.swapShown, exit: M.swapHidden, transition: slow(M.swap, speed) })
+
+  function Header({ title, done, name, selected, landed, onClose, speed }) {
+    return h("div", { className: "cg-header" },
+      h(motion.div, { layout: true, transition: { layout: slow(done ? M.finish : M.shell, speed) }, className: done ? "cg-chip done" : "cg-chip", style: { borderRadius: 20 } },
+        h(motion.span, { layout: "position", className: "cg-icon" },
+          h(AnimatePresence, { mode: "popLayout", initial: false },
+            h(motion.span, { key: done ? "check" : "users", ...swapProps(speed) }, done ? checkIcon() : usersIcon))),
+        h(motion.span, { layout: "position", className: "cg-label" },
+          h(AnimatePresence, { mode: "popLayout", initial: false },
+            h(motion.span, { key: done ? "done-" + name : title, ...swapProps(speed) }, done ? name : title))),
+        h(motion.div, { layout: "position" }, h(Stack, { ids: selected, landed, speed })),
+        done && h(motion.span, { className: "cg-sheen", "aria-hidden": true, initial: { x: "-100%" }, animate: { x: "250%" }, transition: slow(M.sheen, speed) })
+      ),
+      h(AnimatePresence, { mode: "popLayout" },
+        !done && h(motion.div, {
+          key: "close",
+          initial: { opacity: 0, scale: 0.8, filter: "blur(4px)" }, animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
+          exit: { opacity: 0, scale: 0.8, filter: "blur(4px)" }, transition: { ...slow(M.swap, speed), delay: M.closeDelay / speed },
+        }, h("button", { type: "button", className: "cg-round", "aria-label": "Close", onClick: onClose }, xIcon))
+      )
+    )
+  }
+
+  function People({ selected, onToggle, speed }) {
+    const [hovered, setHovered] = React.useState(null)
+    return h("div", { className: "cg-rows", onMouseLeave: () => setHovered(null) },
+      people.map((p, i) => {
+        const checked = selected.includes(p.id)
+        return h(motion.div, {
+          key: p.id, className: "cg-row", role: "checkbox", "aria-checked": checked, tabIndex: 0,
+          "aria-label": p.name + ", " + p.role,
+          onMouseEnter: () => setHovered(p.id), onClick: () => onToggle(p.id),
+          onKeyDown: (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); onToggle(p.id) } },
+          initial: M.rowHidden, animate: M.rowShown,
+          transition: { ...slow(M.swap, speed), delay: (M.rowDelay + i * M.rowStagger) / speed },
+        },
+          hovered === p.id && h(motion.span, { layoutId: "cg-hover", className: "cg-hover", style: { borderRadius: 21 }, transition: { layout: slow(M.slide, speed) } }),
+          h("span", { style: { position: "relative", display: "grid" } }, h(Avatar, { text: initials(p.name), tone: p.color, "data-row-avatar": p.id })),
+          h("span", { className: "cg-name" }, p.name),
+          h("span", { className: "cg-role" }, p.role),
+          h("span", { className: "cg-radio", "aria-hidden": true, "aria-checked": checked }, checked && checkIcon(12, 3))
+        )
+      }))
+  }
+
+  function NameForm({ name, onName, color, onColor, onSubmit, speed }) {
+    return h("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
+      h("div", { className: "cg-field" },
+        h("span", { style: { color: "var(--group-muted)", display: "grid" } }, pencilIcon),
+        h("input", { value: name, onChange: (e) => onName(e.target.value), onKeyDown: (e) => e.key === "Enter" && onSubmit(), placeholder: "Group name", "aria-label": "Group name", autoFocus: true, maxLength: 40 }),
+        h(Avatar, { text: initials(name), tone: color })),
+      h("div", { className: "cg-swatches", role: "radiogroup", "aria-label": "Group colour" },
+        palette.map((swatch, i) => h("span", { key: swatch, className: "cg-swatch" },
+          i === color && h(motion.span, { layoutId: "cg-ring", className: "cg-swatch-ring", transition: { layout: slow(M.ring, speed) } }),
+          h("button", { type: "button", role: "radio", "aria-checked": i === color, "aria-label": "Colour " + (i + 1), style: { backgroundColor: swatch }, onClick: () => onColor(i) }))))
+    )
+  }
+
+  function Footer({ step, count, onNext, onBack, onCreate, speed }) {
+    const label = step === "people" ? "next" : step === "name" ? "create" : "creating"
+    return h(motion.div, {
+      layout: "position", className: "cg-footer",
+      initial: { opacity: 0, filter: "blur(4px)" }, animate: { opacity: 1, filter: "blur(0px)" },
+      transition: { layout: slow(M.footer, speed), default: { ...slow(M.swap, speed), delay: M.footerDelay / speed } },
+    },
+      h(AnimatePresence, { initial: false },
+        step === "name" && h(motion.div, {
+          key: "back", className: "cg-back-wrap",
+          initial: { width: 0, opacity: 0, filter: "blur(4px)" }, animate: { width: M.backWidth + 6, opacity: 1, filter: "blur(0px)" },
+          exit: { width: 0, opacity: 0, filter: "blur(4px)" }, transition: slow(M.footer, speed),
+        }, h("button", { type: "button", className: "cg-back", style: { width: M.backWidth }, onClick: onBack }, chevronIcon, "Back"))),
+      h("button", {
+        type: "button", className: "cg-primary", disabled: step === "people" && count === 0, "aria-busy": step === "creating",
+        onClick: step === "people" ? onNext : step === "name" ? onCreate : undefined,
+      },
+        h(AnimatePresence, { mode: "popLayout", initial: false },
+          h(motion.span, { key: label, ...swapProps(speed) },
+            label === "next" && ["Next", h("span", { key: "c", className: "cg-count" },
+              h(AnimatePresence, { mode: "popLayout", initial: false }, h(motion.span, { key: count, ...swapProps(speed) }, count)))],
+            label === "create" && "Create group",
+            label === "creating" && [h("span", { key: "s", style: { display: "grid" } }, spinner), "Creating"])))
+    )
+  }
+
+  function CreateGroup({ speed, force }) {
+    const [step, setStep] = React.useState("button")
+    const viewRef = React.useRef("button")
+    const [selected, setSelected] = React.useState([])
+    const [landed, setLanded] = React.useState([])
+    const [flights, setFlights] = React.useState([])
+    const [name, setName] = React.useState("")
+    const [color, setColor] = React.useState(defaultColor)
+    const [size, setSize] = React.useState()
+    const cardRef = React.useRef(null)
+    const timers = React.useRef([])
+    const instant = !force && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const view = step === "button" ? "button" : "card"
+    const done = step === "done"
+    React.useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
+    const go = (next) => { viewRef.current = next === "button" ? "button" : "card"; setStep(next) }
+    const measure = (forView) => (el) => {
+      if (!el) return
+      const observer = new ResizeObserver(() => { if (viewRef.current === forView) setSize({ width: el.offsetWidth, height: el.offsetHeight }) })
+      observer.observe(el)
+      return () => observer.disconnect()
+    }
+    const land = (id) => {
+      setLanded((ids) => (ids.includes(id) ? ids : [...ids, id]))
+      setFlights((all) => all.filter((f) => f.id !== id))
+    }
+    // Choosing someone sends a copy of their avatar from the row up into the header stack.
+    const toggle = (id) => {
+      if (selected.includes(id)) {
+        setSelected((ids) => ids.filter((o) => o !== id)); setLanded((ids) => ids.filter((o) => o !== id)); setFlights((all) => all.filter((f) => f.id !== id))
+        return
+      }
+      const card = cardRef.current
+      const centre = (sel) => { const b = card && card.querySelector(sel) && card.querySelector(sel).getBoundingClientRect(), base = card && card.getBoundingClientRect(); return b && base ? { x: b.left + b.width / 2 - base.left, y: b.top + b.height / 2 - base.top } : undefined }
+      const from = centre('[data-row-avatar="' + id + '"]')
+      ReactDOM.flushSync(() => setSelected((ids) => [...ids, id]))
+      const to = centre('[data-stack-avatar="' + id + '"]')
+      if (!from || !to || instant) return land(id)
+      setFlights((all) => [...all, { id, from, to }])
+    }
+    const reset = () => {
+      timers.current.forEach(clearTimeout)
+      setSelected([]); setLanded([]); setFlights([]); setName(""); setColor(defaultColor); go("button")
+    }
+    const create = () => {
+      if (!name.trim()) setName("New group")
+      go("creating")
+      timers.current.push(setTimeout(() => go("done"), M.creatingMs / speed))
+    }
+
+    let content
+    if (view === "button") {
+      content = h("div", { style: { padding: 5 } },
+        h(motion.button, { type: "button", className: "cg-new", whileTap: { scale: M.press }, onClick: () => go("people") }, usersIcon, "New group"))
+    } else {
+      content = h("div", { ref: cardRef, className: done ? "cg-card done" : "cg-card open" },
+        h(Header, { title: step === "people" ? "Add people" : "Name the group", done, name, selected, landed, onClose: reset, speed }),
+        h(AnimatePresence, { mode: "popLayout" },
+          !done && h(motion.div, { key: "rest", style: { display: "flex", flexDirection: "column", gap: 12 }, exit: { ...M.bodyHidden, transition: slow(M.bodyOut, speed) } },
+            h(AnimatePresence, { mode: "popLayout" },
+              h(motion.div, {
+                key: step === "people" ? "people" : "name",
+                initial: M.bodyHidden, animate: M.bodyShown, exit: { ...M.bodyHidden, transition: slow(M.bodyOut, speed) }, transition: slow(M.bodyIn, speed),
+              }, step === "people"
+                ? h(People, { selected, onToggle: toggle, speed })
+                : h(NameForm, { name, onName: setName, color, onColor: setColor, onSubmit: create, speed }))),
+            h(Footer, { step: step === "people" ? "people" : step === "name" ? "name" : "creating", count: selected.length, onNext: () => go("name"), onBack: () => go("people"), onCreate: create, speed }))),
+        done && h("button", { type: "button", className: "cg-restart", onClick: reset, "aria-label": name + " created. Start again" }),
+        flights.map((f) => {
+          const p = personById(f.id)
+          return h(motion.div, {
+            key: f.id, "aria-hidden": true, className: "cg-ringed",
+            style: { position: "absolute", zIndex: 10, left: f.from.x - 12, top: f.from.y - 12, pointerEvents: "none" },
+            initial: { x: 0, y: 0 }, animate: { x: f.to.x - f.from.x, y: f.to.y - f.from.y },
+            transition: slow(M.fly, speed), onAnimationComplete: () => land(f.id),
+          }, h(Avatar, { text: initials(p.name), tone: p.color }))
+        })
+      )
+    }
+
+    return h(MotionConfig, { reducedMotion: force ? "never" : "user" },
+      h(motion.div, {
+        className: "cg-shell", initial: false,
+        animate: { width: size ? size.width : "auto", height: size ? size.height : "auto", borderRadius: view === "card" && !done ? 26 : 25 },
+        transition: instant ? { duration: 0 } : done ? slow(M.finish, speed) : { ...slow(M.shell, speed), height: slow(M.shellHeight, speed) },
+      },
+        h("div", { className: "cg-cell" },
+          h(AnimatePresence, { initial: false },
+            h(motion.div, {
+              key: view, ref: measure(view),
+              initial: M.viewHidden, animate: M.viewShown, exit: { ...M.viewHidden, transition: slow(M.viewOut, speed) }, transition: slow(M.viewIn, speed),
+            }, content))))
+    )
+  }
+
+  // A segmented control in the page markup.
+  function useSegment(id, attribute, initial, parse) {
+    const [value, setValue] = React.useState(initial)
+    React.useEffect(() => {
+      const group = document.getElementById(id)
+      const onClick = (event) => {
+        const button = event.target.closest(`button[${attribute}]`)
+        if (!button) return
+        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)))
+        setValue(parse(button.getAttribute(attribute)))
+      }
+      group.addEventListener("click", onClick)
+      return () => group.removeEventListener("click", onClick)
+    }, [])
+    return value
+  }
+
+  // Respect Reduce Motion, but say so and let the viewer preview the motion on request.
+  function useForceMotion() {
+    const [force, setForce] = React.useState(false)
+    React.useEffect(() => {
+      const note = document.getElementById("motion-note")
+      const button = document.getElementById("force-motion")
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+      const sync = () => { note.hidden = !query.matches }
+      const toggle = () => setForce((on) => {
+        button.setAttribute("aria-pressed", String(!on))
+        button.textContent = on ? "Play animations anyway" : "Respect Reduce Motion again"
+        return !on
+      })
+      sync()
+      query.addEventListener("change", sync)
+      button.addEventListener("click", toggle)
+      return () => { query.removeEventListener("change", sync); button.removeEventListener("click", toggle) }
+    }, [])
+    return force
+  }
+
+  function App() {
+    const force = useForceMotion()
+    const speed = useSegment("speed", "data-speed", 1, Number)
+    // Remount when the speed or motion setting changes, so timers start fresh.
+    return h(CreateGroup, { key: `${speed}-${force}`, speed, force })
+  }
+
+  ReactDOM.createRoot(document.getElementById("stage")).render(h(App))
+
+  // Post flow: the Post button swaps the demo for a preview of the post (text + recorded clip).
+  ;(() => {
+    const demo = document.getElementById("demo")
+    const composer = document.getElementById("composer")
+    const text = document.getElementById("post-text")
+    const video = document.getElementById("post-video")
+    const link = document.getElementById("post-link")
+    const count = document.getElementById("post-count")
+    const save = document.getElementById("save-video")
+    const note = document.getElementById("save-note")
+    const limit = 280
+
+    function show(composing) {
+      demo.hidden = composing
+      composer.hidden = !composing
+      const shown = composing ? composer : demo
+      shown.classList.remove("enter")
+      void shown.offsetWidth // restart the entrance animation
+      shown.classList.add("enter")
+      if (composing) {
+        fit()
+        video.play().catch(() => {})
+        text.focus({ preventScroll: true })
+      } else {
+        video.pause()
+        document.getElementById("open-composer").focus({ preventScroll: true })
+      }
+    }
+
+    // Grow the textarea with its content, like a post composer.
+    function fit() {
+      text.style.height = "auto"
+      text.style.height = text.scrollHeight + "px"
+    }
+
+    // X counts every link as 23 characters.
+    function sync() {
+      const value = text.value.trim()
+      const length = value.replace(/https?:\/\/\S+/g, "x".repeat(23)).length
+      const over = length > limit
+      count.textContent = over ? `${length - limit} over the ${limit} limit` : `${length} / ${limit}`
+      count.classList.toggle("over", over)
+      link.href = "https://x.com/intent/post?text=" + encodeURIComponent(value)
+      link.setAttribute("aria-disabled", String(!value || over))
+    }
+
+    function say(message, tone) {
+      note.textContent = message
+      note.dataset.tone = tone || ""
+      note.hidden = !message
+    }
+
+    // Saving goes through the viewer's download capability; without it, fall back to the video's own menu.
+    const downloads = window.claude?.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null)
+    downloads.then((api) => {
+      if (api) return
+      save.hidden = true
+      say("Saving isn't available in this view. Long-press or right-click the video to save it.")
+    })
+
+    save.addEventListener("click", async () => {
+      const api = await downloads
+      if (!api) return
+      save.disabled = true
+      say("")
+      try {
+        const blob = await fetch(video.currentSrc || video.src).then((response) => {
+          if (!response.ok) throw new Error("The video file could not be loaded.")
+          return response.blob()
+        })
+        await api.save({ filename: "create-group.mp4", data: blob })
+        say("Video saved. Attach it to your post in X.", "ok")
+      } catch (error) {
+        if (error?.code === "declined") say("")
+        else if (error?.code === "rate_limited") say("A save prompt is already open. Finish that one first.", "warn")
+        else say(error?.message || "The video couldn't be saved.", "warn")
+      } finally {
+        save.disabled = false
+      }
+    })
+
+    document.getElementById("open-composer").addEventListener("click", () => show(true))
+    document.getElementById("close-composer").addEventListener("click", () => show(false))
+    composer.addEventListener("submit", (event) => event.preventDefault())
+    text.addEventListener("input", () => { fit(); sync() })
+    sync()
+  })()
+</script>

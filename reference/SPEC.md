@@ -43,7 +43,7 @@ There are no shadows. The badge has a 2px ring in the colour behind it (the surf
 - Focus: a visible ring on the focused trigger.
 
 ## Motion
-Two versions are kept for comparison; the settings live in `components/pill-nav-motion.ts`, and `?motion=original|refined` switches between them (default `original`). In both, the pill slides between items with a shared `layoutId` and the tabs reflow with `layout`.
+Two versions are kept, both supported; the settings live in `components/pill-nav-motion.ts`, and `?motion=original|refined` switches between them (default `original`). In both, the pill slides between items with a shared `layoutId` and the tabs reflow with `layout`.
 - **Original**: the nav as first built. Spring `duration: 0.45`, `bounce: 0.2`, no press squash, label fades in from `blur 4px`, 0.25s after 0.1s.
 - **Refined**: spring `visualDuration: 0.32`, `bounce: 0.12`, press `scale: 0.97`, label from `blur 2px`, 0.2s after 0.14s, icon colours fade over 300ms.
 - **Track (both):** every active tab is 122px wide (the widest label, Profile), so the centred track never changes width or shifts sideways, and the track clips the pill so a bounce can't carry it past the ends. Without this, the jump from Profile to Home misaligns.
