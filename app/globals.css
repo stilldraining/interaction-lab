@@ -56,6 +56,56 @@
   --color-halogen-stage-a: var(--halogen-stage-a);
   --color-halogen-stage-b: var(--halogen-stage-b);
   --color-halogen-stage-c: var(--halogen-stage-c);
+  --color-split-stage: var(--split-stage);
+  --color-split-pill: var(--split-pill);
+  --color-split-ink: var(--split-ink);
+  --color-split-pay: var(--split-pay);
+  --color-split-request: var(--split-request);
+  --shadow-split-pill: var(--split-pill-shadow);
+  --color-invite-stage: var(--invite-stage);
+  --color-invite-shell: var(--invite-shell);
+  --color-invite-fill: var(--invite-fill);
+  --color-invite-ink: var(--invite-ink);
+  --color-invite-muted: var(--invite-muted);
+  --color-invite-letter: var(--invite-letter);
+  --color-invite-disabled: var(--invite-disabled);
+  --color-invite-sent: var(--invite-sent);
+  --color-invite-tone-1: var(--invite-tone-1);
+  --color-invite-tone-2: var(--invite-tone-2);
+  --color-invite-tone-3: var(--invite-tone-3);
+  --color-invite-tone-4: var(--invite-tone-4);
+  --color-invite-tone-5: var(--invite-tone-5);
+  --shadow-invite-shell: var(--invite-shell-shadow);
+  --color-slider-stage: var(--slider-stage);
+  --color-slider-track: var(--slider-track);
+  --color-slider-fill: var(--slider-fill);
+  --color-slider-handle: var(--slider-handle);
+  --color-slider-pale: var(--slider-pale);
+  --color-slider-ink: var(--slider-ink);
+  --color-slider-value: var(--slider-value);
+  --color-slider-focus: var(--slider-focus);
+  --color-slider-select: var(--slider-select);
+  --color-reveal-stage: var(--reveal-stage);
+  --color-reveal-field: var(--reveal-field);
+  --color-reveal-line: var(--reveal-line);
+  --color-reveal-ink: var(--reveal-ink);
+  --color-reveal-eye: var(--reveal-eye);
+  --color-reveal-eye-ink: var(--reveal-eye-ink);
+  --color-reveal-copy: var(--reveal-copy);
+  --color-reveal-copy-ink: var(--reveal-copy-ink);
+  --color-reveal-done: var(--reveal-done);
+  --color-ascii-stage: var(--ascii-stage);
+  --color-ascii-dark: var(--ascii-dark);
+  --color-ascii-blue: var(--ascii-blue);
+  --color-seg-stage: var(--seg-stage);
+  --color-seg-track: var(--seg-track);
+  --color-seg-edge: var(--seg-edge);
+  --color-seg-tick: var(--seg-tick);
+  --color-seg-near: var(--seg-near);
+  --color-seg-next: var(--seg-next);
+  --color-seg-pill: var(--seg-pill);
+  --color-seg-ink: var(--seg-ink);
+  --color-seg-selected: var(--seg-selected);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -188,6 +238,65 @@
   --halogen-stage-a: #c6c3fd;
   --halogen-stage-b: #d6cffe;
   --halogen-stage-c: #fde0ff;
+  /* Action split: soft pills on a soft page, two action colours. */
+  --split-stage: #f1f1f1;
+  --split-pill: #f5f5f5;
+  --split-ink: #111111;
+  --split-pay: #1de667;
+  --split-request: #52aaf1;
+  /* Email invite: the Create Group palette, plus the blue for a sent invite. */
+  --invite-stage: #f6f4f0;
+  --invite-shell: #ffffff;
+  --invite-fill: #ecebe4;
+  --invite-ink: #181712;
+  --invite-muted: #8b8981;
+  --invite-letter: #685e54;
+  --invite-disabled: #c9c4bb;
+  --invite-sent: #3142f2;
+  --invite-tone-1: #e6dcd0;
+  --invite-tone-2: #d8e3d8;
+  --invite-tone-3: #e0d8e9;
+  --invite-tone-4: #d6e0ea;
+  --invite-tone-5: #eadbd3;
+  /* Slider: light track, grey fill, dark bar handle, lime focus and selection. */
+  --slider-stage: #f3f3f6;
+  --slider-track: #fbfbfc;
+  --slider-fill: #e1e1e4;
+  --slider-handle: #2b2b2b;
+  --slider-pale: #b4b4b8;
+  --slider-ink: #1c1c1c;
+  --slider-value: #2e2e2e;
+  --slider-focus: #d4ec4b;
+  --slider-select: #e3f1a4;
+  /* Reveal to copy: lavender field, indigo eye, green copy. */
+  --reveal-stage: #ffffff;
+  --reveal-field: #faf9fe;
+  --reveal-line: #e5e3eb;
+  --reveal-ink: #1c1b22;
+  --reveal-eye: #e4e1fc;
+  --reveal-eye-ink: #5241c6;
+  --reveal-copy: #cbf6d2;
+  --reveal-copy-ink: #36c459;
+  --reveal-done: #34c759;
+  /* ASCII field posters. Character colours live with the canvas (ascii-field-config.ts). */
+  --ascii-stage: #e6e6e6;
+  --ascii-dark: #000000;
+  --ascii-blue: #0846f5;
+  /* Segmented nav: dark track, ticks lightening toward the hovered link. */
+  --seg-stage: #000000;
+  --seg-track: #191919;
+  --seg-edge: #262626;
+  --seg-tick: #333333;
+  --seg-near: #616161;
+  --seg-next: #a1a1a1;
+  --seg-pill: #ffffff;
+  --seg-ink: #111111;
+  --seg-selected: #5c5c5c;
+  --invite-shell-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05), 0 6px 14px rgb(0 0 0 / 0.06);
+  --split-pill-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(0 0 0 / 0.045),
+    0 2px 5px rgb(0 0 0 / 0.06), 0 8px 14px -8px rgb(0 0 0 / 0.12);
 }
 
 .dark {

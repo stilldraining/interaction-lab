@@ -141,6 +141,89 @@ const recipes = {
     hold: 0,
     steps: [{ wait: 6000 }],
   },
+  "action-split": {
+    path: "/action-split",
+    stage: "main",
+    viewport: { width: 360, height: 220 },
+    scale: 3,
+    colorScheme: "light",
+    hold: 800,
+    steps: [
+      { click: "button:has-text('Pay')", hold: 1300 },
+      { click: "[aria-label='Close']", hold: 1200 },
+      { click: "button:has-text('Request')", hold: 1300 },
+      { click: "[aria-label='Close']", hold: 1200 },
+    ],
+  },
+  "email-invite": {
+    path: "/email-invite",
+    stage: "main",
+    viewport: { width: 443, height: 313 },
+    scale: 3,
+    colorScheme: "light",
+    hold: 900,
+    steps: [
+      { click: "button:has-text('Invite')", hold: 1000 },
+      { type: "new@gmail.com", every: 110, into: "input[type=email]" },
+      { wait: 600 },
+      { click: "button[type=submit]", hold: 2800 },
+    ],
+  },
+  "segmented-nav": {
+    path: "/segmented-nav",
+    stage: "main",
+    viewport: { width: 520, height: 300 },
+    scale: 2.5,
+    colorScheme: "dark",
+    hold: 800,
+    steps: [
+      { hover: "[aria-label='Link 4']", hold: 900 },
+      { sweep: ["[aria-label='Link 4']", "[aria-label='Link 10']"], ms: 500, hold: 900 },
+      { sweep: ["[aria-label='Link 10']", "[aria-label='Link 1']"], ms: 700, hold: 900 },
+      { sweep: ["[aria-label='Link 1']", "[aria-label='Link 5']"], ms: 450, hold: 1000 },
+      { leave: true, hold: 1200 },
+    ],
+  },
+  "value-slider": {
+    path: "/value-slider",
+    stage: "main",
+    viewport: { width: 400, height: 220 },
+    scale: 3,
+    colorScheme: "light",
+    hold: 700,
+    steps: [
+      { drag: { on: ".group", from: 0.6, path: [[1.0, 900], [1.3, 500], [0.82, 700]] }, hold: 900 },
+      { click: "button[aria-label^='Edit']", keepFocus: true, hold: 600 },
+      { type: "30", every: 220 },
+      { key: "Enter", hold: 1200 },
+      { key: "Shift+ArrowRight", hold: 450 },
+      { key: "Shift+ArrowRight", hold: 450 },
+      { key: "Shift+ArrowRight", hold: 450 },
+      { key: "Home", hold: 1200 },
+    ],
+  },
+  "reveal-copy": {
+    path: "/reveal-copy",
+    stage: "main",
+    viewport: { width: 320, height: 200 },
+    scale: 3,
+    colorScheme: "light",
+    hold: 800,
+    steps: [
+      { click: "[aria-label='Show card number']", hold: 2000 },
+      { click: "[aria-label='Copy card number']", hold: 2200 },
+      { click: "[aria-label='Show card number']", hold: 4800 },
+    ],
+  },
+  "ascii-field": {
+    path: "/ascii-field",
+    stage: "main",
+    viewport: { width: 733, height: 733 },
+    scale: 1.5,
+    colorScheme: "light",
+    hold: 0,
+    steps: [{ wait: 8000 }],
+  },
 }
 
 const args = process.argv.slice(2)
@@ -228,6 +311,65 @@ try {
       await capture(step.wait)
       continue
     }
+    // Pointer steps, for hover-driven components. `hover` moves onto an element,
+    // `sweep` glides from one element to another over `ms`, recording as it goes,
+    // and `leave` moves the pointer off to the corner.
+    const centre = async (selector) => {
+      const box = await page.locator(selector).boundingBox()
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+    }
+    if (step.hover) {
+      const to = await centre(step.hover)
+      await page.mouse.move(to.x, to.y, { steps: 4 })
+      await capture(step.hold ?? recipe.hold)
+      continue
+    }
+    if (step.sweep) {
+      const from = await centre(step.sweep[0])
+      const to = await centre(step.sweep[1])
+      const frames = Math.max(1, Math.round(step.ms / frameMs))
+      for (let i = 1; i <= frames; i++) {
+        const t = i / frames
+        const ease = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
+        await page.mouse.move(from.x + (to.x - from.x) * ease, from.y + (to.y - from.y) * ease)
+        await capture(frameMs)
+      }
+      await capture(step.hold ?? recipe.hold)
+      continue
+    }
+    // `drag` presses at a fraction of an element's width, glides to another (past 1
+    // overdrags), then releases. `key` presses a key, e.g. "Shift+ArrowRight".
+    if (step.drag) {
+      const box = await page.locator(step.drag.on).boundingBox()
+      const at = (f) => ({ x: box.x + box.width * f, y: box.y + box.height / 2 })
+      const from = at(step.drag.from)
+      await page.mouse.move(from.x, from.y)
+      await page.mouse.down()
+      for (const [to, ms] of step.drag.path) {
+        const a = at(to)
+        const frames = Math.max(1, Math.round(ms / frameMs))
+        const begin = step.drag.last ?? from
+        for (let i = 1; i <= frames; i++) {
+          const t = i / frames, e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
+          await page.mouse.move(begin.x + (a.x - begin.x) * e, a.y)
+          await capture(frameMs)
+        }
+        step.drag.last = a
+      }
+      await page.mouse.up()
+      await capture(step.hold ?? recipe.hold)
+      continue
+    }
+    if (step.key) {
+      await page.keyboard.press(step.key)
+      await capture(step.hold ?? recipe.hold)
+      continue
+    }
+    if (step.leave) {
+      await page.mouse.move(2, 2, { steps: 4 })
+      await capture(step.hold ?? recipe.hold)
+      continue
+    }
     // Typing: one key at a time, recording between keys. `into` focuses a field first.
     if (step.type) {
       if (step.into) await page.locator(step.into).focus()
@@ -251,7 +393,8 @@ try {
     await release("pointerup", pointer)
     await release("mouseup", { button: 0 })
     await release("click")
-    await page.evaluate(() => document.activeElement?.blur())
+    // keepFocus: the click opens something that needs focus (a field), so leave it.
+    if (!step.keepFocus) await page.evaluate(() => document.activeElement?.blur())
     await capture(step.hold ?? recipe.hold)
   }
 

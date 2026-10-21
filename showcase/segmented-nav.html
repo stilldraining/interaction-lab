@@ -1,0 +1,535 @@
+<title>Segmented Nav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow column; the live demo leads, the spec sheet follows as label/value rows. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1a1a19;
+    --muted: #6b6b66;
+    --line: #e2e1dc;
+    --panel: #ffffff;
+    --accent: #2f6fde;
+    --ok: #2f8a4c;
+    --warn: #a86a12;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-demo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Component tokens, copied from app/globals.css. The nav is dark in both themes. */
+    --seg-stage: #000000;
+    --seg-track: #191919;
+    --seg-edge: #262626;
+    --seg-tick: #333333;
+    --seg-near: #616161;
+    --seg-next: #a1a1a1;
+    --seg-pill: #ffffff;
+    --seg-ink: #111111;
+    --seg-selected: #5c5c5c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+      --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+    --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-inline: 16px;
+    padding-block: 32px 56px;
+  }
+  .wrap { max-width: 640px; margin-inline: auto; display: grid; gap: 32px; }
+
+  header { display: grid; gap: 10px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 60ch; }
+  .lede a { color: inherit; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .chip.ok { color: var(--ok); }
+
+  /* Demo */
+  .demo { display: grid; gap: 12px; }
+  .stage {
+    background: var(--seg-stage);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    min-height: 280px;
+    max-width: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .motion-note {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  }
+  .motion-note p { margin: 0; flex: 1 1 16rem; font-size: 13px; color: var(--warn); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--muted);
+    background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The component itself, mirroring components/segmented-nav/ */
+  .sn-wrap { display: grid; justify-items: center; gap: 16px; font-family: var(--font-demo); }
+  .sn-track { display: flex; align-items: center; gap: 21px; padding: 0 24px; border: 1px solid var(--seg-edge); border-radius: 999px; background: var(--seg-track); box-sizing: border-box; }
+  .sn-item { position: relative; display: grid; flex: none; place-items: center; overflow: hidden; padding: 0; border: 0; background: var(--seg-tick); color: var(--seg-ink); cursor: pointer; transition: background-color 200ms; }
+  .sn-item.near { background: var(--seg-near); }
+  .sn-item.next { background: var(--seg-next); }
+  .sn-item.hovered { background: var(--seg-pill); }
+  .sn-item.selected { background: var(--seg-selected); }
+  .sn-item:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .sn-label { font: 500 13px/1 var(--font-demo); text-transform: uppercase; white-space: nowrap; }
+  .sn-label.sizer { position: absolute; visibility: hidden; }
+  .sn-note { min-height: 16px; margin: 0; color: #8a8a85; font: 500 12px/16px var(--font-demo); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    font: 600 14px/1.2 var(--font-body); text-decoration: none;
+    background: var(--fg); color: var(--bg);
+  }
+  .btn.quiet { background: var(--panel); color: var(--fg); border-color: var(--line); }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn:hover { opacity: 0.88; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Composer: the page's second state, a preview of the post being written */
+  .composer { display: grid; gap: 16px; }
+  .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .composer-head h2 { color: var(--fg); }
+  .post-card {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px;
+    padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--line); color: var(--muted);
+  }
+  .avatar svg { width: 20px; height: 20px; }
+  .post-body { display: grid; gap: 12px; min-width: 0; }
+  .post-body textarea {
+    width: 100%; min-height: 96px; resize: none; overflow: hidden; padding: 6px 0 0;
+    font: 400 16px/1.45 var(--font-body); color: var(--fg); background: none; border: 0;
+  }
+  .post-body textarea:focus-visible { outline: none; }
+  .post-card:focus-within { border-color: var(--accent); }
+  .post-video {
+    width: 100%; aspect-ratio: 520 / 300; max-width: 100%; display: block;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--seg-stage);
+  }
+  .post-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .post-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--warn); }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 0; }
+  .note[data-tone="ok"] { color: var(--ok); }
+  .note[data-tone="warn"] { color: var(--warn); }
+
+  .enter { animation: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+  /* Spec sheet */
+  section { display: grid; gap: 12px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 16px;
+    padding-block: 10px; border-bottom: 1px solid var(--line);
+  }
+  dt { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; min-width: 0; font-size: 14px; }
+  code, .mono { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch b { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Replica · UI Interaction Replicator</div>
+    <h1>Segmented Nav</h1>
+    <p class="lede">Ten links as small ticks on a dark track. The tick under the pointer grows into a white labelled pill and its neighbours swell, so lots of destinations fit in a small space. Rebuilt from <a href="https://x.com/tilljanek/status/2105929799613243856" target="_blank" rel="noopener noreferrer">a post by @tilljanek</a>, with sizes and timings measured from its video.</p>
+    <div class="status">
+      <span class="chip ok"><i></i>Built in project</span>
+      <span class="chip ok"><i></i>Compared frame by frame with the original</span>
+    </div>
+  </header>
+
+  <div class="demo" id="demo">
+    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Animation speed" id="speed">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="0.25" aria-pressed="false">¼× slow</button>
+      </div>
+      <button type="button" class="btn" id="open-composer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Post
+      </button>
+    </div>
+    <span class="hint">Move the pointer along the track, or Tab through it. Click a link to select it.</span>
+    <div class="motion-note" id="motion-note" hidden>
+      <p>Reduce Motion is on for this device, so the ticks change size without springing.</p>
+      <button type="button" class="btn quiet" id="force-motion" aria-pressed="false">Play animations anyway</button>
+    </div>
+  </div>
+
+  <form class="composer" id="composer" hidden>
+    <div class="composer-head">
+      <h2>Post preview</h2>
+      <button type="button" class="btn quiet" id="close-composer">Back to demo</button>
+    </div>
+
+    <div class="post-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="post-body">
+        <label class="note" for="post-text">Your post (edit it here)</label>
+        <textarea id="post-text" rows="3">Rebuilt this segmented navigation with shadcn/ui and Motion: ten ticks on a dark track, and the one you hover grows into a labelled pill. Original by @tilljanek.</textarea>
+        <video class="post-video" id="post-video" src="media/segmented-nav.mp4" muted loop playsinline preload="metadata" aria-label="Recording of the segmented nav: hovering a link, sweeping across the track and leaving"></video>
+        <div class="post-foot">
+          <span class="count" id="post-count" aria-live="polite"></span>
+          <div class="post-actions">
+            <button type="button" class="btn quiet" id="save-video">Save video</button>
+            <a class="btn" id="post-link" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Open in X
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Save the video. It's an MP4 in a format X accepts.</li>
+      <li>Tap Open in X. Your text is already filled in there.</li>
+      <li>Attach the video in X, then post.</li>
+    </ol>
+    <p class="note" id="save-note" aria-live="polite" hidden></p>
+  </form>
+
+  <section>
+    <h2>Measurements</h2>
+    <dl>
+      <div class="row"><dt>Track</dt><dd class="mono">58px tall at rest, 64px hovered · 24px side padding · 21px between items · 1px edge</dd></div>
+      <div class="row"><dt>Tick</dt><dd class="mono">5 × 19 at rest · 7.5 × 24 two away · 9 × 28 next door</dd></div>
+      <div class="row"><dt>Hovered</dt><dd class="mono">label + 24px wide × 36 · 12px radius · "LINK n" 13px / 500, uppercase</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Colours</h2>
+    <dl>
+      <div class="row"><dt>Track</dt><dd><span class="swatch"><b style="background:var(--seg-track)"></b><b style="background:var(--seg-edge)"></b></span> <span class="mono">#191919 · edge #262626 on black</span></dd></div>
+      <div class="row"><dt>Ticks</dt><dd><span class="swatch"><b style="background:var(--seg-tick)"></b><b style="background:var(--seg-near)"></b><b style="background:var(--seg-next)"></b><b style="background:var(--seg-pill)"></b></span> <span class="mono">#333 rest · #616161 two away · #a1a1a1 next door · white hovered</span></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <dl>
+      <div class="row"><dt>Hover</dt><dd>Each item springs to the size and colour for its distance from the hovered one, and the track grows a little taller. <span class="mono">spring 0.25s, bounce 0.15 · colour 0.2s</span></dd></div>
+      <div class="row"><dt>Label</dt><dd>Blurs in once the pill has grown, so sweeping quickly shows only half-formed grey pills, as in the original. <span class="mono">0.2s after 0.12s</span></dd></div>
+      <div class="row"><dt>Pointer</dt><dd>The hovered item grows in place, as on a dock. The track shifts by just the amount that keeps that item centred where it sits at rest, so the pill stays under the pointer. The hovered item is the one whose box is nearest the pointer, and it keeps the hover until the pointer is clearly past it. Keyboard focus works the same way.</dd></div>
+      <div class="row"><dt>Click</dt><dd>Not in the original. It selects the link, which shows as a slightly brighter tick at rest.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <dl>
+      <div class="row"><dt>Structure</dt><dd>A <code>nav</code> of shadcn <code>Button</code>s, one per link, each with an accessible name; a sonner toast on click in the project</dd></div>
+      <div class="row"><dt>Animation</dt><dd>Motion (free): animated width, height and radius per item; <code>AnimatePresence</code> for the label</dd></div>
+      <div class="row"><dt>State</dt><dd>nuqs: <code>?link=4</code></dd></div>
+      <div class="row"><dt>Source</dt><dd><code>components/segmented-nav/</code>, sizes in <code>segmented-nav-motion.ts</code>, spec in <code>reference/segmented-nav/SPEC.md</code></dd></div>
+    </dl>
+  </section>
+
+  <footer>This page is a standalone copy of the project component, for previewing and sharing. The project files are the source of truth. The original design and video belong to @tilljanek; this page doesn't include them.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@13.4.4/dist/framer-motion.js"></script>
+<script>
+  const h = React.createElement
+  const { motion, MotionConfig, AnimatePresence } = Motion
+
+  // Motion settings, mirroring components/segmented-nav/segmented-nav-motion.ts
+  const M = {
+    spring: { type: "spring", visualDuration: 0.25, bounce: 0.15 },
+    shape: {
+      hovered: { height: 36, radius: 12, tone: "hovered" },
+      next: { width: 9, height: 28, radius: 4.5, tone: "next" },
+      near: { width: 7.5, height: 24, radius: 3.75, tone: "near" },
+      rest: { width: 5, height: 19, radius: 2.5, tone: "" },
+    },
+    track: { rest: 58, hover: 64 },
+    hidden: { opacity: 0, filter: "blur(4px)" },
+    shown: { opacity: 1, filter: "blur(0px)" },
+    in: { duration: 0.2, ease: "easeOut", delay: 0.12 },
+    out: { duration: 0.08, ease: "easeIn" },
+  }
+  function slow(t, speed) {
+    const out = { ...t }
+    for (const key of ["visualDuration", "duration", "delay"]) if (key in out) out[key] = out[key] / speed
+    return out
+  }
+  // The hovered item grows in place, as on a dock: shift the centred track by how far it would drift (mirrors segOffset).
+  const shapeFor = (distance, lw) => distance === 0 ? { ...M.shape.hovered, width: (lw || 46) + 24 } : distance === 1 ? M.shape.next : distance === 2 ? M.shape.near : M.shape.rest
+  function offset(hovered, lws, count) {
+    if (hovered === null) return 0
+    const centre = (h) => {
+      const w = Array.from({ length: count }, (_, i) => shapeFor(h === null ? null : Math.abs(i - h), lws[i]).width)
+      const total = 50 + w.reduce((a, b) => a + b, 0) + (count - 1) * 21
+      const before = w.slice(0, hovered).reduce((a, b) => a + b + 21, 0)
+      return 25 + before + w[hovered] / 2 - total / 2
+    }
+    return centre(null) - centre(hovered)
+  }
+  const links = Array.from({ length: 10 }, (_, i) => "Link " + (i + 1))
+
+  // One link, sized by its distance from the hovered one (mirrors segmented-nav-item.tsx).
+  function Item({ label, distance, selected, itemRef, onFocus, onBlur, onClick, onLabelWidth, speed }) {
+    const [labelWidth, setLabelWidth] = React.useState()
+    const measure = React.useCallback((el) => { if (el) { setLabelWidth(el.offsetWidth); onLabelWidth(el.offsetWidth) } }, [])
+    const shape = shapeFor(distance, labelWidth)
+    const tone = distance === null && selected ? "selected" : shape.tone
+    return h(motion.button, {
+      ref: itemRef, type: "button", "aria-label": label, "aria-current": selected ? "page" : undefined,
+      className: "sn-item " + tone, onFocus, onBlur, onClick, initial: false,
+      animate: { width: shape.width, height: shape.height, borderRadius: shape.radius }, transition: slow(M.spring, speed),
+    },
+      h("span", { ref: measure, className: "sn-label sizer", "aria-hidden": true }, label),
+      h(AnimatePresence, { initial: false },
+        distance === 0 && h(motion.span, { key: "label", className: "sn-label", "aria-hidden": true, initial: M.hidden, animate: M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow(M.in, speed) }, label)))
+  }
+
+  function SegmentedNav({ speed, force }) {
+    const [hovered, setHovered] = React.useState(null)
+    const [selected, setSelected] = React.useState(null)
+    const [note, setNote] = React.useState("")
+    const [labelWidths, setLabelWidths] = React.useState([])
+    const items = React.useRef([])
+    // The item under the pointer: whose box is nearest its x (boxes, so the growing pill can't flip it).
+    // The current pill keeps the hover until the pointer is clearly past it (mirrors segStick).
+    const pick = (x) => {
+      const current = hovered === null ? null : items.current[hovered]
+      if (current) { const b = current.getBoundingClientRect(); if (x >= b.left - 8 && x <= b.right + 8) return hovered }
+      let best = null, bestD = Infinity
+      items.current.forEach((el, i) => {
+        if (!el) return
+        const b = el.getBoundingClientRect()
+        const d = x < b.left ? b.left - x : x > b.right ? x - b.right : 0
+        if (d < bestD) { bestD = d; best = i }
+      })
+      return best
+    }
+    return h(MotionConfig, { reducedMotion: force ? "never" : "user" },
+      h("div", { className: "sn-wrap" },
+        h(motion.nav, {
+          "aria-label": "Sections", className: "sn-track", initial: false,
+          animate: { height: hovered === null ? M.track.rest : M.track.hover, x: offset(hovered, labelWidths, links.length) }, transition: slow(M.spring, speed),
+          onPointerMove: (e) => setHovered(pick(e.clientX)), onPointerLeave: () => setHovered(null),
+        }, links.map((label, i) => h(Item, {
+          key: label, label, speed, distance: hovered === null ? null : Math.abs(i - hovered), selected: selected === i,
+          itemRef: (el) => { items.current[i] = el }, onLabelWidth: (w) => setLabelWidths((all) => { if (all[i] === w) return all; const next = [...all]; next[i] = w; return next }), onFocus: () => setHovered(i), onBlur: () => setHovered(null),
+          onClick: () => { setSelected(i); setNote(label + " selected") },
+        }))),
+        h("p", { className: "sn-note", "aria-live": "polite" }, note)))
+  }
+
+  // Scale the nav down when the stage is narrower than its hovered width. Centred
+  // explicitly: a grid only pins an overflowing item to its left edge, which would
+  // throw off the dock offset (it assumes the track stays centred).
+  function Fit({ children }) {
+    const [scale, setScale] = React.useState(1)
+    React.useLayoutEffect(() => {
+      const stage = document.getElementById("stage")
+      const fit = () => setScale(Math.min(1, (stage.clientWidth - 24) / 460))
+      fit()
+      const observer = new ResizeObserver(fit)
+      observer.observe(stage)
+      return () => observer.disconnect()
+    }, [])
+    return h("div", { style: { position: "relative", width: "100%", height: 120 } },
+      h("div", { style: { position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%) scale(" + scale + ")" } }, children))
+  }
+
+  // A segmented control in the page markup.
+  function useSegment(id, attribute, initial, parse) {
+    const [value, setValue] = React.useState(initial)
+    React.useEffect(() => {
+      const group = document.getElementById(id)
+      const onClick = (event) => {
+        const button = event.target.closest(`button[${attribute}]`)
+        if (!button) return
+        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)))
+        setValue(parse(button.getAttribute(attribute)))
+      }
+      group.addEventListener("click", onClick)
+      return () => group.removeEventListener("click", onClick)
+    }, [])
+    return value
+  }
+
+  // Respect Reduce Motion, but say so and let the viewer preview the motion on request.
+  function useForceMotion() {
+    const [force, setForce] = React.useState(false)
+    React.useEffect(() => {
+      const note = document.getElementById("motion-note")
+      const button = document.getElementById("force-motion")
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+      const sync = () => { note.hidden = !query.matches }
+      const toggle = () => setForce((on) => {
+        button.setAttribute("aria-pressed", String(!on))
+        button.textContent = on ? "Play animations anyway" : "Respect Reduce Motion again"
+        return !on
+      })
+      sync()
+      query.addEventListener("change", sync)
+      button.addEventListener("click", toggle)
+      return () => { query.removeEventListener("change", sync); button.removeEventListener("click", toggle) }
+    }, [])
+    return force
+  }
+
+  function App() {
+    const force = useForceMotion()
+    const speed = useSegment("speed", "data-speed", 1, Number)
+    // Remount when the speed or motion setting changes, so timers start fresh.
+    return h(Fit, null, h(SegmentedNav, { key: `${speed}-${force}`, speed, force }))
+  }
+
+  ReactDOM.createRoot(document.getElementById("stage")).render(h(App))
+
+  // Post flow: the Post button swaps the demo for a preview of the post (text + recorded clip).
+  ;(() => {
+    const demo = document.getElementById("demo")
+    const composer = document.getElementById("composer")
+    const text = document.getElementById("post-text")
+    const video = document.getElementById("post-video")
+    const link = document.getElementById("post-link")
+    const count = document.getElementById("post-count")
+    const save = document.getElementById("save-video")
+    const note = document.getElementById("save-note")
+    const limit = 280
+
+    function show(composing) {
+      demo.hidden = composing
+      composer.hidden = !composing
+      const shown = composing ? composer : demo
+      shown.classList.remove("enter")
+      void shown.offsetWidth // restart the entrance animation
+      shown.classList.add("enter")
+      if (composing) {
+        fit()
+        video.play().catch(() => {})
+        text.focus({ preventScroll: true })
+      } else {
+        video.pause()
+        document.getElementById("open-composer").focus({ preventScroll: true })
+      }
+    }
+
+    // Grow the textarea with its content, like a post composer.
+    function fit() {
+      text.style.height = "auto"
+      text.style.height = text.scrollHeight + "px"
+    }
+
+    // X counts every link as 23 characters.
+    function sync() {
+      const value = text.value.trim()
+      const length = value.replace(/https?:\/\/\S+/g, "x".repeat(23)).length
+      const over = length > limit
+      count.textContent = over ? `${length - limit} over the ${limit} limit` : `${length} / ${limit}`
+      count.classList.toggle("over", over)
+      link.href = "https://x.com/intent/post?text=" + encodeURIComponent(value)
+      link.setAttribute("aria-disabled", String(!value || over))
+    }
+
+    function say(message, tone) {
+      note.textContent = message
+      note.dataset.tone = tone || ""
+      note.hidden = !message
+    }
+
+    // Saving goes through the viewer's download capability; without it, fall back to the video's own menu.
+    const downloads = window.claude?.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null)
+    downloads.then((api) => {
+      if (api) return
+      save.hidden = true
+      say("Saving isn't available in this view. Long-press or right-click the video to save it.")
+    })
+
+    save.addEventListener("click", async () => {
+      const api = await downloads
+      if (!api) return
+      save.disabled = true
+      say("")
+      try {
+        const blob = await fetch(video.currentSrc || video.src).then((response) => {
+          if (!response.ok) throw new Error("The video file could not be loaded.")
+          return response.blob()
+        })
+        await api.save({ filename: "segmented-nav.mp4", data: blob })
+        say("Video saved. Attach it to your post in X.", "ok")
+      } catch (error) {
+        if (error?.code === "declined") say("")
+        else if (error?.code === "rate_limited") say("A save prompt is already open. Finish that one first.", "warn")
+        else say(error?.message || "The video couldn't be saved.", "warn")
+      } finally {
+        save.disabled = false
+      }
+    })
+
+    document.getElementById("open-composer").addEventListener("click", () => show(true))
+    document.getElementById("close-composer").addEventListener("click", () => show(false))
+    composer.addEventListener("submit", (event) => event.preventDefault())
+    text.addEventListener("input", () => { fit(); sync() })
+    sync()
+  })()
+</script>

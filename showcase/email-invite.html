@@ -1,0 +1,585 @@
+<title>Email Invite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow column; the live demo leads, the spec sheet follows as label/value rows. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1a1a19;
+    --muted: #6b6b66;
+    --line: #e2e1dc;
+    --panel: #ffffff;
+    --accent: #2f6fde;
+    --ok: #2f8a4c;
+    --warn: #a86a12;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-demo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Component tokens, copied from app/globals.css. The control is light in both themes. */
+    --invite-stage: #f6f4f0;
+    --invite-shell: #ffffff;
+    --invite-fill: #ecebe4;
+    --invite-ink: #181712;
+    --invite-muted: #8b8981;
+    --invite-letter: #685e54;
+    --invite-disabled: #c9c4bb;
+    --invite-sent: #3142f2;
+    --invite-shell-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 6px 14px rgb(0 0 0 / 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+      --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+    --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-inline: 16px;
+    padding-block: 32px 56px;
+  }
+  .wrap { max-width: 640px; margin-inline: auto; display: grid; gap: 32px; }
+
+  header { display: grid; gap: 10px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 60ch; }
+  .lede a { color: inherit; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .chip.ok { color: var(--ok); }
+
+  /* Demo */
+  .demo { display: grid; gap: 12px; }
+  .stage {
+    background: var(--invite-stage);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    min-height: 300px;
+    max-width: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .motion-note {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  }
+  .motion-note p { margin: 0; flex: 1 1 16rem; font-size: 13px; color: var(--warn); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--muted);
+    background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The component itself, mirroring components/email-invite/ */
+  .ei-wrap { position: relative; font-family: var(--font-demo); }
+  .ei-shell { display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 999px; background: var(--invite-shell); box-shadow: var(--invite-shell-shadow); }
+  .ei-stack { display: flex; flex: none; flex-direction: row-reverse; justify-content: flex-end; }
+  .ei-avatar { position: relative; border-radius: 999px; box-shadow: 0 0 0 2px var(--invite-shell); overflow: hidden; }
+  .ei-avatar.hidden { opacity: 0; }
+  .ei-face { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 999px; font: 600 11px/1 var(--font-demo); transition: background-color 700ms, color 700ms; }
+  .ei-sheen { position: absolute; inset: 0 auto 0 0; width: 60%; transform: skewX(-12deg); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent); pointer-events: none; }
+  .ei-field { position: relative; height: 40px; flex: none; overflow: hidden; border-radius: 999px; background: var(--invite-fill); color: var(--invite-ink); }
+  .ei-icon { position: absolute; top: 12px; left: 14px; display: grid; width: 16px; height: 16px; }
+  .ei-grid { display: grid; }
+  .ei-words { position: absolute; top: 0; left: 36px; display: flex; height: 40px; align-items: center; font: 500 14px/1 var(--font-demo); white-space: nowrap; pointer-events: none; transition: color 200ms; }
+  .ei-words.open { color: var(--invite-muted); }
+  .ei-form { position: absolute; inset: 0; margin: 0; }
+  .ei-input { position: absolute; top: 0; left: 32px; width: calc(100% - 96px); height: 40px; padding: 0 4px; border: 0; background: transparent; outline: none; color: var(--invite-ink); caret-color: var(--invite-sent); font: 500 14px/1 var(--font-demo); }
+  .ei-send-wrap { position: absolute; top: 4px; right: 4px; }
+  .ei-send { height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--invite-disabled); color: #fff; font: 600 13px/1 var(--font-demo); cursor: default; transition: background-color 200ms; }
+  .ei-send.ready { background: var(--invite-ink); cursor: pointer; }
+  .ei-send.sent { background: var(--invite-sent); }
+  .ei-open { position: absolute; inset: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+  .ei-open:focus-visible, .ei-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ei-dot { position: absolute; display: grid; place-items: center; overflow: hidden; background: var(--invite-sent); color: #fff; font: 600 11px/1 var(--font-demo); pointer-events: none; }
+  .ei-dot > * { grid-area: 1 / 1; }
+  .ei-dot-sent { font-size: 13px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    font: 600 14px/1.2 var(--font-body); text-decoration: none;
+    background: var(--fg); color: var(--bg);
+  }
+  .btn.quiet { background: var(--panel); color: var(--fg); border-color: var(--line); }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn:hover { opacity: 0.88; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Composer: the page's second state, a preview of the post being written */
+  .composer { display: grid; gap: 16px; }
+  .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .composer-head h2 { color: var(--fg); }
+  .post-card {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px;
+    padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--line); color: var(--muted);
+  }
+  .avatar svg { width: 20px; height: 20px; }
+  .post-body { display: grid; gap: 12px; min-width: 0; }
+  .post-body textarea {
+    width: 100%; min-height: 96px; resize: none; overflow: hidden; padding: 6px 0 0;
+    font: 400 16px/1.45 var(--font-body); color: var(--fg); background: none; border: 0;
+  }
+  .post-body textarea:focus-visible { outline: none; }
+  .post-card:focus-within { border-color: var(--accent); }
+  .post-video {
+    width: 100%; aspect-ratio: 443 / 313; max-width: 100%; display: block;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--invite-stage);
+  }
+  .post-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .post-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--warn); }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 0; }
+  .note[data-tone="ok"] { color: var(--ok); }
+  .note[data-tone="warn"] { color: var(--warn); }
+
+  .enter { animation: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+  /* Spec sheet */
+  section { display: grid; gap: 12px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 16px;
+    padding-block: 10px; border-bottom: 1px solid var(--line);
+  }
+  dt { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; min-width: 0; font-size: 14px; }
+  code, .mono { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch b { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Replica · UI Interaction Replicator</div>
+    <h1>Email Invite</h1>
+    <p class="lede">A member stack and an "+ Invite" button that widens into an email field. Send turns blue, then flies to the front of the stack as the new member's avatar. Rebuilt from <a href="https://x.com/sucodeee/status/2106836743257542853" target="_blank" rel="noopener noreferrer">a post by @sucodeee</a> (found on Collect UI), with sizes and timings measured from its video.</p>
+    <div class="status">
+      <span class="chip ok"><i></i>Built in project</span>
+      <span class="chip ok"><i></i>Compared frame by frame with the original</span>
+    </div>
+  </header>
+
+  <div class="demo" id="demo">
+    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Animation speed" id="speed">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="0.25" aria-pressed="false">¼× slow</button>
+      </div>
+      <button type="button" class="btn" id="open-composer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Post
+      </button>
+    </div>
+    <span class="hint">Tap Invite, type an email address and press Send (or Enter). Escape closes the field.</span>
+    <div class="motion-note" id="motion-note" hidden>
+      <p>Reduce Motion is on for this device, so the invite lands without the flight or gloss.</p>
+      <button type="button" class="btn quiet" id="force-motion" aria-pressed="false">Play animations anyway</button>
+    </div>
+  </div>
+
+  <form class="composer" id="composer" hidden>
+    <div class="composer-head">
+      <h2>Post preview</h2>
+      <button type="button" class="btn quiet" id="close-composer">Back to demo</button>
+    </div>
+
+    <div class="post-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="post-body">
+        <label class="note" for="post-text">Your post (edit it here)</label>
+        <textarea id="post-text" rows="3">Rebuilt this email invite with shadcn/ui and Motion: the button opens into a field, and the sent invite flies into the member stack as the new avatar. Original by @sucodeee.</textarea>
+        <video class="post-video" id="post-video" src="media/email-invite.mp4" muted loop playsinline preload="metadata" aria-label="Recording of the email invite: opening the field, typing an address and sending it"></video>
+        <div class="post-foot">
+          <span class="count" id="post-count" aria-live="polite"></span>
+          <div class="post-actions">
+            <button type="button" class="btn quiet" id="save-video">Save video</button>
+            <a class="btn" id="post-link" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Open in X
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Save the video. It's an MP4 in a format X accepts.</li>
+      <li>Tap Open in X. Your text is already filled in there.</li>
+      <li>Attach the video in X, then post.</li>
+    </ol>
+    <p class="note" id="save-note" aria-live="polite" hidden></p>
+  </form>
+
+  <section>
+    <h2>Measurements</h2>
+    <dl>
+      <div class="row"><dt>Shell</dt><dd class="mono">white pill · 4px padding · 8px gap · soft shadow</dd></div>
+      <div class="row"><dt>Avatars</dt><dd class="mono">28px · 2px white ring · initials 11px / 600 · overlap 8px closed, 24px open</dd></div>
+      <div class="row"><dt>Invite / field</dt><dd class="mono">40px tall · fills "+ Invite" closed, 230px open · icon 16px at 14px · 14px / 500</dd></div>
+      <div class="row"><dt>Send</dt><dd class="mono">32px tall · 14px padding · 13px / 600 · 4px inside the field</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Colours</h2>
+    <dl>
+      <div class="row"><dt>Surface</dt><dd><span class="swatch"><b style="background:var(--invite-stage)"></b><b style="background:var(--invite-shell)"></b><b style="background:var(--invite-fill)"></b></span> <span class="mono">page #f6f4f0 · shell #fff · fill #ecebe4</span></dd></div>
+      <div class="row"><dt>Send</dt><dd><span class="swatch"><b style="background:var(--invite-disabled)"></b><b style="background:var(--invite-ink)"></b><b style="background:var(--invite-sent)"></b></span> <span class="mono">disabled #c9c4bb · ready #181712 · sent #3142f2</span></dd></div>
+      <div class="row"><dt>Avatars</dt><dd><span class="swatch"><b style="background:#e6dcd0"></b><b style="background:#d8e3d8"></b><b style="background:#e0d8e9"></b><b style="background:#d6e0ea"></b><b style="background:#eadbd3"></b></span> <span class="mono">initials #685e54</span></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <dl>
+      <div class="row"><dt>Open</dt><dd>The button widens into the field and the stack compresses to the front avatar plus slivers. The plus swaps for an envelope, and "Invite" stays put as "by email" blurs in after it, forming the placeholder. Then Send blurs in. <span class="mono">spring 0.35s, bounce 0.15 · blur-ins after 0.1s</span></dd></div>
+      <div class="row"><dt>Send</dt><dd>Grey until the address is valid, then near-black. Pressed, it turns blue and reads "Sent". <span class="mono">0.2s · held 0.25s</span></dd></div>
+      <div class="row"><dt>Flight</dt><dd>The new member's place is reserved at the front of the stack. The blue button shrinks to a dot and flies there, and lands as their avatar. <span class="mono">spring 0.42s, bounce 0.12</span></dd></div>
+      <div class="row"><dt>Close</dt><dd>On landing, the typed address blurs out with the field and "+ Invite" returns. The stack fans out, a gloss crosses the new avatar, and 1.2s later it settles from blue to a pastel. <span class="mono">gloss 0.6s · settle 0.7s</span></dd></div>
+      <div class="row"><dt>Reduced motion</dt><dd>No flight or gloss; the invite simply appears in the stack.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <dl>
+      <div class="row"><dt>Structure</dt><dd>shadcn <code>Avatar</code>, <code>Button</code> (Send) and <code>Input</code> (the email field)</dd></div>
+      <div class="row"><dt>Icons</dt><dd>lucide <code>Plus</code> and <code>Mail</code></dd></div>
+      <div class="row"><dt>Animation</dt><dd>Motion (free): animated width and margins, <code>layout="position"</code> for the stack, <code>AnimatePresence</code> for the swaps, and a measured flight from Send to the reserved avatar</dd></div>
+      <div class="row"><dt>Source</dt><dd><code>components/email-invite/</code>, motion in <code>email-invite-motion.ts</code>, spec in <code>reference/email-invite/SPEC.md</code></dd></div>
+    </dl>
+  </section>
+
+  <footer>This page is a standalone copy of the project component, for previewing and sharing. The project files are the source of truth. The original design and video belong to @sucodeee; this page doesn't include them.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@13.4.4/dist/framer-motion.js"></script>
+<script>
+  const h = React.createElement
+  const { motion, MotionConfig, AnimatePresence } = Motion
+
+  // Motion settings, mirroring components/email-invite/email-invite-motion.ts
+  const M = {
+    spring: { type: "spring", visualDuration: 0.35, bounce: 0.15 },
+    openWidth: 230,
+    overlap: { closed: 8, open: 24 },
+    hidden: { opacity: 0, filter: "blur(4px)" },
+    shown: { opacity: 1, filter: "blur(0px)" },
+    in: { duration: 0.25, ease: "easeOut", delay: 0.1 },
+    out: { duration: 0.15, ease: "easeIn" },
+    sentHoldMs: 250,
+    flight: { type: "spring", visualDuration: 0.42, bounce: 0.12 },
+    landMs: 420,
+    sheen: { duration: 0.6, ease: "easeInOut" },
+    settleMs: 1200,
+    press: { scale: 0.97 },
+  }
+  function slow(t, speed) {
+    const out = { ...t }
+    for (const key of ["visualDuration", "duration", "delay"]) if (key in out) out[key] = out[key] / speed
+    return out
+  }
+  const tones = ["#e6dcd0", "#d8e3d8", "#e0d8e9", "#d6e0ea", "#eadbd3"]
+  const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+
+  // lucide geometry
+  const svg = (paths) => h("svg", { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 2.25, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+    paths.map((d, i) => (typeof d === "string" ? h("path", { key: i, d }) : h(d.tag, { key: i, ...d.attrs }))))
+  const plusIcon = () => svg(["M5 12h14", "M12 5v14"])
+  const mailIcon = () => svg([{ tag: "rect", attrs: { width: 20, height: 16, x: 2, y: 4, rx: 2 } }, "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"])
+
+  // The member stack (mirrors email-invite-stack.tsx). Reversed row so earlier members
+  // paint on top; the overlap is each avatar's right margin, all but the last.
+  function Stack({ members, open, hidden, sheen, speed }) {
+    const overlap = open ? M.overlap.open : M.overlap.closed
+    return h("div", { className: "ei-stack" }, [...members].reverse().map((m) => {
+      const last = m.id === members[members.length - 1].id
+      return h(motion.div, {
+        key: m.id, layout: "position", "data-invite-avatar": m.id,
+        className: "ei-avatar" + (hidden === m.id ? " hidden" : ""), initial: false,
+        animate: { marginRight: last ? 0 : -overlap }, transition: slow(M.spring, speed),
+      },
+        h("span", { className: "ei-face", style: { background: m.fresh ? "var(--invite-sent)" : tones[m.tone], color: m.fresh ? "#fff" : "var(--invite-letter)" } }, m.initial),
+        sheen === m.id && h(motion.span, { className: "ei-sheen", initial: { x: "-120%" }, animate: { x: "220%" }, transition: slow(M.sheen, speed) }))
+    }))
+  }
+
+  // "+ Invite" widening into the field (mirrors email-invite-field.tsx).
+  function Field({ open, email, valid, phase, sendRef, onOpen, onClose, onEmail, onSend, speed }) {
+    const [wordWidth, setWordWidth] = React.useState()
+    const wordRef = React.useCallback((el) => { if (el) setWordWidth(el.offsetWidth) }, [])
+    const closedWidth = wordWidth == null ? undefined : 14 + 16 + 6 + wordWidth + 16
+    const empty = email.length === 0, busy = phase !== "idle"
+    return h(motion.div, {
+      className: "ei-field", initial: false,
+      animate: { width: open ? M.openWidth : closedWidth ?? "auto" }, transition: slow(M.spring, speed),
+      whileTap: open ? undefined : M.press,
+    },
+      h("span", { className: "ei-icon" },
+        h(AnimatePresence, { mode: "popLayout", initial: false },
+          h(motion.span, { key: open ? "mail" : "plus", className: "ei-grid", initial: M.hidden, animate: M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow({ ...M.in, delay: 0 }, speed) },
+            open ? mailIcon() : plusIcon()))),
+      h(motion.span, {
+        className: "ei-words" + (open ? " open" : ""), "aria-hidden": true, initial: false,
+        animate: { opacity: open && !empty ? 0 : 1 }, transition: slow({ duration: 0.15, delay: open ? 0 : 0.12 }, speed),
+      },
+        h("span", { ref: wordRef }, "Invite"),
+        h(AnimatePresence, { initial: false },
+          open && h(motion.span, { key: "by", initial: M.hidden, animate: M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow(M.in, speed) }, " by email"))),
+      h(AnimatePresence, { initial: false },
+        open && h(motion.form, {
+          key: "form", className: "ei-form", exit: { ...M.hidden, transition: slow(M.out, speed) },
+          onSubmit: (e) => { e.preventDefault(); onSend() },
+        },
+          h("input", {
+            autoFocus: true, type: "email", value: email, readOnly: busy, "aria-label": "Invite by email", className: "ei-input",
+            onChange: (e) => onEmail(e.target.value), onKeyDown: (e) => { if (e.key === "Escape") onClose() },
+          }),
+          h(motion.span, { className: "ei-send-wrap", initial: M.hidden, animate: phase === "flying" ? { opacity: 0 } : M.shown, transition: phase === "flying" ? { duration: 0 } : slow(M.in, speed) },
+            h("button", { ref: sendRef, type: "submit", "aria-disabled": !valid || busy, className: "ei-send " + (busy ? "sent" : valid ? "ready" : "") }, busy ? "Sent" : "Send")))),
+      !open && h("button", { type: "button", className: "ei-open", onClick: onOpen }, h("span", { className: "sr-only" }, "Invite")))
+  }
+
+  function EmailInvite({ speed, force }) {
+    const [members, setMembers] = React.useState([{ id: "a", initial: "A", tone: 0 }, { id: "m", initial: "M", tone: 1 }, { id: "l", initial: "L", tone: 2 }])
+    const [open, setOpen] = React.useState(false)
+    const [email, setEmail] = React.useState("")
+    const [phase, setPhase] = React.useState("idle")
+    const [hidden, setHidden] = React.useState(null)
+    const [sheen, setSheen] = React.useState(null)
+    const [flight, setFlight] = React.useState()
+    const wrapRef = React.useRef(null), sendRef = React.useRef(null), timers = React.useRef([])
+    React.useEffect(() => () => timers.current.forEach(clearTimeout), [])
+    const later = (fn, ms) => timers.current.push(setTimeout(fn, ms / speed))
+    const reduced = !force && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const valid = isEmail(email)
+    const close = () => { setOpen(false); setPhase("idle") }
+    const openField = () => { setEmail(""); setOpen(true) }
+    const land = (id) => {
+      setFlight(undefined); setHidden(null); setSheen(id); close()
+      later(() => setMembers((all) => all.map((m) => (m.id === id ? { ...m, fresh: false } : m))), M.settleMs)
+    }
+    const send = () => {
+      if (!valid || phase !== "idle") return
+      setPhase("sent")
+      later(() => {
+        const id = String(Date.now())
+        setMembers((all) => [{ id, initial: email.trim()[0].toUpperCase(), tone: all.length % 5, fresh: true }, ...all])
+        if (reduced) return land(id)
+        setHidden(id); setPhase("flying")
+      }, M.sentHoldMs)
+    }
+    React.useLayoutEffect(() => {
+      if (!hidden || flight) return
+      const wrap = wrapRef.current, target = wrap && wrap.querySelector('[data-invite-avatar="' + hidden + '"]'), source = sendRef.current
+      if (!wrap || !target || !source) return
+      const base = wrap.getBoundingClientRect()
+      const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left - base.left, top: r.top - base.top, width: r.width, height: r.height } }
+      setFlight({ from: box(source), to: box(target), id: hidden })
+      const id = hidden
+      later(() => land(id), M.landMs)
+    }, [hidden, flight])
+
+    return h(MotionConfig, { reducedMotion: force ? "never" : "user" },
+      h("div", { ref: wrapRef, className: "ei-wrap" },
+        h("div", { className: "ei-shell" },
+          h(Stack, { members, open, hidden, sheen, speed }),
+          h(Field, { open, email, valid, phase, sendRef, onOpen: openField, onClose: close, onEmail: setEmail, onSend: send, speed })),
+        flight && h(motion.div, {
+          className: "ei-dot", "aria-hidden": true, style: { borderRadius: 999 },
+          initial: flight.from, animate: flight.to, transition: slow(M.flight, speed),
+        },
+          h(motion.span, { className: "ei-dot-sent", initial: { opacity: 1 }, animate: { opacity: 0 }, transition: slow({ duration: 0.15 }, speed) }, "Sent"),
+          h(motion.span, { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: slow({ duration: 0.2, delay: 0.2 }, speed) }, (members.find((m) => m.id === flight.id) || {}).initial))))
+  }
+
+  // A segmented control in the page markup.
+  function useSegment(id, attribute, initial, parse) {
+    const [value, setValue] = React.useState(initial)
+    React.useEffect(() => {
+      const group = document.getElementById(id)
+      const onClick = (event) => {
+        const button = event.target.closest(`button[${attribute}]`)
+        if (!button) return
+        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)))
+        setValue(parse(button.getAttribute(attribute)))
+      }
+      group.addEventListener("click", onClick)
+      return () => group.removeEventListener("click", onClick)
+    }, [])
+    return value
+  }
+
+  // Respect Reduce Motion, but say so and let the viewer preview the motion on request.
+  function useForceMotion() {
+    const [force, setForce] = React.useState(false)
+    React.useEffect(() => {
+      const note = document.getElementById("motion-note")
+      const button = document.getElementById("force-motion")
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+      const sync = () => { note.hidden = !query.matches }
+      const toggle = () => setForce((on) => {
+        button.setAttribute("aria-pressed", String(!on))
+        button.textContent = on ? "Play animations anyway" : "Respect Reduce Motion again"
+        return !on
+      })
+      sync()
+      query.addEventListener("change", sync)
+      button.addEventListener("click", toggle)
+      return () => { query.removeEventListener("change", sync); button.removeEventListener("click", toggle) }
+    }, [])
+    return force
+  }
+
+  function App() {
+    const force = useForceMotion()
+    const speed = useSegment("speed", "data-speed", 1, Number)
+    // Remount when the speed or motion setting changes, so timers start fresh.
+    return h(EmailInvite, { key: `${speed}-${force}`, speed, force })
+  }
+
+  ReactDOM.createRoot(document.getElementById("stage")).render(h(App))
+
+  // Post flow: the Post button swaps the demo for a preview of the post (text + recorded clip).
+  ;(() => {
+    const demo = document.getElementById("demo")
+    const composer = document.getElementById("composer")
+    const text = document.getElementById("post-text")
+    const video = document.getElementById("post-video")
+    const link = document.getElementById("post-link")
+    const count = document.getElementById("post-count")
+    const save = document.getElementById("save-video")
+    const note = document.getElementById("save-note")
+    const limit = 280
+
+    function show(composing) {
+      demo.hidden = composing
+      composer.hidden = !composing
+      const shown = composing ? composer : demo
+      shown.classList.remove("enter")
+      void shown.offsetWidth // restart the entrance animation
+      shown.classList.add("enter")
+      if (composing) {
+        fit()
+        video.play().catch(() => {})
+        text.focus({ preventScroll: true })
+      } else {
+        video.pause()
+        document.getElementById("open-composer").focus({ preventScroll: true })
+      }
+    }
+
+    // Grow the textarea with its content, like a post composer.
+    function fit() {
+      text.style.height = "auto"
+      text.style.height = text.scrollHeight + "px"
+    }
+
+    // X counts every link as 23 characters.
+    function sync() {
+      const value = text.value.trim()
+      const length = value.replace(/https?:\/\/\S+/g, "x".repeat(23)).length
+      const over = length > limit
+      count.textContent = over ? `${length - limit} over the ${limit} limit` : `${length} / ${limit}`
+      count.classList.toggle("over", over)
+      link.href = "https://x.com/intent/post?text=" + encodeURIComponent(value)
+      link.setAttribute("aria-disabled", String(!value || over))
+    }
+
+    function say(message, tone) {
+      note.textContent = message
+      note.dataset.tone = tone || ""
+      note.hidden = !message
+    }
+
+    // Saving goes through the viewer's download capability; without it, fall back to the video's own menu.
+    const downloads = window.claude?.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null)
+    downloads.then((api) => {
+      if (api) return
+      save.hidden = true
+      say("Saving isn't available in this view. Long-press or right-click the video to save it.")
+    })
+
+    save.addEventListener("click", async () => {
+      const api = await downloads
+      if (!api) return
+      save.disabled = true
+      say("")
+      try {
+        const blob = await fetch(video.currentSrc || video.src).then((response) => {
+          if (!response.ok) throw new Error("The video file could not be loaded.")
+          return response.blob()
+        })
+        await api.save({ filename: "email-invite.mp4", data: blob })
+        say("Video saved. Attach it to your post in X.", "ok")
+      } catch (error) {
+        if (error?.code === "declined") say("")
+        else if (error?.code === "rate_limited") say("A save prompt is already open. Finish that one first.", "warn")
+        else say(error?.message || "The video couldn't be saved.", "warn")
+      } finally {
+        save.disabled = false
+      }
+    })
+
+    document.getElementById("open-composer").addEventListener("click", () => show(true))
+    document.getElementById("close-composer").addEventListener("click", () => show(false))
+    composer.addEventListener("submit", (event) => event.preventDefault())
+    text.addEventListener("input", () => { fit(); sync() })
+    sync()
+  })()
+</script>

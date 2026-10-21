@@ -1,0 +1,580 @@
+<title>Action Split</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow column; the live demo leads, the spec sheet follows as label/value rows. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1a1a19;
+    --muted: #6b6b66;
+    --line: #e2e1dc;
+    --panel: #ffffff;
+    --accent: #2f6fde;
+    --ok: #2f8a4c;
+    --warn: #a86a12;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-demo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Component tokens, copied from app/globals.css. The control is light in both themes. */
+    --split-stage: #f1f1f1;
+    --split-pill: #f5f5f5;
+    --split-ink: #111111;
+    --split-pay: #1de667;
+    --split-request: #52aaf1;
+    --split-pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(0 0 0 / 0.045), 0 2px 5px rgb(0 0 0 / 0.06), 0 8px 14px -8px rgb(0 0 0 / 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+      --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+    --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-inline: 16px;
+    padding-block: 32px 56px;
+  }
+  .wrap { max-width: 640px; margin-inline: auto; display: grid; gap: 32px; }
+
+  header { display: grid; gap: 10px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 60ch; }
+  .lede a { color: inherit; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .chip.ok { color: var(--ok); }
+
+  /* Demo */
+  .demo { display: grid; gap: 12px; }
+  .stage {
+    background: var(--split-stage);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    min-height: 280px;
+    max-width: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .motion-note {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  }
+  .motion-note p { margin: 0; flex: 1 1 16rem; font-size: 13px; color: var(--warn); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--muted);
+    background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The component itself, mirroring components/action-split/ */
+  .as-wrap { display: grid; justify-items: center; gap: 18px; font-family: var(--font-demo); }
+  .as-row { display: flex; align-items: center; gap: 6px; }
+  /* The pills are drawn behind the buttons through an SVG goo filter, so they melt together as they pass. */
+  .as-stack { display: grid; }
+  .as-stack > * { grid-area: 1 / 1; justify-self: center; }
+  .as-goo { pointer-events: none; filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.16)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.05)) drop-shadow(0 6px 8px rgb(0 0 0 / 0.07)); }
+  .as-defs { position: absolute; width: 0; height: 0; }
+  .as-goo-row { display: flex; align-items: center; gap: 6px; filter: url(#split-goo); }
+  .as-blob { height: 36px; flex: none; border-radius: 999px; background: var(--split-pill); }
+  .as-row { position: relative; }
+  .as-slot {
+    position: relative; display: flex; justify-content: flex-start; height: 36px; flex: none; overflow: hidden; padding: 0; border: 0;
+    background: transparent; color: var(--split-ink); cursor: pointer;
+  }
+  .as-slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .as-content { display: flex; flex: none; align-items: center; width: max-content; height: 36px; }
+  .as-primary { position: relative; display: flex; align-items: center; }
+  .as-circle { position: relative; display: grid; flex: none; width: 28px; height: 28px; margin: 0 4px; place-items: center; }
+  .as-tone { position: absolute; inset: 0; border-radius: 999px; }
+  .as-icon { position: relative; display: grid; }
+  .as-label { padding: 0 14px 0 2px; font: 600 13px/1 var(--font-demo); white-space: nowrap; }
+  .as-label.closed { position: absolute; left: 36px; }
+  .as-secondary { display: flex; align-items: center; gap: 6px; padding: 0 10px; font: 600 13px/1 var(--font-demo); white-space: nowrap; }
+  .as-note { min-height: 16px; margin: 0; color: #6b6b66; font: 500 12px/16px var(--font-demo); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    font: 600 14px/1.2 var(--font-body); text-decoration: none;
+    background: var(--fg); color: var(--bg);
+  }
+  .btn.quiet { background: var(--panel); color: var(--fg); border-color: var(--line); }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn:hover { opacity: 0.88; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Composer: the page's second state, a preview of the post being written */
+  .composer { display: grid; gap: 16px; }
+  .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .composer-head h2 { color: var(--fg); }
+  .post-card {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px;
+    padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--line); color: var(--muted);
+  }
+  .avatar svg { width: 20px; height: 20px; }
+  .post-body { display: grid; gap: 12px; min-width: 0; }
+  .post-body textarea {
+    width: 100%; min-height: 96px; resize: none; overflow: hidden; padding: 6px 0 0;
+    font: 400 16px/1.45 var(--font-body); color: var(--fg); background: none; border: 0;
+  }
+  .post-body textarea:focus-visible { outline: none; }
+  .post-card:focus-within { border-color: var(--accent); }
+  .post-video {
+    width: 100%; aspect-ratio: 360 / 220; max-width: 100%; display: block;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--split-stage);
+  }
+  .post-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .post-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--warn); }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 0; }
+  .note[data-tone="ok"] { color: var(--ok); }
+  .note[data-tone="warn"] { color: var(--warn); }
+
+  .enter { animation: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+  /* Spec sheet */
+  section { display: grid; gap: 12px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 16px;
+    padding-block: 10px; border-bottom: 1px solid var(--line);
+  }
+  dt { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; min-width: 0; font-size: 14px; }
+  code, .mono { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch b { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Replica · UI Interaction Replicator</div>
+    <h1>Action Split</h1>
+    <p class="lede">Pay and Request, each splitting into its own follow-ups. Tap one and it becomes its first follow-up, a second grows out of the gap, and the other action closes down to an ✕. The pills melt together like jelly as they pass. Rebuilt from <a href="https://x.com/withAnimationUI/status/2099386664506581042" target="_blank" rel="noopener noreferrer">a post by @withAnimationUI</a>, with sizes and timings measured from its video.</p>
+    <div class="status">
+      <span class="chip ok"><i></i>Built in project</span>
+      <span class="chip ok"><i></i>Compared frame by frame with the original</span>
+    </div>
+  </header>
+
+  <div class="demo" id="demo">
+    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Animation speed" id="speed">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="0.25" aria-pressed="false">¼× slow</button>
+      </div>
+      <button type="button" class="btn" id="open-composer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Post
+      </button>
+    </div>
+    <span class="hint">Tap Pay or Request to split it, and ✕ to bring both back.</span>
+    <div class="motion-note" id="motion-note" hidden>
+      <p>Reduce Motion is on for this device, so the pills swap without springing.</p>
+      <button type="button" class="btn quiet" id="force-motion" aria-pressed="false">Play animations anyway</button>
+    </div>
+  </div>
+
+  <form class="composer" id="composer" hidden>
+    <div class="composer-head">
+      <h2>Post preview</h2>
+      <button type="button" class="btn quiet" id="close-composer">Back to demo</button>
+    </div>
+
+    <div class="post-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="post-body">
+        <label class="note" for="post-text">Your post (edit it here)</label>
+        <textarea id="post-text" rows="3">Rebuilt this contextual action split with shadcn/ui and Motion: tap Pay or Request and it splits into its follow-ups while the other closes down to an ✕. Original by @withAnimationUI.</textarea>
+        <video class="post-video" id="post-video" src="media/action-split.mp4" muted loop playsinline preload="metadata" aria-label="Recording of the action split: tapping Pay, closing, tapping Request and closing"></video>
+        <div class="post-foot">
+          <span class="count" id="post-count" aria-live="polite"></span>
+          <div class="post-actions">
+            <button type="button" class="btn quiet" id="save-video">Save video</button>
+            <a class="btn" id="post-link" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Open in X
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Save the video. It's an MP4 in a format X accepts.</li>
+      <li>Tap Open in X. Your text is already filled in there.</li>
+      <li>Attach the video in X, then post.</li>
+    </ol>
+    <p class="note" id="save-note" aria-live="polite" hidden></p>
+  </form>
+
+  <section>
+    <h2>Measurements</h2>
+    <dl>
+      <div class="row"><dt>Pills</dt><dd class="mono">36px tall · fully rounded · 6px apart</dd></div>
+      <div class="row"><dt>Pay / Request</dt><dd class="mono">28px colour circle inset 4px · 16px arrow · label 13px / 600 · 14px right padding</dd></div>
+      <div class="row"><dt>Follow-ups</dt><dd class="mono">10px side padding · 16px icon · 6px gap · 13px / 600</dd></div>
+      <div class="row"><dt>Close</dt><dd class="mono">36px circle · 16px ✕, centred where the colour circle was</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Colours</h2>
+    <dl>
+      <div class="row"><dt><code>--split-pay</code></dt><dd><span class="swatch"><b style="background:var(--split-pay)"></b><code>#1de667</code></span></dd></div>
+      <div class="row"><dt><code>--split-request</code></dt><dd><span class="swatch"><b style="background:var(--split-request)"></b><code>#52aaf1</code></span></dd></div>
+      <div class="row"><dt>Surface</dt><dd><span class="swatch"><b style="background:var(--split-stage)"></b><b style="background:var(--split-pill)"></b><b style="background:var(--split-ink)"></b></span> <span class="mono">page #f1f1f1 · pill #f5f5f5 with a top highlight, hairline and soft shadow · ink #111</span></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <dl>
+      <div class="row"><dt>Structure</dt><dd>Three fixed slots (left, middle and right) whose widths spring to fit their content, so the row stays centred and the middle slot grows out of the gap. <span class="mono">spring 0.38s, bounce 0.25</span></dd></div>
+      <div class="row"><dt>Split</dt><dd>The tapped pill's content swaps through a blur to its first follow-up, and the second follow-up opens in the middle. <span class="mono">out 0.15s · in 0.25s after 0.08s</span></dd></div>
+      <div class="row"><dt>Close down</dt><dd>The other action isn't replaced. Its colour circle stays put and fades as the arrow becomes ✕, and the narrowing pill clips the label away.</dd></div>
+      <div class="row"><dt>Goo</dt><dd>The pill shapes are drawn on a layer behind the buttons, through an SVG filter that blurs them, then sharpens the alpha back to an edge. Pills at rest, 6px apart, stay separate. Within about 5px they melt together. The new middle pill slides out from under the pill it belongs to (Scan QR from Request, Contact from Pay), pulling away through a stretched neck. The content sits on top, unfiltered, so the text stays crisp. <span class="mono">blur 4px · alpha × 18 − 9 · emerges from 20px under its parent · shadows added after the filter</span></dd></div>
+      <div class="row"><dt>Press</dt><dd class="mono">scale 0.96</dd></div>
+      <div class="row"><dt>Reduced motion</dt><dd>Swaps without the spring or blur.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <dl>
+      <div class="row"><dt>Structure</dt><dd>shadcn <code>Button</code> for each slot. The follow-up actions show a sonner toast in the project (a note here).</dd></div>
+      <div class="row"><dt>Icons</dt><dd>lucide <code>ArrowUpRight</code>, <code>ArrowDownLeft</code>, <code>CircleUserRound</code>, <code>QrCode</code> and <code>X</code></dd></div>
+      <div class="row"><dt>Animation</dt><dd>Motion (free): animated width and margin, <code>AnimatePresence</code> (popLayout), <code>whileTap</code>, plus an SVG goo filter on a shape layer that follows the same springs</dd></div>
+      <div class="row"><dt>State</dt><dd>nuqs: <code>?split=pay|request</code></dd></div>
+      <div class="row"><dt>Source</dt><dd><code>components/action-split/</code>, motion in <code>action-split-motion.ts</code>, spec in <code>reference/action-split/SPEC.md</code></dd></div>
+    </dl>
+  </section>
+
+  <footer>This page is a standalone copy of the project component, for previewing and sharing. The project files are the source of truth. The original design and video belong to @withAnimationUI; this page doesn't include them.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@13.4.4/dist/framer-motion.js"></script>
+<script>
+  const h = React.createElement
+  const { motion, MotionConfig, AnimatePresence } = Motion
+
+  // Motion settings, mirroring components/action-split/action-split-motion.ts
+  const M = {
+    width: { type: "spring", visualDuration: 0.38, bounce: 0.25 },
+    hidden: { opacity: 0, filter: "blur(4px)" },
+    shown: { opacity: 1, filter: "blur(0px)" },
+    in: { duration: 0.25, ease: "easeOut", delay: 0.08 },
+    out: { duration: 0.15, ease: "easeIn" },
+    press: { scale: 0.96 },
+    pressSpring: { type: "spring", visualDuration: 0.15, bounce: 0.2 },
+    gap: 6,
+    // The goo: blur radius and the alpha threshold that sharpens it back to an edge.
+    goo: { blur: 4, slope: 18, offset: -9 },
+    // The middle pill slides out from under the pill it belongs to (constants, so re-renders can't restart them).
+    emergeRight: [20, 0],
+    emergeLeft: [-20, 0],
+    // A shape closing to nothing fades so its last sliver can't melt into a bump.
+    gooFade: { out: { duration: 0.28, ease: "easeIn" }, in: { duration: 0.12, ease: "easeOut" } },
+  }
+  function slow(t, speed) {
+    const out = { ...t }
+    for (const key of ["visualDuration", "duration", "delay"]) if (key in out) out[key] = out[key] / speed
+    return out
+  }
+
+  // lucide geometry
+  const svg = (paths, size = 16, width = 2.5) => h("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: width, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+    paths.map((d, i) => (typeof d === "string" ? h("path", { key: i, d }) : h(d.tag, { key: i, ...d.attrs }))))
+  const icons = {
+    upRight: () => svg(["M7 7h10v10", "M7 17 17 7"], 16, 2.75),
+    downLeft: () => svg(["M17 7 7 17", "M17 17H7V7"], 16, 2.75),
+    x: () => svg(["M18 6 6 18", "m6 6 12 12"], 16, 2.75),
+    user: () => svg(["M18 20a6 6 0 0 0-12 0", { tag: "circle", attrs: { cx: 12, cy: 10, r: 4 } }, { tag: "circle", attrs: { cx: 12, cy: 12, r: 10 } }]),
+    qr: () => svg([{ tag: "rect", attrs: { width: 5, height: 5, x: 3, y: 3, rx: 1 } }, { tag: "rect", attrs: { width: 5, height: 5, x: 16, y: 3, rx: 1 } }, { tag: "rect", attrs: { width: 5, height: 5, x: 3, y: 16, rx: 1 } }, "M21 16h-3a2 2 0 0 0-2 2v3", "M21 21v.01", "M12 7v3a2 2 0 0 1-2 2H7", "M3 12h.01", "M12 3h.01", "M12 16v.01", "M16 12h1", "M21 12v.01", "M12 21v-1"]),
+  }
+
+  // One slot: width springs to fit its content; content swaps through a blur.
+  // Margin and offset shared by a button and its goo shape (mirrors slotMotion in action-split-motion.ts).
+  const slotMotion = (empty, emerge) => ({ marginLeft: empty ? -M.gap : 0, x: empty || !emerge ? 0 : emerge === "right" ? M.emergeRight : M.emergeLeft })
+
+  function Slot({ contentKey, label, onClick, onWidth, onPress, emerge, speed, children }) {
+    const [width, setWidth] = React.useState()
+    const empty = contentKey == null
+    const measure = React.useCallback((el) => {
+      if (!el) return
+      // An outgoing copy reports 0 once removed; only the live content sizes the slot.
+      const observer = new ResizeObserver(() => { if (el.isConnected && el.offsetWidth) { setWidth(el.offsetWidth); onWidth(el.offsetWidth) } })
+      observer.observe(el)
+    }, [])
+    return h(motion.button, {
+      type: "button", className: "as-slot", "aria-label": label, "aria-hidden": empty || undefined, tabIndex: empty ? -1 : undefined,
+      onClick, whileTap: empty ? undefined : M.press, initial: false,
+      onTapStart: () => onPress(true), onTap: () => onPress(false), onTapCancel: () => onPress(false),
+      animate: { width: empty ? 0 : width ?? "auto", ...slotMotion(empty, emerge), opacity: empty ? 0 : 1 },
+      transition: { default: slow(M.width, speed), scale: M.pressSpring }, style: { borderRadius: 999 },
+    },
+      h(AnimatePresence, { mode: "popLayout", initial: false },
+        !empty && h(motion.span, {
+          key: contentKey, ref: measure, className: "as-content",
+          initial: M.hidden, animate: M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow(M.in, speed),
+        }, children)))
+  }
+
+  // Pay or Request, closing down to ✕ in place (mirrors action-split-primary.tsx).
+  function Primary({ icon, tone, label, closed, speed }) {
+    return h("span", { className: "as-primary" },
+      h("span", { className: "as-circle" },
+        h(motion.span, { className: "as-tone", style: { background: tone }, initial: false, animate: { opacity: closed ? 0 : 1 }, transition: closed ? slow(M.out, speed) : slow({ ...M.in, delay: 0.04 }, speed) }),
+        h(AnimatePresence, { mode: "popLayout", initial: false },
+          h(motion.span, { key: closed ? "x" : "icon", className: "as-icon", initial: M.hidden, animate: M.shown, exit: { ...M.hidden, transition: slow(M.out, speed) }, transition: slow(M.in, speed) },
+            closed ? icons.x() : icon()))),
+      h(motion.span, {
+        className: "as-label" + (closed ? " closed" : ""), initial: false, animate: { opacity: closed ? 0 : 1 },
+        transition: closed ? slow({ duration: 0.25, ease: "easeIn" }, speed) : slow(M.in, speed),
+      }, label))
+  }
+
+  // The pill shapes, behind the buttons, through the goo filter (mirrors action-split-goo.tsx).
+  function Goo({ slots, pressed, speed }) {
+    return h("div", { className: "as-goo", "aria-hidden": true },
+      h("svg", { className: "as-defs" }, h("defs", null,
+        h("filter", { id: "split-goo", x: "-20%", y: "-60%", width: "140%", height: "220%" },
+          h("feGaussianBlur", { in: "SourceGraphic", stdDeviation: M.goo.blur, result: "blur" }),
+          h("feColorMatrix", { in: "blur", mode: "matrix", values: "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 " + M.goo.slope + " " + M.goo.offset, result: "goo" }),
+          h("feComposite", { in: "SourceGraphic", in2: "goo", operator: "atop" })))),
+      h("div", { className: "as-goo-row" }, slots.map((slot, i) => h(motion.div, {
+        key: i, className: "as-blob", initial: false,
+        animate: { width: slot.empty ? 0 : slot.width || 0, ...slotMotion(slot.empty, slot.emerge), scale: pressed === i ? M.press.scale : 1, opacity: slot.empty ? 0 : 1 },
+        transition: { default: slow(M.width, speed), scale: M.pressSpring, opacity: slow(slot.empty ? M.gooFade.out : M.gooFade.in, speed) },
+      }))))
+  }
+
+  const Secondary = ({ icon, children }) => h("span", { className: "as-secondary" }, icon(), children)
+
+  function ActionSplit({ speed, force }) {
+    const [mode, setMode] = React.useState(null)
+    const [note, setNote] = React.useState("")
+    const timer = React.useRef()
+    const act = (text) => () => { setNote(text); clearTimeout(timer.current); timer.current = setTimeout(() => setNote(""), 1600) }
+    React.useEffect(() => () => clearTimeout(timer.current), [])
+    const close = () => setMode(null)
+    const props = { speed }
+    // Which pill the middle one grows out of: Scan QR out of Request, Contact out of Pay.
+    const emerge = mode === "pay" ? "right" : mode === "request" ? "left" : undefined
+    const [widths, setWidths] = React.useState([])
+    const [pressed, setPressed] = React.useState(null)
+    const [ready, setReady] = React.useState(false)
+    // The goo waits for the first measurements, then stays mounted so every change springs.
+    React.useEffect(() => { if (!ready && [0, 1, 2].every((i) => (i === 1 && mode === null) || widths[i] !== undefined)) setReady(true) }, [widths])
+    const report = (i) => (w) => setWidths((all) => { if (all[i] === w) return all; const next = [...all]; next[i] = w; return next })
+
+    return h(MotionConfig, { reducedMotion: force ? "never" : "user" },
+      h("div", { className: "as-wrap" },
+        h("div", { className: "as-stack" },
+        ready && h(Goo, { slots: [0, 1, 2].map((i) => ({ width: widths[i], empty: i === 1 && mode === null, emerge: i === 1 ? emerge : undefined })), pressed, speed }),
+        h("div", { className: "as-row", role: "group", "aria-label": "Payments" },
+          mode === "pay"
+            ? h(Slot, { onWidth: report(0), onPress: (on) => setPressed(on ? 0 : null), contentKey: "contact", onClick: act("Pay a contact"), ...props }, h(Secondary, { icon: icons.user }, "Contact"))
+            : h(Slot, { onWidth: report(0), onPress: (on) => setPressed(on ? 0 : null), contentKey: "pay", label: mode === "request" ? "Close" : undefined, onClick: mode === "request" ? close : () => setMode("pay"), ...props },
+                h(Primary, { icon: icons.upRight, tone: "var(--split-pay)", label: "Pay", closed: mode === "request", ...props })),
+          mode === "pay"
+            ? h(Slot, { emerge, onWidth: report(1), onPress: (on) => setPressed(on ? 1 : null), contentKey: "scan", onClick: act("Scan a QR code"), ...props }, h(Secondary, { icon: icons.qr }, "Scan QR"))
+            : mode === "request"
+              ? h(Slot, { emerge, onWidth: report(1), onPress: (on) => setPressed(on ? 1 : null), contentKey: "request-contact", onClick: act("Request from a contact"), ...props }, h(Secondary, { icon: icons.user }, "Contact"))
+              : h(Slot, { onWidth: report(1), onPress: (on) => setPressed(on ? 1 : null), contentKey: null, ...props }),
+          mode === "request"
+            ? h(Slot, { onWidth: report(2), onPress: (on) => setPressed(on ? 2 : null), contentKey: "my-qr", onClick: act("Show my QR code"), ...props }, h(Secondary, { icon: icons.qr }, "My QR"))
+            : h(Slot, { onWidth: report(2), onPress: (on) => setPressed(on ? 2 : null), contentKey: "request", label: mode === "pay" ? "Close" : undefined, onClick: mode === "pay" ? close : () => setMode("request"), ...props },
+                h(Primary, { icon: icons.downLeft, tone: "var(--split-request)", label: "Request", closed: mode === "pay", ...props })))),
+        h("p", { className: "as-note", "aria-live": "polite" }, note)))
+  }
+
+  // A segmented control in the page markup.
+  function useSegment(id, attribute, initial, parse) {
+    const [value, setValue] = React.useState(initial)
+    React.useEffect(() => {
+      const group = document.getElementById(id)
+      const onClick = (event) => {
+        const button = event.target.closest(`button[${attribute}]`)
+        if (!button) return
+        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)))
+        setValue(parse(button.getAttribute(attribute)))
+      }
+      group.addEventListener("click", onClick)
+      return () => group.removeEventListener("click", onClick)
+    }, [])
+    return value
+  }
+
+  // Respect Reduce Motion, but say so and let the viewer preview the motion on request.
+  function useForceMotion() {
+    const [force, setForce] = React.useState(false)
+    React.useEffect(() => {
+      const note = document.getElementById("motion-note")
+      const button = document.getElementById("force-motion")
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+      const sync = () => { note.hidden = !query.matches }
+      const toggle = () => setForce((on) => {
+        button.setAttribute("aria-pressed", String(!on))
+        button.textContent = on ? "Play animations anyway" : "Respect Reduce Motion again"
+        return !on
+      })
+      sync()
+      query.addEventListener("change", sync)
+      button.addEventListener("click", toggle)
+      return () => { query.removeEventListener("change", sync); button.removeEventListener("click", toggle) }
+    }, [])
+    return force
+  }
+
+  function App() {
+    const force = useForceMotion()
+    const speed = useSegment("speed", "data-speed", 1, Number)
+    // Remount when the speed or motion setting changes, so timers start fresh.
+    return h(ActionSplit, { key: `${speed}-${force}`, speed, force })
+  }
+
+  ReactDOM.createRoot(document.getElementById("stage")).render(h(App))
+
+  // Post flow: the Post button swaps the demo for a preview of the post (text + recorded clip).
+  ;(() => {
+    const demo = document.getElementById("demo")
+    const composer = document.getElementById("composer")
+    const text = document.getElementById("post-text")
+    const video = document.getElementById("post-video")
+    const link = document.getElementById("post-link")
+    const count = document.getElementById("post-count")
+    const save = document.getElementById("save-video")
+    const note = document.getElementById("save-note")
+    const limit = 280
+
+    function show(composing) {
+      demo.hidden = composing
+      composer.hidden = !composing
+      const shown = composing ? composer : demo
+      shown.classList.remove("enter")
+      void shown.offsetWidth // restart the entrance animation
+      shown.classList.add("enter")
+      if (composing) {
+        fit()
+        video.play().catch(() => {})
+        text.focus({ preventScroll: true })
+      } else {
+        video.pause()
+        document.getElementById("open-composer").focus({ preventScroll: true })
+      }
+    }
+
+    // Grow the textarea with its content, like a post composer.
+    function fit() {
+      text.style.height = "auto"
+      text.style.height = text.scrollHeight + "px"
+    }
+
+    // X counts every link as 23 characters.
+    function sync() {
+      const value = text.value.trim()
+      const length = value.replace(/https?:\/\/\S+/g, "x".repeat(23)).length
+      const over = length > limit
+      count.textContent = over ? `${length - limit} over the ${limit} limit` : `${length} / ${limit}`
+      count.classList.toggle("over", over)
+      link.href = "https://x.com/intent/post?text=" + encodeURIComponent(value)
+      link.setAttribute("aria-disabled", String(!value || over))
+    }
+
+    function say(message, tone) {
+      note.textContent = message
+      note.dataset.tone = tone || ""
+      note.hidden = !message
+    }
+
+    // Saving goes through the viewer's download capability; without it, fall back to the video's own menu.
+    const downloads = window.claude?.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null)
+    downloads.then((api) => {
+      if (api) return
+      save.hidden = true
+      say("Saving isn't available in this view. Long-press or right-click the video to save it.")
+    })
+
+    save.addEventListener("click", async () => {
+      const api = await downloads
+      if (!api) return
+      save.disabled = true
+      say("")
+      try {
+        const blob = await fetch(video.currentSrc || video.src).then((response) => {
+          if (!response.ok) throw new Error("The video file could not be loaded.")
+          return response.blob()
+        })
+        await api.save({ filename: "action-split.mp4", data: blob })
+        say("Video saved. Attach it to your post in X.", "ok")
+      } catch (error) {
+        if (error?.code === "declined") say("")
+        else if (error?.code === "rate_limited") say("A save prompt is already open. Finish that one first.", "warn")
+        else say(error?.message || "The video couldn't be saved.", "warn")
+      } finally {
+        save.disabled = false
+      }
+    })
+
+    document.getElementById("open-composer").addEventListener("click", () => show(true))
+    document.getElementById("close-composer").addEventListener("click", () => show(false))
+    composer.addEventListener("submit", (event) => event.preventDefault())
+    text.addEventListener("input", () => { fit(); sync() })
+    sync()
+  })()
+</script>

@@ -1,0 +1,520 @@
+<title>ASCII Field</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Geist+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow column; the live demo leads, the spec sheet follows as label/value rows. */
+  :root {
+    --bg: #f6f6f4;
+    --fg: #1a1a19;
+    --muted: #6b6b66;
+    --line: #e2e1dc;
+    --panel: #ffffff;
+    --accent: #2f6fde;
+    --ok: #2f8a4c;
+    --warn: #a86a12;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-demo: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Component tokens, copied from app/globals.css. The posters look the same in both themes. */
+    --ascii-stage: #e6e6e6;
+    --ascii-dark: #000000;
+    --ascii-blue: #0846f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+      --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f0e; --fg: #ecebe6; --muted: #9a9993; --line: #2a2a28; --panel: #171716;
+    --accent: #7aa6f5; --ok: #6cc28a; --warn: #e0a64a; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-inline: 16px;
+    padding-block: 32px 56px;
+  }
+  .wrap { max-width: 640px; margin-inline: auto; display: grid; gap: 32px; }
+
+  header { display: grid; gap: 10px; }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  .lede { margin: 0; color: var(--muted); max-width: 60ch; }
+  .lede a { color: inherit; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel);
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .chip.ok { color: var(--ok); }
+
+  /* Demo */
+  .demo { display: grid; gap: 12px; }
+  .stage {
+    background: var(--ascii-stage);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    min-height: 300px;
+    max-width: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+    overflow: hidden;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .hint { font-size: 13px; color: var(--muted); }
+  .motion-note {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  }
+  .motion-note p { margin: 0; flex: 1 1 16rem; font-size: 13px; color: var(--warn); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 500; color: var(--muted);
+    background: none; border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* The component itself, mirroring components/ascii-field/ */
+  .af-posters { display: flex; gap: 22px; font-family: var(--font-demo); }
+  .af-card { position: relative; width: 270px; height: 480px; flex: none; overflow: hidden; border-radius: 14px; color: #fff; }
+  .af-card.dark { background: var(--ascii-dark); }
+  .af-card.blue { background: var(--ascii-blue); }
+  .af-canvas { position: absolute; left: 0; right: 0; display: block; width: 100%; }
+  .af-canvas.bottom { bottom: 0; height: 66.6%; }
+  .af-canvas.top { top: 0; height: 75%; }
+  .af-top { position: relative; z-index: 1; padding: 20px 16px 0; }
+  .af-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 16px 20px; }
+  .af-mark { margin: 0; font: 700 26px/1 var(--font-demo); letter-spacing: -0.02em; }
+  .af-sub { margin: 2px 0 0; font: 500 10px/1 var(--font-demo); }
+  .af-head { margin: 20px 0 0; font: 500 20px/1.1 var(--font-demo); letter-spacing: -0.02em; }
+  .af-bottom .af-head { margin-top: 12px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 18px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+    font: 600 14px/1.2 var(--font-body); text-decoration: none;
+    background: var(--fg); color: var(--bg);
+  }
+  .btn.quiet { background: var(--panel); color: var(--fg); border-color: var(--line); }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn:hover { opacity: 0.88; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* Composer: the page's second state, a preview of the post being written */
+  .composer { display: grid; gap: 16px; }
+  .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .composer-head h2 { color: var(--fg); }
+  .post-card {
+    display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px;
+    padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+  }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--line); color: var(--muted);
+  }
+  .avatar svg { width: 20px; height: 20px; }
+  .post-body { display: grid; gap: 12px; min-width: 0; }
+  .post-body textarea {
+    width: 100%; min-height: 96px; resize: none; overflow: hidden; padding: 6px 0 0;
+    font: 400 16px/1.45 var(--font-body); color: var(--fg); background: none; border: 0;
+  }
+  .post-body textarea:focus-visible { outline: none; }
+  .post-card:focus-within { border-color: var(--accent); }
+  .post-video {
+    width: 100%; aspect-ratio: 1 / 1; max-width: 100%; display: block;
+    border-radius: 16px; border: 1px solid var(--line); background: var(--ascii-stage);
+  }
+  .post-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--line);
+  }
+  .post-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .count.over { color: var(--warn); }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 0; }
+  .note[data-tone="ok"] { color: var(--ok); }
+  .note[data-tone="warn"] { color: var(--warn); }
+
+  .enter { animation: enter 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .enter { animation: none; } }
+
+  /* Spec sheet */
+  section { display: grid; gap: 12px; }
+  h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 16px;
+    padding-block: 10px; border-bottom: 1px solid var(--line);
+  }
+  dt { color: var(--muted); font-size: 14px; }
+  dd { margin: 0; min-width: 0; font-size: 14px; }
+  code, .mono { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .swatch { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch b { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--line); flex: none; }
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Replica · UI Interaction Replicator</div>
+    <h1>ASCII Field</h1>
+    <p class="lede">Two posters with fields of ASCII characters that flow like slow liquid. A noise field picks each character, from blank holes through symbols to solid letters. Rebuilt from <a href="https://x.com/ayushsoni_io/status/2109879028983501259" target="_blank" rel="noopener noreferrer">a post by @ayushsoni_io</a>. The original posters belong to a real brand, so this rebuild uses neutral placeholder copy.</p>
+    <div class="status">
+      <span class="chip ok"><i></i>Built in project</span>
+      <span class="chip ok"><i></i>Compared frame by frame with the original</span>
+    </div>
+  </header>
+
+  <div class="demo" id="demo">
+    <div class="stage" id="stage"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Animation speed" id="speed">
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="0.25" aria-pressed="false">¼× slow</button>
+      </div>
+      <button type="button" class="btn" id="open-composer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Post
+      </button>
+    </div>
+    <span class="hint">A motion study: no interaction. Use ¼× slow to watch the shapes reform.</span>
+    <div class="motion-note" id="motion-note" hidden>
+      <p>Reduce Motion is on for this device, so the field is shown as a still frame.</p>
+      <button type="button" class="btn quiet" id="force-motion" aria-pressed="false">Play animations anyway</button>
+    </div>
+  </div>
+
+  <form class="composer" id="composer" hidden>
+    <div class="composer-head">
+      <h2>Post preview</h2>
+      <button type="button" class="btn quiet" id="close-composer">Back to demo</button>
+    </div>
+
+    <div class="post-card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="post-body">
+        <label class="note" for="post-text">Your post (edit it here)</label>
+        <textarea id="post-text" rows="3">Rebuilt this ASCII motion study: a noise field drawn as characters, from blank holes through symbols to solid letters, flowing like slow liquid. Original by @ayushsoni_io.</textarea>
+        <video class="post-video" id="post-video" src="media/ascii-field.mp4" muted loop playsinline preload="metadata" aria-label="Recording of two posters with flowing ASCII fields"></video>
+        <div class="post-foot">
+          <span class="count" id="post-count" aria-live="polite"></span>
+          <div class="post-actions">
+            <button type="button" class="btn quiet" id="save-video">Save video</button>
+            <a class="btn" id="post-link" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Open in X
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>Save the video. It's an MP4 in a format X accepts.</li>
+      <li>Tap Open in X. Your text is already filled in there.</li>
+      <li>Attach the video in X, then post.</li>
+    </ol>
+    <p class="note" id="save-note" aria-live="polite" hidden></p>
+  </form>
+
+  <section>
+    <h2>Measurements</h2>
+    <dl>
+      <div class="row"><dt>Posters</dt><dd class="mono">270 × 480 (9:16) · 14px radius · 22px apart · 16px text padding</dd></div>
+      <div class="row"><dt>Grid</dt><dd class="mono">monospace 7.5px in 6.25 × 10.5 cells · about 43 columns</dd></div>
+      <div class="row"><dt>Type</dt><dd class="mono">wordmark 26px / 700 · headline 20px / 500, 1.1 line height</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Colours</h2>
+    <dl>
+      <div class="row"><dt>Black card</dt><dd><span class="swatch"><b style="background:#000"></b><b style="background:#2a2c5c"></b><b style="background:#4a5dff"></b><b style="background:#e6e9f5"></b></span> <span class="mono">characters run navy → blue → pale as the field rises</span></dd></div>
+      <div class="row"><dt>Blue card</dt><dd><span class="swatch"><b style="background:var(--ascii-blue)"></b><b style="background:#5f8cf5"></b><b style="background:#8fc4f5"></b><b style="background:#c8f2ff"></b></span> <span class="mono">#0846f5 · characters #5f8cf5 → #c8f2ff</span></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <dl>
+      <div class="row"><dt>Field</dt><dd>Two octaves of 3D simplex noise over column, row and time, drawn every frame. <span class="mono">scale 0.045 × 0.076 · flow 0.16 per second</span></dd></div>
+      <div class="row"><dt>Characters</dt><dd>Below 0.45 a cell is blank, so the holes drift. Above it, values climb a ramp from <code>#%!'?</code> through <code>&gt;=+$</code> to solid letters. A contrast curve fills blob interiors with letters and leaves symbols at the edges.</dd></div>
+      <div class="row"><dt>Cards</dt><dd>Each samples its own region of the field, so the two move independently.</dd></div>
+      <div class="row"><dt>Reduced motion</dt><dd>A still frame.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <dl>
+      <div class="row"><dt>Structure</dt><dd>shadcn <code>Card</code> for the posters, server-rendered, with lucide <code>Asterisk</code></dd></div>
+      <div class="row"><dt>Animation</dt><dd>A canvas redrawn every frame from Motion's <code>useAnimationFrame</code>, plus a small seeded simplex noise</dd></div>
+      <div class="row"><dt>Source</dt><dd><code>components/ascii-field/</code>, look and motion in <code>ascii-field-config.ts</code>, spec in <code>reference/ascii-field/SPEC.md</code></dd></div>
+    </dl>
+  </section>
+
+  <footer>This page is a standalone copy of the project component, for previewing and sharing. The project files are the source of truth. The original design and video belong to @ayushsoni_io; this page doesn't include them or the brand shown in them.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+  const h = React.createElement
+
+  // Settings, mirroring components/ascii-field/ascii-field-config.ts
+  const A = {
+    ramp: "#%!'?>=+$CASIEFD",
+    threshold: 0.45,
+    contrast: 1.7,
+    cell: { width: 6.25, height: 10.5, font: 7.5 },
+    scale: { x: 0.045, y: 0.076, speed: 0.16 },
+    tones: { dark: ["#2a2c5c", "#4a5dff", "#e6e9f5"], blue: ["#5f8cf5", "#8fc4f5", "#c8f2ff"] },
+  }
+
+  // 3D simplex noise (mirrors components/ascii-field/simplex.ts)
+  const grad3 = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]]
+  function createNoise3D(seed) {
+    const p = new Uint8Array(256).map((_, i) => i)
+    let s = seed >>> 0 || 1
+    for (let i = 255; i > 0; i--) { s = (s * 1664525 + 1013904223) >>> 0; const j = s % (i + 1); const t = p[i]; p[i] = p[j]; p[j] = t }
+    const perm = new Uint8Array(512); for (let i = 0; i < 512; i++) perm[i] = p[i & 255]
+    const F3 = 1 / 3, G3 = 1 / 6
+    return (xin, yin, zin) => {
+      const sk = (xin + yin + zin) * F3, i = Math.floor(xin + sk), j = Math.floor(yin + sk), k = Math.floor(zin + sk)
+      const t = (i + j + k) * G3, x0 = xin - (i - t), y0 = yin - (j - t), z0 = zin - (k - t)
+      let i1, j1, k1, i2, j2, k2
+      if (x0 >= y0) { if (y0 >= z0) [i1, j1, k1, i2, j2, k2] = [1, 0, 0, 1, 1, 0]; else if (x0 >= z0) [i1, j1, k1, i2, j2, k2] = [1, 0, 0, 1, 0, 1]; else [i1, j1, k1, i2, j2, k2] = [0, 0, 1, 1, 0, 1] }
+      else { if (y0 < z0) [i1, j1, k1, i2, j2, k2] = [0, 0, 1, 0, 1, 1]; else if (x0 < z0) [i1, j1, k1, i2, j2, k2] = [0, 1, 0, 0, 1, 1]; else [i1, j1, k1, i2, j2, k2] = [0, 1, 0, 1, 1, 0] }
+      const x1 = x0 - i1 + G3, y1 = y0 - j1 + G3, z1 = z0 - k1 + G3, x2 = x0 - i2 + 2 * G3, y2 = y0 - j2 + 2 * G3, z2 = z0 - k2 + 2 * G3, x3 = x0 - 1 + 3 * G3, y3 = y0 - 1 + 3 * G3, z3 = z0 - 1 + 3 * G3
+      const ii = i & 255, jj = j & 255, kk = k & 255
+      const corner = (x, y, z, g) => { const tt = 0.6 - x * x - y * y - z * z; if (tt < 0) return 0; const gr = grad3[g % 12]; return tt ** 4 * (gr[0] * x + gr[1] * y + gr[2] * z) }
+      return 32 * (corner(x0, y0, z0, perm[ii + perm[jj + perm[kk]]]) + corner(x1, y1, z1, perm[ii + i1 + perm[jj + j1 + perm[kk + k1]]]) + corner(x2, y2, z2, perm[ii + i2 + perm[jj + j2 + perm[kk + k2]]]) + corner(x3, y3, z3, perm[ii + 1 + perm[jj + 1 + perm[kk + 1]]]))
+    }
+  }
+  const mix = (a, b, t) => { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const ch = (s) => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t); return "rgb(" + ch(16) + "," + ch(8) + "," + ch(0) + ")" }
+
+  // A region of ASCII drawn from the flowing field (mirrors ascii-field.tsx).
+  function AsciiField({ tone, seed, className, speed, force }) {
+    const ref = React.useRef(null)
+    React.useEffect(() => {
+      const canvas = ref.current, noise = createNoise3D(seed)
+      const [low, mid, high] = A.tones[tone]
+      const palette = [...A.ramp].map((_, i) => { const t = i / (A.ramp.length - 1); return t < 0.5 ? mix(low, mid, t * 2) : mix(mid, high, (t - 0.5) * 2) })
+      const reduced = !force && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      let cols = 0, rows = 0, dpr = 1, frame = 0
+      const draw = (time) => {
+        const ctx = canvas.getContext("2d"), z = (time / 1000) * A.scale.speed * speed, span = 1 - A.threshold
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.font = A.cell.font + 'px "Geist Mono", ui-monospace, monospace'; ctx.textBaseline = "top"
+        for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+          const x = col * A.scale.x, y = row * A.scale.y
+          const v = (noise(x, y, z) * 0.8 + noise(x * 2.1, y * 2.1, z * 1.6) * 0.2) * 0.5 + 0.5
+          if (v < A.threshold) continue
+          const step = Math.min(A.ramp.length - 1, Math.floor(Math.min(1, ((v - A.threshold) / span) * A.contrast) * A.ramp.length))
+          ctx.fillStyle = palette[step]; ctx.fillText(A.ramp[step], col * A.cell.width, row * A.cell.height)
+        }
+      }
+      const fit = () => {
+        const box = { width: canvas.offsetWidth, height: canvas.offsetHeight }; dpr = Math.min(2, window.devicePixelRatio || 1)
+        canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr)
+        cols = Math.ceil(box.width / A.cell.width); rows = Math.ceil(box.height / A.cell.height); draw(performance.now())
+      }
+      const observer = new ResizeObserver(fit); observer.observe(canvas)
+      const loop = (t) => { draw(t); frame = requestAnimationFrame(loop) }
+      if (!reduced) frame = requestAnimationFrame(loop)
+      return () => { observer.disconnect(); cancelAnimationFrame(frame) }
+    }, [])
+    return h("canvas", { ref, className: "af-canvas " + className, "aria-hidden": true })
+  }
+
+  const asterisk = h("svg", { viewBox: "0 0 24 24", width: 28, height: 28, fill: "none", stroke: "currentColor", strokeWidth: 3, strokeLinecap: "round", "aria-hidden": true }, h("path", { d: "M12 6v12" }), h("path", { d: "M17.196 9 6.804 15" }), h("path", { d: "m6.804 9 10.392 6" }))
+
+  // The two posters (mirrors ascii-posters.tsx). Neutral copy; the reference is a real brand's poster.
+  function AsciiPosters({ speed, force }) {
+    return h("div", { className: "af-posters" },
+      h("div", { className: "af-card dark" },
+        h("div", { className: "af-top" },
+          h("p", { className: "af-mark" }, "Fieldwork"), h("p", { className: "af-sub" }, "Studio"),
+          h("p", { className: "af-head" }, "Where signal slowly turns into shape")),
+        h(AsciiField, { tone: "dark", seed: 7, className: "bottom", speed, force })),
+      h("div", { className: "af-card blue" },
+        h(AsciiField, { tone: "blue", seed: 19, className: "top", speed, force }),
+        h("div", { className: "af-bottom" }, asterisk, h("p", { className: "af-head" }, "A study in ASCII motion"))))
+  }
+
+  // Scale the pair down to fit narrow stages, centred explicitly.
+  function Fit({ children }) {
+    const [scale, setScale] = React.useState(1)
+    React.useLayoutEffect(() => {
+      const stage = document.getElementById("stage")
+      const fit = () => setScale(Math.min(1, (stage.clientWidth - 32) / 562))
+      fit(); const observer = new ResizeObserver(fit); observer.observe(stage); return () => observer.disconnect()
+    }, [])
+    return h("div", { style: { position: "relative", width: "100%", height: 480 * scale } },
+      h("div", { style: { position: "absolute", left: "50%", top: 0, transform: "translateX(-50%) scale(" + scale + ")", transformOrigin: "top center" } }, children))
+  }
+
+  // A segmented control in the page markup.
+  function useSegment(id, attribute, initial, parse) {
+    const [value, setValue] = React.useState(initial)
+    React.useEffect(() => {
+      const group = document.getElementById(id)
+      const onClick = (event) => {
+        const button = event.target.closest(`button[${attribute}]`)
+        if (!button) return
+        group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)))
+        setValue(parse(button.getAttribute(attribute)))
+      }
+      group.addEventListener("click", onClick)
+      return () => group.removeEventListener("click", onClick)
+    }, [])
+    return value
+  }
+
+  // Respect Reduce Motion, but say so and let the viewer preview the motion on request.
+  function useForceMotion() {
+    const [force, setForce] = React.useState(false)
+    React.useEffect(() => {
+      const note = document.getElementById("motion-note")
+      const button = document.getElementById("force-motion")
+      const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+      const sync = () => { note.hidden = !query.matches }
+      const toggle = () => setForce((on) => {
+        button.setAttribute("aria-pressed", String(!on))
+        button.textContent = on ? "Play animations anyway" : "Respect Reduce Motion again"
+        return !on
+      })
+      sync()
+      query.addEventListener("change", sync)
+      button.addEventListener("click", toggle)
+      return () => { query.removeEventListener("change", sync); button.removeEventListener("click", toggle) }
+    }, [])
+    return force
+  }
+
+  function App() {
+    const force = useForceMotion()
+    const speed = useSegment("speed", "data-speed", 1, Number)
+    // Remount when the speed or motion setting changes, so timers start fresh.
+    return h(Fit, null, h(AsciiPosters, { key: `${speed}-${force}`, speed, force }))
+  }
+
+  ReactDOM.createRoot(document.getElementById("stage")).render(h(App))
+
+  // Post flow: the Post button swaps the demo for a preview of the post (text + recorded clip).
+  ;(() => {
+    const demo = document.getElementById("demo")
+    const composer = document.getElementById("composer")
+    const text = document.getElementById("post-text")
+    const video = document.getElementById("post-video")
+    const link = document.getElementById("post-link")
+    const count = document.getElementById("post-count")
+    const save = document.getElementById("save-video")
+    const note = document.getElementById("save-note")
+    const limit = 280
+
+    function show(composing) {
+      demo.hidden = composing
+      composer.hidden = !composing
+      const shown = composing ? composer : demo
+      shown.classList.remove("enter")
+      void shown.offsetWidth // restart the entrance animation
+      shown.classList.add("enter")
+      if (composing) {
+        fit()
+        video.play().catch(() => {})
+        text.focus({ preventScroll: true })
+      } else {
+        video.pause()
+        document.getElementById("open-composer").focus({ preventScroll: true })
+      }
+    }
+
+    // Grow the textarea with its content, like a post composer.
+    function fit() {
+      text.style.height = "auto"
+      text.style.height = text.scrollHeight + "px"
+    }
+
+    // X counts every link as 23 characters.
+    function sync() {
+      const value = text.value.trim()
+      const length = value.replace(/https?:\/\/\S+/g, "x".repeat(23)).length
+      const over = length > limit
+      count.textContent = over ? `${length - limit} over the ${limit} limit` : `${length} / ${limit}`
+      count.classList.toggle("over", over)
+      link.href = "https://x.com/intent/post?text=" + encodeURIComponent(value)
+      link.setAttribute("aria-disabled", String(!value || over))
+    }
+
+    function say(message, tone) {
+      note.textContent = message
+      note.dataset.tone = tone || ""
+      note.hidden = !message
+    }
+
+    // Saving goes through the viewer's download capability; without it, fall back to the video's own menu.
+    const downloads = window.claude?.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null)
+    downloads.then((api) => {
+      if (api) return
+      save.hidden = true
+      say("Saving isn't available in this view. Long-press or right-click the video to save it.")
+    })
+
+    save.addEventListener("click", async () => {
+      const api = await downloads
+      if (!api) return
+      save.disabled = true
+      say("")
+      try {
+        const blob = await fetch(video.currentSrc || video.src).then((response) => {
+          if (!response.ok) throw new Error("The video file could not be loaded.")
+          return response.blob()
+        })
+        await api.save({ filename: "ascii-field.mp4", data: blob })
+        say("Video saved. Attach it to your post in X.", "ok")
+      } catch (error) {
+        if (error?.code === "declined") say("")
+        else if (error?.code === "rate_limited") say("A save prompt is already open. Finish that one first.", "warn")
+        else say(error?.message || "The video couldn't be saved.", "warn")
+      } finally {
+        save.disabled = false
+      }
+    })
+
+    document.getElementById("open-composer").addEventListener("click", () => show(true))
+    document.getElementById("close-composer").addEventListener("click", () => show(false))
+    composer.addEventListener("submit", (event) => event.preventDefault())
+    text.addEventListener("input", () => { fit(); sync() })
+    sync()
+  })()
+</script>
