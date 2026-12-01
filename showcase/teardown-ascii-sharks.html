@@ -1,0 +1,450 @@
+<title>ASCII Sharks Teardown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: one reading column on a faint cell grid (the subject's own grid), with a wide live demo at the top. */
+  :root {
+    --paper: #f6f7f8;
+    --grid: rgba(40, 52, 70, 0.07);
+    --ink: #161a21;
+    --muted: #5d6573;
+    --line: #dde1e7;
+    --panel: #ffffff;
+    --shark: #6f7d94;
+    --accent: #2f58d6;
+    --good: #1f8a4c;
+    --part: #b7791f;
+    --bad: #c2412d;
+    --font-display: "Geist Mono", ui-monospace, Menlo, monospace;
+    --font-body: "Instrument Sans", system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0c0e12; --grid: rgba(200, 215, 240, 0.06); --ink: #e8ebf0; --muted: #9aa3b2;
+      --line: #252a33; --panel: #13161c; --shark: #8e9bb3; --accent: #7d9bff;
+      --good: #4cc37f; --part: #e0a64a; --bad: #ef7a64; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0c0e12; --grid: rgba(200, 215, 240, 0.06); --ink: #e8ebf0; --muted: #9aa3b2;
+    --line: #252a33; --panel: #13161c; --shark: #8e9bb3; --accent: #7d9bff;
+    --good: #4cc37f; --part: #e0a64a; --bad: #ef7a64; color-scheme: dark;
+  }
+  body {
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 9px 13px;
+    color: var(--ink);
+    font: 16px/1.6 var(--font-body);
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 48px; }
+  header { display: grid; gap: 12px; }
+  .eyebrow { font: 600 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 0; font: 700 clamp(30px, 6vw, 46px)/1.05 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+  h2 { margin: 0; font: 700 20px/1.2 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+  h3 { margin: 0; font: 600 16px/1.3 var(--font-body); }
+  p { margin: 0; max-width: 66ch; }
+  .lede { font-size: 18px; color: var(--muted); }
+  a { color: var(--accent); }
+  code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+  section { display: grid; gap: 16px; min-width: 0; }
+
+  .verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .verdict div { background: var(--panel); padding: 14px 16px; display: grid; gap: 4px; }
+  .verdict dt { font: 600 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .verdict dd { margin: 0; font-weight: 500; }
+
+  .demo { display: grid; gap: 12px; }
+  .stage { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; max-width: 100%; }
+  .stage canvas { display: block; width: 100%; height: 100%; font-family: var(--font-mono); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font: 500 13px/1 var(--font-mono); color: var(--ink); cursor: pointer; user-select: none; }
+  .chip input { accent-color: var(--accent); margin: 0; }
+  .chip:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .caption { font-size: 14px; color: var(--muted); }
+
+  .layers { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .layer { background: var(--panel); padding: 18px 20px; display: grid; grid-template-columns: 9ch 1fr; gap: 6px 20px; }
+  .layer .tag { font: 600 12px/1.4 var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+  .layer .body { display: grid; gap: 6px; min-width: 0; }
+  .layer p { font-size: 15px; }
+  .nums { font: 13px/1.5 var(--font-mono); color: var(--muted); }
+  @media (max-width: 560px) { .layer { grid-template-columns: 1fr; } }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { font: 600 11px/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font: 600 11px/1.5 var(--font-mono); white-space: nowrap; border: 1px solid currentColor; }
+  .pill.good { color: var(--good); } .pill.part { color: var(--part); } .pill.bad { color: var(--bad); } .pill.na { color: var(--muted); }
+
+  pre { margin: 0; padding: 16px; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font: 13px/1.55 var(--font-mono); }
+  ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 66ch; }
+  footer { font-size: 14px; color: var(--muted); display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Teardown · Interaction Lab</span>
+    <h1>How the ASCII sharks are built</h1>
+    <p class="lede">The sharks in <a href="https://x.com/stackedlol/status/2112257760628986188" target="_blank" rel="noopener noreferrer">@stackedlol's demo</a> come from no video and no 3D model. Each frame, a small physics simulation is painted cell by cell into the same character grid as the background. Below is a live rebuild of the core technique, then how each layer works and how my reading of the video held up against the real source.</p>
+  </header>
+
+  <dl class="verdict">
+    <div><dt>Library</dt><dd>None. Zero dependencies.</dd></div>
+    <div><dt>Rendering</dt><dd>Canvas 2D: <code>fillRect</code> + <code>fillText</code></dd></div>
+    <div><dt>Sharks</dt><dd>Procedural spines, rasterised to cells</dd></div>
+    <div><dt>Size</dt><dd>About 1,900 lines of TypeScript</dd></div>
+  </dl>
+
+  <section class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">The technique, live</h2>
+    <div class="stage"><canvas id="ocean" aria-label="One ASCII shark swimming through a grid with a small school of fish"></canvas></div>
+    <div class="controls" role="group" aria-label="Layers">
+      <label class="chip"><input type="checkbox" id="l-spine"> spine</label>
+      <label class="chip"><input type="checkbox" id="l-tiles" checked> tiles</label>
+      <label class="chip"><input type="checkbox" id="l-glyphs" checked> glyphs</label>
+      <label class="chip"><input type="checkbox" id="l-fish" checked> fish</label>
+      <label class="chip"><input type="checkbox" id="l-wake" checked> wake</label>
+      <label class="chip"><input type="checkbox" id="l-slow"> ¼× speed</label>
+    </div>
+    <p class="caption">This is my own small rebuild, not the original code. Turn on <b>spine</b> to see the chain of points the body is built around. Turn off <b>tiles</b> and <b>glyphs</b> to see that the shark exists only as maths until it's painted into cells. Move the pointer over the water to scatter the fish.</p>
+  </section>
+
+  <section aria-labelledby="layers-title">
+    <h2 id="layers-title">The five layers</h2>
+    <div class="layers">
+      <div class="layer"><span class="tag">Grid</span><div class="body">
+        <h3>Everything snaps to one character grid</h3>
+        <p>The grid is painted once to an offscreen canvas and copied in each frame. Cell size follows the screen width, so the glyph count stays roughly constant.</p>
+        <p class="nums">cell width = clamp(round(width / 124), 8, 13) · height = width × 1.45 → 8 × 12 px in the video</p>
+      </div></div>
+      <div class="layer"><span class="tag">Spine</span><div class="body">
+        <h3>Each shark is a chain of 20 points</h3>
+        <p>The snout steers (wander, hunting, circling the headline) and the other points follow the one ahead at a fixed distance. Each joint can bend only 0.16 rad, so the body curls into a C but never folds back. At draw time a wave travels down the spine and grows toward the tail, which makes the swimming motion.</p>
+        <p class="nums">wave offset = L · 0.05 · (0.1 + 0.9 s^1.8) · sin(phase − 5.2 s) · swim · s = 0 at snout, 1 at tail</p>
+      </div></div>
+      <div class="layer"><span class="tag">Raster</span><div class="body">
+        <h3>The silhouette is a formula, sampled per cell</h3>
+        <p>For every cell near a shark, the renderer finds the nearest point on the spine, giving body coordinates: how far along (s) and how far across. A per-species half-width curve says whether that point is inside the body. Fins are triangles in the same coordinates, and the hammerhead's head is a swept bar. Five samples per cell give a coverage value: covered cells get a tile, partly covered cells get a light edge glyph.</p>
+        <p class="nums">5 samples per cell · coverage ≥ 0.6 → body tile, otherwise an edge glyph from <code>.',`</code> or <code>:;</code></p>
+      </div></div>
+      <div class="layer"><span class="tag">Skin</span><div class="body">
+        <h3>Lighting picks the tile colour; the hash rides with the body</h3>
+        <p>Shade is computed as if a rounded back were lit from the top left: bright on the spine, darker toward the flanks, the dorsal fin brightest. Shade sets the tile's grey and picks the glyph, with sparse glyphs on bright skin and dense ones in shadow. The glyph choice is hashed from the body coordinates, not the screen cell, so the texture travels with the shark instead of boiling in place. Some 9% of cells re-roll to an accent colour a few times a second, which is the shimmer.</p>
+        <p class="nums">shade = 0.58 − across² · 0.42 + facing · 0.26 · ramp <code>:;t%SX8#@</code> · accents re-roll 2.4× a second</p>
+      </div></div>
+      <div class="layer"><span class="tag">Life</span><div class="body">
+        <h3>The dashes are fish, and the sharks hunt them</h3>
+        <p>The sparse <code>-</code> marks are schools of fish: flocking "boids" with a blind spot behind each fish. Alarm spreads through a school, so the whole school bolts when its edge spots a shark. Sharks prefer stragglers in thin areas. Moving fish deposit energy into a grid that blurs and fades, and that is the trail of faint dots.</p>
+        <p class="nums">fish keep a personal space measured in cells, so each gets its own glyph · alarm passes on at 0.86 per hop · wake decays e^(−1.5 t)</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="score-title">
+    <h2 id="score-title">How the video-only reading held up</h2>
+    <p>Before opening the source, I wrote down what the video suggested. Here is how each prediction scored against the code.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Prediction from the video</th><th>Result</th><th>What the code does</th></tr></thead>
+      <tbody>
+        <tr><td>A fixed 8 × 12 cell grid</td><td><span class="pill good">Correct</span></td><td>Exactly 8 × 12 at the recorded width.</td></tr>
+        <tr><td>Sharks are re-drawn into the grid each frame, not moved as images</td><td><span class="pill good">Correct</span></td><td>Re-rasterised from the simulation every frame.</td></tr>
+        <tr><td>Each cell is an inset tile plus a density glyph; edge cells are glyph only</td><td><span class="pill good">Correct</span></td><td>The tile is inset 1px. The ramp is <code>:;t%SX8#@</code>; I guessed nearly the same set.</td></tr>
+        <tr><td>Redraws at about 30fps</td><td><span class="pill part">Partly</span></td><td>It draws every animation frame on a fixed 60Hz simulation step. The 30fps cadence came from the machine that recorded it.</td></tr>
+        <tr><td>Sharks come from footage or sprite frames</td><td><span class="pill bad">Wrong</span></td><td>Fully procedural: spines plus formula silhouettes for 8 species. My fallback guess (a procedural body) was the right one.</td></tr>
+        <tr><td>Colourful cells are deliberate accents</td><td><span class="pill good">Correct</span></td><td>7 accent colours on a staggered re-roll clock.</td></tr>
+        <tr><td>Background dashes are a drifting noise field</td><td><span class="pill bad">Wrong</span></td><td>They're fish in a flocking simulation, plus a wake field.</td></tr>
+        <tr><td>The centre glow and blur are page markup, not canvas</td><td><span class="pill na">Can't check</span></td><td>The public repo is the dark, canvas-only version, so the light theme and glow live in the page around it. I did miss that sharks avoid an oval around the headline.</td></tr>
+        <tr><td>Canvas 2D, no ASCII library</td><td><span class="pill good">Correct</span></td><td>Zero dependencies.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The video showed the look precisely but not the cause. Anything about appearance and grid maths came out right; anything about where the motion comes from needed the source. The motion analyser's curve fitting didn't help here, because a simulation has no easing curve to fit. What did help was checking how often frames change and zooming into single cells.</p>
+  </section>
+
+  <section aria-labelledby="craft-title">
+    <h2 id="craft-title">The details that make it feel crafted</h2>
+    <ul>
+      <li><b>Glyphs keyed to the body.</b> Hashing glyph choice from body position, not screen cell, is the single biggest reason it reads as a creature rather than noise.</li>
+      <li><b>Banking into turns.</b> The fin on the inside of a turn gets shorter and the outside one longer, scaled by turn rate.</li>
+      <li><b>A shadow on the seabed.</b> Cells a little down and right of each shark dim the background dots.</li>
+      <li><b>A current with no sinks.</b> Fish drift on the curl of a slowly moving stream function, so they wander without bunching up in one corner.</li>
+      <li><b>Fast enough for every frame.</b> It uses typed arrays, a spatial hash for neighbour lookups, and draws cells grouped by colour so <code>fillStyle</code> changes are rare.</li>
+      <li><b>A careful frame loop.</b> It uses a fixed-step simulation, pauses when off screen, and shows a settled still frame for reduced motion.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="build-title">
+    <h2 id="build-title">Building it yourself</h2>
+    <p>There's no library route for this look. Libraries such as three.js's AsciiEffect turn a rendered image into text, but they can't do tiles, body-keyed glyphs or per-cell lighting. The from-scratch core is short:</p>
+<pre><code>// 1. steer the snout, then let the rest of the spine follow
+head += dir * speed * dt
+for k in 1..N: node[k] = node[k-1] + unit(node[k] - node[k-1]) * seg   // clamp joint bend
+
+// 2. per cell near the shark: body coordinates, then inside or outside
+(s, across) = nearestPointOnSpine(cellCentre)
+inside = across &lt;= halfWidth(s) * L || inFin(s, across)
+
+// 3. paint
+shade = 0.58 - (across / width)^2 * 0.42 + light
+fillRect(cell, grey(shade));  fillText(ramp[hash(s, across) + shade], cell)</code></pre>
+    <p>The demo at the top of this page is about 200 lines built on exactly these steps, with simplified flocking.</p>
+  </section>
+
+  <footer>
+    <p>Source: <a href="https://github.com/stackedlol/ascii-sharks" target="_blank" rel="noopener noreferrer">stackedlol/ascii-sharks</a> (MIT). Formulas above are paraphrased from it. The original design and video belong to @stackedlol; this page doesn't include them.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("ocean")
+  const ctx = canvas.getContext("2d")
+  const opt = (id) => document.getElementById(id)
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+  // Colours come from the page tokens so the demo follows the theme.
+  let colors = {}
+  const readColors = () => {
+    const s = getComputedStyle(document.documentElement)
+    const get = (n) => s.getPropertyValue(n).trim()
+    const dark = s.colorScheme === "dark" || get("--paper").startsWith("#0")
+    colors = { paper: get("--panel"), grid: get("--grid"), ink: get("--ink"), muted: get("--muted"), accent: get("--accent"), dark }
+  }
+  readColors()
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors)
+  new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
+
+  let W = 0, H = 0, cw = 9, ch = 13, cols = 0, rows = 0, dpr = 1
+  let wake = new Float32Array(0), wakeTmp = new Float32Array(0)
+  const resize = () => {
+    W = canvas.clientWidth; H = canvas.clientHeight
+    dpr = Math.min(2, window.devicePixelRatio || 1)
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
+    cw = Math.max(7, Math.min(10, Math.round(W / 90))); ch = Math.round(cw * 1.45)
+    cols = Math.ceil(W / cw); rows = Math.ceil(H / ch)
+    wake = new Float32Array(cols * rows); wakeTmp = new Float32Array(cols * rows)
+  }
+  new ResizeObserver(resize).observe(canvas)
+  resize()
+
+  // The shark: a chain of points led by the snout.
+  const N = 16
+  const L = () => Math.min(W, H) * 0.62
+  const shark = { x: 0, y: 0, heading: 0.4, speed: 70, phase: 0, wander: 0, nodes: [] }
+  const placeShark = () => {
+    shark.x = W * 0.3; shark.y = H * 0.5; shark.nodes = []
+    for (let k = 0; k < N; k++) shark.nodes.push([shark.x - Math.cos(shark.heading) * (L() / (N - 1)) * k, shark.y - Math.sin(shark.heading) * (L() / (N - 1)) * k])
+  }
+  placeShark()
+
+  const fish = Array.from({ length: 46 }, () => ({ x: Math.random() * 600, y: Math.random() * 340, vx: 30, vy: 0 }))
+  const pointer = { x: -1e4, y: -1e4 }
+  canvas.addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top })
+  canvas.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4 })
+
+  const angleDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d }
+  const hash = (a, b) => { let h = Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296 }
+
+  function step(dt, t) {
+    // Snout: chase a point that loops slowly around the middle, with a little wander.
+    shark.wander = Math.max(-1, Math.min(1, shark.wander + (Math.random() - 0.5) * dt * 3))
+    const [hx, hy] = shark.nodes[0]
+    const gx = W / 2 + Math.cos(t * 0.21) * W * 0.3 - hx, gy = H / 2 + Math.sin(t * 0.34) * H * 0.26 - hy
+    const gd = Math.hypot(gx, gy) || 1
+    const dx = Math.cos(shark.heading + shark.wander * 0.5) * 0.6 + gx / gd, dy = Math.sin(shark.heading + shark.wander * 0.5) * 0.6 + gy / gd
+    shark.heading += Math.max(-1.1 * dt, Math.min(1.1 * dt, angleDiff(shark.heading, Math.atan2(dy, dx))))
+    shark.phase += dt * (2 + shark.speed / 24)
+    const n = shark.nodes
+    n[0][0] += Math.cos(shark.heading) * shark.speed * dt
+    n[0][1] += Math.sin(shark.heading) * shark.speed * dt
+    // Follow the leader, with a bend limit per joint.
+    const seg = L() / (N - 1)
+    let prev = shark.heading + Math.PI
+    for (let k = 1; k < N; k++) {
+      let a = Math.atan2(n[k][1] - n[k - 1][1], n[k][0] - n[k - 1][0])
+      a = prev + Math.max(-0.2, Math.min(0.2, angleDiff(prev, a)))
+      n[k][0] = n[k - 1][0] + Math.cos(a) * seg; n[k][1] = n[k - 1][1] + Math.sin(a) * seg; prev = a
+    }
+    // Fish: a light version of flocking, fleeing the shark and the pointer.
+    for (const f of fish) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, vx = 0, vy = 0, c = 0
+      for (const o of fish) {
+        if (o === f) continue
+        const ox = o.x - f.x, oy = o.y - f.y, d = Math.hypot(ox, oy)
+        if (d > 70) continue
+        cx += ox; cy += oy; vx += o.vx; vy += o.vy; c++
+        if (d < cw * 2.2 && d > 0) { ax -= (ox / d) * 260 * (1 - d / (cw * 2.2)); ay -= (oy / d) * 180 * (1 - d / (cw * 2.2)) }
+      }
+      if (c) { ax += (cx / c) * 0.8 + (vx / c - f.vx) * 1.4; ay += (cy / c) * 0.8 + (vy / c - f.vy) * 1.4 }
+      for (const [px, py, r] of [[n[0][0], n[0][1], L() * 0.5], [n[4][0], n[4][1], L() * 0.45], [pointer.x, pointer.y, 90]]) {
+        const ox = f.x - px, oy = f.y - py, d = Math.hypot(ox, oy)
+        if (d < r && d > 0) { const w = (1 - d / r) ** 2 * 900; ax += (ox / d) * w; ay += (oy / d) * w }
+      }
+      if (f.x < 20) ax += 300; if (f.x > W - 20) ax -= 300; if (f.y < 20) ay += 300; if (f.y > H - 20) ay -= 300
+      ax += (Math.random() - 0.5) * 60; ay += (Math.random() - 0.5) * 60 - f.vy * 0.8
+      f.vx += ax * dt; f.vy += ay * dt
+      const s = Math.hypot(f.vx, f.vy) || 1, max = 110, min = 22
+      if (s > max) { f.vx *= max / s; f.vy *= max / s } else if (s < min) { f.vx *= min / s; f.vy *= min / s }
+      f.x += f.vx * dt; f.y += f.vy * dt
+      const i = Math.floor(f.y / ch) * cols + Math.floor(f.x / cw)
+      if (i >= 0 && i < wake.length) wake[i] = Math.min(1.6, wake[i] + 0.02)
+    }
+    for (let k = N - 5; k < N; k++) {
+      const i = Math.floor(n[k][1] / ch) * cols + Math.floor(n[k][0] / cw)
+      if (i >= 0 && i < wake.length) wake[i] = Math.min(1.6, wake[i] + 0.12)
+    }
+    // Wake: blur and fade.
+    const decay = Math.exp(-dt * 1.5)
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const i = r * cols + c, e = wake[i]
+      wakeTmp[i] = (e * 4 + (c ? wake[i - 1] : e) + (c < cols - 1 ? wake[i + 1] : e) + (r ? wake[i - cols] : e) + (r < rows - 1 ? wake[i + cols] : e)) * 0.125 * decay
+    }
+    ;[wake, wakeTmp] = [wakeTmp, wake]
+  }
+
+  // Top-down half-width as a fraction of length, snout (0) to tail (1).
+  const halfWidth = (s) => s < 0.13 ? 0.09 * Math.sin((s / 0.13) * Math.PI / 2) : s < 0.3 ? 0.095 : 0.02 + 0.075 * Math.pow(Math.max(0, 1 - (s - 0.3) / 0.6), 1.3)
+  const inTri = (px, py, ax, ay, bx, by, cx, cy) => {
+    const d1 = (px - bx) * (ay - by) - (ax - bx) * (py - by), d2 = (px - cx) * (by - cy) - (bx - cx) * (py - cy), d3 = (px - ax) * (cy - ay) - (cx - ax) * (py - ay)
+    return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0))
+  }
+  const spine = []
+  // Body coordinates of a point: along (s), across (a), and whether it's inside.
+  function sample(px, py, len, arc, total) {
+    let best = Infinity, bs = 0, nx = 0, ny = 0
+    for (let k = 0; k < N - 1; k++) {
+      const [ax, ay] = spine[k], sx = spine[k + 1][0] - ax, sy = spine[k + 1][1] - ay, l2 = sx * sx + sy * sy || 1
+      const u = Math.max(0, Math.min(1, ((px - ax) * sx + (py - ay) * sy) / l2))
+      const d2 = (px - ax - sx * u) ** 2 + (py - ay - sy * u) ** 2
+      if (d2 < best) { best = d2; bs = (arc[k] + u * Math.sqrt(l2)) / total; const side = sx * (py - ay) - sy * (px - ax) >= 0 ? 1 : -1; nx = -sy / Math.sqrt(l2) * side; ny = sx / Math.sqrt(l2) * side }
+    }
+    const a = Math.sqrt(best), w = halfWidth(bs) * len, u = bs * len
+    if (a <= w) { const across = a / w; return { hit: true, s: bs, a, shade: 0.6 - across * across * 0.42 + (nx * -0.6 + ny * -0.8) * across * 0.25 + (bs > 0.33 && bs < 0.45 && across < 0.3 ? 0.35 : 0) } }
+    if (inTri(u, a, len * 0.16, 0, len * 0.42, 0, len * 0.54, len * 0.24) || inTri(u, a, len * 0.86, 0, len * 0.95, 0, len, len * 0.09)) return { hit: true, s: bs, a, shade: 0.45, fin: true }
+    return { hit: false, s: bs, a }
+  }
+
+  const RAMP = ":;t%SX8#@", EDGE = ".',`", ACCENTS = ["#e0892c", "#b44ae0", "#33a8ac", "#3cb54a", "#3150e8"]
+  const SUB = [[0.5, 0.5], [0.25, 0.3], [0.75, 0.3], [0.25, 0.72], [0.75, 0.72]]
+
+  function draw(t) {
+    const show = { spine: opt("l-spine").checked, tiles: opt("l-tiles").checked, glyphs: opt("l-glyphs").checked, fish: opt("l-fish").checked, wake: opt("l-wake").checked }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.fillStyle = colors.paper; ctx.fillRect(0, 0, W, H)
+    ctx.strokeStyle = colors.grid; ctx.lineWidth = 1; ctx.beginPath()
+    for (let c = 0; c <= cols; c++) { ctx.moveTo(c * cw + 0.5, 0); ctx.lineTo(c * cw + 0.5, H) }
+    for (let r = 0; r <= rows; r++) { ctx.moveTo(0, r * ch + 0.5); ctx.lineTo(W, r * ch + 0.5) }
+    ctx.stroke()
+    ctx.font = `600 ${Math.round(ch * 0.74)}px "Geist Mono", ui-monospace, monospace`
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"
+
+    // Render spine: the sim spine plus a travelling body wave.
+    const len = L(), n = shark.nodes, arc = [0]
+    for (let k = 0; k < N; k++) {
+      const s = k / (N - 1), a = n[Math.max(0, k - 1)], b = n[Math.min(N - 1, k + 1)]
+      let tx = a[0] - b[0], ty = a[1] - b[1]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl
+      const off = len * 0.05 * (0.1 + 0.9 * Math.pow(s, 1.8)) * Math.sin(shark.phase - s * 5.2)
+      spine[k] = [n[k][0] - ty * off, n[k][1] + tx * off]
+      if (k) arc[k] = arc[k - 1] + Math.hypot(spine[k][0] - spine[k - 1][0], spine[k][1] - spine[k - 1][1])
+    }
+    const total = arc[N - 1] || 1
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+    for (const [x, y] of spine) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y) }
+    const reach = len * 0.3
+    const c0 = Math.max(0, Math.floor((minX - reach) / cw)), c1 = Math.min(cols - 1, Math.floor((maxX + reach) / cw))
+    const r0 = Math.max(0, Math.floor((minY - reach) / ch)), r1 = Math.min(rows - 1, Math.floor((maxY + reach) / ch))
+    const taken = new Uint8Array(cols * rows)
+    const cells = []
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+      let hits = 0, centre = null
+      for (const [sx, sy] of SUB) { const h = sample(c * cw + sx * cw, r * ch + sy * ch, len, arc, total); if (!centre) centre = h; if (h.hit) hits++ }
+      if (!hits) continue
+      taken[r * cols + c] = 1
+      cells.push({ c, r, edge: !(centre.hit && hits >= 3), coverage: hits / 5, ...centre })
+    }
+
+    // Wake dots and fish sit under the shark.
+    if (show.wake) {
+      ctx.fillStyle = colors.muted
+      const size = Math.max(2, Math.round(cw * 0.22))
+      for (let i = 0; i < wake.length; i++) {
+        if (wake[i] < 0.3 || taken[i]) continue
+        ctx.globalAlpha = Math.min(0.7, (wake[i] - 0.3) * 1.2)
+        ctx.fillRect((i % cols) * cw + cw * 0.62, Math.floor(i / cols) * ch + ch * 0.6, size, size)
+      }
+      ctx.globalAlpha = 1
+    }
+    if (show.fish) {
+      ctx.fillStyle = colors.ink
+      for (const f of fish) {
+        const c = Math.floor(f.x / cw), r = Math.floor(f.y / ch), i = r * cols + c
+        if (c < 0 || r < 0 || c >= cols || r >= rows || taken[i] === 1) continue
+        taken[i] = 2
+        ctx.globalAlpha = 0.5 + 0.4 * hash(c, r)
+        ctx.fillText("-", c * cw + cw / 2, r * ch + ch / 2 + 1)
+      }
+      ctx.globalAlpha = 1
+    }
+
+    // Shark cells: a lit tile, then a glyph keyed to the body, not the screen.
+    const tick = Math.floor(t * 2.4)
+    for (const cell of cells) {
+      const x = cell.c * cw, y = cell.r * ch
+      const key = Math.floor(hash(Math.round(cell.s * 52), Math.round(cell.a / (cw * 0.9))) * 1e6)
+      const roll = hash(key, tick + (key % 7))
+      if (cell.edge) {
+        if (!show.glyphs) continue
+        ctx.fillStyle = colors.muted
+        ctx.fillText(EDGE[key % EDGE.length], x + cw / 2, y + ch / 2 + 1)
+        continue
+      }
+      const shade = Math.max(0, Math.min(1, cell.shade))
+      if (show.tiles) {
+        const g = colors.dark ? 50 + shade * 140 : 70 + shade * 150
+        ctx.fillStyle = `rgb(${Math.round(g * 0.92)},${Math.round(g * 0.97)},${Math.min(255, Math.round(g * 1.06 + 4))})`
+        ctx.fillRect(x + 1, y + 1, cw - 1, ch - 1)
+      }
+      if (show.glyphs) {
+        const glyph = RAMP[Math.max(0, Math.min(RAMP.length - 1, Math.floor((1 - shade) * 8.99) + (key % 3) - 1))]
+        ctx.fillStyle = roll < 0.08 ? ACCENTS[key % ACCENTS.length] : !show.tiles ? colors.ink : shade > 0.55 ? "#101217" : "#f2f4f8"
+        ctx.fillText(glyph, x + cw / 2, y + ch / 2 + 1)
+      }
+    }
+
+    if (show.spine) {
+      ctx.strokeStyle = colors.accent; ctx.lineWidth = 1.5; ctx.beginPath()
+      spine.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke()
+      ctx.fillStyle = colors.accent
+      for (const [x, y] of spine) { ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill() }
+    }
+  }
+
+  // Fixed-step simulation, drawn every frame; paused while off screen.
+  let last = performance.now(), acc = 0, time = 0, raf = 0, visible = true
+  const STEP = 1 / 60
+  const frame = (now) => {
+    const speed = opt("l-slow").checked ? 0.25 : 1
+    acc += Math.min(0.1, (now - last) / 1000) * speed; last = now
+    let steps = 0
+    while (acc >= STEP && steps < 4) { step(STEP, time); time += STEP; acc -= STEP; steps++ }
+    draw(time)
+    raf = requestAnimationFrame(frame)
+  }
+  for (let i = 0; i < 180; i++) { step(STEP, time); time += STEP }
+  draw(time)
+  if (!reduced) {
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      cancelAnimationFrame(raf)
+      if (visible) { last = performance.now(); raf = requestAnimationFrame(frame) }
+    }).observe(canvas)
+  } else {
+    for (const id of ["l-spine", "l-tiles", "l-glyphs", "l-fish", "l-wake"]) opt(id).addEventListener("change", () => draw(time))
+  }
+  document.fonts?.ready.then(() => draw(time))
+})()
+</script>

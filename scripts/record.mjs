@@ -19,6 +19,17 @@ import { chromium } from "playwright"
 const pillNavSteps = ["Saved", "Inbox, 2 unread", "Profile", "Home"].map(
   (name) => ({ click: `[role=tab][aria-label="${name}"]` })
 )
+const collapsingSidebarSteps = [
+  { click: "button:has-text('Collapse')", hold: 1300 },
+  { click: "button:has-text('Collapse')", hold: 1100 },
+  { hover: "button:has-text('Settings')", hold: 500 },
+  { click: "button:has-text('Inbox')", hold: 700 },
+  { click: "button:has-text('Projects')", hold: 700 },
+  { hover: "button:has-text('Calendar')", hold: 500 },
+  { click: "button:has-text('Home')", hold: 800 },
+  { click: "button:has-text('Collapse')", hold: 1300 },
+  { click: "button:has-text('Collapse')", hold: 1400 },
+]
 const recipes = {
   "pill-nav": { path: "/", stage: "main > div", hold: 1200, steps: pillNavSteps },
   "pill-nav-refined": { path: "/?motion=refined", stage: "main > div", hold: 1200, steps: pillNavSteps },
@@ -29,6 +40,16 @@ const recipes = {
     viewport: { width: 480, height: 1000 },
     hold: 1200,
     steps: pillNavSteps,
+  },
+  // Known springs and eases, for checking scripts/analyse.mjs recovers them.
+  "analyse-calibration": {
+    file: "scripts/analyse-calibration.html",
+    stage: "main",
+    viewport: { width: 640, height: 360 },
+    scale: 2,
+    fps: 62.5,
+    hold: 600,
+    steps: [{ click: "#play", hold: 1600 }, { click: "#play", hold: 1600 }],
   },
   "pill-nav-showcase-refined": {
     file: "showcase/pill-nav.html",
@@ -169,6 +190,27 @@ const recipes = {
       { click: "button[type=submit]", hold: 2800 },
     ],
   },
+  // Mirrors the reference's run at its framing (700×648 at 2×).
+  "collapsing-sidebar": {
+    path: "/collapsing-sidebar",
+    stage: "main",
+    viewport: { width: 700, height: 648 },
+    scale: 2,
+    colorScheme: "light",
+    hold: 700,
+    steps: collapsingSidebarSteps,
+  },
+  // The same run at 62.5fps, so `npm run analyse` measures Motion's timing exactly.
+  "collapsing-sidebar-measure": {
+    path: "/collapsing-sidebar",
+    stage: "main",
+    viewport: { width: 700, height: 648 },
+    scale: 2,
+    fps: 62.5,
+    colorScheme: "light",
+    hold: 700,
+    steps: collapsingSidebarSteps,
+  },
   "segmented-nav": {
     path: "/segmented-nav",
     stage: "main",
@@ -236,7 +278,10 @@ if (!recipe) {
   process.exit(1)
 }
 
-const fps = 60
+// Playwright's fake clock runs requestAnimationFrame every 16ms, so at 60fps a JS-driven
+// animation (Motion) steps unevenly between frames. A recipe can set fps: 62.5 to match
+// it exactly, for timing measurements.
+const fps = recipe.fps ?? 60
 const frameMs = 1000 / fps
 const scale = 2.5 // device pixel ratio: a 448px stage becomes a 1120px video
 const out = path.resolve("showcase/media", `${name}.mp4`)

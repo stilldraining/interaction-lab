@@ -1,5 +1,5 @@
 {
-  "name": "ui-interaction-replicator",
+  "name": "interaction-lab",
   "version": "0.0.1",
   "type": "module",
   "private": true,
@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "dev:studio": "concurrently -n next,studio \"next dev\" \"motion-studio serve\"",
     "record": "node scripts/record.mjs",
-    "reference": "node scripts/reference.mjs"
+    "reference": "node scripts/reference.mjs",
+    "analyse": "node scripts/analyse.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

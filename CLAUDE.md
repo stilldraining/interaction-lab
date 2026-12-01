@@ -66,3 +66,19 @@ Reference images live in `reference/`. Treat them as the source of truth for loo
 ## Verifying
 - Run the dev server and screenshot the result at the same viewport size as the reference, using whichever browser tool is available (the chrome-devtools MCP in Cursor, the built-in browser in the Claude desktop app).
 - Compare against the reference and list the differences (spacing, size, colour, alignment) before fixing them. Repeat until the differences are minor.
+
+---
+
+# Documents and pages (project-specific)
+
+- **Documents are Markdown in `docs/`.** That covers anything that's mostly words and tables: research briefs (`docs/research/`), studies and teardowns (`docs/studies/`), plans and catalogues. Don't publish these as styled web pages. Agents read them as input, and the user gets them as files.
+- **Pages are only for things that move or are played with:** component showcases, generative pieces, live demos.
+- Specs that live next to a reference stay in `reference/<name>/SPEC.md`.
+
+# Library catalogue (project-specific)
+
+`docs/libraries/` is the record of every library we've explored: what it can do, what we made with it, and when to use it. `docs/libraries/README.md` is the index. The Libraries thread maintains it.
+
+- **Before building anything** (a replica, a rich interaction, a generative piece), read the index and the relevant entries. Prefer a library we've proved over hand-writing the same thing.
+- In the spec or the summary of the work, name which libraries you chose and why.
+- If you learn something new about a library while using it (a limit, a trick, a bug), add it to that library's entry.
