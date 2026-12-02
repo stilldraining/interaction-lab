@@ -176,6 +176,31 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Björk UI](bjork-ui.md) | `@bjork-ui` | Motion, Field, 3D | try | Animated components, text effects and rare custom controls (click wheel, spring tuner, draggable rope) on framer-motion. |
 | [blobatar](blobatar.md) | `@blobatar` | Material, Behaviour | watch | Generated geometric faces from any string, with a few characterful examples such as a face that watches the caret. |
 
+**Registries 101–200**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [BoldKit](boldkit.md) | `@boldkit` | Behaviour, Material | watch | A full neubrutalist control set; take the jelly slider and toasts for a loud flat-shadow look. |
+| [Chamaac UI](chamaac.md) | `@chamaac` | Field, Motion, 3D | try | Seven three.js shader backgrounds plus animated icons and text effects, all free. |
+| [Colorshot](colorshot.md) | `@colorshot` | Behaviour | watch | One colour and gradient picker with conic gradients, OKLCH and eyedropper; handy as a tuning control. |
+| [Componentry](componentry.md) | `@componentry` | Motion, Field, Material | try | Dither gradients, ASCII art, WebGL liquid and cursor-driven image trails in one free registry. |
+| [Corr UI](corr.md) | `@corr` | Motion, Behaviour | watch | Quiet Motion and NumberFlow wrappers plus dnd-kit blocks; useful parts, little spectacle. |
+| [Crafter UI](crafterui.md) | `@crafterui` | Motion, Field, 3D, Behaviour | try | Eighteen unusual interaction pieces: mercury metaball menus, dither helix, molten ring and glass lens carousels. |
+| [craftUI](craftui.md) | `@craftui` | Motion, 3D, Behaviour | watch | Paid library of hand-tuned animated blocks and isometric art; strong but gated behind money. |
+| [D2 UI](d2.md) | `@d2` | Material, Motion, Field | try | Monospace dark-glass kit with pixel spinners, a physics id-card and particle portraits. |
+| [Delta Components](delta-components.md) | `@delta` | Behaviour, Motion | watch | Small refined set: double-bounce switch, waveform audio player, thinking-effort picker and motion tokens. |
+| [Detent](detent.md) | `@detent` | Behaviour, Motion | try | Free MIT parts with unusual touch interactions: rewindable textarea, cursor popup select, sentence controls. |
+| [Devsloka UI](devsloka.md) | `@devsloka` | Motion, Material | watch | Mixed bag of Motion widgets and landing blocks; mine receipt-printer, fuzzy-mascot and dock-gallery, skip the rest. |
+| [DiMaac UI](dimaac.md) | `@dimaac` | Motion, Behaviour, 3D | try | Awwwards-style GSAP effects from the HankTheTank videos: reveals, trails, preloaders, 3D rails and physics letters. |
+| [Dot](dot.md) | `@dot` | Material, 3D, Motion | watch | Small catalogue of showpiece components; only the free eight install without a token (liquid-metal, particle-logo, dot-clock). |
+| [Eased](eased.md) | `@eased` | Behaviour, Motion | try | Reference-quality tuned springs, rolling digits, gesture and inertia hooks, plus demo-cursor tools for making product-demo videos. |
+| [easeUI](easeui.md) | `@easeui` | Behaviour, Motion | try | Compact set of well-described motion components: dynamic-island, notification-stack, hold-to-confirm, theme-toggle reveal. |
+| [Ein UI](einui.md) | `@einui` | Material, Behaviour | try | Frosted and liquid glass UI kit; glass-orb, glass-waveform, glass-dock and the widget set give ready glassy scenes. |
+| [Eldora UI](eldora-ui.md) | `@eldoraui` | Motion, Field, Material | try | Large free set of text effects, backgrounds, a cobe globe, holographic card and device frames; popular and long-running. |
+| [Ericts UI](ericts-ui.md) | `@ericts` | Motion, Behaviour | try | Fluid micro-interactions on Motion: expandable controls, like-burst, ring-hud, text-morph, plus scene and deck transitions. |
+| [suiss/ui](suiss-ui.md) | `@esuiss` | Behaviour | watch | Big cross-platform kit with a minimal look; mine island, wheel-picker, swipe-actions and preview-menu for iOS-style interactions. |
+| [Fancy UI](fancy-ui.md) | `@fancy-ui` | Motion, Field, Sound | try | Strongest effects pick: fluid-cursor, datamosh-transition, pixel-scene, displacement-text, fireworks-hdr and a synthesised sound engine. |
+
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
 ## Authoring tools and references
