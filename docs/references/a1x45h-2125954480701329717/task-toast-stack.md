@@ -7,7 +7,7 @@ kind: Interface
 drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
-libraries: [Motion, Paper shaders, SmoothUI]
+libraries: [Motion, Paper shaders]
 status: In review
 made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz]
 analysed: 2026-12-02
@@ -100,8 +100,8 @@ The cards in the order shown. Each has a coloured status dot, a model name, a ti
 | Asset | What it is | How it maps to what you see | How known |
 |---|---|---|---|
 | Icons | Circle-check outline (Done pill), filled circle-check (Done badge) | Lucide `CircleCheck` / `CircleCheckBig`-style | estimated |
-| Sans font | A neutral grotesque (Inter or Geist) | Titles, body, buttons | estimated |
-| Mono font | A monospace (Geist Mono, JetBrains Mono or SF Mono) | Code chips | estimated |
+| Sans font | Geist | Titles, body, buttons | measured (confirmed by Making from the slanted t and the flat-topped g) |
+| Mono font | Geist Mono | Code chips | measured (confirmed by Making) |
 
 ### Behaviour
 

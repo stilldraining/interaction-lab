@@ -45,6 +45,12 @@ A **concept** is one thing someone could make and use on its own: a component, a
   - **estimated:** judged by eye;
   - **invented:** the clip doesn't show it, so it was made up (behaviour a real control needs, for example).
 - **Sizes are at 1×.** Note the clip's scale first (most are 2×), then give every size as CSS pixels at 1×.
+- **Measuring lessons from the first replica** (a1x45h, 2026-12-02):
+  - **Count short events in frames.** Count them at the clip's full frame rate, never as a guess in milliseconds. A one-frame pop is one frame.
+  - **Measure displacements, don't eyeball them.** If the tools can't track something (a low-contrast edge, for example), write "not measured" rather than an estimate.
+  - **Fit expansions to a law.** If a ring or wave grows like √t, or linearly, give the law, not an easing curve.
+  - **Check bright colours against samples.** Estimates of glowing colours tend to come out too bright.
+  - **Note layering and how things dim.** Say which element stays on top during a move, and whether things behind darken or fade.
 - **How sure the build is.** Each library or technique is one of:
   - **confirmed:** we've made it ourselves with that library and it matched;
   - **strong:** it carries that library's visual signature, and that look has actually been seen, in our own frames or a demo the catalogue entry says was watched running;
