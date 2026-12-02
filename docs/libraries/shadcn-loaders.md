@@ -1,0 +1,43 @@
+---
+name: Shadcn Loaders
+url: "https://shadcn-loaders.vercel.app"
+repo: "https://github.com/Sammed-Chougule/Shadcn-Loaders"
+licence: MIT
+cost: free
+layers: [motion]
+install: null
+status: candidate
+verdict: watch
+good_for: [pure CSS loading spinners, quick loader variants, dark mode ready loaders]
+tried_on: null
+example: null
+---
+
+# Shadcn Loaders
+
+## What it is
+
+A public registry that ships a single Loader component with 50 built-in variants. Repo Sammed-Chougule/Shadcn-Loaders has 19 stars, last pushed 2026-11-24; the author is not named on the registry page.
+
+## How to recognise it
+
+- **On screen:** Small looping spinners: classic ring, dots, bars, skeleton shimmer, a snake that traces a square outline, DNA, matrix, atom, solar system, radar sweep.
+- **Gives it away:** One component named loader switched by a variant prop. Animations are keyframes added to your CSS (animate-snake, animate-shimmer), and each variant is under 1 KB.
+- **From its own demos** (read from its pages, not seen running): https://shadcn-loaders.vercel.app
+
+## What it can do, and what it can't
+
+From its site, repo and registry index, 601–631. **Not tried yet.**
+
+- Registry has 1 item: loader (registry:ui), 50 variants, configurable size, Tailwind dark mode support.
+- Zero dependencies, pure CSS. The install adds @keyframes snake and shimmer plus animate-snake and animate-shimmer utilities to your CSS, so check where they land in globals.css.
+- Registry homepage field points to shadcnloaders.com; the vercel.app site hosts the demos.
+- Small ornamental pieces only; no interaction beyond a spinning state.
+
+## What we made with it
+
+Nothing yet. Found in the shadcn registry directory pass (`@shadcnloaders`).
+
+## When to reach for it
+
+When a piece needs a quick loader or waiting-state glyph. Try the atom, solar system and radar sweep variants first.

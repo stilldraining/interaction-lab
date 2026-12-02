@@ -321,6 +321,19 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [waves-cn](waves-cn.md) | `@waves-cn` | Sound, Behaviour | watch | 11 wavesurfer.js players: recorder, regions, minimap, spectrogram, zoom, hover and volume envelope; for audio UI, not sound design. |
 | [zriz](zriz.md) | `@zriz` | Behaviour, Motion | try | Headless image cropper with the iOS Photos feel: straighten dial, pinch zoom, rubber-band edges and animated rotate and flip. |
 
+**601–631**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [Velora UI](velora-ui.md) | `@velora` | Motion, Field | watch | Free animated components and section blocks for marketing pages; mostly familiar patterns, light on novelty. |
+| [viberdy.dev](viberdy.md) | `@viberdy` | Motion, Material, Behaviour | try | Dense set of crafted React components in many named styles (glass, dither, aurora, squish); free items are very imaginative. |
+| [Shadcn Loaders](shadcn-loaders.md) | `@shadcnloaders` | Motion | watch | One loader component with 50 pure-CSS animated variants and no dependencies; handy for loading states. |
+| [usva](usva.md) | `@usva` | Field, Motion, Behaviour | try | Eight ogl WebGL atmospheres (hehku, loimu, utu and more) to put a living room behind controls and cards. |
+| [AtomLoader](atomloader.md) | `@atomloader` | Motion | try | 590 tiny CSS dot-matrix loaders (spirals, orbits, radar, rain) with size, gap, delay and colour props. |
+| [Whiskeyjack](whiskeyjack.md) | `@whiskeyjack` | Behaviour | watch | Thumb-first Tauri parts: pivot nav, frosted bottom bar, confirm button, reorder list, pull-to-refresh hooks. |
+| [knot-ui](knot-ui.md) | `@knot-ui` | Motion, Material | try | 15 hover-driven showpieces: snowflake button, 3D flip button, fan and open folders, dithered theme toggle. |
+| [Corsair UI](corsair-ui.md) | `@corsair-ui` | Behaviour, Motion, Field | try | 148 copy-in parts: scramble, split-flap and dissolve text, magnetic, spotlight, WebGL warp-gradient, topography, scroll-scene. |
+
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
 ## Authoring tools and references
