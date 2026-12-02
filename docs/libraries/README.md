@@ -1,0 +1,98 @@
+# Library catalogue
+
+*Kept by the Libraries thread. Read this before building anything; see the "Library catalogue" rule in CLAUDE.md.*
+
+Every library we've looked at, what it can really do, what we made with it, and when to use it. Entries marked **candidate** are seeded from the [research brief](../research/alive-ui-toolkit.md) and haven't been tried yet: treat their claims as unverified. **Tried** and **adopted** entries say what actually happened.
+
+**Status:** candidate (not tried) · tried (built something with it) · adopted (in the project's stack) · rejected.
+**Verdict:** adopt · try · watch · skip. A candidate's verdict is the brief's; it changes once the library is tried.
+
+## Index
+
+| Library | Layer | Status | Verdict | Use it for |
+|---|---|---|---|---|
+| [shadcn/ui](shadcn-ui.md) | behaviour, material | adopted | adopt | Every standard control; the registry format other kits install through |
+| [Radix UI](radix-ui.md) | behaviour | adopted | adopt | Accessible behaviour under shadcn |
+| [Motion](motion.md) | motion | adopted | adopt | All DOM and SVG motion: springs, layout, drag |
+| [nuqs](nuqs.md) | behaviour | adopted | adopt | URL state for variants and presets |
+| [Dots UI (dots-swarm)](dots-swarm.md) | behaviour, field | adopted | watch | Only when a reference uses it; its particle handoff is fixed |
+| [Paper shaders](paper-shaders.md) | material, field | adopted | adopt | 30 stock shaders (gradients, dither, rings, glow), and running our own GLSL with no WebGL setup |
+| [textmode.js](textmode-js.md) | field | tried | adopt | Animated glyph and ASCII fields on WebGL2; per-cell GPU logic with material shaders |
+| [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
+| [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
+| [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
+| [ui-feed.dev](ui-feed.md) | behaviour, motion, material | tried | try | Specs for skeuomorphic controls (reference, not code to copy) |
+| [canvas-ui](canvas-ui.md) | material, field, 3D | tried | try | WebGL effects over live, clickable DOM (work in current Chromium such as Brave; not in Claude's built-in browser); 3D object renderers like liquid chrome from an SVG |
+| [three.js](three.md) | 3D, field | adopted | adopt | Any 3D; TSL pixel and dither passes |
+| [React Three Fiber](react-three-fiber.md) | 3D | adopted | adopt | three.js as React components |
+| [drei](drei.md) | 3D, material | candidate | adopt | R3F helpers; refractive glass |
+| [postprocessing](postprocessing.md) | 3D, material | adopted | adopt | Full-screen effects on R3F scenes; our sRGB posterise and dither for pixel art. Needs an opaque canvas with splats |
+| [Leva](leva.md) | behaviour | candidate | adopt | Live tuning panels in lab experiments |
+| [d3 modules](d3.md) | field | candidate | adopt | Maths for fields and HUDs: scales, contours, Voronoi |
+| [tsParticles](tsparticles.md) | field | candidate | try | Cheap confetti and ambient particles |
+| [three.quarks](three-quarks.md) | field, 3D | candidate | try | VFX emitters inside R3F scenes |
+| [lygia](lygia.md) | material, field | candidate | try | Shader functions for prototypes (licence limits shipping) |
+| [illos.dev](illos.md) | material, motion, field | tried | try | Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle |
+| [NumberFlow](number-flow.md) | motion | candidate | try | Numbers that roll digit by digit (used by Skecher UI) |
+| [flubber](flubber.md) | motion | candidate | try | Morphing between unrelated SVG shapes |
+| [Rive](rive.md) | motion, behaviour | candidate | try | State-machine gauges and characters |
+| [visx](visx.md) | field | candidate | try | Real data charts in React SVG |
+| [cobe](cobe.md) | field | candidate | try | A dotted WebGL globe |
+| [troika-three-text](troika-three-text.md) | 3D | candidate | try | Crisp text inside a 3D scene |
+| [Motion+](motion-plus.md) | motion | candidate | try | Paid: examples, transition editor, Studio "apply to code" |
+| [PixiJS](pixi.md) | field | candidate | watch | 2D fields too big for canvas 2D |
+| [Spark Radix](spark-radix.md) | 3D | candidate | watch | WebGPU splats, later |
+| [ShaderGradient](shadergradient.md) | material | candidate | watch | Covered by Paper shaders |
+| [Unicorn Studio](unicorn-studio.md) | material, field | candidate | watch | Reference looks only; authored outside code |
+| [Liquid-glass React libraries](liquid-glass-libraries.md) | material | candidate | watch | Apple-style glass; Chromium-only |
+| [PlayCanvas and SuperSplat](playcanvas.md) | 3D | candidate | skip | SuperSplat as a scan editor; not the engine |
+| [GaussianSplats3D, luma-web, gsplat.js](gaussian-splats-3d.md) | 3D | rejected | skip | Nothing; use Spark |
+| [Theatre.js](theatre-js.md) | motion | rejected | skip | Nothing; stale |
+| [GSAP](gsap.md) | motion | rejected | skip | Nothing; Motion covers it |
+| [p5.js](p5.md) | field | rejected | skip | Nothing; canvas 2D covers it |
+
+Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
+
+## Lookup by part
+
+The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built yet, and where to look first. Updated as libraries are tried.
+
+| Part | Layer | Look at first | Then |
+|---|---|---|---|
+| Step sequence with live status | behaviour | Skecher `deployment-process` | a small hook; UI SDK |
+| Dismiss or accept stack | behaviour | sonner logic (not in Skecher) | Motion |
+| Drag to rotate, with inertia and snap | behaviour | Motion drag; Skecher `3d-wheel-carousel` | UI SDK `bindDrag` |
+| Lens roller (picker wheel) | motion | Motion + clip-path | Skecher `3d-wheel-carousel` for the drag and depth blur |
+| Depth stack with focus pull | motion | Skecher `deployment-process` (deck), `morph-stack` | Motion |
+| Completed steps stack up | motion | Skecher `deployment-process` | Motion layout |
+| Iridescent shockwave wipe | material | **Built:** Paper shaders `ShaderMount` + own GLSL ([lab](paper-shaders.md#what-we-made-with-it)) | |
+| Depth-of-field blur | material | CSS filter by distance | |
+| Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)) | d3 modules (`d3-contour`) for vector contours; in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) |
+| Rotational motion blur | field | Motion's HTML-in-canvas guide | Motion+; cheap fallback: velocity-scaled CSS blur, as in Skecher `3d-wheel-carousel` |
+| Generative shader fields | field | Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL |
+
+## How an entry is written
+
+One file per library, `<library>.md`. The front matter uses the same fields in the same order every time, so entries can become database rows later. Lists are inline (`[a, b]`); unknown values are `null`.
+
+```yaml
+---
+name:        # display name
+url:         # homepage or docs
+repo:        # source repo, or null
+licence:
+cost:        # free, or the price
+layers: []   # behaviour / motion / material / field / 3D
+install:     # exact, pinned command
+status:      # candidate / tried / adopted / rejected
+verdict:     # adopt / try / watch / skip
+good_for: [] # short list
+matches: []  # Atlas parts or references it can produce
+tried_on:    # YYYY-MM-DD, or null
+example:     # path to what we built, or null
+---
+```
+
+The body has four sections: **What it is** (with the author credited), **What it can do, and what it can't**, **What we made with it** (path and a short "how"), and **When to reach for it** (versus alternatives).
+
+Experiments live on their own route at `app/lab/<library>/`. When you learn something about a library while using it, add it to that library's entry and keep this index current.

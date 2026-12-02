@@ -1,3 +1,6 @@
+/* UI SDK (lab only, app/lab/ui-sdk): its behaviour CSS lives in this layer; declared first so ours wins. */
+@layer ui-sdk;
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -7,6 +10,29 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Lab: UI SDK cradle switch */
+  --color-cradle-stage: var(--cradle-stage);
+  --color-cradle-bar: var(--cradle-bar);
+  --color-cradle-wire: var(--cradle-wire);
+  --color-cradle-track: var(--cradle-track);
+  --color-cradle-ink: var(--cradle-ink);
+  --color-cradle-muted: var(--cradle-muted);
+  --color-cradle-on: var(--cradle-on);
+  --color-cradle-led: var(--cradle-led);
+  --shadow-cradle-stage: var(--cradle-stage-shadow);
+  --shadow-cradle-ball: var(--cradle-ball-shadow);
+  --shadow-cradle-track: var(--cradle-track-shadow);
+  --shadow-cradle-led: var(--cradle-led-shadow);
+  /* Lab: Paper shaders wipe card */
+  --color-wipe-stage: var(--wipe-stage);
+  --color-wipe-card: var(--wipe-card);
+  --color-wipe-line: var(--wipe-line);
+  --color-wipe-ink: var(--wipe-ink);
+  --color-wipe-muted: var(--wipe-muted);
+  --color-wipe-done: var(--wipe-done);
+  --color-wipe-busy: var(--wipe-busy);
+  --color-wipe-orb: var(--wipe-orb);
+  --shadow-wipe-card: var(--wipe-card-shadow);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-nav-stage: var(--nav-stage);
@@ -182,6 +208,43 @@
 }
 
 :root {
+  /* Lab: illos.dev illustrations in our palette (wired to --illos-* in app/lab/illos) */
+  --lab-illos-ground: var(--background);
+  --lab-illos-ink: var(--foreground);
+  --lab-illos-line: var(--muted-foreground);
+  --lab-illos-accent: #6d4cff;
+  --lab-illos-accent-dim: #b9acff;
+  --lab-illos-alert: #e5484d;
+  --lab-illos-ramp-1: #2f1f8f;
+  --lab-illos-ramp-2: #6d4cff;
+  --lab-illos-ramp-3: #a493ff;
+  --lab-illos-ramp-4: #e4deff;
+  --lab-illos-spark: #1b1340;
+  /* Lab: UI SDK cradle switch (light in both themes) */
+  --cradle-stage: #ecebe6;
+  --cradle-bar: #2b2b30;
+  --cradle-wire: rgb(30 30 34 / 0.45);
+  --cradle-track: #d6d4cc;
+  --cradle-ink: #1d1d1f;
+  --cradle-muted: #6f6d66;
+  --cradle-on: #1fbf5f;
+  --cradle-led: #8d8a82;
+  --cradle-chrome: radial-gradient(circle at 34% 28%, #ffffff 0%, #e6e7ea 16%, #9a9ea7 52%, #3b3e45 100%);
+  --cradle-stage-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 24px 48px -20px rgb(40 35 20 / 0.35);
+  --cradle-ball-shadow: 0 10px 14px -6px rgb(20 20 25 / 0.45), inset 0 -2px 4px rgb(0 0 0 / 0.25);
+  --cradle-track-shadow: inset 0 3px 8px rgb(0 0 0 / 0.28), inset 0 -1px 0 rgb(255 255 255 / 0.7);
+  --cradle-led-shadow: 0 0 10px 2px rgb(31 191 95 / 0.8);
+  /* Lab: Paper shaders wipe card (dark in both themes) */
+  --wipe-stage: #09090b;
+  --wipe-card: #131316;
+  --wipe-line: rgb(255 255 255 / 0.08);
+  --wipe-ink: #f4f4f5;
+  --wipe-muted: #85858f;
+  --wipe-done: #3ddc84;
+  --wipe-busy: #f5a524;
+  --wipe-orb: #1d1b24;
+  --wipe-card-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.7);
   --background: oklch(1 0 0);
   --foreground: oklch(0.147 0.004 49.25);
   --card: oklch(1 0 0);
@@ -378,6 +441,14 @@
 }
 
 .dark {
+  --lab-illos-accent: #8f7bff;
+  --lab-illos-accent-dim: #3d2f99;
+  --lab-illos-alert: #ff6369;
+  --lab-illos-ramp-1: #d2c9ff;
+  --lab-illos-ramp-2: #a493ff;
+  --lab-illos-ramp-3: #6d4cff;
+  --lab-illos-ramp-4: #2f1f8f;
+  --lab-illos-spark: #ffffff;
   --background: oklch(0.147 0.004 49.25);
   --foreground: oklch(0.985 0.001 106.423);
   --card: oklch(0.216 0.006 56.043);

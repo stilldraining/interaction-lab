@@ -5,13 +5,13 @@ repo: https://github.com/sparkjsdev/spark
 licence: MIT
 cost: free
 layers: [3D, field]
-install: "npm i @sparkjsdev/spark (pin the version); or one ESM file from jsdelivr with an importmap for three and three/addons/"
+install: "npm i -E @sparkjsdev/spark@2.4.0 three@0.187.0 (in Next, with @react-three/fiber@9.8.2); or one ESM file from jsdelivr with an importmap for three and three/addons/"
 status: tried
 verdict: adopt
 good_for: [gaussian splat scenes, procedural splats, pixel-art splat dioramas, per-frame splat effects via dyno shaders]
-matches: [eddietree pixel splat dioramas, Splat Garden, "Last signal" (generative art)]
+matches: [eddietree pixel splat dioramas, Splat Garden, Last signal (generative art)]
 tried_on: 2026-12-01
-example: showcase/last-signal-spike.html (Generative Art thread's worktree)
+example: app/lab/spark/ (R3F in Next); showcase/last-signal-spike.html (plain three.js, Generative Art thread's worktree)
 ---
 
 # Spark
@@ -32,7 +32,36 @@ Proved by the Generative Art thread on version 2.4.0, 1 December 2026:
 - **Limit:** `SplatEdit` with `MULTIPLY` blend and `SdfType.ALL` made the whole scan invisible. Relight in a dyno instead.
 - **Limit:** `getBoundingBox()` is inflated by stray splats. Use percentiles of the splat centres from `forEachSplat` instead.
 
+Proved by the Libraries thread on 2 December 2026: 2.4.0 with three 0.187.0 and React Three Fiber 9.8.2, in Next 16.4 with Turbopack.
+
+- **It works in Next with Turbopack, from npm.** There was no WASM resolution error (the brief warned about webpack, not Turbopack). The only output was a three.js `Clock` deprecation warning from R3F and a shader compiler note (`signed/unsigned mismatch`).
+- **R3F needs no wrapper library.**
+  - Make one `new SparkRenderer({ renderer: gl })` from `useThree((s) => s.gl)`, and mount it and each `SplatMesh` with `<primitive object={…} />`.
+  - R3F owns the camera and the loop; drive Spark from `useFrame`.
+- **Load it client-only.** Put the canvas in a `"use client"` file loaded with `next/dynamic(…, { ssr: false })`, called from another client component.
+- **Procedural splats.**
+  - `new SplatMesh({ maxSplats, constructSplats: (packed) => packed.pushSplat(center, scales, quaternion, opacity, color) })` builds once.
+  - 30,006 splats from an SDF sampler took about 190 ms in the browser, including sampling.
+- **Per-splat GPU effects through dyno.**
+  - Write the effect as `dyno.dynoBlock({ gsplat: dyno.Gsplat }, { gsplat: dyno.Gsplat }, ({ gsplat }) => …)`, wrapping a `new dyno.Dyno({ inTypes, outTypes, statements })`.
+  - `statements` returns GLSL lines from `dyno.unindentLines`, which already returns an array.
+  - The GLSL edits the `Gsplat` struct: `center`, `scales`, `quaternion`, `rgba`, `index`, `flags`.
+  - Drive it with `dyno.dynoFloat` uniforms: set `.value` each frame, then `mesh.updateVersion()`.
+  - Pass the block as `objectModifier` in the constructor.
+- **React lint.** Assigning `uniform.value` inside `useFrame` trips React's compiler rules (`react-hooks/immutability`), as does `performance.now()` in `useMemo` (`react-hooks/purity`). Build the mesh in a plain module that returns methods (`tick(time, pulse)`), and call those from the component.
+- **Pixel art.** `<Canvas dpr={0.25} gl={{ antialias: false, alpha: false }}>` with `[image-rendering:pixelated]` renders at a quarter size (a 119 px canvas shown at 478 px) and gives clean blocks. Splat blending softens the baked toon bands, so add a quantise pass. Use our sRGB posterise on [postprocessing](postprocessing.md), not its stock `ColorDepthEffect`, which quantises in linear light.
+- **Effect composers need an opaque canvas.** Rendered through postprocessing, Spark's splat blending leaves alpha below 1 in the buffer. A transparent canvas (R3F's default) then lets the page show through and darkens everything. Use `gl={{ alpha: false }}`.
+- **SparkRenderer has depth-of-field options:** `focalDistance`, `apertureAngle`, `blurAmount`. Not tried yet.
+- **Speed:** with the pane visible, the first splats appeared in under 4 s (including the dev-server compile), and the median frame was 8.3 ms at dpr 0.25 with a post pass. That's one reading, probably capped by the display's refresh rate. While the pane was hidden, frames were throttled (about 66 ms) and the first splats took 6–70 s. Run a chrome-devtools trace before relying on these numbers.
+
 ## What we made with it
+
+- **Splat island** (`app/lab/spark/`, Libraries thread). A floating island built from an SDF: a squashed body tapering to a root, a flat top and two boulders. Bounds after Inigo Quilez's distance functions.
+  - **Sampling:** it's sampled into about 30k flat disc splats (normal from the SDF gradient, thin axis along it), with toon lighting and ambient occlusion baked into palette colours.
+  - **Grass:** tufts are short stacks of thin upright splats.
+  - **GPU effects:** one dyno modifier sways the grass and runs a pulse ring that lifts and lights the splats as it crosses the island.
+  - **Controls:** `Send pulse` (or a click) triggers the pulse, `?px=0.25|0.5|1` sets the pixel ratio, and `?post=off|depth|srgb|dither` picks the colour pass (see [postprocessing](postprocessing.md)).
+  - **Files:** `island-sdf.ts` (SDF and sampler), `pulse-modifier.ts` (dyno), `island-build.ts` (mesh plus `tick`), `island-scene.tsx` (R3F), `island-stage.tsx` (`next/dynamic` and controls).
 
 - **"Last signal"** (in progress, Generative Art thread): a pixel-art splat diorama of an overgrown rooftop with a satellite dish, whose pulse ripples through the weeds.
 
