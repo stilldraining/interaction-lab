@@ -8,8 +8,8 @@ drawn_with: [Glyphs, Dots]
 material: [Flat, Glow]
 motion_feel: [Smooth]
 libraries: [textmode.js, d3 modules, Motion]
-status: Making
-made: []
+status: In review
+made: [https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m]
 analysed: 2026-12-02
 ---
 
@@ -164,4 +164,31 @@ No audio track.
 
 ## What we made from it
 
-*(Empty until something is made.)*
+### 2026-12-02: remix ("Sonar"), https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m
+
+Built at `app/sonar-hero/` and `components/sonar-hero/`. It's laid out at 540 × 675, the clip's size at half scale, and scaled to fit.
+
+- **The feel I went for: bioluminescent deep-sea sonar under dark glass.**
+  - **Field:** an abyss of near-black blue-green. The bands are slow teal currents, drawn as soft fog under the glyph grid. Their edges are glowing plankton beads, shifting from cyan to aqua to pale to lavender along each line.
+  - **Events:** sonar pings. Each opens from a disc into a ring that grows quickly, then slows. It carries a soap-film sheen, the same family as the task-toast stack's ring, which cools to steel as it fades.
+  - **Tags and panel:** tags are small frosted-glass pills. The headline sits on a slab of frosted glass, with the field drifting on, blurred, beneath it.
+  - **Copy:** rewritten to listen rather than attack, around the stand-in brand Nexil: "Every exposure, heard first."
+  - **Interaction:** clicking the field sends a ping of your own.
+  - **Drawn from:** the user's recorded taste (dark and glass; subtle and refined; motion that grows into place) and the reference library (the toast stack's thin-film ring; the green terrain's beaded dot lines).
+- **Structure kept, checked against clip 1's frames side by side:**
+  - a monospace field (8.5 px grid) of large diagonal noise bands that drift and morph;
+  - single bead lines along the band edges, with punctuation gathering just outside them;
+  - faint `+` and `×` in the grid;
+  - a spaced code snippet in the field;
+  - events every 2.5 s, each a disc that opens into a two-cell glyph ring on highlight squares, reaching ~250 px over ~1.5 s and fading, with a tag beside the origin for ~1.2 s;
+  - the wordmark top left and the status top right;
+  - the still panel over the bottom 41% (eyebrow, two-line headline in two tones, body, footer);
+  - the hairline rules at the clip's positions, with `+` at the crossings and one accent `+` by the eyebrow;
+  - a fine grain.
+- **Fell short, still different:**
+  - The clip's letter-pair fragments by the contours (`tt`, `ss`, `ww`) aren't drawn.
+  - The clip's bead colours run along each line; ours shift by position across the field, so neighbouring lines share colours more than in the clip.
+  - Ours has one colourway; the clip shows three (violet, orange, grey).
+  - The canvas redraws every glyph each frame. It was smooth here, but hasn't been profiled on a slow machine.
+- **What it took:** the first field was too busy (small, fragmented bands with doubled bead lines). Large, single-octave noise stretched along the diagonal, a soft fog fill instead of cell blocks, and one bead line per edge brought it back to the clip's structure.
+- **Learned about libraries:** none new. Motion for the tags; the rest is Canvas 2D and the noise module from the green dot terrain.

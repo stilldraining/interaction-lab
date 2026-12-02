@@ -40,6 +40,7 @@ To check a page before publishing, start the `export-preview` server from `.clau
 | Particle toggle (export) | https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H | export step, commit 1794648, 2026-12-02. The user found it the same as the approved one |
 | Task toast stack | https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz | export step, commit 8ed581b, 2026-12-02. In review |
 | Green dot terrain | https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj | export step, commit a2e3004, 2026-12-02. In review. The first canvas piece |
+| Sonar (remix of the daksh ASCII hero) | https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m | export step, commit 5d96718, 2026-12-02. In review. The first remix |
 
 ## What it can't handle yet
 
