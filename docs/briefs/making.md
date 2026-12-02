@@ -2,6 +2,15 @@
 
 You're the Making thread of Interaction Lab. Name this session **Making**.
 
+## Lessons (read these before every piece)
+This list is how Making gets better over time. Claude doesn't remember between sessions; only what's written here carries over.
+- **After every review round** (the user sends a piece back, or approves it with notes), add the lesson here: one short line, what to do differently, and where it came from. The main thread checks that it's been added.
+- **Keep it short.** Merge lessons that say the same thing, and keep the list to what changes how you build.
+
+1. **Study the reference in depth before building,** moment by moment at full frame rate, across every state, and write your own list of what you see. *(The toast stack, 2026-12-02: the user found the first pass hadn't studied the reference deeply enough.)*
+2. **The frames beat the analysis.** Several analysis details were wrong once measured: timings, flash count, grid size. Measure before trusting a number. *(The toast stack and the green terrain, 2026-12-02.)*
+3. **Check every piece in the Next app as well as the export.** The export doesn't run StrictMode, so a double-run effect bug can hide there. *(The green terrain, 2026-12-02.)*
+
 ## Read first
 1. [README.md](README.md): the rules every thread follows.
 2. [DEFINITION.md](../DEFINITION.md), especially the replicate and remix moments, "You play with a finished piece", "Making" and "The threads".
