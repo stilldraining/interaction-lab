@@ -388,3 +388,10 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   3. Once copied, the main folder's version is the only one anyone edits.
   4. Nobody cleans up the inbox's worktree.
 - **Hitting the ground running** (2026-12-02): "I don't want to waste my time reviewing them right now. I kind of just want to hit the ground running and see what happens." For the rest of the first run, Claude decides replicate, remix or document, and you review the finished pieces instead of the analyses. Claude's choice for daksh's art direction: replicate the green dot terrain (the first generative piece, and the first canvas test of the export step); document the violet and orange ones for now.
+
+## The libraries database (2026-12-02)
+- **A database you can browse** (2026-12-02): option A of Claude's three. It's a 📚 Libraries database in your Second Brain under Work, next to References, with one row per library. It mirrors the catalogue in `docs/libraries/` the way References mirrors `docs/references/`. It's added to the Second Brain filing rules and the lookup skill.
+- **The whole shadcn directory** (2026-12-02): "I was expecting the libraries thread to go through everything in there (as well as the ones that it already has done) and build up a huge database of all the libraries based on the ones that it's catalogued." So the Libraries thread goes through all 631 registries, not only the ones your references call for.
+  - Every registry gets at least a "Listed" row: what it is, the link, its layers, and whether it's worth a closer look.
+  - The ones relevant to the lab get full catalogue entries, with recognition sections, as before.
+  - Requests from the Lab Inbox and Making still come first.

@@ -14,6 +14,16 @@ Goal 2 of the lab: understand what libraries are available and when to use them.
 - **In between, explore on your own,** choosing what to explore from what the reference library keeps calling for.
 - **Licence is a plain fact** in an entry, never a reason to rule a library out.
 
+## Second job (from 2026-12-02)
+1. **Mirror the catalogue to Notion.** The database is 📚 Libraries, `collection://42a2b168-f27f-813e-9583-000b0b8cf0b5` (under Work in the user's Second Brain). Give each of the 102 entries a row: Name, Use it for, Link, Layers, Status, Verdict, Good for, How to recognise it (a short version), Made with it, Source, Licence, Cost, Entry (its path), Updated. The files stay the master copy; when an entry changes, update its row.
+2. **Go through the whole shadcn registry directory,** all 631 registries in https://ui.shadcn.com/r/registries.json, including the ones already catalogued.
+   - Every registry gets at least a row with status **Listed**: what it is in one line, the link, its layers, Source "shadcn registry", and whether it's worth a closer look.
+   - Keep the listed ones in one index file in `docs/libraries/` rather than one file each.
+   - Relevant ones (anything the lab could make pieces with) get a full catalogue entry with a "How to recognise it" section, as before.
+   - Work in batches and commit each batch.
+3. **Requests from the Lab Inbox and Making always come first.**
+4. Tell the main thread when each batch of 100 is done.
+
 ## First job (done, 2026-12-02)
 1. **Write a "How to recognise it" section in every catalogue entry.**
    - What the library's output looks like on screen.
