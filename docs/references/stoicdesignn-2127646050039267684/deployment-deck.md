@@ -1,0 +1,176 @@
+---
+concept: Deployment deck
+post: stoicdesignn-2127646050039267684
+author: "@stoicdesignn"
+what_it_is: A build shown as a deck of stage cards; each stage fills an LED bar in its own colour, then folds into a thin row on top, ending in a "Deployed" summary or a red failure.
+kind: Interface
+drawn_with: [Plain UI, Dots]
+material: [Matte, Glow]
+motion_feel: [Smooth]
+libraries: [Skecher UI, Motion]
+status: To replicate
+made: []
+analysed: 2026-12-02
+---
+
+# Deployment deck
+
+> A build shown as a deck of stage cards; each stage fills an LED bar in its own colour, then folds into a thin row on top, ending in a "Deployed" summary or a red failure.
+
+**What it's like to watch:** a deploy you can actually feel progressing. The front card's bar is a grid of tiny LEDs that fills in the stage's colour, with a chevron shimmer running through it like data flowing. When a stage finishes, its card folds up into a slim row at the top of the deck, leaving a little glow of its colour, and the next stage rises in. At the end, the deck settles into a "Deployed" card with a row of duration chips. Tick "Fail the build next time" and redeploy, and the Building bar turns into red static and stops.
+
+**Frames:** `reference/x-stoicdesignn-2127646050039267684/` (`states/`, `transitions/`, `overview.png`) (local only)
+
+**Scale:** 3272×2160, a zoomed screen recording. Working size is video px × 0.33, so the front card is ~560×130. Every size below is at that scale.
+
+## What makes it good
+
+**Progress you can read at a glance and feel over time.** Each stage gets its own colour, the LED bar makes progress tactile, and finished stages pile up visibly as history on top, so the deck itself is the log. The ending pays it off with a summary of every stage's time.
+
+## What happens
+
+Timings from the first run (stages 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report) and counted from 20 fps frames.
+
+| # | State or move | What you see | Time | How known |
+|---|---|---|---|---|
+| 1 | Stage running | Front card: icon, stage name, a counting timer ("0s", "1s"…) and a spinner ring in the stage colour; the LED bar filling; a log line below | the stage's duration | measured (frames) |
+| 2 | → log swaps | The log message changes with a blur swap (timestamp stays) | 2–3 messages per stage | measured (frames) |
+| 3 | → stage done | Bar reaches the end; the card's content blurs and fades; the card folds up into a thin row on top of the deck, washed with a glow of the stage colour that fades | ~0.15 s fold, glow fades over ~0.4 s | measured (20 fps frames) |
+| 4 | → next stage rises | The next card grows in under the rows, its content blurring in; its timer starts at 0s | ~0.25 s | measured (20 fps frames) |
+| 5 | → finished row settles | The new row shows the stage's duration in mono on the right ("2.4s") | ~0.3 s after the fold | measured (frames) |
+| 6 | → last stage done | Deploying folds up as the others; the final card arrives with an empty circle and the total ("15s") | ~0.3 s | measured (20 fps frames) |
+| 7 | → summary | Five duration chips blur in one after another, left to right; the circle pops white and a check appears; "Deployed" fades in | chips staggered ~50 ms; done ~0.7 s after the fold | measured (20 fps frames) |
+| 8 | → Redeploy enabled | The Redeploy button's label turns from grey to white | at the end of the run | measured (frames) |
+| 9 | → Redeploy (second run) | The deck resets and starts again at Initializing | ~0.3 s | estimated |
+| 10 | Failure | With "Fail the build next time" ticked: at Building the card turns red, its bar fills with red static, the spinner becomes an ×, and the log reads "Building failed after 2.8s" | — | measured (frames) |
+
+**Always moving or following the pointer.**
+
+| What moves | How it moves | Speed, period or range | How known |
+|---|---|---|---|
+| Filled LEDs | A chevron (">>>") of brightness runs left to right through the filled part | ~2 chevrons visible, moving ~1 bar-width a second | estimated |
+| Leading edge | A bright full-height column of cells at the fill edge | moves with the fill | measured (frames) |
+| Unfilled LEDs | Dim grey; random cells twinkle brighter | sparse | measured (frames) |
+| Spark | Early in a stage, a bright column appears out ahead of the fill (an igniting spark) and fades | ~0.3 s | measured (frames) |
+| Spinner | A ring in the stage colour turning beside the timer | ~1 turn a second | estimated |
+| Timer | Counts whole seconds | 1 s steps | measured |
+
+**Not shown in the clip.**
+
+| Situation | What we'll make it do | Why that choice |
+|---|---|---|
+| Redeploy during a run | Disabled until the run ends (the clip shows its label grey during a run) | The clip shows the disabled look |
+| After a failure | Redeploy enabled; unticking the box lets the next run succeed | Matches the success path |
+| Keyboard | The checkbox and button are focusable; the stage list is an ordered list with a live status line | Skecher's version does this |
+| Reduced motion | No chevron or twinkle; stages swap with a fade | Standard practice |
+
+## Properties
+
+### Content
+
+| Where | Exact content | Stand-in (brands only) |
+|---|---|---|
+| Stage names and icons | Initializing (gear), Cloning (download tray), Installing (package box), Building (layered stack), Deploying (rocket), Deployed (check circle) | |
+| Initializing log | 11:34:27.231 Running build in Washington, D.C. (iad1) → Retrieving list of deployment files… | |
+| Cloning log | 11:34:29.636 Cloning github.com/acme/storefront (Branch: main, Commit: 3f2… (truncated by the card edge) | |
+| Installing log | 11:34:31.542 Running "bun install" → Resolving 1,284 packages… → Linked 1,284 packages in 2.1s | |
+| Building log | 11:34:35.352 Running "next build" → Creating an optimized production build… → Compiled successfully → Collecting page data… | |
+| Deploying log | 11:34:39.957 Uploading build outputs… → Deploying to 18 regions… | |
+| Deployed card | Deployed · 15s · chips: Initializing 2.4s, Cloning 1.9s, Installing 3.8s, Building 4.6s, Deploying 2.7s · log 11:34:27.231 Ready in 15s | |
+| Second run | Initializing 11:34:45.415 · Cloning 11:34:47.824 · Installing 11:34:49.729 · Building 11:34:53.535 Building failed after 2.8s | |
+| Controls | Redeploy · Fail the build next time | |
+
+### Source assets
+
+| Asset | What it is | How it maps to what you see | How known |
+|---|---|---|---|
+| Icons | Small filled duo-tone glyphs (gear, tray, box, layers, rocket) | Stage headers and rows | measured (frames) |
+| Fonts | A neutral sans (Inter or Geist) for titles and controls; a monospace for timers, timestamps and logs | | estimated |
+
+### Behaviour
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Stage sequence | S | Five stages run in order, each for its own time | 2.4 / 1.9 / 3.8 / 4.6 / 2.7 s | measured |
+| History stacks up | S | Finished stages fold into rows above the front card; at most three rows show (the oldest drops off) | 3 rows | measured (frames) |
+| Summary at the end | S | A Deployed card with a chip per stage | — | measured |
+| Failure path | S | A checkbox makes the next run fail at Building | — | measured |
+| Redeploy | S | Restarts the run when the last one has ended | — | measured |
+
+### Layout
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Front card | S | Wide, short card | ~560×130, radius ~12 | measured × 0.33 |
+| Card padding | F | Comfortable | ~18 px sides | measured × 0.33 |
+| LED bar | S | Full card width inside the padding, rounded | ~530×53, radius ~7; ~122 columns × 10 rows of cells | measured (counted) × 0.33 |
+| History rows | S | Thin rows stacked above, each a little narrower going up, as if further back | ~30 px tall; each ~10 px narrower per side than the one below | measured × 0.33 |
+| Cards behind | F | Two thin card edges peek below the front card | ~8 px each, narrower | measured × 0.33 |
+| Controls | F | Centred below the deck: Redeploy button, then checkbox and label | button ~87×32 | measured × 0.33 |
+
+### Motion
+
+- **What drives what:** a stage clock drives the bar fill, timer and log swaps; each stage change runs one layout transition (front card folds into a row, the next card rises).
+- **Springs per part:** fold and rise are both quick and unbouncy.
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Bar fill | S | Smooth, steady across the stage | linear over the stage's duration | estimated |
+| Fold into a row | F | Quick collapse with a blur | ~0.15 s; Motion layout, `visualDuration: 0.2, bounce: 0` | measured (timing), estimated (spring) |
+| Next card rises | F | Grows in, content blurs in | ~0.25 s | measured |
+| Colour wash on a new row | F | The stage colour glows across the row and fades | ~0.4 s | measured |
+| Log swap | F | Blur out, blur in | ~0.2 s | estimated |
+| Summary chips | F | Staggered blur-in | ~50 ms apart | measured |
+| Check pop | F | Circle fills white with a small scale pop | ~0.15 s | estimated |
+
+### Material
+
+- **Depth:** the front card is raised over the deck (cards behind and rows above are darker and narrower); the LED bar is a recessed well; the chips are flat outlined pills.
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Page | F | Black | #040404 | measured (sampled) |
+| Card | F | Charcoal with a faint 1 px lighter border | #161616 | measured (sampled) |
+| Bar well | F | Slightly lighter inset | #1a1a1a | measured (sampled) |
+| Stage colours | F | One per stage | Initializing cyan ~#3fb6d8 · Cloning violet ~#8a6ae0 · Installing magenta ~#e0509a · Building amber ~#e0b030 · Deploying green ~#3fc27a · failure red ~#f0506a | estimated |
+| Text | F | Title white, rows grey, logs: timestamp white, message grey | ~#f2f2f2 / ~#9a9a9a | estimated |
+| Failed card | F | Red border and title, red log message | ~#f0506a | estimated |
+
+### Drawn with
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| LED cells | S | Small square cells in a grid; filled ones in the stage colour at varied brightness; unfilled ones dim grey | ~2.5 px cells | measured × 0.33 |
+| Red static | F | On failure, filled cells flicker randomly in red | — | measured (frames) |
+
+**How the marks move.**
+
+| Phase | What the marks do | Values | How known |
+|---|---|---|---|
+| Fill | Cells left of the fill edge take the stage colour, brightness from a moving chevron pattern and a Bayer-like threshold | — | measured (frames), method estimated |
+| Edge | A full-height bright column at the fill edge | 1–2 columns | measured |
+| Twinkle | Random unfilled cells brighten briefly | sparse | measured |
+| Fail | Filled cells re-randomise each frame in red; the fill stops | — | measured (frames) |
+
+### Sound
+No audio track.
+
+## How it's built
+
+| Part | Library or technique | How sure | What gave it away |
+|---|---|---|---|
+| The whole deck | **Skecher UI** `deployment-process` | strong | Seen running in `/lab/skecher-ui`; Libraries found it "essentially study 4": stage cards peeking in a deck, a dithered dot-matrix track with an igniting spark, a red glitch on failure, a "Deployed" summary with duration chips. Retheme its hard-coded colours and swap its Nucleo icons for Lucide |
+| If we build it ourselves | **Motion** layout animations for the fold and rise, blur swaps for logs; a **custom Canvas 2D** LED bar like our Halogen Timer and Vibe Select | strong | Catalogue: blur text swap and LED dot displays are done techniques |
+| Semantics and focus | An `ol` of stages with an `aria-live` status line (as Skecher's); real `button` and `checkbox` (shadcn) | | |
+| Where state lives | Local: the run's stage index and timings, and the fail toggle | | |
+
+**Sent to the Libraries thread:** nothing needed. Skecher UI is already tried.
+
+## What a remix keeps and changes
+
+- **Keeps (structure):** a sequence of stages as a deck, only the current one expanded; an LED progress track; finished stages folding into history rows on top; a summary of every stage's time at the end; a failure path.
+- **Changes (feel):** the stage colours, the icons, the LED pattern (chevron, spark, twinkle), the card styling, the copy and log lines, the timings and the fold.
+
+## What we made from it
+
+*(Empty until something is made.)*
