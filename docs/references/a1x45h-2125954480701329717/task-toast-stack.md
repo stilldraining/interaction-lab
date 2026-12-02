@@ -8,7 +8,7 @@ drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
 libraries: [Motion, Paper shaders, SmoothUI]
-status: To replicate
+status: Making
 made: []
 analysed: 2026-12-02
 ---
