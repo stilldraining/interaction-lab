@@ -9,8 +9,8 @@ import {
   type Transition,
 } from 'motion/react';
 
-import { useAutoHeight } from '@/hooks/use-auto-height';
-import { Slot, WithAsChild } from '@/components/animate-ui/primitives/animate/slot';
+import { useAutoHeight } from '@/components/lab-vendor/animate-ui/hooks/use-auto-height';
+import { Slot, WithAsChild } from '@/components/lab-vendor/animate-ui/primitives/animate/slot';
 
 type AutoHeightProps = WithAsChild<
   {

@@ -3,8 +3,8 @@
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { CardStack } from "@/components/ui/card-stack"
-import { MultiStepLoader } from "@/components/ui/multi-step-loader"
+import { CardStack } from "@/components/lab-vendor/aceternity/card-stack"
+import { MultiStepLoader } from "@/components/lab-vendor/aceternity/multi-step-loader"
 
 // Aceternity UI (free tier, Aceternity License): Card Stack and Multi Step
 // Loader, used as installed. Both run on timers: the stack rotates every 5 s,

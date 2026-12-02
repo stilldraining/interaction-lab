@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import { useSound } from "@/hooks/use-sound"
-import { clickSoftSound } from "@/lib/click-soft"
-import { switchOffSound } from "@/lib/switch-off"
-import { switchOnSound } from "@/lib/switch-on"
+import { useSound } from "@/components/lab-vendor/soundcn/use-sound"
+import { clickSoftSound } from "@/components/lab-vendor/soundcn/click-soft"
+import { switchOffSound } from "@/components/lab-vendor/soundcn/switch-off"
+import { switchOnSound } from "@/components/lab-vendor/soundcn/switch-on"
 
 // soundcn: CC0 sounds by Kenney, installed as source (base64 mp3 in a .ts
 // module) with a Web Audio useSound hook. Sound is opt-in here: the master

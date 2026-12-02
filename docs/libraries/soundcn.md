@@ -32,6 +32,7 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4 and React 19.3.
   - `switch-on`: 4.7 KB, 0.36 s.
 - Each sound also brings `lib/sound-engine.ts` and `lib/sound-types.ts`.
 - **The `useSound` hook is a separate item** (`@soundcn/use-sound`, into `hooks/`). Installing a sound alone gives only the lower-level `playSound()`.
+- **Where it lives now:** we moved the hook, the engine, the types and the three sounds to `components/lab-vendor/soundcn/` (see the index), and rewrote their `@/` imports.
 - **Licence metadata:** every sound's registry entry carries author, licence and duration. Our three are CC0, by Kenney.
 - **Avoid the World of Warcraft collection** (110 sounds): it's Blizzard's property and only for non-commercial reference.
 

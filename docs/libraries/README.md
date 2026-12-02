@@ -29,6 +29,8 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [affectUI](affect-ui.md) | behaviour, motion | adopted | adopt | Dismiss stack (Notification Stack) and agent UI; one self-contained file each, follows our .dark class, themed via --aui-*; a model agent-ready registry |
 | [soundcn](soundcn.md) | sound | adopted | adopt | CC0 UI sounds (1–5 KB each) installed as source, with a Web Audio `useSound` hook; keep sound opt-in; avoid its Blizzard set |
 | [Departure Mono](departure-mono.md) | material | adopted | adopt | Pixel monospace font (OFL) for HUD, ASCII and block-character pieces; crisp at multiples of 11px; no ● ○ |
+| [Kokonut UI](kokonut-ui.md) | behaviour, motion, material | adopted | adopt | Physical-feeling controls (MIT): wheel picker (lens roller), detent dial, split-flap board, pull cord, slide to confirm |
+| [SmoothUI](smoothui.md) | motion, behaviour, material, field | adopted | adopt | 278 MIT parts: Time Machine depth stack with focus pull, swipe deck, stepper, holographic foil, WebGL shader transitions |
 | [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
 | [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
 | [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
@@ -80,18 +82,22 @@ The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built
 
 | Part | Layer | Look at first | Then |
 |---|---|---|---|
-| Step sequence with live status | behaviour | Skecher `deployment-process` | affectUI Stepper Form / Progress Tracker; a small hook; UI SDK. Aceternity Multi Step Loader is timer-driven, so look only |
-| Dismiss or accept stack | behaviour | **Built:** affectUI Notification Stack, themed with our tokens ([lab](affect-ui.md#what-we-made-with-it)) | swipe to dismiss: affectUI Toaster or sonner; accept: affectUI Approval Gates (Pro); Motion |
+| Step sequence with live status | behaviour | **Built:** SmoothUI Animated Stepper driven by async work ([lab](smoothui.md#what-we-made-with-it)); Skecher `deployment-process` | affectUI Stepper Form / Progress Tracker; a small hook; UI SDK. Aceternity Multi Step Loader is timer-driven, so look only |
+| Dismiss or accept stack | behaviour | **Built:** affectUI Notification Stack, themed with our tokens ([lab](affect-ui.md#what-we-made-with-it)); swipe to accept or dismiss: SmoothUI Card Swipe Deck ([lab](smoothui.md#what-we-made-with-it)) | affectUI Toaster or sonner; accept: affectUI Approval Gates (Pro); Motion |
 | Drag to rotate, with inertia and snap | behaviour | **Built:** pointer angle + Motion spring to a projected, snapped target ([lab](number-flow.md#what-we-made-with-it)) | Skecher `3d-wheel-carousel`; UI SDK `bindDrag` |
-| Lens roller (picker wheel) | motion | Motion + clip-path | Skecher `3d-wheel-carousel` for the drag and depth blur; Kokonut wheel picker (via DesignBookmark) as a reference |
-| Depth stack with focus pull | motion | Skecher `deployment-process` (deck), `morph-stack` | Motion. Aceternity Card Stack is timer-only with no focus pull, so look only |
+| Lens roller (picker wheel) | motion | **Built:** Kokonut UI Wheel Picker ([lab](kokonut-ui.md#what-we-made-with-it)); or Motion + clip-path | Skecher `3d-wheel-carousel` for the drag and depth blur; Kokonut wheel picker (via DesignBookmark) as a reference |
+| Depth stack with focus pull | motion | **Built:** SmoothUI Time Machine Stack, blur behind the front panel ([lab](smoothui.md#what-we-made-with-it)); Skecher `deployment-process` (deck), `morph-stack` | Motion. Aceternity Card Stack is timer-only with no focus pull, so look only |
 | Completed steps stack up | motion | Skecher `deployment-process` | Motion layout |
 | Iridescent shockwave wipe | material | **Built:** Paper shaders `ShaderMount` + own GLSL ([lab](paper-shaders.md#what-we-made-with-it)) | |
 | Depth-of-field blur | material | CSS filter by distance | |
 | Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) |
 | Rotational motion blur | field | Motion's HTML-in-canvas guide | Motion+; cheap fallback: velocity-scaled CSS blur, as in Skecher `3d-wheel-carousel` |
 | Generative shader fields | field | **Built (lab only):** lygia fbm, voronoi and Bayer dither on `ShaderMount`, with a pointer lens ([lab](lygia.md#what-we-made-with-it)); for shipping, Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL |
-| Feedback sounds (tap, tick, confirm) | sound | **Built (lab):** soundcn switch-on, switch-off and click-soft on an opt-in settings card ([lab](soundcn.md#what-we-made-with-it)) | a tick per step and a confirm on done, timed to the motion, not built yet |
+| Feedback sounds (tap, tick, confirm) | sound | **Built (lab):** soundcn on an opt-in settings card ([lab](soundcn.md#what-we-made-with-it)); a tick per detent and a confirm when the wheel settles ([Kokonut lab](kokonut-ui.md#what-we-made-with-it)) | a tick per step on a stepper, timed to the motion |
+
+## Installing from shadcn registries
+
+Registry installs are lab code, not kit code. The shadcn CLI writes into `components/ui/`, `hooks/` and `lib/` by default. After each install, move the files to `components/lab-vendor/<registry>/` and rewrite their `@/` imports, so the kit lift can't take code whose licence limits redistribution (Aceternity, Animate UI) by accident. Vendored files stay as installed, apart from a one-line, rule-specific `eslint-disable` at the top when they break our React Compiler rules. Check the licence before any install, and dry-run first (`npx shadcn add <item> --dry-run`), because some items add CSS variables to `globals.css` (SmoothUI's tokens) or unused packages (Aceternity's `@tabler/icons-react`).
 
 ## How an entry is written
 

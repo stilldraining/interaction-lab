@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { NotificationStack, type Notice } from "@/components/ui/notification-stack"
+import { NotificationStack, type Notice } from "@/components/lab-vendor/affectui/notification-stack"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 // affectUI's Notification Stack (MIT, one self-contained file with its own CSS).

@@ -14,13 +14,13 @@ import {
   HighlightItem,
   type HighlightProps,
   type HighlightItemProps,
-} from '@/components/animate-ui/primitives/effects/highlight';
-import { getStrictContext } from '@/lib/get-strict-context';
-import { useControlledState } from '@/hooks/use-controlled-state';
+} from '@/components/lab-vendor/animate-ui/primitives/effects/highlight';
+import { getStrictContext } from '@/components/lab-vendor/animate-ui/lib/get-strict-context';
+import { useControlledState } from '@/components/lab-vendor/animate-ui/hooks/use-controlled-state';
 import {
   AutoHeight,
   type AutoHeightProps,
-} from '@/components/animate-ui/primitives/effects/auto-height';
+} from '@/components/lab-vendor/animate-ui/primitives/effects/auto-height';
 
 type TabsContextType = {
   value: string | undefined;

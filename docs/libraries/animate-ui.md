@@ -33,6 +33,7 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4, React 19.3 and Mot
   - three hooks or helpers (`hooks/use-auto-height`, `hooks/use-controlled-state`, `lib/get-strict-context`).
 - **Sliding Number** wrote two files and added `react-use-measure` (pinned at 2.1.7).
 - **No overwrites:** nothing touched `components/ui`.
+- **Where it lives now:** we moved all ten files, hooks and helpers included, to `components/lab-vendor/animate-ui/` (see the index), and rewrote their `@/` imports.
 - **Avoid `npx @animate-ui/cli animate all`:** it rewrites every shadcn component's imports across the project.
 
 **What worked:**

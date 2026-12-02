@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 
-import { Tabs as AnimatedTabs, TabsContent as AnimatedContent, TabsContents, TabsList as AnimatedList, TabsTrigger as AnimatedTrigger } from "@/components/animate-ui/components/radix/tabs"
-import { SlidingNumber } from "@/components/animate-ui/primitives/texts/sliding-number"
+import { Tabs as AnimatedTabs, TabsContent as AnimatedContent, TabsContents, TabsList as AnimatedList, TabsTrigger as AnimatedTrigger } from "@/components/lab-vendor/animate-ui/components/radix/tabs"
+import { SlidingNumber } from "@/components/lab-vendor/animate-ui/primitives/texts/sliding-number"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 // Animate UI: animated drop-ins for shadcn's Radix primitives. Left, its Tabs

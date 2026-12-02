@@ -27,7 +27,7 @@ React components for AI-agent products and the rest of an app: agent trees, tool
 Tried on 2 December 2026 with `@affectui/notification-stack` through shadcn 4.21.4, in Next 16.4 and React 19.3.
 
 **Install:**
-- `npx shadcn add @affectui/notification-stack` wrote one file, `components/ui/notification-stack.tsx` (410 lines), with no dependencies.
+- `npx shadcn add @affectui/notification-stack` wrote one file, `components/ui/notification-stack.tsx` (410 lines), with no dependencies. We moved it to `components/lab-vendor/affectui/` (see the index).
 - `@affectui` is in shadcn's registry directory, and the CLI added it to our `components.json` `registries` by itself.
 - `approval-gates.json` returned 401, so Approval Gates is a Pro item.
 

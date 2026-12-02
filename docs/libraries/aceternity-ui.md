@@ -29,7 +29,7 @@ Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through
 
 **Install:**
 - `@aceternity` is in shadcn's registry directory; the CLI added it to `components.json` by itself. Its health there was "degraded" (sampled items failing validation), but both of our items installed.
-- Each item is one file in `components/ui/`.
+- Each item is one file in `components/ui/`. The CLI writes there; we then move them to `components/lab-vendor/aceternity/` (see the index).
 - Multi Step Loader's registry entry added `@tabler/icons-react` (pinned at 3.55.0), but neither file imports it. It's an unused dependency.
 
 **What worked:**
