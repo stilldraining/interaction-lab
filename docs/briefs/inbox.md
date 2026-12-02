@@ -50,3 +50,23 @@ The user corrects them there. As soon as one analysis is corrected, ask the user
 
 ## Where you work
 In the main project folder, not a worktree (see the README). You own `docs/references/` and the grabbed media in `reference/x-*/`. The media is other people's work: keep it out of git and out of anything published.
+
+## Practical notes from the first Lab Inbox (2026-12-02)
+**Notion**
+- Before a row can use a new Author or Libraries value, add it to the data source: `notion-update-data-source` with `ALTER COLUMN ... SET MULTI_SELECT(...)` (or `SELECT` for Author), listing every existing option as well, because omitted options are removed. Without that, the row fails to save.
+- Existing Author options: @kaolti, @a1x45h, @dakshpixelup, @Navedux, @stoicdesignn. Existing Libraries option: Motion.
+- The kaolti row is page `42a2b168-f27f-81e7-8b37-f332610ae8d1`.
+
+**Uploading a still**
+1. Call `notion-create-file-upload`.
+2. POST the file with curl, using `-F "file=@<name>.png;type=image/png"`. On this Windows setup curl fails (exit 26) with a `/c/...` path, so `cd` into the folder and use a bare filename.
+3. Put the returned id in the row's Still property: `{"type":"file_upload","file_upload":{"id":...}}`.
+4. Crop the still to the piece and scale it to about 750 px wide.
+
+**Measuring** (this worked better than the grabber's default sheets)
+- **Contact sheets:** `ffmpeg -ss A -to B -vf "fps=10,crop=...,scale=...,tile=6x5"`, plus a 60fps sheet over a single move. With `-ss` before `-i`, drawtext timestamps restart at 0, so add the start time yourself.
+- **Edge tracking:** a short node script that reads one pixel row per frame (`crop=W:1:x:y,format=gray`, rawvideo) and finds the strongest rising and falling gradient. It tracked the toggle knob's lead and trail edges where `analyse.mjs` couldn't. Pick a row clear of the icon.
+- **Colour sampling:** the same idea, with a 7×7 average. Keep both scripts in `scripts/` this time, so they survive.
+
+**Gaps**
+- `post.json` has no posting date, so `posted` can stay empty.
