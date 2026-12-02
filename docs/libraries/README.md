@@ -228,6 +228,37 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Liquid Charts](liquid-charts.md) | `@liquid-charts` | Material, Field, Sound | try | Charts drawn as glass, liquid and light on a WebGL2 painter, with 17 chart families. |
 | [Loading UI](loading-ui.md) | `@loading-ui` | Motion | try | 47 spinners and loading animations, from rings and dots to ASCII-block loaders and thinking text. |
 
+**Registries 301–400**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [lucide-animated](lucide-animated.md) | `@lucide-animated` | Motion | try | Drop-in Lucide icons that animate on hover, one file each, built on Motion. |
+| [Mekai UI](mekai-ui.md) | `@mekai-ui` | Motion, Field, Behaviour | try | Free animated text effects, pointer-reactive backgrounds and game HUD pieces like XP and health bars. |
+| [mewo](mewo.md) | `@mewo` | Field, Motion, 3D | try | Free WebGL 2 effects and scroll stages: venom text, picture clouds, spring dot grid, concave carousels. Reduced-motion safe. |
+| [MicroKit UI](microkit.md) | `@microkit` | Behaviour, Motion | try | 57 self-contained microinteractions: hold-to-delete, fuse-undo, glow and fill buttons, sliding tabs, count-up numbers. |
+| [Mise UI](mise-ui.md) | `@miseui` | Behaviour, Motion, Material | watch | Whole screens, themes and AI-state effects (thinking-orb, voice-glow, globe, page-wipe), each with a note on when not to use it. |
+| [Mizzle](mizzle.md) | `@mizzle` | Field, Motion, Material, Sound | try | Animated components for React, Svelte and Solid: shader fields, dither, halftone, riso, dissolve, number-roll. $87 once; a few are free. |
+| [Motion Lexicon](motion-lexicon.md) | `@motion-lexicon` | Motion, Behaviour, 3D, Field | try | 150 copy-ready blocks, components and named motion primitives (spring, hold-to-confirm, morph) with reduced-motion paths. |
+| [Motiq](motiq.md) | `@motiq` | Field, Motion, Behaviour, Material | try | Free animated React components: canvas fields (loom, copperplate, riso), spring pointer effects, split-flap board, kinetic type. |
+| [movin.design](movin.md) | `@movin` | Material, Behaviour, Motion | try | Huge set of heavily themed animated controls and loaders (toggle-bat, loader-fountain, button-keycap); install needs an account token. |
+| [Moumen Lab](moumen-lab.md) | `@moumenlab` | Behaviour, Motion | try | 14 everyday components rethought for feel (wheel picker, FLIP reorder, odometer, morphing checkout) with write-ups of how each was built. |
+| [ndekoui](ndeko.md) | `@ndeko` | Behaviour, Motion | watch | 1,216 items built on Base UI and motion where every state change animates; mostly app blocks. Check motion-presets and the agent-run pieces. |
+| [neobrutal-ui](neobrutal-ui.md) | `@neobrutal-ui` | Behaviour, Material | watch | Neobrutalist shadcn-style controls with staged press, 18 colour themes and page templates, on Base UI. A look, not a lab part. |
+| [Neumorphism UI](neumorphism-ui.md) | `@neumorphism-ui` | Material, Behaviour | watch | Soft raised-and-pressed neumorphic controls on Base UI with five style presets, charts and templates. A skin, not a lab part. |
+| [NightMarquee](nightmarquee.md) | `@nightmarquee` | Motion, 3D | watch | Whole cinematic landing pages with real footage; study them for scroll-scrubbed video, but most need a paid plan. |
+| [nostalgia-ui](nostalgia-ui.md) | `@nostalgia-ui` | Behaviour, Material, Sound | try | Mac OS 9 platinum components and whole desktop screens (boot, Finder, installer, sad Mac) for nostalgic UI pieces. |
+| [ns-ui](ns-ui.md) | `@ns-ui` | Motion, Material, Field, 3D | try | A personal registry of 542 odd animated components: ASCII fields, dither and halftone charts, particle heroes, mechanical-metaphor controls. |
+| [Ombak UI](ombak-ui.md) | `@ombak` | Motion, Field | try | Water-themed motion parts on GSAP: wave and caustics backgrounds, text effects, tactile buttons, cursor and scroll effects. |
+| [Opaline](opaline.md) | `@opaline` | Material, Behaviour | try | Apple-style liquid glass with real backdrop refraction: dock, control center, sheets, knob, stepper, widgets. |
+| [OrganUI](organui.md) | `@organui` | 3D, Behaviour | watch | Healthcare components: 42 rotatable 3D organs, body map, ECG trace, molecule and DNA viewers. Niche, but the 3D parts are polished. |
+| [PaceUI GSAP](paceui-gsap.md) | `@paceui-gsap` | Motion, Behaviour | try | Free GSAP timeline components: text squash and bounce, spring buttons, liquid cursor, liquid glass overlay, scroll staggers. |
+| [PanelUI](panelui.md) | `@panelui` | Behaviour, Motion | try | Animated, data-rich web components: charts, KPI tiles, rolling number, XY pad, globe, thinking orbs, lane board. |
+| [photocn](photocn.md) | `@photocn` | Material, Behaviour | watch | A full WebGL photo editor as components: curves, filters, crop, histogram, before and after. Useful as a tool, not a motion kit. |
+| [Pipecat UI](pipecat-ui.md) | `@pipecat` | Behaviour, Sound | watch | Voice-AI UI for Pipecat: bar, radial and wave audio visualizers, a pipeline graph, transcript and call controls. |
+| [pixel-openspace](pixel-openspace.md) | `@pixel-openspace` | Motion, Material | watch | A pixel-art office where jobs and agents are workers: they type, get coffee, or smoke when failed. One charming scene. |
+| [Pixelact UI](pixelact-ui.md) | `@pixelact-ui` | Material, Behaviour | watch | Pixel-art restyle of 28 standard shadcn components for retro and game-like interfaces. Look only, little motion. |
+| [PluginUI](pluginui.md) | `@pluginui` | Behaviour, Material, Sound | try | Audio-instrument UI: dozens of styled knobs and faders, oscilloscope, spectrogram, Chladni plate, dot matrix displays, 12 themes. |
+
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
 ## Authoring tools and references
