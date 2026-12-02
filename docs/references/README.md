@@ -47,8 +47,8 @@ A **concept** is one thing someone could make and use on its own: a component, a
 - **Sizes are at 1×.** Note the clip's scale first (most are 2×), then give every size as CSS pixels at 1×.
 - **How sure the build is.** Each library or technique is one of:
   - **confirmed:** we've made it ourselves with that library and it matched;
-  - **strong:** it carries that library's visual signature, as described in the catalogue;
-  - **guess:** a plausible way to make it, not yet backed by a signature.
+  - **strong:** it carries that library's visual signature, and that look has actually been seen, in our own frames or a demo the catalogue entry says was watched running;
+  - **guess:** a plausible way to make it, including a match on the catalogue's description alone.
 
   The match is made mainly by looking at the piece. The post's text is supporting evidence, never the only evidence.
 - **What we made from it.** When something is made from a concept, its analysis records what matched, what fell short and what fixed it. Anything learned about a library goes into that library's catalogue entry too.
@@ -90,4 +90,5 @@ The status moves through these in order, and Notion shows it as it changes (agre
 - **Database:** 🎞️ References, under Work in your Second Brain: https://app.notion.com/p/42a2b168f27f8168aaf4cd762d3ffdbe
 - **Data source:** `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`
 - **A row per concept.** The row's other fields are What it is (the one-line description), Post (the link), Made (links to what was made from it), Analysis (the path of the concept's file here) and Analysed (the date).
-- **The project is the master copy.** When a concept's file changes, its Notion row is updated to match. Nothing is edited in Notion first.
+- **The project is the master copy; Notion is a view.** When a concept's file changes, its Notion row is updated to match. Nothing is edited in Notion first.
+- **Each row has a "Still":** one representative frame, so you can browse by eye. The database is private, and the still is only ever there and in `reference/`.

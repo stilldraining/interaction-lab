@@ -14,7 +14,7 @@ Goal 2 of the lab: understand what libraries are available and when to use them.
 - **In between, explore on your own,** choosing what to explore from what the reference library keeps calling for.
 - **Licence is a plain fact** in an entry, never a reason to rule a library out.
 
-## First job, before the first run
+## First job (done, 2026-12-02)
 1. **Write a "How to recognise it" section in every catalogue entry.**
    - What the library's output looks like on screen.
    - The details that give it away, especially what tells it apart from look-alikes (the catalogue has several dot-grid kits, for example).

@@ -1,24 +1,44 @@
 # Thread briefs
 
-Each Interaction Lab thread starts by reading its brief, and a restarted thread reads it again. The briefs only point at what's agreed in [DEFINITION.md](../DEFINITION.md) and add each thread's first job. If a brief and DEFINITION.md ever disagree, DEFINITION.md wins.
+Each Interaction Lab thread starts by reading its brief, and a restarted thread reads it again. The briefs only point at what's agreed in [DEFINITION.md](../DEFINITION.md) and add each thread's own job. If a brief and DEFINITION.md ever disagree, DEFINITION.md wins.
 
-| Thread | Session name | Brief | Owns |
-|---|---|---|---|
-| Main | Interaction Lab | (this is where the user talks) | `docs/DEFINITION.md`, `docs/NOTES.md`, `docs/briefs/`, `CLAUDE.md` |
-| Libraries | Libraries | [libraries.md](libraries.md) | `docs/libraries/`, `app/lab/`, `components/lab-vendor/` |
-| Making | Making | [making.md](making.md) | the pieces: `app/<piece>/`, `components/<piece>/`, `showcase/`, the export step |
-| Inbox | Inbox | [inbox.md](inbox.md) | `docs/references/`, `reference/x-*/` |
+| Thread | Session name | Session ID (message by this) | Brief | Owns |
+|---|---|---|---|---|
+| Main | Interaction Lab | `local_73eed78f-eb83-484d-a8b0-1dad43f8b7ff` | [main.md](main.md) | `docs/DEFINITION.md`, `docs/NOTES.md`, `docs/briefs/`, `CLAUDE.md` |
+| Libraries | Libraries | `local_f000ed37-f61f-441a-9416-be0d9cb93f3c` | [libraries.md](libraries.md) | `docs/libraries/`, `app/lab/`, `components/lab-vendor/` |
+| Making | Making | `local_d8ef6c0a-66fb-4955-81c2-d106259a716c` | [making.md](making.md) | the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/`, the export step, and the shared setup files (below) |
+| Lab Inbox | Lab Inbox | added here when it starts | [inbox.md](inbox.md) | `docs/references/`, `reference/x-*/` |
+
+"Inbox" alone is the user's Second Brain inbox, a different project. Never message a thread by name: use the session ID in this table.
 
 ## Rules for every thread
 
-- **Work in the main project folder,** `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, never in a copy of your own. Everyone sees the same files and reference media. If your session was opened in a worktree, work in the main folder by its full path anyway, and run git there with `git -C <main folder>`.
-- **Touch only what you own.** Commit your own files when a piece of work is done. Never push.
-- **Talk to other threads by message,** addressed by session name. A message wakes a thread that's open but idle. If a thread isn't running, the status in Notion is the record, and it picks the work up when it's opened.
-- **The user only talks in the main thread and the inbox.** Questions, reviews, and anything that costs money or needs an account go to the main thread ("Interaction Lab").
-- **Keep the reference library and Notion in step.** Whoever changes a concept's status updates its file and its Notion row together, file first. 🎞️ References: `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`.
+**Where you work**
+- **Work in the main project folder,** `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, never in a copy of your own. Everyone sees the same files and reference media. If your session was opened in a worktree, work in the main folder by its full path anyway, run git there with `git -C <main folder>`, and read the main folder's `CLAUDE.md`, not your copy's.
+- **Preview from the main folder,** never from a worktree copy. One dev server per thread, on its own port: Main 3000, Libraries 3010, Making 3020 (export previews 3021), Lab Inbox 3030.
+
+**Shared files** (three threads share one folder and one git staging area)
+- **Commit only your own files, by name.** Never `git add -A`, `git add .` or `git commit -a`.
+- **Never undo or set aside files you don't own.** No `git stash`, `git reset` or `git checkout -- <file>` on them.
+- **Making owns the shared setup files:** `package.json` and its lockfile, `app/globals.css`, `components/ui/`, `.claude/launch.json`, `AGENTS.md`.
+  - Libraries may add packages to `package.json` and the lockfile when it installs (pinned), and tells Making afterwards.
+  - Any other change to a shared setup file goes through Making. That includes styles in `globals.css`, because the export step builds `globals.css` into every published piece.
+  - A library's styles stay scoped to its own lab page.
+- **Concept files have two shared parts.** The Lab Inbox owns `docs/references/`, but each concept's **status** and its **"What we made from it"** section are written by whichever thread is moving it on (Making, or Main on the user's word).
+
+**Messages and the record**
+- **Talk to other threads by message,** addressed by session ID. A message wakes a thread that's open but idle.
+- **Every hand-off expects a reply.** Acknowledge a hand-off when you take it, and report when it's done. If no acknowledgement comes when one should have, tell the main thread.
+- **The files are the record; Notion is a view of them.** Whoever changes a concept's status updates its file first, then its Notion row. 🎞️ References: `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`.
+- **When you're opened or restarted,** check your queue in the concept files (`docs/references/*/*.md`) for the statuses that are yours: To replicate, To remix and Making for Making; Waiting on Libraries for Libraries.
+- **If a thread is closed, messages can't wake it.** The user opens it and says "check your queue". Tell the main thread when that's needed, and it tells the user.
+
+**Talking to the user**
+- **The user talks in the main thread and the Lab Inbox.** Questions, reviews, and anything that costs money or needs an account go to the main thread.
+- **Making is the exception.** When the user wants quick back-and-forth to tune a piece, they may talk to Making directly. Making writes their words, verbatim, into the concept's "What we made from it".
 - **Installs:** free packages from the official registry are fine, pinned to an exact version and recorded in the catalogue. Spending money or creating an account always needs the user's yes, asked in the main thread.
 
 ## Order for the first run
 
-1. **Libraries** and **Making** start together on their first jobs.
-2. **Inbox** starts when the main thread says both are done.
+1. Libraries and Making have finished their first jobs (2026-12-02).
+2. **The Lab Inbox starts now.** Its first reference is the kaolti toggle, as a known-answer test of the format. Then come the user's five.

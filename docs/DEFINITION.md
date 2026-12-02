@@ -124,14 +124,16 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - The catalogue it has built so far carries on.
 
 ### The threads
-- **Inbox:** new. You paste here.
+- **Lab Inbox:** new. You paste here. It's called Lab Inbox so it can't be mixed up with your Second Brain "Inbox". *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
 - **Making:** new, briefed only from this file. It takes over the unfinished "Last signal" piece, and the Generative Art thread is retired.
 - **Libraries:** the existing thread, re-briefed from this file.
 - **This thread:** where you and Claude talk about direction. It's also the one place, apart from the inbox, where you talk to the lab. Finished pieces come here for your review, and Making's questions come here too. *(2026-12-02.)*
 - **Approved pieces are never overwritten.** A later change to something you've approved ships as a variant next to it. *(Your rule since 2026-10-11, kept 2026-12-02.)*
 - **Only you decide a piece is finished.** It comes here "In review", next to its reference. You approve it, or say what's off and it goes back to Making with your notes. *(2026-12-02.)*
-- **The threads message each other directly.** That covers the inbox to Making, the inbox and Libraries, and Making to this thread and back. A message wakes a thread that is open but idle. Notion's status is the record, so a closed thread picks up its work from Notion when it's next opened. *(Option B, 2026-12-02.)*
+- **The threads message each other directly.** That covers the inbox to Making, the inbox and Libraries, and Making to this thread and back. A message wakes a thread that is open but idle. *(Option B, 2026-12-02.)*
+- **The files are the record; Notion is a view of them.** A thread that has been closed checks its queue in the concept files when it's opened again. If a thread is closed, you're the one who opens it and says "check your queue"; the main thread tells you when that's needed. Every hand-off expects a reply. *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
 - **Every thread works in the main project folder,** not in a copy of its own, so all of them see the same files and reference media. Each owns its own files and commits them: the inbox owns `docs/references/`, Libraries owns `docs/libraries/`, and Making owns the pieces. *(Option A, 2026-12-02.)*
+- **You can tune a piece directly with Making** when you want quick back-and-forth. Making writes your words, verbatim, into the concept's notes. Reviews and questions still come to this thread. *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
 - Every thread is briefed from this file and nothing else. *(From: "idk why we are giving it context it doesn't need", 2026-12-02.)*
 
 ### Later, not MVP
@@ -147,4 +149,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - **Structure and feel in a remix:** where the line sits. To settle on a real remix.
 - **Pace:** one piece at a time, or several in parallel?
 - **What "finished" means:** not defined yet. You'd rather focus on nailing the output.
+- **When the MVP is proven** (Claude's recommendation, applied on your instruction, 2026-12-02; yours to change): one replica and one remix, each made through the whole flow (paste, analyse, make, review) and approved by you.
+- **Structure-or-feel marks on every property:** kept for the first five. Then decide whether "document only" analyses need them. *(From the second review.)*
+- **Who should understand the libraries, Claude or you?** If it's you too, the catalogue needs pictures and a way for you to browse it. *(From the second review. Only you can answer this.)*
 - ~~**The Notion database:**~~ **Answered (2026-12-02):** a library under Work in your Second Brain, with the seven filters listed above.

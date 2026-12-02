@@ -336,3 +336,25 @@ The rest are questions for you, below.
   - **Which existing pieces already do what** gets folded into the catalogue's "what we made with it".
 
   Its layers already live on as the template's property sections. The catalogue's Atlas-based organisation (the "lookup by part" table and the "matches" fields) is retired as the Libraries thread writes the recognition sections.
+
+## The second review (2026-12-02)
+A second Opus 5.5 reviewer judged the whole setup. Its verdict: the plan is sound and mostly what you asked for, but the way it was running wasn't. You asked Claude to go through its 13 recommendations one at a time and apply its own recommendation for each, without asking. Claude checked the reviewer's main claims first: Making's work had already reached the main folder by then; Libraries' rules were still the old ones. Applied:
+1. **Where threads run.** Recommended: reopen Libraries directly in the main folder. Claude can't open sessions in the main folder itself, so in practice:
+   - Libraries is told to read the main folder's rules and preview from the main folder;
+   - the briefs say any thread opened in a copy reads the main folder's CLAUDE.md;
+   - new threads should be opened in the main folder where possible.
+2. **The inbox is called "Lab Inbox",** so it can't be mixed up with your Second Brain "Inbox". Threads message each other by session ID, listed in `docs/briefs/README.md`.
+3. **The inbox no longer waits on the export step.** That was moot by then, since both first jobs were already done.
+4. **A known-answer test.** The first reference is the kaolti toggle, compared with the spec of the particle toggle you approved. Then come your five. As soon as one analysis is corrected, you're asked straight away whether to make it, so the format gets tested by building.
+5. **Making treats the recipe as a starting suggestion.** It watches the reference first, records any change to the recipe and why, and uses the lab's tools (reference, record, analyse) for its self-check.
+6. **Rules for shared files.** Threads commit only their own files, by name, and never stash or undo files that aren't theirs. Making owns the shared setup files (package list, global styles, shared UI). Each thread runs one dev server on its own port.
+7. **Reliable hand-offs.** Every hand-off expects a reply. A reopened thread checks its queue in the concept files. The files are the record and Notion is a view, which fixes a contradiction. You open a closed thread when needed, and the main thread tells you when. *Not done by Claude:* putting all four sessions in the same permission mode. That's yours to set.
+8. **You can tune a piece directly with Making** when you want quick back-and-forth. Making records your words verbatim. Reviews and questions still come here.
+9. **A brief for this thread,** `docs/briefs/main.md`, and a note that a concept's status and its "What we made from it" are shared parts of the inbox's files.
+10. **A test for "the MVP works"** is proposed in DEFINITION.md's open questions: one replica and one remix, each made through the whole flow and approved by you. It's yours to change.
+11. **A "strong" library match** now needs the look to have actually been seen. A match on description alone is a guess. *Left for you:* who should understand the libraries, Claude or you too? If it's you, the catalogue needs pictures and a way to browse.
+12. **Notion rows get a "Still":** one frame per reference, private, for browsing by eye.
+13. **Small things.**
+    - The catalogue's title is fixed (by Libraries).
+    - Structure-or-feel marks stay for the first five, then you decide.
+    - Making's one-line fix to the toggle's click area is kept, as Claude had recommended. It's a bug fix with no visual change, and the approved artifact is untouched.
