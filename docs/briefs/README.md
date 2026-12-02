@@ -15,12 +15,12 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 
 **Where you work**
 - **Work in the main project folder,** `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, never in a copy of your own. Everyone sees the same files and reference media. If your session was opened in a worktree, work in the main folder by its full path anyway, run git there with `git -C <main folder>`, and read the main folder's `CLAUDE.md`, not your copy's.
-- **Preview from the main folder,** never from a worktree copy. One dev server per thread, on its own port: Main 3000, Libraries 3010, Making 3020 (export previews 3021), Lab Inbox 3030.
+- **Preview from the main folder,** never from a worktree copy. One dev server per thread, on its own port, each started from its own config in `.claude/launch.json`: `next-dev` (Main, 3000), `next-dev-libraries` (3010), `next-dev-making` (3020), `export-preview` (3021), `next-dev-inbox` (3030). Each port keeps its own build folder, so they can all run at once.
 
 **Shared files** (three threads share one folder and one git staging area)
 - **Commit only your own files, by name.** Never `git add -A`, `git add .` or `git commit -a`.
 - **Never undo or set aside files you don't own.** No `git stash`, `git reset` or `git checkout -- <file>` on them.
-- **Making owns the shared setup files:** `package.json` and its lockfile, `app/globals.css`, `components/ui/`, `.claude/launch.json`, `AGENTS.md`.
+- **Making owns the shared setup files:** `package.json` and its lockfile, `app/globals.css`, `components/ui/`, `.claude/launch.json`, `next.config.ts`, `tsconfig.json`, `AGENTS.md`.
   - Libraries may add packages to `package.json` and the lockfile when it installs (pinned), and tells Making afterwards.
   - Any other change to a shared setup file goes through Making. That includes styles in `globals.css`, because the export step builds `globals.css` into every published piece.
   - A library's styles stay scoped to its own lab page.
