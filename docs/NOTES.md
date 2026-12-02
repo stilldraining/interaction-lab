@@ -359,3 +359,25 @@ A second Opus 5.5 reviewer judged the whole setup. Its verdict: the plan is soun
     - Structure-or-feel marks stay for the first five, then you decide.
     - Making's one-line fix to the toggle's click area is kept, as Claude had recommended. It's a bug fix with no visual change, and the approved artifact is untouched.
 - **The export step is proven for interface pieces** (2026-12-02). You compared the exported toggle (https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H) with the approved one: "Yep, the exported toggle looks the same as the approved one." Heavy 3D and shader pieces are still unproven.
+
+## The kaolti known-answer test (2026-12-02)
+The first Lab Inbox analysed the kaolti toggle without reading our spec, then compared the two (`docs/references/kaolti-2119151022014894260/`). It agreed on most timings and details.
+- **The format didn't ask for 8 things the spec had.** All were added to the template, at your yes (2026-12-02):
+  - a working size and factor for zoomed clips;
+  - how the marks move, phase by phase;
+  - gradients as colour stops;
+  - raised, flat or recessed;
+  - both axes of a stretch;
+  - arcs in degrees;
+  - the control and state underneath, as two rows in the recipe;
+  - spring settings for each moving part.
+
+  Claude also added "what drives what", from the test's findings.
+- **The analysis saw 4 things our approved toggle lacks:**
+  - you can drag the knob, and theme, icon and rim follow;
+  - the knob's position drives everything;
+  - the rim sometimes swings the other way;
+  - small details, such as the sun being 65 cells.
+
+  *Claude's suggestion, not yet agreed:* make these a variant of the toggle after the first run, never changing the approved one.
+- **Where the inbox works.** It couldn't write into the main folder from its own copy, because the app's guard blocked it. You chose to reopen it directly in the main folder (option A). The kaolti analysis was moved across.

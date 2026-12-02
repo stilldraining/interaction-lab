@@ -21,7 +21,7 @@ analysed: YYYY-MM-DD
 
 **Frames:** `reference/x-<author>-<id>/<states or media folder>/` (local only)
 
-**Scale:** <the clip's size and its scale, for example "1200×920 at 2×, so 600×460 at 1×". Every size below is given at 1×, as CSS pixels.>
+**Scale:** <the clip's size and its scale, for example "1200×920 at 2×, so 600×460 at 1×". If the clip is zoomed in on the piece, choose a practical working size instead and state the factor, for example "video px × 0.2, so the toggle is 236×122". Every size below is given at that scale, as CSS pixels.>
 
 ## What makes it good
 
@@ -74,7 +74,7 @@ What it does: input, states, what each action causes.
 | | | | | |
 
 ### Layout
-Where things sit: arrangement, sizes, spacing, how it's framed on the stage.
+Where things sit: arrangement, sizes, spacing, how it's framed on the stage. Give arcs, sweeps and rotations in degrees (for example "a 108° arc with 10° fades"), not as fractions.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
@@ -82,6 +82,9 @@ Where things sit: arrangement, sizes, spacing, how it's framed on the stage.
 
 ### Motion
 How it moves: timing, curves, springs, stagger, what leads and what follows.
+- **Springs per moving part.** Give spring settings (duration and bounce, or stiffness and damping) for each part separately, for example the leading and trailing edges of a knob.
+- **Both axes.** For any stretch or squash, measure both width and height.
+- **What drives what.** Say whether one value drives everything (for example the knob's position, so a drag scrubs the theme and icon too) or the parts animate separately.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
@@ -89,6 +92,8 @@ How it moves: timing, curves, springs, stagger, what leads and what follows.
 
 ### Material
 What it's made of: surface, light, colour, type.
+- **Gradients as stops.** Give each gradient as colour stops with positions, not one sample. Where a value varies across a surface (for example dim cells at 16–40%, fading towards the top right), give the range and its direction.
+- **Depth.** For every surface, say whether it's raised, flat or recessed, and what shows it (shadow, inner edge, highlight).
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
@@ -100,6 +105,12 @@ Dots, pixels, glyphs, particles, shaders, splats, meshes: what the picture is bu
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
 | | | | | |
+
+**How the marks move.** For particles, cells or any marks that move on their own: each phase, in order.
+
+| Phase | What the marks do | Values (speed, drag, stagger, spring, jitter, timing) | How known |
+|---|---|---|---|
+| <burst, release, travel, settle, colour hand-off> | <behaviour> | <values> | measured, estimated or invented |
 
 ### Sound
 Claude can't listen to audio. Write "no audio track" or "has an audio track", and describe only what can be seen to go with it (for example, events that look timed to a sound). Fill in the sound properly only if you describe it.
@@ -115,6 +126,8 @@ The recipe: what we should use to make it, not a guess at what the author used. 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
 | <which part of the piece> | <library name from the catalogue, or "custom: <technique>"> | confirmed, strong or guess | <the visual signature that matched, or what the post says> |
+| Semantics and focus | <the real control underneath: role, keyboard, focus (for example an invisible shadcn Switch)> | | |
+| Where state lives | <for example local state, or nuqs in the URL> | | |
 
 **Sent to the Libraries thread:** <date and what was asked, or "nothing needed">
 
