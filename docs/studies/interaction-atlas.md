@@ -132,16 +132,16 @@ Every part seen above, with where we already have it in this project, ready to l
 
 | Part | Layer | Seen in | Have | Tool |
 |---|---|---|---|---|
-| Step sequence with live status | Behaviour | 1, 4 | No | Radix or UI SDK state; a small hook |
-| Dismiss or accept stack | Behaviour | 3 | No | sonner toast logic, or a list |
+| Step sequence with live status | Behaviour | 1, 4 | Lab: SmoothUI stepper (MIT, components/lab-vendor/smoothui) | SmoothUI; Radix or UI SDK state; a small hook |
+| Dismiss or accept stack | Behaviour | 3 | Lab: affectUI Notification Stack; SmoothUI swipe deck (MIT) | affectUI, SmoothUI; sonner toast logic, or a list |
 | Drag to rotate, with inertia and snap | Behaviour | 2 | No | Motion drag; UI SDK `bindDrag` |
 | Width morph to fit content | Motion | 1 | Collapsing Sidebar, Email Invite, Pill Nav | Motion |
 | Spinner to check | Motion | 1, 4 | Reveal to Copy icon swap | Motion `pathLength` |
 | Blur text swap | Motion | 4 | Segmented Nav, Collapsing Sidebar | Motion |
 | Rolling digits | Motion | 2, 4 | Reveal to Copy slot roll | Motion |
 | Lead and trail stretch | Motion | toggle | Jelly Control, Particle Toggle | Motion |
-| Lens roller (picker wheel) | Motion | 1 | No | Motion + clip-path |
-| Depth stack with focus pull | Motion | 1, 3, 4 | No | Motion (y, scale, blur by index) |
+| Lens roller (picker wheel) | Motion | 1 | Lab: Kokonut UI wheel picker (MIT, components/lab-vendor/kokonutui) | Kokonut UI; Motion + clip-path |
+| Depth stack with focus pull | Motion | 1, 3, 4 | Lab: SmoothUI Time Machine stack (MIT) | SmoothUI; Motion (y, scale, blur by index) |
 | Completed steps stack up | Motion | 4 | No | Motion layout |
 | Goo join | Motion | earlier | Action Split | SVG filter |
 | Iridescent shockwave wipe | Material | 3 | No | Conic-gradient mask or a small shader |
@@ -154,9 +154,9 @@ Every part seen above, with where we already have it in this project, ready to l
 | Contours and pulse rings | Field | 5 | No | Marching squares on the same grid |
 | Rotational motion blur | Field | 2 | No | HTML-in-canvas + WebGPU (Chrome only) |
 | Generative shader fields | Field | 6 | No | Paper shaders; fragment shaders |
-| Feedback sounds (tap, tick, confirm) | Sound | none yet | No | Soundcn (see docs/libraries/soundcn.md) |
+| Feedback sounds (tap, tick, confirm) | Sound | none yet | Partly, lab only: app/lab/soundcn (switch on/off, soft click); no step tick or done confirm yet | Soundcn (see docs/libraries/soundcn.md) |
 
-23 parts; 11 we already have in some form. They're built into single components today, not lifted out to be reused.
+23 parts; 11 we already have in some form, and 5 more exist as lab-only library versions (marked "Lab"). The 11 are built into single components today, not lifted out to be reused. The lab versions are third-party: the MIT ones (Kokonut UI, SmoothUI, Soundcn sounds) can go into the kit with their licence notice; affectUI's licence needs checking first.
 
 ## Plan: turn the project into a kit
 
