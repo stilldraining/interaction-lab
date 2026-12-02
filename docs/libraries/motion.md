@@ -31,6 +31,8 @@ The React animation library by Matt Perry (formerly Framer Motion). Import from 
 - Can't: shaders or canvas fields. A true rotational motion blur needs HTML-in-canvas.
 - Pitfalls we've hit are in the project memory: null refs on mount, per-frame `animate` restarts.
 - **Path morphs:** `animate={{ d }}` only tweens paths with matching commands. Otherwise `mixComplex` either jumps (fewer numbers at the start) or mixes the numbers by position, which warps the shape and can make arcs invalid. Seen 2 December 2026; use [flubber](flubber.md) for unrelated shapes.
+- **Two `animate()` calls on one MotionValue:** the second cancels the first, even when it has a `delay`. In the task-toast stack a delayed fade-out cancelled the fade-in, so the ring never showed. Use one keyframed `animate()` with `times` instead (Making, 2 December 2026).
+- **Filter keyframes:** list the same functions in the same order in every keyframe (`brightness() blur()` throughout), or they don't blend.
 - **Inertia snap:** `animate(value, value.get(), { type: "inertia", velocity, modifyTarget })` left a slow release unsnapped (272° with a 5° snap) in the compass dial. Projecting the throw (`value + velocity × 0.35`), snapping it and springing there with `velocity` was dependable. See `app/lab/motion-extras/_components/compass-readout.tsx`.
 
 ## What we made with it
@@ -42,6 +44,7 @@ Every replica: Pill Nav, Segmented Nav, Jelly Control, Action Split, Reveal to C
 - **Rolling digits (slot roll):** Reveal to Copy.
 - **Lead and trail stretch:** Jelly Control, Particle Toggle.
 - **Goo join** (with an SVG filter): Action Split.
+- **Card stack with depth:** the task-toast stack (Making, `components/task-toast-stack/`): each card springs to its place (smaller, higher, blurrier, dimmer), `AnimatePresence` plays the exits, and one value drives the soap-film ring.
 - **Drag to rotate with inertia and snap:** the heading dial in `/lab/motion-extras` (a pointer angle and a spring to a projected, snapped target).
 
 ## When to reach for it

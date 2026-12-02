@@ -55,6 +55,7 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
 - **Precision must match.** Paper's vertex shader is `mediump`, so a `highp` fragment shader has to declare `uniform mediump vec2 u_resolution;`. Otherwise the program fails to link and the console shows an unhandled `getAttribLocation` error.
 - **The mount is async.** `paperShaderMount` is undefined for the first tick, so guard with `?.`.
 - **It renders at 2× DPR or more by default** (`minPixelRatio`). A 352 px card got a 700 px canvas even at DPR 1. Lower `minPixelRatio` or `maxPixelCount` for big fields or pixel-art looks.
+- **Under `mix-blend-screen`, output opaque colour:** `fragColor = vec4(c, 1.0)`. Making first set alpha to the brightest channel. The browser un-premultiplies the canvas, which pushes the top channel to 1, so the band came out fully saturated. Opaque black under a screen blend changes nothing, so alpha 1 costs nothing (task-toast stack, 2 December 2026).
 - **Each component is its own WebGL context.** Our page has four. Browsers cap contexts at around 16, so a grid of many shaders needs one shared canvas instead.
 
 **What it can't do:**
@@ -81,8 +82,14 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
   - `film` (the default) is our own GLSL on `ShaderMount`. Everything is in card pixels, so the ring sits exactly on the reveal edge. It's the one to use.
   - `smoke` is the stock `SmokeRing` in a square box centred on the orb, with `radius = px / side × 1.3`. It looks good, more organic and smoky, but its noisy edge wanders off the mask.
 - `?slow=8` plays the wipe eight times slower, for tuning and screenshots.
+- **Not matched to the clip.** Making later measured the reference frame by frame: the real band is wide and soft and crosses the card in about 185 ms, with its radius growing as √t. This lab version's thin stroke and 0.95 s sweep are well off. The matched shader is in the task-toast stack (below).
 
-**2. Study 6 looks with stock shaders only** (art direction by dakshpixelup): `_components/study-six.tsx`.
+**2. Task Toast Stack's soap-film ring** (Making, from a1x45h's clip): `components/task-toast-stack/film-ring-shader.ts` and `film-ring.tsx`.
+- Our own GLSL on `ShaderMount`, measured from the clip: a magenta tail outside the wavefront, a lavender peak on it, and a cool glow inside, pinker at the top and tealer at the lower left. Specks twinkle inside the ring.
+- The radius grows as √t and crosses the card in about 185 ms. One Motion value drives the shader, the two CSS masks and an SVG displacement filter that bends the text ahead of the band.
+- It sits under `mix-blend-screen` with opaque output. **Use this one, not the lab wipe, as the reference iridescent ring.**
+
+**3. Study 6 looks with stock shaders only** (art direction by dakshpixelup): `_components/study-six.tsx`.
 - **Green threshold dot field:** `Dithering` with `shape="simplex"`, `type="4x4"` and `size={3}`. It's close straight out of the box.
 - **Violet scatter:** `Voronoi` with dark cells and a lit `colorGap` (pink edges, teal glow). It reads as a cell-wall network; the reference is closer to scattered squares along flow lines.
 - **Orange lattice walkers:** `NeuroNoise` in orange as the nearest match. Not a match; needs custom GLSL.
