@@ -387,3 +387,4 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   2. The main thread brings them across with git, not by hand, and copies the frames as files.
   3. Once copied, the main folder's version is the only one anyone edits.
   4. Nobody cleans up the inbox's worktree.
+- **Hitting the ground running** (2026-12-02): "I don't want to waste my time reviewing them right now. I kind of just want to hit the ground running and see what happens." For the rest of the first run, Claude decides replicate, remix or document, and you review the finished pieces instead of the analyses. Claude's choice for daksh's art direction: replicate the green dot terrain (the first generative piece, and the first canvas test of the export step); document the violet and orange ones for now.
