@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Signal Spike</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1c2128; color: #d8dee6; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  #hud { position: fixed; top: 12px; left: 12px; background: #0d1015cc; padding: 10px 12px; border-radius: 8px; max-width: 300px; }
+  #hud label { display: block; cursor: pointer; }
+  #hud input[type=range] { width: 140px; vertical-align: middle; }
+  #log { margin-top: 8px; white-space: pre-wrap; color: #9fb0c0; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <b>Last signal · technical spike</b>
+  <label><input type="checkbox" id="pixel" checked> pixel + dither pass</label>
+  <label><input type="checkbox" id="crop" checked> diorama crop</label>
+  <label><input type="checkbox" id="pulse" checked> dish pulse (dyno)</label>
+  <label><input type="checkbox" id="night" checked> night relight (dyno)</label>
+  <label><input type="checkbox" id="orbit"> free orbit camera</label>
+  <label>crop size <input type="range" id="cropSize" min="0.05" max="0.6" step="0.01" value="0.18"></label>
+  <label>pixel height <input type="range" id="res" min="120" max="540" step="10" value="240"></label>
+  <div id="log">loading…</div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { SparkRenderer, SplatMesh, SplatEdit, SplatEditSdf, SplatEditSdfType, SplatEditRgbaBlendMode, dyno } from "@sparkjsdev/spark";
+
+const $ = (id) => document.getElementById(id);
+const log = (s) => { $("log").textContent = s; };
+const results = {};
+
+// ---------- renderer, scene, camera
+const canvas = $("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+renderer.setPixelRatio(1);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1c2128);
+const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 500);
+const spark = new SparkRenderer({ renderer });
+scene.add(spark);
+const controls = new OrbitControls(camera, canvas);
+controls.enabled = false;
+
+// ---------- low-res target + dither pass
+const rt = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true });
+const post = new THREE.ShaderMaterial({
+  uniforms: { tDiffuse: { value: rt.texture }, res: { value: new THREE.Vector2(4, 4) }, levels: { value: 6 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec2 res; uniform float levels; varying vec2 vUv;
+    float bayer4(vec2 p){ int x=int(mod(p.x,4.)), y=int(mod(p.y,4.)); int i=x+y*4;
+      int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5); return (float(m[i])+.5)/16.; }
+    void main(){
+      vec2 px = floor(vUv*res);
+      vec3 c = texture2D(tDiffuse, (px+.5)/res).rgb;
+      c = pow(max(c, 0.), vec3(1./2.2));   // render target is linear; encode to sRGB
+      float t = bayer4(px) - .5;
+      c = floor(c*levels + t + .5)/levels;
+      gl_FragColor = vec4(c, 1.);
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const postScene = new THREE.Scene();
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post));
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  const ph = Number($("res").value), pw = Math.round(ph * w / h);
+  rt.setSize(pw, ph); post.uniforms.res.value.set(pw, ph);
+}
+addEventListener("resize", resize); $("res").addEventListener("input", resize); resize();
+
+// ---------- dyno: diorama crop + dish pulse, in object space
+const uTime = dyno.dynoFloat(0);
+const uPulseOn = dyno.dynoFloat(1);
+const uHit = dyno.dynoVec3(new THREE.Vector3(0, 0, 1e4));
+const uCropOn = dyno.dynoFloat(1);
+const uCropC = dyno.dynoVec3(new THREE.Vector3());
+const uCropH = dyno.dynoVec3(new THREE.Vector3(1, 1, 1));
+const uScale = dyno.dynoFloat(1);
+const uNight = dyno.dynoFloat(1);
+const uFlash = dyno.dynoFloat(0);
+
+function signalModifier() {
+  return dyno.dynoBlock({ gsplat: dyno.Gsplat }, { gsplat: dyno.Gsplat }, ({ gsplat }) => {
+    const d = new dyno.Dyno({
+      inTypes: { gsplat: dyno.Gsplat, t: "float", pulseOn: "float", hit: "vec3", cropOn: "float", cropC: "vec3", cropH: "vec3", s: "float", night: "float", flash: "float" },
+      outTypes: { gsplat: dyno.Gsplat },
+      globals: () => [dyno.unindent(`
+        float wave(float dist, float t, float s) {
+          // ring travels outward at ~1.2 scene-units/s, scaled to the scan
+          float r = t * 1.2 * s;
+          float band = exp(-pow((dist - r) / (0.08 * s), 2.0));
+          return band * exp(-t * 0.9);
+        }
+      `)],
+      statements: ({ inputs, outputs }) => dyno.unindentLines(`
+        ${outputs.gsplat} = ${inputs.gsplat};
+        vec3 c = ${inputs.gsplat}.center;
+        if (${inputs.cropOn} > 0.5) {
+          vec3 q = abs(c - ${inputs.cropC}) - ${inputs.cropH};
+          if (max(q.x, max(q.y, q.z)) > 0.0) ${outputs.gsplat}.rgba.a = 0.0;
+        }
+        vec3 dir = c - ${inputs.hit};
+        float dist = length(dir);
+        if (${inputs.night} > 0.5) {
+          // moonlit base: desaturate toward blue, then a warm-green spill from the dish that flashes per pulse
+          vec3 col = ${outputs.gsplat}.rgba.rgb;
+          float l = dot(col, vec3(0.3, 0.59, 0.11));
+          col = mix(vec3(l), col, 0.45) * vec3(0.32, 0.4, 0.62);
+          float spill = exp(-dist / (0.6 * ${inputs.s}));
+          col += vec3(0.2, 0.9, 0.65) * spill * (0.25 + ${inputs.flash} * 1.2) * l * 2.0;
+          ${outputs.gsplat}.rgba.rgb = col;
+        }
+        if (${inputs.pulseOn} > 0.5) {
+          float w = wave(dist, ${inputs.t}, ${inputs.s});
+          ${outputs.gsplat}.center = c + normalize(dir + 1e-5) * w * 0.02 * ${inputs.s};
+          ${outputs.gsplat}.rgba.rgb += vec3(0.25, 1.0, 0.75) * w * 1.4;
+        }
+      `),
+    });
+    return { gsplat: d.apply({ gsplat, t: uTime, pulseOn: uPulseOn, hit: uHit, cropOn: uCropOn, cropC: uCropC, cropH: uCropH, s: uScale, night: uNight, flash: uFlash }).gsplat };
+  });
+}
+
+// ---------- load a stand-in scan (Spark demo asset; test only, not for publishing)
+const t0 = performance.now();
+const scan = new SplatMesh({ url: "https://sparkjs.dev/assets/splats/valley.spz" });
+await scan.initialized;
+scan.rotateX(Math.PI);
+scene.add(scan);
+scan.updateMatrixWorld(true);
+results.loadMs = Math.round(performance.now() - t0);
+results.splats = scan.packedSplats?.numSplats ?? "?";
+
+// Robust bounds: scans have far-flung floaters, so use percentiles of sampled centres (world space)
+const xs = [], ys = [], zs = [], pts = [];
+const tmp = new THREE.Vector3();
+scan.forEachSplat((i, c, sc, q, a) => {
+  if (i % 25 || a < 0.3) return;
+  tmp.copy(c); scan.localToWorld(tmp);
+  xs.push(tmp.x); ys.push(tmp.y); zs.push(tmp.z); pts.push(tmp.x, tmp.y, tmp.z);
+});
+const pct = (arr, p) => { const s = [...arr].sort((a, b) => a - b); return s[Math.floor(p * (s.length - 1))]; };
+const lo = new THREE.Vector3(pct(xs, .1), pct(ys, .1), pct(zs, .1));
+const hi = new THREE.Vector3(pct(xs, .9), pct(ys, .9), pct(zs, .9));
+const S = Math.max(hi.x - lo.x, hi.z - lo.z);
+uScale.value = S / 10;
+results.bounds = `${lo.toArray().map(v => v.toFixed(1))} → ${hi.toArray().map(v => v.toFixed(1))}`;
+
+// ground under the median point: 85th-percentile height of splats within a small radius
+const mx = pct(xs, .5), mz = pct(zs, .5), rr = (S * 0.03) ** 2, near = [];
+for (let i = 0; i < pts.length; i += 3) {
+  const dx = pts[i] - mx, dz = pts[i + 2] - mz;
+  if (dx * dx + dz * dz < rr) near.push(pts[i + 1]);
+}
+const ground = new THREE.Vector3(mx, near.length ? pct(near, .85) : pct(ys, .5), mz);
+results.raycast = `ground from ${near.length} nearby splats`;
+window.__dbg = { scan, camera, rt, post, THREE };
+
+// ---------- stand-in meshes: dish on a pole, crouched figure (opaque, lit)
+const u = S * 0.012; // unit
+const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
+const rig = new THREE.Group();
+rig.position.copy(ground);
+scene.add(rig);
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * u, 0.2 * u, 4 * u, 8), mat(0x8a9099));
+pole.position.y = 2 * u; rig.add(pole);
+const dish = new THREE.Mesh(new THREE.SphereGeometry(2.2 * u, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.32), mat(0xd9dde2));
+dish.material.side = THREE.DoubleSide;
+dish.position.y = 4 * u; dish.rotation.x = -Math.PI * 0.35; rig.add(dish);
+const fig = new THREE.Group();
+fig.position.set(2.6 * u, 0, 1.2 * u); rig.add(fig);
+const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.55 * u, 1.3 * u, 4, 8), mat(0x2f3d55)); body.position.y = 1.3 * u; body.rotation.z = 0.35; fig.add(body);
+const head = new THREE.Mesh(new THREE.SphereGeometry(0.45 * u, 12, 8), mat(0xe8c9a8)); head.position.set(-0.45 * u, 2.5 * u, 0); fig.add(head);
+const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.18 * u, 1.3 * u, 4, 6), mat(0xe9edf2)); arm.position.set(-0.9 * u, 2.0 * u, 0); arm.rotation.z = 1.1; fig.add(arm);
+
+scene.add(new THREE.HemisphereLight(0x9fb4d0, 0x30281e, 0.6));
+const dishLight = new THREE.PointLight(0x55ffcc, 0, 30 * u, 1.5);
+dishLight.position.set(0, 4.5 * u, 0); rig.add(dishLight);
+
+// pulse origin + crop centre in scan object space
+const dishW = rig.localToWorld(new THREE.Vector3(0, 4 * u, 0));
+uHit.value.copy(scan.worldToLocal(dishW.clone()));
+uCropC.value.copy(scan.worldToLocal(ground.clone()));
+
+function applyCrop() {
+  const h = Number($("cropSize").value) * S;
+  uCropH.value.set(h, S, h);          // tall in Y so we keep everything above/below
+}
+$("cropSize").addEventListener("input", applyCrop); applyCrop();
+
+scan.objectModifier = signalModifier();
+scan.updateGenerator();
+
+
+// ---------- camera: fixed high three-quarter view on the diorama
+function frameCamera() {
+  const r = Number($("cropSize").value) * S * 4.2;
+  camera.position.set(ground.x + r * 0.7, ground.y + r * 0.75, ground.z + r * 0.7);
+  camera.lookAt(ground.x, ground.y + 2 * u, ground.z);
+  controls.target.set(ground.x, ground.y + 2 * u, ground.z);
+}
+frameCamera();
+$("cropSize").addEventListener("input", () => { if (!controls.enabled) frameCamera(); });
+$("orbit").addEventListener("change", (e) => { controls.enabled = e.target.checked; if (!e.target.checked) frameCamera(); });
+
+// ---------- loop
+const PERIOD = 3.2;
+let frames = 0, last = performance.now(), fps = 0, start = performance.now();
+renderer.setAnimationLoop((now) => {
+  const t = (now - start) / 1000;
+  const pt = t % PERIOD;
+  uTime.value = pt;
+  uPulseOn.value = $("pulse").checked ? 1 : 0;
+  uCropOn.value = $("crop").checked ? 1 : 0;
+  const night = $("night").checked;
+  const flash = Math.exp(-pt * 3.5);
+  uNight.value = night ? 1 : 0;
+  uFlash.value = flash;
+  dishLight.intensity = (night ? 1 : 0.3) * flash * 40;
+  scene.background.set(night ? 0x11151c : 0x1c2128);
+  // idle: figure leans/breathes, dish jitters as it's tuned
+  fig.rotation.y = Math.sin(t * 0.7) * 0.15;
+  body.scale.y = 1 + Math.sin(t * 2.1) * 0.02;
+  dish.rotation.y = Math.sin(t * 0.4) * 0.25;
+  scan.updateVersion();
+  if (controls.enabled) controls.update();
+
+  if ($("pixel").checked) {
+    renderer.setRenderTarget(rt); renderer.render(scene, camera);
+    renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  } else {
+    renderer.setRenderTarget(null); renderer.render(scene, camera);
+  }
+
+  frames++;
+  if (now - last > 500) { fps = Math.round(frames * 1000 / (now - last)); frames = 0; last = now;
+    log(`fps ${fps}\nsplats ${results.splats}\nload ${results.loadMs} ms\nraycast ${results.raycast}\nscan size ${S.toFixed(2)}\nbounds ${results.bounds}\npixel target ${post.uniforms.res.value.x}×${post.uniforms.res.value.y}`);
+    window.__spike = { fps, ...results, S };
+  }
+});
+</script>
+</body>
+</html>
