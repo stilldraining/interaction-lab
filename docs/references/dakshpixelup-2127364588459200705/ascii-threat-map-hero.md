@@ -1,0 +1,167 @@
+---
+concept: ASCII threat map hero
+post: dakshpixelup-2127364588459200705
+author: "@dakshpixelup"
+what_it_is: A security-product hero; a living ASCII field of drifting noise bands with dotted contours and pulse rings that drop HUD tags, over a calm headline panel.
+kind: Generative
+drawn_with: [Glyphs, Dots]
+material: [Flat, Glow]
+motion_feel: [Smooth]
+libraries: [textmode.js, d3 modules, Motion]
+status: To remix
+made: []
+analysed: 2026-12-02
+---
+
+# ASCII threat map hero
+
+> A security-product hero; a living ASCII field of drifting noise bands with dotted contours and pulse rings that drop HUD tags, over a calm headline panel.
+
+**What it's like to watch:** the top half is a radar screen made of text. Bands of colour slide slowly like weather on a map, their edges traced with strings of coloured beads. Every couple of seconds something is "found": a ring of punctuation bursts out from a point and widens, and a little tag pops up beside it ("NEW HOST api-7"). Below, the headline sits completely still, so the page feels calm and confident while the system works above it.
+
+**Frames:** `reference/x-dakshpixelup-2127364588459200705/media-1/`, `media-2/`, `media-3/` (local only)
+
+**Scale:** 1080×1350 (4:5 portrait). As a web hero, the working size is video px × 0.5, so the poster is 540×675 CSS px. Every size below is at that scale.
+
+## What makes it good
+
+**A live system over a still promise.** The field never stops moving and keeps reporting events, which shows the product working; the headline below never moves, which makes it trustworthy. The field is built from text, so it feels like a terminal, not a picture.
+
+## What happens
+
+| # | State or move | What you see | Time | How known |
+|---|---|---|---|---|
+| 1 | Field drifting | Noise bands (colour vs dark) slide and morph; contours redraw with them | continuous, ~20 px/s | estimated (1 and 10 fps frames) |
+| 2 | → event: ring born | At a random spot, a small cluster of `@` and a ring of punctuation glyphs on highlighted cells appear | ~0.1 s | measured (10 fps frames) |
+| 3 | → tag pops | A pill tag appears just right of the origin | at birth | measured (frames) |
+| 4 | → ring widens | Ring expands, 2–3 cells thick, its colour cooling and fading as it grows | ~1.2 s to ~200 px radius | measured (10 fps frames), radius estimated |
+| 5 | → tag fades | Tag dims and goes | ~1.5 s after birth | measured (frames) |
+| 6 | Repeats | A new event elsewhere | about every 2.5 s (seen at ~1.0, ~3.5, ~6.5 s in clip 1) | measured (1 fps frames) |
+| 7 | Lower panel | Headline, body and footer, completely still | whole clip | measured (frames) |
+
+**Always moving or following the pointer.**
+
+| What moves | How it moves | Speed, period or range | How known |
+|---|---|---|---|
+| Noise bands and contours | Drift and morph | ~20 px/s | estimated |
+| Background glyphs | Faint `+` and `×` cells shimmer slightly | subtle | estimated |
+| Word fragments | Clusters of repeated letters (`tt`, `ss`, `ww`, `kk`, `oo`) sit just off the contours and move with them | — | measured (frames) |
+
+**Not shown in the clip.**
+
+| Situation | What we'll make it do | Why that choice |
+|---|---|---|
+| Pointer | A click or tap on the field triggers an event ring there, with a random tag | Natural interaction for a hero; the clip has no pointer |
+| Looping | Seamless loop; events on a seeded schedule | Poster clip |
+| Narrow screens | The field crops; the panel text reflows | Web hero |
+| Reduced motion | The field freezes on one frame; tags still appear without the ring | Standard practice |
+
+## Properties
+
+### Content
+
+| Where | Exact content | Stand-in (brands only) |
+|---|---|---|
+| Wordmark (top left, in a dark box) | Hypen | Nexil |
+| Status (top right, mono, two lines) | AI PENTEST AGENT / ALL AGENTS ONLINE | |
+| Code snippet in the field (faint mono, spaced) | `def detect_threat(network):` / `for node in network:` / `if node.risk_score > 0.8:` / `flag(node)` / `isolate(node)` / `return CONTAINED` (the `return` line is partly overdrawn by contour dots) | |
+| Spaced word in the field | ( n e t w o r k @ ) | |
+| Event tags | ■ NEW HOST  api-7 · ■ EXPOSURE FOUND · ■ AGENT ATTACHED · ■ FIX READY · ■ ASSET FOUND  1,284 | |
+| Violet: eyebrow / headline / body | // RECON · ATTACK SURFACE / **Every exposure,** found first. / Hypen finds every system you expose to the internet, then attacks it daily so you see it first. | Hypen → Nexil |
+| Orange: eyebrow / headline / body | // EXPLOIT · VERIFIED FINDINGS / **Threats found.** Breaches stopped. / Agents map your attack surface, exploit what's real and ship the exact fix, before anyone else finds it. | |
+| Grey: eyebrow / headline / body | // SECURITY · CONTINUOUS PENTEST / **Attacked daily.** Fixed by morning. / Hypen's AI agents attack every internet-facing system you own, every day, and hand back verified fixes. | Hypen → Nexil |
+| Footer | RECON · EXPLOIT · VERIFIED FIX (left), HYPEN (right) | HYPEN → NEXIL |
+
+### Source assets
+
+| Asset | What it is | How it maps to what you see | How known |
+|---|---|---|---|
+| Band noise | Smooth 2D noise drifting in time | Above a threshold = coloured band; below = dark | estimated |
+| Contours | Iso-lines of the same noise at the threshold | Traced as round dots on the cells they cross, coloured along a gradient (pink → lavender → blue → cyan → yellow-green) | estimated |
+| Glyph sets | Background `+`/`×`; ring punctuation `[ ] { } % $ & @ # ? < > / ; = !`; letter pairs | Background fill; ring cells; fragments near contours | measured (frames) |
+| Fonts | A light grotesque for the headline (Inter Tight or similar); a monospace for everything else (JetBrains Mono or Geist Mono) | | estimated |
+
+### Behaviour
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Events | S | The field "finds" things: ring plus tag, on a schedule | every ~2.5 s | measured |
+| Split layout | S | Live field on top, still message below | field ~59%, panel ~41% of the height | measured |
+
+### Layout
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Glyph grid | S | Monospace cells across the field | pitch ~8.5 px (~63 columns) | measured (counted) × 0.5 |
+| Field | S | Top of the poster, full width | 540×400 | measured × 0.5 |
+| Hairline frame | F | Thin vertical and horizontal rules with `+` marks at crossings, over both halves | verticals at x ≈ 31, 371, 509; horizontals at the field's bottom and above the footer | measured × 0.5 |
+| Wordmark box | F | Top-left, dark box | ~70×28, text ~12 px | estimated |
+| Panel text | S | Left-aligned at the left rule | eyebrow ~7 px mono; headline ~45 px, two lines, tight leading (~1.0); body ~11 px, ~1.4 leading, ~290 px wide | measured × 0.5 (sizes), estimated (leading) |
+| Tags | F | Small pills with a square bullet | ~70×10, mono ~5 px caps | estimated |
+
+### Motion
+
+- **What drives what:** time drives the field noise; a scheduler drives events, each with its own clock (ring radius, tag opacity).
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Field drift | F | Slow, smooth | ~20 px/s | estimated |
+| Ring expansion | F | Quick at first, slowing, fading as it goes | ~1.2 s, ease-out | measured (timing), estimated (curve) |
+| Tag | F | Pops in, holds, fades | in ~0.1 s, hold ~1.2 s, out ~0.3 s | estimated |
+
+### Material
+
+- **Depth:** flat. The panel and the dark bands have a fine paper-like grain.
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Violet bands | F | Purple with grain, over near-black | ~#5a2a7a on ~#160f1c | estimated |
+| Orange bands | F | Vivid orange-red over dark grey-green | ~#ff5a10 on ~#2a2e2a | estimated |
+| Grey bands | F | Mid grey over charcoal | ~#4a4a4c on ~#1c1c1e | estimated |
+| Contour dots | F | A rainbow-pastel gradient along each line | pink #ff6fb0, lavender #b08cff, blue #7aa8ff, cyan #6fe0e8, yellow-green #d8e88a | estimated |
+| Ring cells | F | Glyphs on cell-sized highlight squares in the ring's colour (pink, steel blue or yellow-green), fading as it grows | — | measured (frames) |
+| Tags | F | Solid pastel pills, dark text | lime ~#c6e07a, pink ~#ff6fc0, cyan ~#5fd8ec | estimated |
+| Panel | F | Near-black with grain | ~#121212 | estimated |
+| Headline | F | First line near-white, second line mid grey | ~#f2f2f2 / ~#8a8a8e | estimated |
+| Rules and crosses | F | Hairlines in dim grey; one `+` near the eyebrow in the colourway's accent | — | measured (frames) |
+
+### Drawn with
+
+| Property | S/F | In plain words | Exact values | How known |
+|---|---|---|---|---|
+| Glyph cells | S | Everything in the field sits on the monospace grid | — | measured (frames) |
+| Dots on the grid | S | Contours are drawn as dots in cells, not lines | dot ~6 px | measured × 0.5 |
+
+**How the marks move.**
+
+| Phase | What the marks do | Values | How known |
+|---|---|---|---|
+| Drift | Band and contour cells change as the noise moves | continuous | estimated |
+| Ring | Cells within the ring's band switch to punctuation on highlights | band 2–3 cells | measured (frames) |
+| Fade | Ring cells lose highlight and brightness with radius | over ~1.2 s | estimated |
+
+### Sound
+No audio track.
+
+## How it's built
+
+| Part | Library or technique | How sure | What gave it away |
+|---|---|---|---|
+| Glyph field and bands | **textmode.js** (per-cell GPU logic on WebGL2), or our own Canvas 2D like the ASCII Field | strong | Monospace glyph field over noise; seen running in `/lab/textmode-js`, and our ASCII Field is the same family |
+| Contours | **d3 modules** (`d3-contour`) for the iso-line, then light the grid cells it passes through as dots, coloured by position along the line | strong | Catalogue: live vector contours at 2.3 ms/frame in our lab |
+| Pulse rings | **Custom:** a list of rings; each frame, cells whose distance from the origin is within the ring band take a punctuation glyph and a highlight | guess | Crucible's sonar has rings, but as lines, not glyph cells |
+| HUD tags | **Motion**: DOM pills placed at the event cell, fade and scale in and out | strong | Plain DOM over the canvas |
+| Panel, rules and grain | Plain DOM and Tailwind; grain from an SVG noise filter or Paper's grain | guess | |
+| Semantics and focus | The panel is real text (an `h1`, `p` and nav links); the field is decorative (`aria-hidden`) | | |
+| Where state lives | Seed and time; the colourway as a variant (nuqs `?colourway=`) | | |
+
+**Sent to the Libraries thread:** nothing needed.
+
+## What a remix keeps and changes
+
+- **Keeps (structure):** a monospace field of drifting noise bands with contours drawn as dots on the grid; events that send glyph rings out from a point and drop a tag; a still headline panel under the live field; a hairline frame tying the two together.
+- **Changes (feel):** the colourway, the glyph sets, the contour gradient, the tag colours and texts, the copy, the type, the grain, the speeds and event cadence.
+
+## What we made from it
+
+*(Empty until something is made.)*
