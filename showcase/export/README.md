@@ -39,6 +39,7 @@ To check a page before publishing, start the `export-preview` server from `.clau
 | Particle toggle | https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR | by hand (approved, keep) |
 | Particle toggle (export) | https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H | export step, commit 1794648, 2026-12-02. The user found it the same as the approved one |
 | Task toast stack | https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz | export step, commit 8ed581b, 2026-12-02. In review |
+| Green dot terrain | https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj | export step, commit a2e3004, 2026-12-02. In review. The first canvas piece |
 
 ## What it can't handle yet
 
@@ -57,6 +58,7 @@ Everything below is either known not to work or not tried.
 - **Only client-side React.** A route that's an async server component, uses server actions or fetches data on the server won't work. Neither will `next/image`, `next/link`, `next/dynamic` or `next/font` inside a piece: none of those are stood in for.
 - **Only part of the layout is stood in for.** nuqs gets an in-memory adapter and the font variables are set. `next-themes` and the sonner `Toaster` aren't mounted, so a piece that uses toasts or `useTheme` won't behave, and the `.dark` theme never switches on.
 - **URL state lives in memory.** The artifact can't keep a query string, so a piece opens in its default state (`?theme=day` can't be linked).
+- **The artifact runs a production build, with no StrictMode or dev checks.** A bug that only shows in the Next app (an effect that breaks when StrictMode runs it twice, as the green dot terrain's did) won't show in the export. Check pieces in the app too.
 - **Web workers and WASM** aren't handled.
 - **Sound** is untried. The artifact frame only allows audio after a click.
 - **Fonts:** only the Latin subset of a used family is inlined. The layout's Geist Mono isn't installed as a package, so the page falls back to the system monospace.

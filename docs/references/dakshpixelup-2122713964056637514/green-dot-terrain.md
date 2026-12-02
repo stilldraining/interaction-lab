@@ -8,8 +8,8 @@ drawn_with: [Dots]
 material: [Flat]
 motion_feel: [Smooth]
 libraries: []
-status: Making
-made: []
+status: In review
+made: [https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj]
 analysed: 2026-12-02
 ---
 
@@ -135,4 +135,24 @@ No audio track.
 
 ## What we made from it
 
-*(Empty until something is made.)*
+### 2026-12-02: replica, https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj
+
+Built at `app/green-dot-terrain/` and `components/green-dot-terrain/`, Canvas 2D, no libraries. Checked against the clip at its own size (1080 × 1350), with every grid cell classified by the same script in both, and the flash measured as white coverage over time.
+
+- **Matched:**
+  - **The grid:** 80 × 100 dots on a 13.5 px pitch, fitted to the clip's dot centres.
+  - **The bands:** each takes the clip's share of the cells to within about two points (clip, then ours): water 44 / 44%, mint 12.1 / 11.7%, small 20 / 18%, dark 15 / 15%, mid 7.3 / 9%, lit 1.6 / 1.7%.
+  - **Colours:** each tone is the average of its dot centres in the clip.
+  - **Twinkles:** they step at 10 Hz, as in the clip, with about one in ten changing per step. About three-quarters are white and a quarter yellow.
+  - **The flash:** at the clip's times (0.72, 2.33, 3.80 s, and none after). It's white on land only, as solid patches with dithered edges, crossing the middle as a diagonal band. Its white coverage follows the clip's curve: the rise and the peak within about 5%, the drain within about 0.05 s.
+- **Corrected from the analysis:**
+  - **The mint isn't contour lines.** It's all shoreline, 2–3 cells thick, around the coast and around lakes and narrow channels. Drawing contour loops made it read as a topographic map, which the clip isn't.
+  - **The flash schedule:** three flashes, at 0.72, 2.33 and 3.80 s, not ~1.2, 2.6, 4.0 and 5.6 s. The three are identical: one flash replayed, a band swelling and shrinking as it crosses the land. It isn't a patch growing in one place.
+  - **Twinkles are stepped at 10 Hz,** not smooth.
+  - **Shares and colours:** the shares are lower for mint and higher for small dots than a first, misaligned count suggested. The colours are a little dimmer than the frames' brightest pixels, which are compression ringing.
+- **Fell short, still different:**
+  - **The coastline is our own seed,** not the clip's map. I didn't trace their exact land shapes from the video. The procedure is replicated, not the particular image. Say if a traced map is wanted.
+  - **The flash's path:** it's approximated by a wave from a point on the left, roughened by noise. Its centre follows the clip's path loosely: it starts left-centre, peaks in the middle, ends low. Its edge shapes are ours.
+  - **Interior texture:** dark, mid and small dots mix in patches, but the clip's occasional fine pattern blocks (little vertical dashes) aren't drawn.
+- **Fixed by:** the measurements above. Two of them fixed real misreads: tracking white coverage frame by frame found the schedule and the replayed flash, and refitting the grid found the true colours.
+- **Learned about libraries:** none used. One React note for anything drawn once to an offscreen canvas: StrictMode runs the effect twice, so check the offscreen canvas's size, not the visible one's, or the second run never draws. The export hides this, because the artifact doesn't run StrictMode.
