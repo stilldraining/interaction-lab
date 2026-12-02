@@ -8,8 +8,8 @@ drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
 libraries: [Motion, Paper shaders, SmoothUI]
-status: Making
-made: []
+status: In review
+made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz]
 analysed: 2026-12-02
 ---
 
@@ -204,4 +204,35 @@ No audio track.
 
 ## What we made from it
 
-*(Empty until something is made.)*
+### 2026-12-02: replica, https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz
+
+Built in the project at `app/task-toast-stack/` and `components/task-toast-stack/`. Checked frame by frame against the clip at its own 54 fps and pixel scale (1200×920). A Playwright script steps the piece on a frozen clock and puts each frame under the clip's matching frame. Three sequences were checked: a Done (4.62 s), a Skip (12.70 s), and a Done exit and the next card's arrival (5.20 s). The resting card was checked against state 1.
+
+- **Matched:**
+  - **At rest:** layout, colours and type to within a pixel or two. The title, body and code chip run within 1 video px of the clip's widths.
+  - **The ring:**
+    - **Radius:** within one frame of the clip on every frame. The clip's radius follows r = corner × √(t / 185 ms) almost exactly, so the piece uses that law rather than an easing curve.
+    - **Colour:** the band's colour across its width, from radial samples in three directions: a lavender peak adding only ~0.4, a magenta tail outside, a teal or violet glow inside. My peak samples #746c80 against the clip's #767585.
+    - **Reveal:** the Done state sharpens from a blur behind the ring, while the model name stays sharp. The card's edge stays lit.
+  - **Skip:** the press sink (36 video px in the clip, 34 in mine). The old card dropping and blurring on top of the new one. The new card arriving soft, with the old card's ghost showing through for a few frames. The Done pill greying, then lighting last.
+  - **Done exit:** the card darkens in place, then tips away as it fades. The next card appears dark and tilted, then brightens and straightens.
+- **Changed from the recipe, and why:**
+  - **Fonts:** the clip is set in Geist and Geist Mono (the slanted cut on the 't', the flat-topped 'g'), not Inter. I added Fontsource's packages (5.3.0, pinned) so the export carries them.
+  - **The ring:** rewritten rather than reused. The lab's film shader is a thin cosine-palette stroke over 0.95 s; the clip's band is wide and soft and crosses in ~185 ms. The architecture is the lab's: one Motion value drives the shader, the masks and the lens.
+  - **Pill timings:** the oval and the orb are one frame each (~20 ms and ~45 ms), not 40 ms each. Side by side, 40 ms ran a frame late.
+  - **The press sink:** 21 px, easing in and out, not 10 px ease-out.
+  - **Dimming:** cards dim by darkening (`brightness`), not by fading. With opacity, the card behind showed through, which the clip never does.
+  - **The Done hold:** 0.62 s from the ring's start to the exit, counted from the clip.
+- **Fell short, still different:**
+  - **Text bending** is the weakest match, and was marked as a guess. Mine pushes the text radially outward just ahead of the band (an SVG displacement filter, up to 3.5 px). The clip's looks more like a lift and slant along the band, and stronger. Pushed harder, mine broke glyphs apart.
+  - **The orb:** it arrives about a frame later after the release than in the clip, and its shading is simpler (a blurred dark oval).
+  - **Specks:** count, size and twinkle are by eye.
+  - **The cards behind:** their top edges are slightly less distinct than in the clip.
+  - **The lit edge:** a plain light border; the clip's has a faint tint from the film.
+  - **Not checked:** Safari and Firefox (the lens uses an SVG `feImage`, which Safari handles poorly), phones, and the artifact viewer itself (the browser pane isn't signed in to claude.ai).
+- **Fixed by:** everything under "Matched" was a difference first, closed by measuring the clip: the edge tracker for the sink, radial colour samples for the band, frame counts for the steps.
+- **Learned about libraries:**
+  - **Paper shaders:** a screen-blended `ShaderMount` layer should output opaque colour (alpha 1). With alpha set to the brightest channel, the browser un-premultiplies it to full saturation.
+  - **Motion:** a second `animate()` on the same value cancels the first, even one with a delay; use one keyframed animation. Filter keyframes need the same functions in every step (`brightness() blur()` throughout).
+  - Both sent to the Libraries thread for the catalogue.
+- **Built on Motion, not SmoothUI.** The analysis tags SmoothUI for the depth look; as the recipe said, the stack is Motion with real state. The tag is the Lab Inbox's to keep or change.

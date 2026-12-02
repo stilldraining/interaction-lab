@@ -37,13 +37,22 @@ To check a page before publishing, start the `export-preview` server from `.clau
 | Piece | Artifact | Made by |
 |---|---|---|
 | Particle toggle | https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR | by hand (approved, keep) |
-| Particle toggle (export) | https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H | export step, commit 1794648, 2026-12-02. In review: the first proof of the step |
+| Particle toggle (export) | https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H | export step, commit 1794648, 2026-12-02. The user found it the same as the approved one |
+| Task toast stack | https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz | export step, commit 8ed581b, 2026-12-02. In review |
 
 ## What it can't handle yet
 
-Proven on one piece, the particle toggle: React, Motion, a shadcn (Radix) control, nuqs, a 2D canvas and Tailwind theme values. Everything below is either known not to work or not tried.
+Proven on two pieces:
+- **The particle toggle:** React, Motion, a shadcn (Radix) control, nuqs, a 2D canvas and Tailwind theme values.
+- **The task-toast stack:**
+  - a WebGL shader on Paper's `ShaderMount`;
+  - an SVG filter drawn from a canvas;
+  - a stylesheet the piece imports itself, whose fonts are inlined;
+  - lucide icons.
 
-- **Heavy 3D and shader pieces are unproven.** three, React Three Fiber, OGL and shader libraries should bundle, but nothing has been tried, and their assets are the problem (next point). The page cap is 16 MiB.
+Everything below is either known not to work or not tried.
+
+- **Heavy 3D pieces are unproven.** A single 2D shader works, but three, React Three Fiber and OGL haven't been tried, and their assets are the problem (next point). The page cap is 16 MiB.
 - **Files loaded by URL don't come along.** Anything a piece fetches from `public/` at runtime (models, splats, textures, HDRs, video, audio, JSON) isn't copied, so it 404s. Images, SVGs and fonts *imported* in code are inlined. The fix is to publish those files beside the page (the artifact tools can publish several files), but the step doesn't collect them yet.
 - **Only client-side React.** A route that's an async server component, uses server actions or fetches data on the server won't work. Neither will `next/image`, `next/link`, `next/dynamic` or `next/font` inside a piece: none of those are stood in for.
 - **Only part of the layout is stood in for.** nuqs gets an in-memory adapter and the font variables are set. `next-themes` and the sonner `Toaster` aren't mounted, so a piece that uses toasts or `useTheme` won't behave, and the `.dark` theme never switches on.
