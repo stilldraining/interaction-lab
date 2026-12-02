@@ -8,7 +8,7 @@ drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
 libraries: [Motion, Paper shaders]
-status: In review
+status: Making
 made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz]
 analysed: 2026-12-02
 ---
@@ -236,3 +236,6 @@ Built in the project at `app/task-toast-stack/` and `components/task-toast-stack
   - **Motion:** a second `animate()` on the same value cancels the first, even one with a delay; use one keyframed animation. Filter keyframes need the same functions in every step (`brightness() blur()` throughout).
   - Both sent to the Libraries thread for the catalogue.
 - **Built on Motion, not SmoothUI.** The analysis tags SmoothUI for the depth look; as the recipe said, the stack is Motion with real state. The tag is the Lab Inbox's to keep or change.
+
+### 2026-12-02: review of the first replica (the user, verbatim)
+"Toaststack is not acceptable in its current state." "Honestly, it's not a bad first pass, but I just feel as if the making agent hasn't reviewed the reference in enough depth. If they had, I don't think they would have made the mistakes that they have."
