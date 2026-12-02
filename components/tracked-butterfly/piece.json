@@ -1,0 +1,18 @@
+{
+  "title": "Tracked Pixel Butterfly",
+  "kind": "Replica",
+  "entry": "app/tracked-butterfly/page.tsx",
+  "what": [
+    "A specimen under a machine's gaze. The right half of the butterfly glows in blue-to-pink pills like a real wing; the left half is its scan, dark green dots with mint readings flickering. A targeting display ties 25 tracked points on the wings to wherever you point, reading out coordinates, and locks onto the body.",
+    "Move the pointer to target. Click a wing to send a ripple across it; click the body, or wait, and the wings fold and open."
+  ],
+  "how": [
+    "Canvas 2D. The butterfly's outline, traced from the clip, is sampled once onto a 12 px grid; each cell knows its half, its distance from the body (for the blue-violet-pink gradient) and how close it is to the edge (for the eroded, scalloped rim). Each frame draws the cells, the ripples (cells inside a ring moving at ~500 px/s), the flap (the wings' width about the body) and the HUD.",
+    "The clip's maker says WebGL; with only a few thousand flat cells and no per-pixel effects, Canvas 2D gets the same look and is simpler to carry into an artifact. Laid out in the clip's own 1080 px and scaled to fit; the HUD's coordinates read in those pixels, as in the clip."
+  ],
+  "libraryNotes": { "react": "" },
+  "reference": {
+    "url": "https://x.com/Navedux/status/2119808000768741439",
+    "author": "@Navedux"
+  }
+}
