@@ -2,13 +2,13 @@
 name: Motion+
 url: https://motion.dev/plus
 repo: null
-licence: commercial
-cost: Personal $399 one-off
+licence: mostly MIT once added to a site; FX and a few APIs under the Motion+ Licence (use anywhere, no redistributing or porting)
+cost: Personal $399 one-off (one developer, lifetime updates); teams on a yearly per-seat plan
 layers: [motion]
-install: sign in to the motion-plus MCP via /mcp
+install: buy, link GitHub for the private repo, then npx motion-ai --plus for the Motion+ MCP (sign in via /mcp)
 status: candidate
 verdict: try
-good_for: [570+ examples, transition editor, Studio "apply to code", Motion UI sections]
+good_for: [premium Motion UI components such as Ticker and Carousel and ScrambleText, Motion FX, 50 animated sections, 570+ example sources, Motion Studio apply to code]
 matches: [rotational motion blur]
 tried_on: null
 example: null
@@ -18,16 +18,38 @@ example: null
 
 ## What it is
 
-Motion's paid tier. The `motion-plus` MCP is configured but not signed in.
+The paid tier of [Motion](motion.md), made by Matt Perry and the Motion team. We haven't bought it and the user hasn't signed in, so this entry comes from the public [Motion+ page](https://motion.dev/plus), read on 2 December 2026, and from the free `motion` MCP's search results. **Nothing here has been tried.**
 
 ## What it can do, and what it can't
 
-Paid decision for the user. Nothing tried.
+**What the page lists:**
+- **Motion UI components:**
+  - Gallery, Motion FX, Carousel, Ticker, Cursor;
+  - AnimateNumber, Typewriter, ScrambleText, AnimateView, Curtains, splitText;
+  - AnimateActivity (early access).
+
+  They install through shadcn or Motion's AI kit.
+- **About 50 Motion UI sections:** animated page sections such as bento grids and heroes.
+- **Source for 570+ examples and 110+ tutorials.** The free `motion` MCP already returns these as metadata (title, APIs used, MotionScore grade and a live demo link), but not their code.
+- **Motion Studio:** a visual timeline editor for timing, easing and springs, with "apply to code" and "edit with local agent".
+- **The AI kit's paid parts:** examples search, a CSS spring generator, an MCP transition editor and a Performance Doctor skill. Docs search and best-practice guidance are free.
+- **Membership:** early access, a private Discord, and a private GitHub repo, which is how the code arrives (not an npm token).
+
+**Price and licence:**
+- **Personal:** $399 one-off for one developer, with lifetime updates. Teams of two or more are on a yearly per-seat plan; the page gives no price. Student and regional discounts are available on request.
+- **Refunds:** full within 14 days, but only if GitHub hasn't been linked and no source has been accessed.
+- **Licence:** most Motion+ code is MIT once it's in your site. FX and a few other APIs are under a separate Motion+ Licence: usable in any site or app, client work included, but not to be redistributed or ported. Reselling its features as a product needs a Builder's Licence.
+
+**Free without it:** Motion itself (MIT), Studio's basic editor, basic examples and tutorials, docs search, and Motion's agent skill (`npx motion-ai`, MIT).
+
+**Can't (for us, today):** be evaluated hands-on. Claude doesn't make purchases, and the `motion-plus` MCP needs the user to sign in through `/mcp`.
 
 ## What we made with it
 
-Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
+Nothing. The free `motion` MCP did show that some searches return paid matches. For example, "motion blur rotation" returned two Motion+ examples (Loading ripple, Fill text) and one section (Feature expand bento), with free alternatives listed beside them.
 
 ## When to reach for it
 
-If the user buys it or already owns it.
+- **Only for a specific paid part with no good free route.** Likely candidates are a marquee Ticker, a physics Carousel, ScrambleText, or Motion FX for the Atlas's rotational motion blur.
+- **Before buying,** search the free `motion` MCP first: it names the paid match and its free alternatives.
+- **If the user owns it** or buys it, sign in to the `motion-plus` MCP via `/mcp`, then try the component on a lab route and update this entry.

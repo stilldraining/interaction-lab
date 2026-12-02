@@ -35,11 +35,11 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [React Three Fiber](react-three-fiber.md) | 3D | adopted | adopt | three.js as React components |
 | [postprocessing](postprocessing.md) | 3D, material | adopted | adopt | Full-screen effects on R3F scenes; our sRGB posterise and dither for pixel art. Needs an opaque canvas with splats |
 | [tsParticles](tsparticles.md) | field | tried | try | One-call confetti and generic ambient backgrounds; v4 has option and plugin-registration traps |
-| [lygia](lygia.md) | material, field | candidate | try | Shader functions for prototypes (licence limits shipping) |
+| [lygia](lygia.md) | material, field | tried | try | GLSL building blocks (fbm, voronoi, palettes, dither) for lab shader fields; inline its includes on the server. Prosperity licence: not for commercial work unpaid |
 | [illos.dev](illos.md) | material, motion, field | tried | try | Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle |
-| [Rive](rive.md) | motion, behaviour | candidate | try | State-machine gauges and characters |
+| [Rive](rive.md) | motion, behaviour | tried | try | Designer-made `.riv` widgets driven from React by two-way data binding; needs the paid editor to make files. Serve its wasm locally |
 | [troika-three-text](troika-three-text.md) | 3D | tried | watch | SDF text in 3D (via drei Text); stops Spark splats rendering, so use DOM labels with splats; fetches fonts from a CDN by default |
-| [Motion+](motion-plus.md) | motion | candidate | try | Paid: examples, transition editor, Studio "apply to code" |
+| [Motion+](motion-plus.md) | motion | candidate | try | Paid ($399 one-off): premium components (Ticker, Carousel, ScrambleText, FX), sections, example source. Not bought; researched from public info |
 | [PixiJS](pixi.md) | field | candidate | watch | 2D fields too big for canvas 2D |
 | [Spark Radix](spark-radix.md) | 3D | candidate | watch | WebGPU splats, later |
 | [ShaderGradient](shadergradient.md) | material | candidate | watch | Covered by Paper shaders |
@@ -69,7 +69,7 @@ The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built
 | Depth-of-field blur | material | CSS filter by distance | |
 | Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) |
 | Rotational motion blur | field | Motion's HTML-in-canvas guide | Motion+; cheap fallback: velocity-scaled CSS blur, as in Skecher `3d-wheel-carousel` |
-| Generative shader fields | field | Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL |
+| Generative shader fields | field | **Built (lab only):** lygia fbm, voronoi and Bayer dither on `ShaderMount`, with a pointer lens ([lab](lygia.md#what-we-made-with-it)); for shipping, Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL |
 
 ## How an entry is written
 
