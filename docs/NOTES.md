@@ -381,3 +381,4 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 
   **Agreed (2026-12-02):** Making builds these as a variant of the toggle after the first run, beside the approved one, never changing it.
 - **Where the inbox works.** It couldn't write into the main folder from its own copy, because the app's guard blocked it. You chose to reopen it directly in the main folder (option A). The kaolti analysis was moved across.
+- **Where the inbox works, revised** (2026-12-02): Claude can't open a session in the main folder. It has no tool for it, and the Claude app isn't one its computer-use tools can operate. You wanted it done without you, so it switched to option B: the existing Lab Inbox stays in its own copy and reads the brief and template from the main folder. Claude moves each analysis and its frames into the main folder before anything goes to Making. If a session is ever opened directly in the main folder, option A can replace this.
