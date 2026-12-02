@@ -32,7 +32,9 @@ export function GreenDotTerrain() {
       const dpr = Math.min(3, window.devicePixelRatio || 1)
       const w = Math.round(canvas.clientWidth * dpr)
       const h = Math.round(canvas.clientHeight * dpr)
-      if (canvas.width === w && canvas.height === h) return
+      // Check the offscreen map, not the canvas: StrictMode runs this effect twice, and
+      // the second run's map is new and blank even though the canvas is already sized.
+      if (base.width === w && base.height === h) return
       canvas.width = base.width = w
       canvas.height = base.height = h
       scale = w / poster.width
