@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [the shadcn set redrawn in ink and screentone, speech bubbles and panels and speed lines and SFX lettering, 12fps stepped motion]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,13 @@ example: null
 ## What it is
 
 The whole shadcn set redrawn in ink and screentone, plus manga pieces (speech bubbles, panels, speed lines, SFX lettering) and 14 full interfaces, by Romcharted. 0 stars, pushed 30 November 2026.
+
+## How to recognise it
+
+- **On screen:** the whole shadcn set redrawn in black ink and screentone, with speech bubbles, panels, speed lines and SFX lettering.
+- **Gives it away:** screentone dot fills and inked panel borders.
+- **Not to confuse with:** frame12 (comic panels with 12 fps stepped motion).
+- **From its own demos** (read from its pages, not seen running): https://mangacn.romain-sonnet.fr
 
 ## What it can do, and what it can't
 

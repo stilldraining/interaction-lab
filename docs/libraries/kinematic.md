@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [one live activity surface that morphs between uploads and agents and timers and calls, a toast that becomes an island]
-matches: [dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 One live "activity" surface by Saumya Das (Soumyadas15) that morphs between uploads, agent runs, music, calls and timers instead of stacking toasts. 6 stars, pushed 20 November 2026.
+
+## How to recognise it
+
+- **On screen:** one small "activity" surface (like a Dynamic Island) that morphs between an upload with progress, an agent run, music, a call and a timer, expanding when you look at it.
+- **Gives it away:** a single morphing pill instead of stacked toasts.
+- **From its own demos** (read from its pages, not seen running): https://kinematic.design
 
 ## What it can do, and what it can't
 

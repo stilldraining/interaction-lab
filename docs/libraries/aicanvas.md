@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [per-component remix prompts for AI builders, a read-only MCP with install and props and audit tools, blind-pull and glass toggles, peel-corner reveal and radial toolbar and polaroid stack]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 Design systems (Andromeda) and standalone animated React components by AI Canvas, each with an AI "remix" prompt, plus an MCP server, icons and agent skills. 76 stars, pushed 1 December 2026.
+
+## How to recognise it
+
+- **On screen:** animated components such as a blind you pull down to toggle, glass and pill toggles, a particle sphere, a corner you peel to reveal, a radial toolbar, a polaroid stack.
+- **From its own demos** (read from its pages, not seen running): https://aicanvas.me
 
 ## What it can do, and what it can't
 

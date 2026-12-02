@@ -9,7 +9,6 @@ install: copy and paste per item
 status: candidate
 verdict: watch
 good_for: [finding parts to study (wheel picker and fan cards and notification stack and glass lens), pointing to Kokonut UI and SmoothUI items]
-matches: [lens roller (picker wheel), dismiss or accept stack, depth stack with focus pull, step sequence with live status]
 tried_on: null
 example: null
 ---
@@ -20,10 +19,15 @@ example: null
 
 The "Motion" section of DesignBookmark, a directory of design tools and sites. About 84 animated components, each with "Copy code" and copy-for-agent buttons. About 55 are DesignBookmark's own listings; the rest link out to Kokonut UI and SmoothUI.
 
+## How to recognise it
+
+- **A directory, not one look:** its items come from many authors. The Kokonut UI and SmoothUI items look like those kits (see their entries).
+- **From its own demos** (read from its pages, not seen running): https://designbookmark.com/motion
+
 ## What it can do, and what it can't
 
 From the site, 2 December 2026. **It's a directory, not one library.**
-- **Parts that match the Atlas:**
+- **Parts by look:**
   - lens roller: Wheel picker (Kokonut);
   - dismiss or accept stack: Notification stack (Kokonut), Dust delete, Tool approval;
   - depth stack: Fan cards, Stack panel;

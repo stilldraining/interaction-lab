@@ -9,7 +9,6 @@ install: npm i -E @tsparticles/react@4.6.0 @tsparticles/slim@4.6.0 @tsparticles/
 status: tried
 verdict: try
 good_for: [one-call confetti bursts, ambient network and particle backgrounds behind DOM, quick presets with hover and click interactions]
-matches: [sparkle particles]
 tried_on: 2026-12-02
 example: app/lab/tsparticles/
 ---
@@ -19,6 +18,12 @@ example: app/lab/tsparticles/
 ## What it is
 
 A canvas 2D particle engine by Matteo Bruni and contributors. It's built from many small plugins (`@tsparticles/*` shapes, updaters and interactions) and bundles of them: basic, slim, full, plus presets such as confetti. There are wrappers for React, Vue, Svelte, Angular and others. Version 4.6.0 is from November 2026.
+
+## How to recognise it
+
+- **On screen:** classic particle backgrounds: dots joined by lines when close (a "network"), drifting stars, confetti bursts from a button.
+- **Gives it away:** the linked-dot network look, uniform particle sizes, and confetti in bright rectangles and circles.
+- **Our frames:** `/lab/tsparticles`: a network card and a confetti button.
 
 ## What it can do, and what it can't
 
@@ -46,7 +51,7 @@ Tried on 2 December 2026 with 4.6.0 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/tsparticles/`, at http://localhost:3011/lab/tsparticles in this worktree:
+`app/lab/tsparticles/`, at http://localhost:3011/lab/tsparticles:
 - **Network background** (`_components/network-card.tsx`):
   - 70 linked nodes in a contained card. Hover repulses them and a click pushes in three more.
   - It's mounted after the provider has loaded.

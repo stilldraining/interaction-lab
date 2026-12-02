@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [motion-first components on UI SDK, six motion roles and a global feel setting, odometer roll, throwable card deck, toast deck]
-matches: [rolling digits, dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 Motion-first React components, charts and blocks by LGLab, built on Vercel's UI SDK. Each plays one of six motion roles, and a "feel" setting retimes every component. An agent bridge lets an in-app agent operate the controls. 3 stars, pushed 2 December 2026; the public repo is published from a private source.
+
+## How to recognise it
+
+- **On screen:** motion-first components with a "feel" setting that retimes them: rolling digits, a throwable deck, a toast deck that spreads on hover, drawers, islands, pills.
+- **From its own demos** (read from its pages, not seen running): https://kinoui.com
 
 ## What it can do, and what it can't
 

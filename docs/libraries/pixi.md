@@ -9,7 +9,6 @@ install: npm i pixi.js
 status: candidate
 verdict: watch
 good_for: [fast 2D sprites and fields]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A 2D WebGL/WebGPU renderer (v8).
+
+## How to recognise it
+
+- **On screen:** fast 2D WebGL: thousands of sprites or particles at once, filters such as displacement and glow. No single look.
+- **Gives it away:** very dense 2D fields that stay smooth, in a canvas.
+- **From its own demos** (read from its pages, not seen running): https://pixijs.com
 
 ## What it can do, and what it can't
 

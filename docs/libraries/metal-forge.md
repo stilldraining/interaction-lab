@@ -9,7 +9,6 @@ install: copy per effect after signing in; MCP in beta
 status: candidate
 verdict: watch
 good_for: [a gallery of tunable glass and liquid and holo and text effects to compare with Paper shaders]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A gallery and tuning tool for visual effects on SwiftUI, React Native and the web, by an individual developer (Youssef, @sucodeee). There are 486 effects: glass, liquid, holo stickers, loaders, buttons, text effects, carousels, 3D scenes and backgrounds. You adjust sliders, then copy the code. Web effects are three.js: the WebGL renderer for Liquid Glass and Ember Dragon 3D, WebGPU with TSL for Jelly.
+
+## How to recognise it
+
+- **On screen:** tuned three.js effects: liquid glass, jelly, holographic stickers, ember particles, liquid loaders and 3D scenes, usually on dark backgrounds.
+- **From its own demos** (read from its pages, not seen running): https://metalforge.xyz
 
 ## What it can do, and what it can't
 

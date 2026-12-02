@@ -9,7 +9,6 @@ install: npx shadcn@latest add @bevel/number-wheel @bevel/key @bevel/feedback
 status: adopted
 verdict: adopt
 good_for: [skeuomorphic controls modelled on real objects (guarded switch and annunciator and motorized fader and keycap), mechanical number wheel, split-flap board, synthesised feedback sound and haptics]
-matches: [rolling digits, feedback sounds]
 tried_on: 2026-12-02
 example: app/lab/instrument-panel/
 ---
@@ -19,6 +18,12 @@ example: app/lab/instrument-panel/
 ## What it is
 
 Skeuomorphic React components on Base UI and Tailwind v4 by hiteshbandhu, each modelled on a real object or patent. 6 stars, pushed November 2026.
+
+## How to recognise it
+
+- **On screen:** skeuomorphic hardware: keycaps that press down and stay down while busy, drum-style number wheels, faders, switches, warm amber and leather materials.
+- **Gives it away:** visible key travel with a side face, a warm amber primary key, and subtle grain on surfaces. With sound on, short synthesised clicks.
+- **Our frames:** the keys and the spend wheel in `/lab/instrument-panel`.
 
 ## What it can do, and what it can't
 
@@ -41,7 +46,7 @@ Skeuomorphic React components on Base UI and Tailwind v4 by hiteshbandhu, each m
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Burst, Abort and Deploy are Bevel keys (Deploy latches while the deploy runs), and November spend is a Number Wheel.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Burst, Abort and Deploy are Bevel keys (Deploy latches while the deploy runs), and November spend is a Number Wheel.
 
 ## When to reach for it
 

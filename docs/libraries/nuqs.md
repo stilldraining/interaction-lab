@@ -9,7 +9,6 @@ install: npm i nuqs (have 2.x)
 status: adopted
 verdict: adopt
 good_for: [URL state, variant switches on showcases]
-matches: []
 tried_on: 2026-10-11
 example: components/segmented-nav/
 ---
@@ -19,6 +18,12 @@ example: components/segmented-nav/
 ## What it is
 
 Type-safe URL search-param state for React, by François Best.
+
+## How to recognise it
+
+- **On screen:** nothing. It keeps state in the URL.
+- **Gives it away:** only the address bar: `?variant=` or `?post=` changing as you switch options, and the choice surviving a reload.
+- **Our frames:** variant switches in Segmented Nav, Jelly Control, Particle Toggle and the Spark island (`?post=`).
 
 ## What it can do, and what it can't
 

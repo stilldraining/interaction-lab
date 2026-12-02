@@ -9,7 +9,6 @@ install: experimental
 status: candidate
 verdict: watch
 good_for: [WebGPU compute-sort splats]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 World Labs' experimental WebGPU splat renderer (0.0.1).
+
+## How to recognise it
+
+- **On screen:** Gaussian splats, like Spark (fuzzy painterly 3D), drawn with WebGPU.
+- **From its own demos** (read from its pages, not seen running): https://sparkjs.dev/radix/
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [proximity hover, spring presets, font-weight transitions, queued stack that fans out and morphs into the sent message, deny or approve that morphs into the answer]
-matches: [dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A design system of "fluid" components by Micka Touillaud (mickadesign): proximity hover, springs, font-weight transitions and animated focus rings, on Motion with Radix or Base UI. About 1,200 stars, pushed 2 December 2026.
+
+## How to recognise it
+
+- **On screen:** calm, precise controls with proximity hover (a highlight that follows the pointer between items), springy focus rings, and text whose font weight eases.
+- **Gives it away:** the hover highlight gliding between list items, and weight transitions in Inter.
+- **From its own demos** (read from its pages, not seen running): https://www.fluidfunctionalism.com
 
 ## What it can do, and what it can't
 

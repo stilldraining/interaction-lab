@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [art-directed 3D carousels, tear and scratch reveals, halftone and duotone image effects and grain overlay, a model for shipping Claude skills next to a registry]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 Art-directed image effects and carousels by Krutik Raut (Infinity Linkage), plus Claude skills shipped alongside. 35 stars, pushed 30 November 2026.
+
+## How to recognise it
+
+- **On screen:** art-directed image pieces: a DNA-helix carousel, a rotunda carousel, tear-away and scratch-card reveals, halftone and duotone images, marbled paper, grain overlays.
+- **From its own demos** (read from its pages, not seen running): https://ui.krutikraut.com
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [measured colour and type and radius tokens from live product UIs, a reference for turning a replica into tokens]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,10 @@ example: null
 ## What it is
 
 An MCP-first design reference library by Mozaika: about 550 design systems measured from real product UIs (colour roles, fonts, type scale, spacing, radii, buttons), plus 1,768 full-page screens, 3,873 sections and ordered user flows.
+
+## How to recognise it
+
+- **Not visual on its own:** colour, type and radius tokens measured from real products (Stripe, Linear, Vercel). A piece using one would look like that product's palette.
 
 ## What it can do, and what it can't
 

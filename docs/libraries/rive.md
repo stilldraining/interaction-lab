@@ -9,7 +9,6 @@ install: npm i -E @rive-app/react-canvas@4.41.0
 status: tried
 verdict: try
 good_for: [designer-made animated widgets driven from React by data binding, state-machine gauges and dashboards, two-way data where React sets values and the file fires triggers back]
-matches: []
 tried_on: 2026-12-02
 example: app/lab/rive/
 ---
@@ -19,6 +18,12 @@ example: app/lab/rive/
 ## What it is
 
 A design tool and runtime for interactive animation, by Rive Inc. A designer builds an artboard in the Rive editor with a state machine and a **view model** (typed properties: numbers, strings, enums, colours, triggers, lists). They export it as a `.riv` file, and the runtime plays it on a canvas. `@rive-app/react-canvas` 4.41.0 wraps `@rive-app/canvas` 2.54.0 (Canvas 2D renderer, wasm core). There's also `@rive-app/react-webgl2`.
+
+## How to recognise it
+
+- **On screen:** crisp vector animation with characters or dashboards that change state smoothly when data or input changes.
+- **Gives it away:** designer-made illustration motion (squash, easing, layered parts) drawn on a canvas, reacting live to values.
+- **Our frames:** `/lab/rive`: Rive's stocks dashboard driven by data binding.
 
 ## What it can do, and what it can't
 
@@ -54,7 +59,7 @@ Tried on 2 December 2026 with 4.41.0 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/rive/`, at http://localhost:3011/lab/rive in this worktree.
+`app/lab/rive/`, at http://localhost:3011/lab/rive.
 - **The file:** Rive's own `stocks.riv` from the [rive-react examples](https://github.com/rive-app/rive-react/tree/main/examples/public) (MIT, © 2021 Rive). It's fetched at runtime from GitHub and isn't in our repo.
 - **The page:** a data-bound dashboard (`_components/stocks-panel.tsx`) with three sliders, a "Live feed" switch (new values every 2 s), a logo-shape select and a "Spin logo" button. Under the sliders are colour swatches and a press count read back from Rive.
 

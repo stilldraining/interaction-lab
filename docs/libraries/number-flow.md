@@ -9,7 +9,6 @@ install: npm i -E @number-flow/react@0.6.2
 status: adopted
 verdict: adopt
 good_for: [numbers that roll digit by digit, Intl-formatted readouts (currency, percent, compact), headings and timers that wrap (per-digit max), counters that roll the direction of change (trend)]
-matches: [rolling digits, study 2, study 4]
 tried_on: 2026-12-02
 example: app/lab/motion-extras/
 ---
@@ -19,6 +18,13 @@ example: app/lab/motion-extras/
 ## What it is
 
 An animated number component by Maxwell Barvian. It formats a value with `Intl.NumberFormat`, then rolls each digit to its new value. It's a custom element (`<number-flow-react>`) with a shadow root, wrapped for React; the only other dependency is the `number-flow` core. Found through [Skecher UI](skecher-ui.md), whose add-to-cart, spring-slider and halftone-chart components use it.
+
+## How to recognise it
+
+- **On screen:** numbers whose digits roll vertically to their new value, with formatting (currency, grouping, percent) intact and the width easing as digits are added.
+- **Gives it away:** each digit rolls on its own, separators stay put, and digits slide up or down by trend, with a soft mask at the top and bottom of the digits.
+- **Not to confuse with:** odometers that carry (Tactile UI), or drum wheels with printed figures (Bevel).
+- **Our frames:** `/lab/motion-extras` (a compass readout and figures) and the readout in `/lab/visx`.
 
 ## What it can do, and what it can't
 
@@ -47,8 +53,8 @@ Tried on 2 December 2026 with 0.6.2 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/motion-extras/`, at http://localhost:3011/lab/motion-extras in this worktree:
-- **Heading dial** (`_components/compass-readout.tsx`): Atlas study 2's parts without the motion blur.
+`app/lab/motion-extras/`, at http://localhost:3011/lab/motion-extras:
+- **Heading dial** (`_components/compass-readout.tsx`): a flickable compass's parts, without the motion blur.
   - An SVG compass card you drag round, using pointer angle maths. A flick coasts on and settles on the nearest 5°: the throw is projected from its release speed, snapped, and reached with a Motion spring carrying that speed.
   - A fixed amber needle, and a NumberFlow heading (`000°`) with a cardinal point.
   - It's a `role="slider"` with arrow keys (5°, or 15° with Shift).

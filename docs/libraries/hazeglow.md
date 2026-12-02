@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [animated grainy and mesh gradients, dither and ASCII and halftone and pixel and glass looks on a gradient, theme-mapped gradient colours]
-matches: [generative shader fields]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,13 @@ example: null
 ## What it is
 
 Animated grainy and mesh-gradient backgrounds for React by Hazeglow (Jakub Šalmík), shipped as the `hazeglow` npm package (0.6.1, WebGL2, zero dependencies, about 13 KB gzipped). 17 stars, pushed October 2026.
+
+## How to recognise it
+
+- **On screen:** soft, blurry gradient glows with very heavy film grain: warm creams, blues and oranges over black, slowly drifting.
+- **Gives it away:** the grain is much coarser than Paper's, like a photocopy or film stock; blobs with no hard edges.
+- **Not to confuse with:** Paper's GrainGradient (finer grain, cleaner colour).
+- **From its own demos** (seen in the browser, 2 December 2026): https://hazeglow.dev
 
 ## What it can do, and what it can't
 

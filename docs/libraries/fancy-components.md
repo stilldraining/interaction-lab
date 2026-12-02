@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [matter-js physics with draggable bodies, cursor-reactive variable-font text, pixel and image trails, scramble and 3D letter swaps, gooey and pixelate SVG filters]
-matches: [rolling digits]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A playful, experimental library of text, cursor, physics and SVG-path micro-interactions by Daniel Petho (danielpetho), on Motion and matter-js. About 3,300 stars, pushed November 2026.
+
+## How to recognise it
+
+- **On screen:** playful text and cursor toys: letters that fall and pile up with physics, text whose weight swells near the cursor, pixel and image trails behind the pointer, gooey and pixelate filters.
+- **Gives it away:** typography that behaves like objects (bodies with gravity), and variable-font weight following the pointer.
+- **From its own demos** (read from its pages, not seen running): https://fancycomponents.dev
 
 ## What it can do, and what it can't
 

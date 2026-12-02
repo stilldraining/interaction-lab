@@ -9,7 +9,6 @@ install: "none: each demo's \"Copy prompt\" is a text file with the full source"
 status: tried
 verdict: try
 good_for: [ready-made specs for skeuomorphic controls, examples of UI SDK controllers driven by physics]
-matches: [Newton's cradle switch, tyre-pump number input, prism colour picker]
 tried_on: 2026-12-02
 example: app/lab/ui-sdk/
 ---
@@ -19,6 +18,11 @@ example: app/lab/ui-sdk/
 ## What it is
 
 Chris Tate's weekend project: about 90 skeuomorphic demos, all on `@ui-sdk/react`. Each has a "Copy prompt" file (a brief plus the full source in a `<design>` block).
+
+## How to recognise it
+
+- **On screen:** skeuomorphic controls, glossy and physical, from its specs.
+- **Our frames:** the cradle switch in `/lab/ui-sdk` follows one of its specs.
 
 ## What it can do, and what it can't
 

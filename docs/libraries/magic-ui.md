@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [landing-page polish, glyph-matrix dot display, dither, number-ticker, progressive-blur, light rays and beams]
-matches: [LED dot matrix, rolling digits, depth-of-field blur]
 tried_on: null
 example: null
 ---
@@ -20,12 +19,18 @@ example: null
 
 A Tailwind and Motion library of animated marketing effects (beams, patterns, text, buttons, device mocks) by Magic UI (@magicuidesign). The repo has about 23,800 stars and was pushed 1 December 2026.
 
+## How to recognise it
+
+- **On screen:** landing-page polish: animated beams between icons, border beams running round cards, marquees, number tickers, dotted maps, a canvas grid of shifting glyphs.
+- **Gives it away:** light, airy marketing pages with gradient borders and subtle motion, very common on startup sites.
+- **From its own demos** (read from its pages, not seen running): https://magicui.design
+
 ## What it can do, and what it can't
 
 From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 - **Registry:** 258 entries, of which 79 are components; the rest are demos. Most items need `motion`; a few bring one package each (`cobe`, `canvas-confetti`, `rough-notation`, `svg-dotted-map`).
-- **Items that match the Atlas:**
+- **Items by look:**
   - LED dot matrix: `glyph-matrix`;
   - rolling digits: `number-ticker`;
   - shader or dither: `dither`;

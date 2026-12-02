@@ -9,7 +9,6 @@ install: not recommended
 status: rejected
 verdict: skip
 good_for: []
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A timeline editor for web animation.
+
+## How to recognise it
+
+- **On screen:** keyframed 3D camera moves and object animations, authored on a timeline. No single look.
+- **From its own demos** (read from its pages, not seen running): https://www.theatrejs.com
 
 ## What it can do, and what it can't
 

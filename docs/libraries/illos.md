@@ -9,7 +9,6 @@ install: npx shadcn@latest add https://illos.dev/r/<theme>/<subject>.json --view
 status: tried
 verdict: try
 good_for: [animated spot illustrations for empty states and sections, HUD-style system diagrams, shader-rendered illustration looks, themeable through CSS variables]
-matches: [HUD tags, LED dot matrix, study 5]
 tried_on: 2026-12-02
 example: app/lab/illos/
 ---
@@ -19,6 +18,12 @@ example: app/lab/illos/
 ## What it is
 
 Animated illustrations by Naved Alam. There are 192 in five themes: Shader (41), HUD (31), Isometric (56), Interface (44) and Cybernetics (20). Each comes in light and dark, and 79 are free with no account. Pro adds the rest plus agent skills that draw new illustrations in a theme's style. There's also an MCP server. For agents, `https://illos.dev/llms.txt` describes everything, `https://illos.dev/r/registry.json` lists all 172 registry items with `meta.access` (free or pro) and `meta.theme`, and any page's address with `.md` added gives it as Markdown.
+
+## How to recognise it
+
+- **On screen:** small animated spot illustrations (servers, charts, search, monitoring) in a crisp, technical line style, with HUD and shader themes.
+- **Gives it away:** consistent stroke weight across every illustration and gentle looping motion inside each.
+- **Our frames:** `/lab/illos`.
 
 ## What it can do, and what it can't
 
@@ -56,7 +61,7 @@ Dry-run on 2 December 2026, then both items installed and run in the lab the sam
 **What we saw (built-in browser):**
 - **Clean as shipped:** all three files passed our TypeScript and ESLint, and there were no console errors.
 - **Playback:** both start with `--illos-play: paused` and switched to `running` when scrolled into view, matching the play-once-on-view behaviour.
-- **Shader item:** it rendered one WebGL canvas per instance on the hardware GPU (RTX 5090 through ANGLE). Its dot-matrix field with a labelled cluster is very close to our Atlas "LED dot matrix" look.
+- **Shader item:** it rendered one WebGL canvas per instance on the hardware GPU (RTX 5090 through ANGLE). Its dot-matrix field with a labelled cluster is very close to an LED dot-matrix look.
 - **Repainting:** both took our violet palette, the Shader ramp included, from the variables alone.
 
 **Unchecked:** the software-rendering fallback (this machine has a GPU), loop-on-hover in detail, and the MCP server (not connected; it would change the user's Claude configuration).
@@ -67,7 +72,7 @@ Dry-run on 2 December 2026, then both items installed and run in the lab the sam
 
 ## What we made with it
 
-`app/lab/illos/`, at http://localhost:3011/lab/illos in this worktree. The library files are in `components/illos/`, each with a credit and licence header.
+`app/lab/illos/`, at http://localhost:3011/lab/illos. The library files are in `components/illos/`, each with a credit and licence header.
 - **What it shows:** HUD "monitoring" and Shader "vector-search", each twice side by side. On the left is stock (its own palette, following the OS); on the right is ours (the `--lab-illos-*` tokens, following the site's `.dark` class; press "d").
 - **How:** `page.tsx` is a Server Component; the illustration components are `"use client"` themselves. The SVGs are made fluid with `[&_svg]:w-full [&_svg]:h-auto`.
 
@@ -75,5 +80,5 @@ Dry-run on 2 December 2026, then both items installed and run in the lab the sam
 
 - **Empty states, onboarding and marketing sections** that need a small animated picture in a consistent style. Pick one theme and stick to it.
 - **Always theme them through `--illos-*`** (see `app/lab/illos/page.tsx`). Stock, they follow the OS and can turn unreadable when the site's theme differs.
-- **HUD and Shader themes** sit closest to our Atlas looks (study 5 HUD tags, LED dot fields); Isometric and Interface are more generic product art.
+- **HUD and Shader themes** sit closest to HUD tags and LED dot fields; Isometric and Interface are more generic product art.
 - **Not for interactive parts:** build those from our parts with [Motion](motion.md), [Paper shaders](paper-shaders.md) or [textmode.js](textmode-js.md).

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [physical objects with procedural WebAudio sound (geiger counter and metronome and tape reel and rotary tuner), combination-lock number input, ticket toast that tears off, crumple to delete, card decks]
-matches: [rolling digits, feedback sounds, dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Original animated React components on shadcn and Motion by Shubham Tambe, many of them physical objects with procedural sound. 13 stars, pushed 27 November 2026.
+
+## How to recognise it
+
+- **On screen:** physical novelty objects: a combination-lock number input, vault tumblers, a geiger counter, a metronome, a tape reel, a ticket toast whose stub tears off, paper that crumples into a bin.
+- **Gives it away:** realistic object metaphors, and procedural sound on many of them.
+- **From its own demos** (read from its pages, not seen running): https://relic-ui.vercel.app
 
 ## What it can do, and what it can't
 

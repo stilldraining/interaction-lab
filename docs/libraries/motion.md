@@ -9,7 +9,6 @@ install: npm i motion (have 14.x)
 status: adopted
 verdict: adopt
 good_for: [springs, layout animation, drag, gesture]
-matches: [width morph, spinner to check, blur text swap, rolling digits, lead and trail stretch, depth stack with focus pull, lens roller]
 tried_on: 2026-10-11
 example: components/
 ---
@@ -20,17 +19,30 @@ example: components/
 
 The React animation library by Matt Perry (formerly Framer Motion). Import from `motion/react`. The Motion MCP and skill are connected.
 
+## How to recognise it
+
+- **On screen:** spring motion on DOM and SVG: elements that overshoot slightly and settle, layout changes that glide (a pill resizing to fit its label), cross-fades with a blur, and exits that finish before the element is removed.
+- **Gives it away:** soft, physical springs rather than CSS ease curves; shared-element moves (`layoutId`) where a highlight slides from one item to another; numbers and icons swapping with a short blur.
+- **Our frames:** nearly every piece. Width morph to fit content in Collapsing Sidebar, Email Invite and Pill Nav; blur text swap in Segmented Nav; a spinner drawing into a check (`pathLength`) and a slot roll of digits in Reveal to Copy; lead and trail stretch in Jelly Control and Particle Toggle.
+
 ## What it can do, and what it can't
 
 - Springs, layout animation, drag with inertia, gestures, `pathLength`, scroll.
-- Can't: shaders or canvas fields. Rotational motion blur needs HTML-in-canvas (Atlas study 2).
+- Can't: shaders or canvas fields. A true rotational motion blur needs HTML-in-canvas.
 - Pitfalls we've hit are in the project memory: null refs on mount, per-frame `animate` restarts.
 - **Path morphs:** `animate={{ d }}` only tweens paths with matching commands. Otherwise `mixComplex` either jumps (fewer numbers at the start) or mixes the numbers by position, which warps the shape and can make arcs invalid. Seen 2 December 2026; use [flubber](flubber.md) for unrelated shapes.
 - **Inertia snap:** `animate(value, value.get(), { type: "inertia", velocity, modifyTarget })` left a slow release unsnapped (272° with a 5° snap) in the compass dial. Projecting the throw (`value + velocity × 0.35`), snapping it and springing there with `velocity` was dependable. See `app/lab/motion-extras/_components/compass-readout.tsx`.
 
 ## What we made with it
 
-Every replica: Pill Nav, Segmented Nav, Jelly Control, Action Split, Reveal to Copy, Value Slider, Halogen Timer, Vibe Select and the rest under `components/`.
+Every replica: Pill Nav, Segmented Nav, Jelly Control, Action Split, Reveal to Copy, Value Slider, Halogen Timer, Vibe Select and the rest under `components/`. Looks these pieces already do with Motion alone:
+- **Width morph to fit content:** Collapsing Sidebar, Email Invite, Pill Nav.
+- **Blur text swap:** Segmented Nav, Collapsing Sidebar.
+- **Spinner that draws into a check** (`pathLength`): Reveal to Copy's icon swap.
+- **Rolling digits (slot roll):** Reveal to Copy.
+- **Lead and trail stretch:** Jelly Control, Particle Toggle.
+- **Goo join** (with an SVG filter): Action Split.
+- **Drag to rotate with inertia and snap:** the heading dial in `/lab/motion-extras` (a pointer angle and a spring to a projected, snapped target).
 
 ## When to reach for it
 

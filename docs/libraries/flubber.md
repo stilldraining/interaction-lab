@@ -9,7 +9,6 @@ install: npm i -E flubber@0.4.2 && npm i -E -D @types/flubber@0.4.0
 status: adopted
 verdict: adopt
 good_for: [morphing between unrelated SVG shapes (any point count), splitting one shape into several and merging back (play to pause), icon and logo morphs driven by a Motion value]
-matches: [particle shape morph]
 tried_on: 2026-12-02
 example: app/lab/motion-extras/_components/shape-morph.tsx
 ---
@@ -19,6 +18,12 @@ example: app/lab/motion-extras/_components/shape-morph.tsx
 ## What it is
 
 Noah Veltman's shape interpolation library. It resamples two SVG shapes to matching points so they tween cleanly, whatever their commands or point counts. It was last published in 2022 (0.4.2); old, but small and stable. It brings `d3-array` 1.x, `d3-polygon`, `earcut`, `svgpath`, `svg-path-properties` and `topojson-client`.
+
+## How to recognise it
+
+- **On screen:** one SVG shape turning smoothly into a completely different one (a play icon into a pause's two bars, a blob into a star), including splitting into several shapes and merging back.
+- **Gives it away:** no jumps or self-crossing midway, even between shapes with different numbers of points.
+- **Our frames:** `/lab/motion-extras`: the shape morph.
 
 ## What it can do, and what it can't
 

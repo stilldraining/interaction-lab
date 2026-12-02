@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [scroll-driven editorial effects, progressive blur, 3D perspective text, gooey filter and squircle]
-matches: [depth-of-field blur]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Scroll and carousel-heavy Next.js components by Gxuri, in an editorial agency-site style, on Framer Motion, Lenis, Swiper and some GSAP. The repo named in its registry is private or renamed, so stars and activity are unverified.
+
+## How to recognise it
+
+- **On screen:** editorial, scroll-driven sections: image carousels, text that rolls on scroll, progressive blur at edges, gooey filters, 3D perspective type.
+- **Gives it away:** agency-site feel, with motion tied to scrolling.
+- **From its own demos** (read from its pages, not seen running): https://skiper-ui.com
 
 ## What it can do, and what it can't
 
@@ -35,4 +40,4 @@ Nothing yet. Candidate from the shadcn registry index (`@skiper-ui`), passed on 
 
 ## When to reach for it
 
-Scroll-driven editorial sections. The weakest fit for the Atlas of the big kits.
+Scroll-driven editorial sections. Of the big kits, the weakest fit for interaction parts.

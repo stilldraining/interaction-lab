@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [12fps on-twos stepped motion hooks, ink-framed comic panels, screentone charts, ink reveal and cut morph]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A comic-page UI system by Laqwan Brodie: ink-framed panels, screentone charts and 12 fps "on twos" stepped-motion hooks, plus a grammar checker script. 1 star, pushed 27 November 2026; v0.2.0.
+
+## How to recognise it
+
+- **On screen:** comic-page UI: ink-framed panels, screentone charts, and motion that steps at 12 frames per second ("on twos") rather than gliding.
+- **Gives it away:** deliberately choppy, hand-animated motion.
+- **From its own demos** (read from its pages, not seen running): https://frame12.dev
 
 ## What it can do, and what it can't
 

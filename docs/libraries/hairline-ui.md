@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [every state change morphs in one dependency-free file, odometer number roll, lens bars, aperture camera key, wheel picker, card deck, status button and delete with undo and shatter away]
-matches: [rolling digits, lens roller (picker wheel), depth-of-field blur, dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Interaction-first React components where every state change morphs, one file each, with no animation library and hairline borders, by Hairline UI. There's no public component repo; read the source through the registry.
+
+## How to recognise it
+
+- **On screen:** thin, hairline-bordered controls where every state change morphs: a Save button that becomes Saving then Saved, rolling digits, bars that spread under a lens, a camera key with seven aperture blades, a wheel picker, a card deck that fans.
+- **Gives it away:** 1px hairline borders everywhere and morphs on every label change.
+- **From its own demos** (read from its pages, not seen running): https://hairlineui.com/ui
 
 ## What it can do, and what it can't
 

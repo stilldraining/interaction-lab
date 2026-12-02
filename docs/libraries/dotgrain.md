@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [dither and ASCII rendering that keeps real DOM text, dithered backgrounds under live content, live dither or ASCII images and video, a full shadcn control set rendered as dither]
-matches: [generative shader fields]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,13 @@ example: null
 ## What it is
 
 A shadcn-style set of 74 items by SachPlayZ in which every visual is rendered as dither or ASCII by one shared WebGL2 engine, with the real DOM text kept in the page. 2 stars, pushed 21 November 2026; a month old.
+
+## How to recognise it
+
+- **On screen:** everything rendered as dither or ASCII: big pixelated headings, gradients built from ordered dither cells, images and video turned into dots or characters, all in strong palettes (synthwave pink and purple, gameboy green, amber, riso).
+- **Gives it away:** real page text kept readable under a dithered treatment, and whole UI controls (buttons, sliders) drawn as dither.
+- **Not to confuse with:** textmode.js (a glyph canvas, not page content), Paper's Dithering (one shader, smooth).
+- **From its own demos** (seen in the browser, 2 December 2026): https://dotgrain.space
 
 ## What it can do, and what it can't
 

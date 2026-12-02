@@ -9,7 +9,6 @@ install: npm i -E @react-three/drei@10.7.9
 status: adopted
 verdict: adopt
 good_for: [refractive glass (MeshTransmissionMaterial) that sees Spark splats, procedural environment lighting without HDR files, floating and idle motion (Float), R3F helpers before writing our own]
-matches: [glass and neon rim, splat garden, Last signal]
 tried_on: 2026-12-02
 example: app/lab/spark/_components/island-crystal.tsx
 ---
@@ -19,6 +18,12 @@ example: app/lab/spark/_components/island-crystal.tsx
 ## What it is
 
 pmndrs' helper library for React Three Fiber. It has hundreds of ready components: materials, controls, environment and lighting, text, loaders, staging. 10.7.9 needs R3F 9 and three 0.159 or newer; drei 11 was an alpha that conflicted with React 19.3.
+
+## How to recognise it
+
+- **On screen:** in a 3D scene, refractive glass objects with chromatic fringes, studio-like reflections without an HDR photo, and objects bobbing gently on their own.
+- **Gives it away:** `MeshTransmissionMaterial` glass that bends whatever sits behind it (even splats), and softbox-shaped highlights from `Lightformer` panels.
+- **Our frames:** `/lab/spark`: the floating glass crystal over the splat island.
 
 ## What it can do, and what it can't
 

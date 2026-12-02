@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [many WebGL effects on one shared R3F canvas, fluid distortion, magnetic dot grid, lens and liquid and pixel media, pixelated and fluid text]
-matches: [LED dot matrix, generative shader fields]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 WebGL and motion effects, page transitions and primitives on Motion and React Three Fiber by whatisjery, all drawn on one shared canvas. 46 stars, pushed October 2026. Its registry health was "degraded" on 2 December 2026.
+
+## How to recognise it
+
+- **On screen:** WebGL media effects aligned to page elements: images that ripple with fluid distortion under the cursor, pixelated or liquid images and text, a magnetic dot grid, smooth page transitions.
+- **Gives it away:** effects on several images at once that stay locked to their DOM boxes while scrolling (one shared canvas behind the page).
+- **From its own demos** (read from its pages, not seen running): https://www.atelier-ui.com
 
 ## What it can do, and what it can't
 

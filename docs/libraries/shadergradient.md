@@ -9,7 +9,6 @@ install: npm i shadergradient
 status: candidate
 verdict: watch
 good_for: [animated gradient scenes]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Animated 3D gradient scenes. Last published December 2025.
+
+## How to recognise it
+
+- **On screen:** glossy 3D gradient waves and blobs that slowly undulate, with soft light and optional grain.
+- **Not to confuse with:** Paper's MeshGradient (flat 2D), Hazeglow (heavy grain).
+- **From its own demos** (read from its pages, not seen running): https://shadergradient.co
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: npm i -E @react-three/fiber@9.8.2
 status: adopted
 verdict: adopt
 good_for: [three.js as React components]
-matches: [splat garden]
 tried_on: 2026-12-02
 example: app/lab/spark/
 ---
@@ -19,6 +18,11 @@ example: app/lab/spark/
 ## What it is
 
 pmndrs' React renderer for three.js. 9.8 supports React up to 19.3.
+
+## How to recognise it
+
+- **On screen:** the same as three.js; R3F is how it's written in React. Nothing visual gives it away.
+- **Our frames:** `/lab/spark`.
 
 ## What it can do, and what it can't
 

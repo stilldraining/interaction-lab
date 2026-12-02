@@ -9,7 +9,6 @@ install: npm i -E dots-swarm@0.1.0-alpha.4
 status: adopted
 verdict: watch
 good_for: [particle-handoff selects]
-matches: [particle shape morph]
 tried_on: 2026-10-12
 example: components/vibe-select/
 ---
@@ -19,6 +18,12 @@ example: components/vibe-select/
 ## What it is
 
 A small alpha library of select and swarm controls with a built-in particle handoff.
+
+## How to recognise it
+
+- **On screen:** a selector whose options are made of a swarm of small dots that fly apart and regroup into the next shape when you change selection.
+- **Gives it away:** the particles' hand-off is fixed: they always travel the same way between shapes, so a custom particle look needs our own canvas on top.
+- **Our frames:** Vibe Select (`showcase/vibe-select.html`), which pairs Dots UI parts with our own pixel canvas.
 
 ## What it can do, and what it can't
 

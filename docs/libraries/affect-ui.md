@@ -9,7 +9,6 @@ install: npx shadcn@latest add @affectui/notification-stack
 status: tried
 verdict: adopt
 good_for: [dismiss stack (Notification Stack), UI for AI agents such as tool calls and traces and approvals, self-contained parts that follow our .dark class, a model agent-ready registry]
-matches: [dismiss or accept stack]
 tried_on: 2026-12-02
 example: app/lab/affect-ui/
 ---
@@ -21,6 +20,13 @@ example: app/lab/affect-ui/
 React components for AI-agent products and the rest of an app: agent trees, tool calls, traces, handoffs, approvals, plus inputs, menus, charts and 11 motion effects. 165 components in all. The repo (flohoeller/affectui, about 1,100 stars, pushed 2 December 2026) is MIT.
 - **Each item is one `.tsx` file with its styles inside:** no Tailwind, no CSS setup, no animation library.
 - **It's agent-ready:** an MCP server (`https://www.affectui.com/api/mcp`), `llms.txt`, and copy-prompt bars on every page.
+
+## How to recognise it
+
+- **On screen:** a pile of notification cards: the front one readable, two more peeking out below it, smaller and lower; close the front and the next rises.
+- **Gives it away:** faint corner line art (orbits, grids, rays) on each card, a pill badge top left, and a close cross top right.
+- **Not to confuse with:** sonner-style toasts (they fan out on hover), SmoothUI's swipe deck (you throw cards).
+- **Our frames:** `/lab/affect-ui`.
 
 ## What it can do, and what it can't
 
@@ -53,7 +59,7 @@ Tried on 2 December 2026 with `@affectui/notification-stack` through shadcn 4.21
 
 ## What we made with it
 
-`app/lab/affect-ui/`, at http://localhost:3011/lab/affect-ui in this worktree: four lab notices (deploy, review, usage, library) in the stack.
+`app/lab/affect-ui/`, at http://localhost:3011/lab/affect-ui: four lab notices (deploy, review, usage, library) in the stack.
 - **Controls:** "Add notice", "Reset", and an "Our tokens / Stock" toggle.
 - **Readout:** a list of what was dismissed.
 

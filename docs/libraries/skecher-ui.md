@@ -8,8 +8,7 @@ layers: [motion, behaviour, field, material]
 install: npx shadcn@latest add CoDesign-Spa27/skecher-ui/<component> --view (copy the file by hand; see below)
 status: tried
 verdict: try
-good_for: [finished motion components to read or adapt, Atlas study 4 (deployment deck) almost exactly, a model for packaging our kit as a registry for our own agents]
-matches: [step sequence with live status, depth stack with focus pull, completed steps stack up, LED dot matrix, blur text swap, lead and trail stretch, goo join, rolling digits, drag to rotate with inertia and snap, study 4]
+good_for: [finished motion components to read or adapt, a deployment told as a deck almost exactly, a model for packaging our kit as a registry for our own agents]
 tried_on: 2026-12-02
 example: app/lab/skecher-ui/
 ---
@@ -19,6 +18,12 @@ example: app/lab/skecher-ui/
 ## What it is
 
 A shadcn-CLI registry of 34 motion components (as of 1 December 2026), by CoDesign-Spa27. The repo's contributors also include shadcn and ctate (Chris Tate, who made ui-feed.dev). Each component is one `.tsx` file that the shadcn CLI copies into your project. Almost all of them need only `motion`. The repo was created in April 2026 and gets a new component every few days (`skecher34: deployment process` landed on 1 December). It has 54 stars and no open issues.
+
+## How to recognise it
+
+- **On screen:** polished, product-style motion components: decks of cards that deal in, a 3D wheel carousel with depth blur, steppers with matrix tracks.
+- **Gives it away:** large single components with many moving parts, Nucleo icons, and a dark, slightly glossy product-UI look.
+- **Our frames:** `/lab/skecher-ui`: the deployment deck and the 3D wheel carousel.
 
 ## What it can do, and what it can't
 
@@ -40,9 +45,9 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 - **Inline styles and hard-coded colours.** Components use inline `style` for computed values and hex colours (for example the deployment stage accents), not our tokens. Expect to retheme.
 - **One big file each.** `deployment-process` is 825 lines containing six parts. That's good for owning the code, but you'd have to split it to reuse a part, which is the opposite of our parts-kit plan.
 
-**Components mapped to the [Atlas](../studies/interaction-atlas.md):**
+**Components and the parts they contain:**
 
-| Skecher component | Atlas parts it contains | Notes |
+| Skecher component | Parts it contains | Notes |
 |---|---|---|
 | `deployment-process` | step sequence with live status, depth stack, completed steps stack up, LED dot matrix, blur text swap, spinner to check | Essentially study 4 (stoicdesignn's deployment deck): stage cards peeking in a deck, a dithered dot-matrix track with an igniting spark, a red glitch on failure, and a "Deployed" summary with duration chips. The strongest match in the registry |
 | `3d-wheel-carousel` | drag to rotate with inertia, depth blur | Drag, auto-rotate, keyboard and blur by depth. The nearest thing to a lens roller, but as a horizontal 3D ring |
@@ -54,7 +59,7 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 | `interactive-grid-hero`, `halftone-area-chart`, `dither-credit-card` | LED dot matrix, generative fields | The credit card uses Paper shaders' `Dithering` |
 | `ai-orb`, `liquid-morphology-slideshow` | (3D / material) | Use `three` directly, not R3F |
 
-**Atlas parts it doesn't have:**
+**Parts it doesn't have:**
 - the lens roller as a vertical picker through a fixed lens;
 - the dismiss-or-accept stack;
 - the iridescent wipe (we built that with [Paper shaders](paper-shaders.md));
@@ -65,14 +70,14 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 
 ## What we made with it
 
-`app/lab/skecher-ui/`, at http://localhost:3011/lab/skecher-ui in this worktree. Each copied file carries a credit header, and every change we made is marked `LAB`.
+`app/lab/skecher-ui/`, at http://localhost:3011/lab/skecher-ui. Each copied file carries a credit header, and every change we made is marked `LAB`.
 
 **How we installed (and why not the plain CLI):**
 - `--path` is ignored for these `registry:ui` items. The dry run still targeted `components/ui/`.
 - The CLI would also have added `nucleo-ui-essential-fill-duo-18` and an unpinned `motion` to package.json.
 - So we took the files from `shadcn add … --view`, which is byte-identical to the GitHub source, into `app/lab/skecher-ui/_components/`, and added no dependencies.
 
-**1. `deployment-process`** (Atlas study 4), driven by `_components/deploy-demo.tsx`:
+**1. `deployment-process`** (a deployment told as a deck), driven by `_components/deploy-demo.tsx`:
 - **The setup:** a fake five-stage build where each stage runs for its `estimate`, with a "Fail at Building" checkbox and a Restart button.
 - **Result: it works as shipped.**
   - The stage deck peeks the cards behind, and completed stages stack on top.
@@ -89,7 +94,7 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
   - arrow keys (two presses moved the front two cards and wrapped);
   - depth blur of 0, 4 and 8 px by distance from the front;
   - `onActiveIndexChange` for a live readout.
-- **The motion blur is the cheap kind.** It's a CSS `blur()` scaled by `|velocity| / 70`, so it blurs in every direction rather than along the motion. That makes it the fallback for the Atlas "rotational motion blur" part, not the real thing.
+- **The motion blur is the cheap kind.** It's a CSS `blur()` scaled by `|velocity| / 70`, so it blurs in every direction rather than along the motion. That makes it the fallback for a rotational motion blur, not the real thing.
 
 **Not verified:** the in-between frames of the deck's card transitions, or the failure state's red static. The browser pane was hidden, so frames were throttled. We checked the running state through the DOM, and the end states by screenshot.
 
@@ -97,6 +102,6 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 
 - **Before building a motion part from scratch,** check the table above. Read the matching Skecher component even if you don't install it; its source is a good worked example.
 - **Install** by taking the files from `shadcn add … --view` (or GitHub) instead of letting the CLI write into `components/ui/` and add unpinned dependencies.
-- **`deployment-process`** is the fastest route to Atlas study 4. To reuse it, split it into the parts it contains (deck, matrix track, caption swap) rather than keeping one 825-line file.
+- **`deployment-process`** is the fastest route to a deployment told as a deck. To reuse it, split it into the parts it contains (deck, matrix track, caption swap) rather than keeping one 825-line file.
 - **Prefer our own parts** where we already have one that matches a reference (Jelly Control, Code Input, Segmented Nav). Skecher's are general-purpose, not replicas.
-- **As a model for our kit,** it shows the registry format (`registry.json` plus one file per item, installed by `shadcn add owner/repo/name`). That's the shape the Atlas plan's step 3 wants, but with smaller, layered parts rather than one file per finished component.
+- **As a model for our kit,** it shows the registry format (`registry.json` plus one file per item, installed by `shadcn add owner/repo/name`). That's a shape our own parts could take, but with smaller, layered parts rather than one file per finished component.

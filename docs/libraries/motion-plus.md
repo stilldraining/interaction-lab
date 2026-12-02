@@ -9,7 +9,6 @@ install: buy, link GitHub for the private repo, then npx motion-ai --plus for th
 status: candidate
 verdict: try
 good_for: [premium Motion UI components such as Ticker and Carousel and ScrambleText, Motion FX, 50 animated sections, 570+ example sources, Motion Studio apply to code]
-matches: [rotational motion blur]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 The paid tier of [Motion](motion.md), made by Matt Perry and the Motion team. We haven't bought it and the user hasn't signed in, so this entry comes from the public [Motion+ page](https://motion.dev/plus), read on 2 December 2026, and from the free `motion` MCP's search results. **Nothing here has been tried.**
+
+## How to recognise it
+
+- **On screen:** Motion's premium components: a looping Ticker marquee, a Typewriter, a Carousel, ScrambleText, AnimateNumber, Cursor effects and Motion FX.
+- **Gives it away:** Motion-quality springs on marquee and text effects; hard to tell from custom Motion work.
+- **From its own demos** (read from its pages, not seen running): https://motion.dev/plus
 
 ## What it can do, and what it can't
 
@@ -50,6 +55,6 @@ Nothing. The free `motion` MCP did show that some searches return paid matches. 
 
 ## When to reach for it
 
-- **Only for a specific paid part with no good free route.** Likely candidates are a marquee Ticker, a physics Carousel, ScrambleText, or Motion FX for the Atlas's rotational motion blur.
+- **Only for a specific paid part with no good free route.** Likely candidates are a marquee Ticker, a physics Carousel, ScrambleText, or Motion FX for a rotational motion blur.
 - **Before buying,** search the free `motion` MCP first: it names the paid match and its free alternatives.
 - **If the user owns it** or buys it, sign in to the `motion-plus` MCP via `/mcp`, then try the component on a lab route and update this entry.

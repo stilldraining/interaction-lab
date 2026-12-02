@@ -9,7 +9,6 @@ install: npm i -E lygia@1.4.1
 status: tried
 verdict: try
 good_for: [noise and fbm and voronoi for lab shader prototypes, SDFs and palettes and dither as GLSL building blocks, generative shader fields on Paper's ShaderMount]
-matches: [generative shader fields]
 tried_on: 2026-12-02
 example: app/lab/lygia/
 ---
@@ -33,6 +32,11 @@ Each function is its own file that `#include`s what it needs, with include guard
 - Commercial use after the trial needs the paid Patron licence.
 
 We publish recordings, not code, so the licence doesn't limit the lab; it stays here as a fact.
+
+## How to recognise it
+
+- **On screen:** nothing on its own: it's GLSL functions. Its tell is the classic shader looks it makes easy: fbm noise, domain warping, Voronoi cells, Bayer dither.
+- **Our frames:** `/lab/lygia`: a violet domain-warped field with teal Voronoi nodes and a pointer lens.
 
 ## What it can do, and what it can't
 
@@ -63,7 +67,7 @@ The program linked first time; no edits to lygia were needed.
 
 ## What we made with it
 
-`app/lab/lygia/`, at http://localhost:3011/lab/lygia in this worktree: a "signal field" card (`_components/signal-field.tsx`, shader in `signal-field-shader.ts`).
+`app/lab/lygia/`, at http://localhost:3011/lab/lygia: a "signal field" card (`_components/signal-field.tsx`, shader in `signal-field-shader.ts`).
 - **The field:** violet domain-warped fbm, with a drifting voronoi lattice of teal nodes that ride the warp.
 - **Pointer lens:** the pointer magnifies the field under it, calms the warp and brightens the nodes, with a faint rim. Motion springs feed `u_pointer` and `u_pull` through `setUniforms`.
 - **Dither:** a Smooth / Bayer dither toggle with a levels slider (2–8).

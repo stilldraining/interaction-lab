@@ -9,7 +9,6 @@ install: npm i -E three@0.187.0
 status: adopted
 verdict: adopt
 good_for: [any 3D, TSL node shaders, native Gaussian splats (WebGPU)]
-matches: [study 6, splat garden]
 tried_on: 2026-12-02
 example: app/lab/spark/
 ---
@@ -19,6 +18,11 @@ example: app/lab/spark/
 ## What it is
 
 The WebGL/WebGPU 3D library by mrdoob and contributors (r187 at research time).
+
+## How to recognise it
+
+- **On screen:** anything 3D in WebGL. Its tell is polygons: crisp edges, shaded meshes, lights and shadows, a camera you can orbit.
+- **Our frames:** the scenes in `/lab/spark`.
 
 ## What it can do, and what it can't
 

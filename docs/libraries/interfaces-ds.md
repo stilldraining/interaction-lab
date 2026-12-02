@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [a model for an agent-first design system with its own component registry]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,10 @@ example: null
 ## What it is
 
 An agent-first design system with a matching React component registry. As of 2 December 2026 the site says it's being rebuilt in private, and it offers only a waitlist. No maker is named.
+
+## How to recognise it
+
+- **Nothing to see yet:** the site is a waitlist (2 December 2026).
 
 ## What it can do, and what it can't
 

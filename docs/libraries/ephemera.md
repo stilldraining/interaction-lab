@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [paper and stationery material, receipts and tickets and boarding passes and polaroids, rubber stamps and wax seals and envelopes, print and tear-away keyframes]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A paper-and-stationery design system by Sahil Gangurde (lostmartian), published by KerrShift: shadcn-compatible components styled as typewriter buttons, ruled inputs and receipts, with six paper themes and five fonts. 4 stars, pushed 30 November 2026.
+
+## How to recognise it
+
+- **On screen:** paper and stationery: receipts that print, tickets, boarding passes, polaroids, rubber stamps, wax seals, on cream, kraft, blueprint or newsprint papers.
+- **From its own demos** (read from its pages, not seen running): https://ephemera.kerrshift.com
 
 ## What it can do, and what it can't
 

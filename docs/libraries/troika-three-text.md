@@ -9,7 +9,6 @@ install: comes with @react-three/drei (0.52.5, used by drei's <Text>); no direct
 status: tried
 verdict: watch
 good_for: [crisp SDF text inside a three.js scene that has no Spark splats]
-matches: [HUD tags]
 tried_on: 2026-12-02
 example: app/lab/spark/_components/island-label.tsx
 ---
@@ -19,6 +18,11 @@ example: app/lab/spark/_components/island-label.tsx
 ## What it is
 
 Signed-distance-field text for three.js by Jason Johnston (lojjic). It reads TTF, OTF and WOFF (not WOFF2), lays out text in a Web Worker and renders sharp glyphs at any size. drei's `<Text>` is built on it. The latest release is 0.54.0; drei 10.7.9 depends on `^0.52.4`, so it installed 0.52.5. Installing 0.54 directly would add a second copy, so we used it through drei.
+
+## How to recognise it
+
+- **On screen:** sharp text inside a 3D scene that stays crisp at any distance (SDF text), facing the camera or lying in space.
+- **Our frames:** the "troika" label mode in `/lab/spark` (it stops the splats rendering there).
 
 ## What it can do, and what it can't
 

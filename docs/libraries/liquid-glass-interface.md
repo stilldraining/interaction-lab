@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [a full glass control set drawn by one WebGL2 lens, slide to confirm, slider and switch whose thumbs open into lenses, tabs where the selection travels as a lens]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,13 @@ example: null
 ## What it is
 
 18 glass UI items (button, tabs, slider, switch, select, slide to confirm and more) by bilalgursen, drawn by one WebGL2 lens with behaviour from Vercel's UI SDK. About 500 stars, pushed 2 December 2026. The registry's listed homepage (liquid-glass-interface.pages.dev) redirects to liquidglass.onemorethink.dev.
+
+## How to recognise it
+
+- **On screen:** a dark, minimal page with glass controls: a slide-to-confirm pill with a round white thumb, sliders and switches whose thumbs swell into lenses that bend the page behind them.
+- **Gives it away:** one WebGL lens drawing every glass surface, so the refraction looks the same in every control; clean white-on-black styling.
+- **Not to confuse with:** Liquefy UI (thick bright edges over colourful paint), Liquikit (glowing outlined icons).
+- **From its own demos** (seen in the browser, 2 December 2026): https://liquidglass.onemorethink.dev
 
 ## What it can do, and what it can't
 

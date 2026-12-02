@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [interaction studies with demo and timing and easing and source, hold confirm, gooey radio group, tick rail]
-matches: []
 tried_on: null
 example: null
 ---
@@ -20,6 +19,11 @@ example: null
 
 Small UI behaviour studies by Juan Di Nella. Each has a live demo, timing notes (trigger, duration, easing, which properties animate), an inspector, a short article and its source; the React ports install through shadcn and theme from shadcn tokens. 57 stars, pushed 26 November 2026.
 
+## How to recognise it
+
+- **On screen:** small behaviour studies, each with a live demo, its timing and easing written out, and an inspector: hold confirm, gooey radio groups, worm dots, tick rails, plucked underlines.
+- **From its own demos** (read from its pages, not seen running): https://microinteractions.dev
+
 ## What it can do, and what it can't
 
 From its site, repo and registry index, 2 December 2026. **Not tried yet.**
@@ -27,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 14 self-contained items, with no dependencies: `text-swap`, `hold-confirm` (1,200 ms hold, 180 ms out, linear), `chevron-morph`, `plucked-underline`, `tab-indicator`, `worm-dots`, `tick-rail`, `gooey-radio-group`, `aligned-select`, `edge-aware-tooltip`, `faq-panel`, `drag-select`, `resize-handle`, `drag-reorder`.
 - **Each item's `docs` field links to its study page.**
 - **Agent skill:** `npx skills@latest add https://microinteractions.dev`.
-- **Method:** the closest public match to our own studies (demo, timing, component). Compare its format with the [Interaction Atlas](../studies/interaction-atlas.md).
+- **Method:** the closest public match to our own studies (demo, timing, component). Compare its format with our reference analyses ([references](../references/README.md)).
 
 ## What we made with it
 

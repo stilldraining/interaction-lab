@@ -9,7 +9,6 @@ install: npx shadcn@latest add @animate-ui/components-radix-tabs @animate-ui/pri
 status: tried
 verdict: try
 good_for: [shadcn controls that move (sliding tab highlight and contents that resize), animated Radix primitives with our shadcn classes, rolling digits when the roll speed doesn't matter]
-matches: []
 tried_on: 2026-12-02
 example: app/lab/animate-ui/
 ---
@@ -20,6 +19,12 @@ example: app/lab/animate-ui/
 
 Animated versions of the primitives under shadcn/ui, built with Motion by Skyleen (imskyleen on GitHub, about 5,200 stars, last pushed 30 November 2026). It covers Radix, Base UI and React Aria, and has a Vue version and an agent skill (`npx skills add imskyleen/animate-ui`).
 - **Licence:** MIT plus the Commons Clause. It allows use in any product but not reselling the components. We publish recordings, not code, so it doesn't limit us.
+
+## How to recognise it
+
+- **On screen:** ordinary shadcn controls that move: a tab highlight that slides between tabs, panels that slide and resize, digits on separate wheels.
+- **Gives it away:** it looks exactly like shadcn until it moves; the Sliding Number counts up slowly through every value.
+- **Our frames:** `/lab/animate-ui`.
 
 ## What it can do, and what it can't
 
@@ -54,7 +59,7 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4, React 19.3 and Mot
 
 ## What we made with it
 
-`app/lab/animate-ui/`, at http://localhost:3011/lab/animate-ui in this worktree: Day / Week / Month spend tabs.
+`app/lab/animate-ui/`, at http://localhost:3011/lab/animate-ui: Day / Week / Month spend tabs.
 - **Left:** Animate UI's Tabs with a Sliding Number figure.
 - **Right:** our stock shadcn Tabs, sharing the same state, for comparison.
 

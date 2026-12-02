@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [hand-drawn sticker buttons and washi-tape tags, marker font, soft plop sounds and haptics (off by default)]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A hand-drawn, imperfect-on-purpose React kit by Lark Sigmuond Babao (Snorlark): sticker buttons, washi-tape tags, a marker font, and soft plop sounds. 57 stars, pushed 2 December 2026.
+
+## How to recognise it
+
+- **On screen:** hand-drawn, imperfect sticker buttons, washi-tape tags and a marker font, with soft plop sounds if turned on.
+- **From its own demos** (read from its pages, not seen running): https://plopui.com
 
 ## What it can do, and what it can't
 

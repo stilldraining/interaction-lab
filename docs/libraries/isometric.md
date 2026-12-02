@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [pointer-reactive isometric SVG figures (keys and rack and laptop and cube and reactor), isometric buttons and cards and switches and sliders, game-style meters and hotbars]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Isometric line figures and UI primitives by Abhishek Mallick (portions credited to Lucas Marques): SVG drawings that react to the pointer, plus buttons, cards and tabs with depth. 19 stars, pushed October 2026.
+
+## How to recognise it
+
+- **On screen:** isometric line drawings (keys, server racks, laptops, cubes, a reactor) that tilt and react to the pointer, plus isometric buttons, cards and game meters.
+- **Gives it away:** 30-degree isometric line art with no shading.
+- **From its own demos** (read from its pages, not seen running): https://isometric.buildlab.in
 
 ## What it can do, and what it can't
 

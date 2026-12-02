@@ -9,7 +9,6 @@ install: npm i -E cobe@2.1.0
 status: adopted
 verdict: adopt
 good_for: [dot-matrix globe with markers, animated arcs between places, globe-to-flat-map morph, a tiny no-dependency hero visual]
-matches: [LED dot matrix, study 4]
 tried_on: 2026-12-02
 example: app/lab/globe/
 ---
@@ -19,6 +18,12 @@ example: app/lab/globe/
 ## What it is
 
 Shu Ding's small WebGL globe drawn as a dot matrix, with no dependencies. Version 2.1.0 was published on 2 December 2026, the day we tried it.
+
+## How to recognise it
+
+- **On screen:** a globe drawn as a grid of small dots for land, slowly spinning, with glowing markers and curved arcs between places.
+- **Gives it away:** the very even dot sampling of the continents, a soft glow on the rim, and the option to unroll into a flat dotted map.
+- **Our frames:** `/lab/globe`: a London hub with arcs to nine edge locations.
 
 ## What it can do, and what it can't
 
@@ -52,7 +57,7 @@ Tried on 2 December 2026 with 2.1.0 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/globe/_components/edge-globe.tsx`, at http://localhost:3011/lab/globe in this worktree:
+`app/lab/globe/_components/edge-globe.tsx`, at http://localhost:3011/lab/globe:
 - **The scene:** a London hub (gold) and nine edge locations (teal), with violet arcs that draw out from the hub, hold, then let their tail chase the head away, staggered across the locations.
 - **Motion:** it idles with a slow spin; dragging spins it, with a little momentum on release.
 - **"Flatten to map"** springs `flatten` between 0 and 1 with Motion.

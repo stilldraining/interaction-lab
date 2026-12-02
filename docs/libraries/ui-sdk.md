@@ -9,7 +9,6 @@ install: npm i -E @ui-sdk/core@0.1.0-beta.23 @ui-sdk/react@0.1.0-beta.23
 status: tried
 verdict: try
 good_for: [controls whose state is driven by art or physics (controller with change reasons), letting an in-page agent read and operate controls, behaviours Radix lacks (2D pad, drag, hold-to-repeat, undo)]
-matches: [drag to rotate with inertia and snap, step sequence with live status, ui-feed demos, cradle switch]
 tried_on: 2026-12-02
 example: app/lab/ui-sdk/
 ---
@@ -19,6 +18,12 @@ example: app/lab/ui-sdk/
 ## What it is
 
 Vercel Labs' library of UI behaviours, with shadcn as its main author. It covers focus, keyboard, selection, dismissal, popups and drag, with the ARIA they need. About 50 unstyled components are built from those behaviours, with adapters for React, Vue, Svelte, Solid, Angular and web components. It has an agent bridge that lets an LLM read and operate the components directly. It's in beta, releasing almost daily. The research brief has the full background (see [alive-ui-toolkit.md](../research/alive-ui-toolkit.md#ui-sdk-in-depth)).
+
+## How to recognise it
+
+- **On screen:** nothing of its own; unstyled behaviour.
+- **Gives it away:** controls driven by something other than a click: a cradle switch whose balls swing by physics, or an agent operating the UI.
+- **Our frames:** `/lab/ui-sdk`: the Newton's cradle switch.
 
 ## What it can do, and what it can't
 
@@ -55,7 +60,7 @@ Tried on 2 December 2026 with `0.1.0-beta.23` in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/ui-sdk/`, at http://localhost:3011/lab/ui-sdk in this worktree: **a cradle switch, built twice.** The idea comes from Chris Tate's Newton's cradle switch on [ui-feed.dev](ui-feed.md); the design and physics are our own.
+`app/lab/ui-sdk/`, at http://localhost:3011/lab/ui-sdk: **a cradle switch, built twice.** The idea comes from Chris Tate's Newton's cradle switch on [ui-feed.dev](ui-feed.md); the design and physics are our own.
 
 **The cradle:** four chrome balls hang from a frame. The switch's thumb is a fifth ball sitting in a recessed track in the middle of the row, with an LED that glows green when on.
 - Pull an outer ball out and let it go: it knocks through the row, and a hard enough throw sends the thumb across, which flips the switch.

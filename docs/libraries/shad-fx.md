@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [Bayer-dithered or ASCII canvas effects, sonar pulse rings, fire and fluid and beam and bolt and rain and snow]
-matches: [contours and pulse rings, generative shader fields]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,13 @@ example: null
 ## What it is
 
 Canvas effects for React by Piergiorgio Gonni (sekei.design): fire, rings, beam, bolt, fluid, rain and snow, each drawn as Bayer-dithered pixels or ASCII glyphs through a renderer you pair it with. 2 stars, pushed October 2026.
+
+## How to recognise it
+
+- **On screen:** small canvas effects (fire, lightning bolts, sonar rings, fluid, beams, rain, snow) drawn either as Bayer-dithered pixels or as ASCII glyphs, on a light or dark surface.
+- **Gives it away:** the same effect can be swapped between a dither renderer and an ASCII renderer; tiny cell sizes like 2px.
+- **Not to confuse with:** textmode.js (whole glyph fields), dotgrain (dithers page content).
+- **From its own demos** (seen in the browser, 2 December 2026): https://www.sekei.design/shad-fx
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: npm i -E textmode.js@0.19.0
 status: tried
 verdict: adopt
 good_for: [large animated glyph and ASCII fields on WebGL2, per-cell GPU logic through material shaders, live-coding sketches in its web editor]
-matches: [noise glyph field, contours and pulse rings, LED dot matrix, study 5, study 6]
 tried_on: 2026-12-02
 example: app/lab/textmode/
 ---
@@ -24,6 +23,13 @@ A WebGL2 creative-coding library for real-time ASCII and textmode graphics, by h
 - custom GLSL "material shaders" that write each cell's glyph and colours.
 
 The bundled font is UrsaFont by UrsaFrank (CC0). There's a live editor at editor.textmode.art and four official add-ons (export, filters, figlet, synth). Docs are online only at code.textmode.art; they don't ship in the package.
+
+## How to recognise it
+
+- **On screen:** a grid of glyphs (ASCII or custom characters) on WebGL2, each cell with its own character and two colours, animating as a field: contours, ripples, noise.
+- **Gives it away:** perfectly regular monospace cells across the whole canvas, characters changing per cell every frame, and colour per cell rather than per pixel.
+- **Not to confuse with:** dotgrain (dithers real page content), Morphiq's `ascii-field` (scrambles around the cursor only).
+- **Our frames:** `/lab/textmode`: contour bands and pulse rings drawn in ASCII.
 
 ## What it can do, and what it can't
 
@@ -62,9 +68,9 @@ HUD tags and labels are DOM overlays. Convert a cell to pixels with `(gx + cols 
 
 ## What we made with it
 
-`app/lab/textmode/`, at http://localhost:3011/lab/textmode in this worktree: **a glyph field after Atlas study 5** (dakshpixelup's "more ascii"), with our own look.
+`app/lab/textmode/`, at http://localhost:3011/lab/textmode: **a glyph field after dakshpixelup's "more ascii"**, with our own look.
 - **Noise bands:** drifting noise is cut into six bands. Odd bands fill with alternating `+` and `x`, and even bands are empty.
-- **Contours:** cells where the band changes become `o` dots, shaded pink to blue to yellow across the field. This is the Atlas "contours" part.
+- **Contours:** cells where the band changes become `o` dots, shaded pink to blue to yellow across the field. These are the contours.
 - **Pulse rings:** a ring of white `#` expands from a point and fades over 2.4 s. One fires every 2.6 s, or on a click or "Send pulse". This is the "pulse rings" part.
 - **HUD tags:** each pulse shows a "NEW HOST api-7" tag beside it, drawn in DOM with a Motion blur-in.
 - **Both paths:** `?mode=shader` (the default) or `?mode=cpu`.

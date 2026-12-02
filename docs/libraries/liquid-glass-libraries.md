@@ -9,7 +9,6 @@ install: varies
 status: candidate
 verdict: watch
 good_for: [Apple-style liquid glass]
-matches: [glass and neon rim]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Several small React libraries that fake liquid glass with SVG displacement and `backdrop-filter`.
+
+## How to recognise it
+
+- **On screen:** Apple-style liquid glass: rounded pills and panels with refracting edges and a chromatic fringe.
+- **Gives it away:** SVG displacement filters that only work in Chromium; in Safari and Firefox they fall back to a blur.
+- **From its own demos** (read from its pages, not seen running): the libraries listed in the entry
 
 ## What it can do, and what it can't
 

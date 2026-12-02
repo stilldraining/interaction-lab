@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [item-level keyword search across 142 registries from one static file, a markdown view of any item]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,10 @@ example: null
 ## What it is
 
 A discovery site and cross-registry index of shadcn registries by rbadillap, plus a proxy registry. 79 stars, pushed 1 December 2026.
+
+## How to recognise it
+
+- **Not visual:** a search site for shadcn registries. Nothing of its own appears in a piece.
 
 ## What it can do, and what it can't
 

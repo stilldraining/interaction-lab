@@ -9,7 +9,6 @@ install: "npm i -E @sparkjsdev/spark@2.4.0 three@0.187.0 (in Next, with @react-t
 status: tried
 verdict: adopt
 good_for: [gaussian splat scenes, procedural splats, pixel-art splat dioramas, per-frame splat effects via dyno shaders]
-matches: [eddietree pixel splat dioramas, Splat Garden, Last signal (generative art)]
 tried_on: 2026-12-01
 example: app/lab/spark/ (R3F in Next); showcase/last-signal-spike.html (plain three.js, Generative Art thread's worktree)
 ---
@@ -19,6 +18,12 @@ example: app/lab/spark/ (R3F in Next); showcase/last-signal-spike.html (plain th
 ## What it is
 
 A three.js renderer for Gaussian splats (WebGL2) by World Labs. It handles procedural splats (`PackedSplats.pushSplat`) and a JS shader graph called "dyno" for changing splats on the GPU. It's the renderer the research brief recommends (docs/research/alive-ui-toolkit.md).
+
+## How to recognise it
+
+- **On screen:** Gaussian splats: photographic 3D scenes made of soft, overlapping blobs, or procedural scenes built from splats (grass, terrain, clouds).
+- **Gives it away:** fuzzy, painterly edges up close, view-dependent shimmer as the camera moves, and no hard polygons.
+- **Our frames:** `/lab/spark` (a splat island) and the Last signal spike (`showcase/last-signal-spike.html`).
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: npm i -E @paper-design/shaders-react@0.0.83
 status: adopted
 verdict: adopt
 good_for: [animated backgrounds and fills, dither and halftone looks, glowing rings and borders, running our own GLSL with no WebGL boilerplate]
-matches: [iridescent shockwave wipe, generative shader fields, glass and neon rim, study 3, study 6]
 tried_on: 2026-12-01
 example: app/lab/paper-shaders/
 ---
@@ -19,6 +18,13 @@ example: app/lab/paper-shaders/
 ## What it is
 
 A library of zero-dependency WebGL2 shaders from Paper ([paper.design](https://paper.design)), shipped as React components (`@paper-design/shaders-react`) on a vanilla core (`@paper-design/shaders`). Each shader is a `<div>` holding a canvas. Props become uniforms. Apache-2.0. Version 0.0.83 was published on 1 December 2026; the README asks you to pin the version, because it's pre-1.0.
+
+## How to recognise it
+
+- **On screen:** smooth, high-quality WebGL2 backgrounds and fills: mesh gradients, grain gradients, dithering, halftone dots, smoke rings, liquid metal, god rays, water caustics, pulsing borders.
+- **Gives it away:** extremely clean gradients with fine film grain, Bayer-style dither in two colours, and effects that sit exactly inside a rounded card with no seams. Many landing pages use its MeshGradient and GrainGradient presets.
+- **Not to confuse with:** Hazeglow (much heavier grain, softer blobs), ShaderGradient (3D glossy blobs).
+- **Our frames:** `/lab/paper-shaders`: an iridescent soap-film ring that wipes a card open, and a SmokeRing variant.
 
 ## What it can do, and what it can't
 
@@ -63,9 +69,9 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
 
 ## What we made with it
 
-`app/lab/paper-shaders/`, at http://localhost:3011/lab/paper-shaders in this worktree.
+`app/lab/paper-shaders/`, at http://localhost:3011/lab/paper-shaders.
 
-**1. Iridescent wipe** (an Atlas part, from study 3 by a1x45h): `_components/done-card.tsx`, `wipe-ring.tsx`, `film-ring-shader.ts`.
+**1. Iridescent wipe** (from a1x45h's toast study): `_components/done-card.tsx`, `wipe-ring.tsx`, `film-ring-shader.ts`.
 - **What happens:** a task card's "Mark done" button collapses into a dark orb with a turning conic sheen. The orb bursts into a thin-film ring, pink to green to blue with twinkling specks. The ring sweeps past the far corner, and the "Done · Just now" state is revealed just behind its wavefront.
 - **How:**
   - One Motion value (`radius`, in CSS px) drives both the shader uniform (through `setUniforms`) and a CSS `radial-gradient` mask on the done layer (through `useMotionTemplate`). That keeps the two locked together.

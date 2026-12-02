@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [ready shadcn sections built on Paper shaders, dithering and halftone heroes, grain gradient cards, liquid metal button and lens distortion and fluted glass]
-matches: [generative shader fields]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 33 copy-paste shader sections and components for shadcn/ui by Marcello Novelli (mnove), built on [Paper shaders](paper-shaders.md), which we already use. 10 stars, pushed 16 November 2026.
+
+## How to recognise it
+
+- **On screen:** ready landing sections with Paper shader backgrounds: dithering heroes, halftone heroes, grain-gradient cards, liquid-metal buttons, fluted glass, water caustics, a dithered globe.
+- **Gives it away:** the Paper shaders look (clean gradients, fine grain, two-tone dither) inside shadcn sections.
+- **From its own demos** (read from its pages, not seen running): https://www.shaderscn.com
 
 ## What it can do, and what it can't
 

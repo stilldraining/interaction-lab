@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [synthesised analog click sounds with zero audio files, a built-in sound mute toggle, vintage rig controls (button and knob and meter and soundboard pad)]
-matches: [feedback sounds]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A brand-aware React kit by Visant Labs (pedrojaques99 on GitHub): components, blocks, shaders and agent skills, including a "vintage rig" of hardware-style controls and an analog sound bus. The site is in Portuguese; the registry's source repo wasn't found.
+
+## How to recognise it
+
+- **On screen:** a "vintage rig" of hardware-style buttons, knobs, meters and soundboard pads, in Orbitron and Red Hat Mono type.
+- **Sound:** synthesised analog clicks with no audio files.
+- **From its own demos** (read from its pages, not seen running): https://ui.visantlabs.com
 
 ## What it can do, and what it can't
 

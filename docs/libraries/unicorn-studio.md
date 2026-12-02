@@ -9,7 +9,6 @@ install: embed script
 status: candidate
 verdict: watch
 good_for: [reference for WebGL scene looks]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A no-code WebGL scene editor.
+
+## How to recognise it
+
+- **On screen:** layered WebGL hero scenes made in its editor: noise, glow, distortion and mouse-reactive effects stacked on images and text.
+- **Gives it away:** on the free plan, a "Made with Unicorn Studio" badge.
+- **From its own demos** (read from its pages, not seen running): https://unicorn.studio
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [hand-drawn icons that draw themselves in and wiggle]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Hand-drawn React icons that draw themselves in and wiggle, by Oreo Design (copyright Nicole Tang). About 200 free and 1,900 in all with Pro. 160 stars, pushed 28 November 2026.
+
+## How to recognise it
+
+- **On screen:** hand-drawn icons that draw themselves in stroke by stroke, then wiggle slightly.
+- **Gives it away:** wobbly marker lines, as if sketched.
+- **From its own demos** (read from its pages, not seen running): https://doodle.oreoui.com
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [radial pie menu (press and drag and release), keyboard and ARIA menu roles]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A radial pie menu for React by João P. Marques (joaopmarques): press, drag towards an item, release. It has keyboard support and ARIA menu roles. 1 star, pushed November 2026.
+
+## How to recognise it
+
+- **On screen:** a radial menu that opens around the pointer when you press; you drag towards a slice and release to pick it.
+- **Gives it away:** slices arranged in a circle around the press point.
+- **From its own demos** (read from its pages, not seen running): https://piemenu.jpmarqu.es
 
 ## What it can do, and what it can't
 

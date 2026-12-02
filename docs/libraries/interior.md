@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [micro-interactions as a headless hook plus a styled example in one file, hold to confirm, live activity, number stepper and value flash, quota rings and segment meters and slider detents, swipe deck]
-matches: [dismiss or accept stack, rolling digits]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 63 copy-paste React micro-interactions by ozzy (ddoemonn on GitHub). Each file exports a headless hook and a styled component together (for example `useHoldToConfirm` with `HoldToConfirm`). About 1,300 stars, pushed 26 November 2026.
+
+## How to recognise it
+
+- **On screen:** 63 compact micro-interactions in a calm, neutral style: hold to confirm, a live activity pill, number steppers, quota rings, segment meters, a swipe deck, icon morphs.
+- **Gives it away:** small, single-purpose interactions; each is a hook plus a styled example.
+- **From its own demos** (read from its pages, not seen running): https://www.interior.dev
 
 ## What it can do, and what it can't
 
@@ -38,4 +43,4 @@ Nothing yet. Candidate from the shadcn registry index (`@interior`), passed on b
 
 ## When to reach for it
 
-The widest Atlas coverage of this group, with one dependency. Try `hold-to-confirm` and `live-activity` first.
+The widest range of interaction parts in this group, with one dependency. Try `hold-to-confirm` and `live-activity` first.

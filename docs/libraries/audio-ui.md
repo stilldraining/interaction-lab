@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [accessible audio controls (knobs and faders and XY pads and meters and LEDs and LCDs), sequencers and piano rolls and spectrum analysers, a transport clock tied to steps]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 Accessible audio-control UI for React, Vue, Svelte and the web by Cécé Lucien Loua (copyright Ouest Labs): knobs, faders, XY pads, meters, waveforms, sequencers, piano rolls and synth panels on headless primitives. It's controls, not sound effects. 221 stars, pushed 1 December 2026.
+
+## How to recognise it
+
+- **On screen:** audio-hardware controls: knobs, faders, XY pads, LED meters, LCD readouts, sequencers, piano rolls, spectrum analysers, in hardware or soft-plastic skins.
+- **From its own demos** (read from its pages, not seen running): https://www.audio-ui.dev
 
 ## What it can do, and what it can't
 

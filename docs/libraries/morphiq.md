@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [cursor-reactive ASCII field, CMYK halftone with a loupe, caustic surface, error-diffusion bitmap dither, CRT channel switch over live DOM, focus peaking and brushed metal]
-matches: [generative shader fields, depth-of-field blur]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 29 interactive React components driven by physical models (optics, raster, type, mechanics) by Pratham Patel. There's no public repo; read the source through the registry.
+
+## How to recognise it
+
+- **On screen:** print and optics effects: black-and-white halftone dot fields of varying dot size, CMYK halftone with a magnifying loupe, caustic light, ASCII that scrambles around the cursor, CRT channel switches.
+- **Gives it away:** newsprint-style halftone (round dots that grow and shrink with tone), and physical-optics language (focus peaking, brushed metal).
+- **From its own demos** (seen in the browser, 2 December 2026): https://morphiq.prathampatel.design
 
 ## What it can do, and what it can't
 

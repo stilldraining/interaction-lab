@@ -9,7 +9,6 @@ install: npm i -E three.quarks@0.18.0 quarks.core@0.18.0
 status: adopted
 verdict: adopt
 good_for: [VFX bursts and ambient particles inside a three.js or R3F scene, sparks, embers, fireflies and trails, particles that sit with splats and post passes]
-matches: [sparkle particles, splat garden, Last signal]
 tried_on: 2026-12-02
 example: app/lab/spark/_components/island-sparks.ts
 ---
@@ -19,6 +18,12 @@ example: app/lab/spark/_components/island-sparks.ts
 ## What it is
 
 A VFX particle system for three.js by Alchemist0823 (Yinge Wang), with a visual editor at quarks.art. From 0.18 it's split into `quarks.core` (renderer-agnostic logic) and `three.quarks` (three.js rendering, which also re-exports everything from the core). There's a WebGPU build too (`three.quarks.webgpu.esm.js`). It needs three 0.182 or newer.
+
+## How to recognise it
+
+- **On screen:** game-style particle effects inside a 3D scene: sparks, embers, bursts and drifting motes, often additive and glowing.
+- **Gives it away:** particles that live in 3D depth around objects, with bursts that obey gravity and fade over their lifetime.
+- **Our frames:** the sparks rising from the splat island in `/lab/spark`.
 
 ## What it can do, and what it can't
 

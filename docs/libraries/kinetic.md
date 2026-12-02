@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [Figma-style drag-to-scrub number field, digit roll through Calligraph]
-matches: [rolling digits]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A Figma-style drag-to-scrub number field for shadcn/ui by Jayant Acharya (jay15git), with digit animation from Calligraph. 7 stars, pushed July 2026.
+
+## How to recognise it
+
+- **On screen:** a number field you drag sideways to scrub, like Figma's; its digits roll as the value changes.
+- **From its own demos** (read from its pages, not seen running): https://kinetic.itsjay.in
 
 ## What it can do, and what it can't
 

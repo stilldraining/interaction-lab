@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [R3F scenes coloured by shadcn tokens, metaballs and Verlet cloth and refractive crystal, curl flow and strange attractor and warp tunnel and voronoi shatter]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 28 React Three Fiber scenes coloured at runtime from shadcn tokens (`--primary`, `--accent` and so on), by Leonel Ngoya (ln-dev7). 63 stars, pushed July 2026, so less active.
+
+## How to recognise it
+
+- **On screen:** 3D scenes in the page's own theme colours: metaballs, cloth, a refractive crystal, curl-noise flow, strange attractors, a warp tunnel, a dotted globe.
+- **Gives it away:** classic three.js demo scenes recoloured with shadcn tokens.
+- **From its own demos** (read from its pages, not seen running): https://threecn.dev
 
 ## What it can do, and what it can't
 

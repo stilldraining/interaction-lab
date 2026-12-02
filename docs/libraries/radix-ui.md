@@ -9,7 +9,6 @@ install: comes with shadcn (radix-ui package)
 status: adopted
 verdict: adopt
 good_for: [accessible behaviour, focus and keyboard, popups]
-matches: []
 tried_on: 2026-10-12
 example: components/vibe-select/
 ---
@@ -19,6 +18,12 @@ example: components/vibe-select/
 ## What it is
 
 Unstyled accessible primitives by WorkOS. The behaviour layer under shadcn/ui.
+
+## How to recognise it
+
+- **On screen:** nothing of its own. Radix is unstyled behaviour; what you see is shadcn's styling on top.
+- **Gives it away:** only in the DOM: `data-state="open"`, `data-radix-*` attributes, and focus and keyboard behaviour that just works (arrow keys in menus, Escape to close).
+- **Our frames:** under every shadcn control in the pieces; Vibe Select uses it directly.
 
 ## What it can do, and what it can't
 

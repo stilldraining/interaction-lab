@@ -9,7 +9,6 @@ install: not recommended
 status: rejected
 verdict: skip
 good_for: []
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 Older three.js splat renderers. GaussianSplats3D's own README recommends Spark.
+
+## How to recognise it
+
+- **On screen:** Gaussian splats (fuzzy, painterly 3D scans), the same look as Spark.
+- **From its own demos** (read from its pages, not seen running): https://github.com/mkkellogg/GaussianSplats3D
 
 ## What it can do, and what it can't
 

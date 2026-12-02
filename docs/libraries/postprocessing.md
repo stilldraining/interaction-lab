@@ -9,7 +9,6 @@ install: npm i -E postprocessing@6.39.6
 status: adopted
 verdict: adopt
 good_for: [palette quantising and dither for pixel art, custom full-screen effects in a few lines of GLSL, bloom, LUTs]
-matches: [splat garden, Last signal, study 6]
 tried_on: 2026-12-02
 example: app/lab/spark/_components/pixel-post.ts
 ---
@@ -19,6 +18,12 @@ example: app/lab/spark/_components/pixel-post.ts
 ## What it is
 
 pmndrs' effect composer for three.js WebGL. An `EffectComposer` runs passes; an `EffectPass` merges any number of `Effect`s into one shader. 6.39.6 supports three from 0.168 up to (not including) 0.188.
+
+## How to recognise it
+
+- **On screen:** full-screen effects over a 3D scene: bloom halos on bright parts, colour posterised into a few bands, dithered pixel art, vignettes.
+- **Gives it away:** the whole frame shares one treatment, edges included; posterising in sRGB keeps mid-tones from crushing.
+- **Our frames:** `/lab/spark` with `?post=` modes (pixel art and dither).
 
 ## What it can do, and what it can't
 

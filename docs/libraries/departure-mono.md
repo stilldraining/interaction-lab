@@ -9,7 +9,6 @@ install: public/lab/fonts/departure-mono/DepartureMono-Regular.woff2 (from the r
 status: tried
 verdict: adopt
 good_for: [pixel HUD tags and readouts, ASCII and block-character art, lo-fi monospace numbers, textmode.js glyph fields]
-matches: [HUD tags, LED dot matrix]
 tried_on: 2026-12-02
 example: app/lab/departure-mono/
 ---
@@ -22,6 +21,12 @@ A monospaced pixel font with a lo-fi, techy look, by Helena Zhang. The site and 
 - **Licence:** the font is under the SIL Open Font License 1.1; the site's code is MIT.
 - **Release:** v1.500 (May 2025), with OTF, WOFF and WOFF2.
 - **It isn't on npm.**
+
+## How to recognise it
+
+- **On screen:** a pixel monospace typeface with a lo-fi, terminal feel: square-cornered letters built from visible pixels.
+- **Gives it away:** stair-stepped curves on letters like S and O, a 7-pixel-wide cell, and crispness only at multiples of 11px.
+- **Our frames:** `/lab/departure-mono` (a pixel HUD) and the split-flap board in `/lab/kokonut`.
 
 ## What it can do, and what it can't
 
@@ -41,7 +46,7 @@ Tried on 2 December 2026 with v1.500 in Next 16.4.
 
 ## What we made with it
 
-`app/lab/departure-mono/`, at http://localhost:3011/lab/departure-mono in this worktree.
+`app/lab/departure-mono/`, at http://localhost:3011/lab/departure-mono.
 - **A HUD panel:** "NODE-07 · 99.9%", a ticking uptime readout, "EDGE · LONDON" at 33 px, req/s, p99 and error stats at 22 px, and a block-character progress bar.
 - **A size ladder** (11, 22, 33 and 16 px), an ASCII ramp and a symbol row.
 

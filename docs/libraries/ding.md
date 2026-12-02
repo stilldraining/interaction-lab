@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [one spring-physics toast that morphs in place instead of stacking]
-matches: [dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A spring-physics toast by Yusuf Cengiz: one toast stays on screen and each new call morphs it in place. 894 stars, pushed 23 November 2026; on npm as `@yusufceng1z/ding-react` 0.0.9.
+
+## How to recognise it
+
+- **On screen:** a single toast that stays on screen and morphs its shape and content when a new message arrives, with springy physics.
+- **Gives it away:** one toast, never a stack.
+- **From its own demos** (read from its pages, not seen running): https://ding.yusufcengiz.dev
 
 ## What it can do, and what it can't
 

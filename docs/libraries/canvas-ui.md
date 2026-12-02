@@ -9,7 +9,6 @@ install: npx shadcn@latest add @canvas-ui/<component>-react --view, then copy in
 status: tried
 verdict: try
 good_for: [WebGL effects over live interactive DOM (liquid, glass, frost, fire, VHS, dither), HUD scanner lens, 3D object renderers (glass, chrome, ASCII, dithered, topographic)]
-matches: [glass and neon rim, rotational motion blur, iridescent shockwave wipe, HUD tags, study 2, study 6]
 tried_on: 2026-12-02
 example: app/lab/canvas-ui/
 ---
@@ -23,6 +22,13 @@ A library of 38 canvas effects by David Haz (5.8k stars, created July 2026, acti
 There are two kinds of effect:
 - **Live HTML** (24 effects) wraps your real page and draws it into a canvas through Chrome's new HTML-in-canvas API, so liquid, glass or fire distort the page while text stays selectable and links clickable. Examples: Liquid, Ripple, Cloth, Droplets, Blaze, Force Field, Glass, Frost, Magnify, Bend, Peel, VHS, Glitch, Retro Dither, Decrypt Reveal, Glyph Rain.
 - **Universal** (14 effects) draws its own scene on the GPU and works in every modern browser. Examples: Particle Reveal, Shatter, Hex Float, ASCII Sweep, Asciify, and the Glass, Chrome, Liquid, Particle, ASCII, Dithered, Ink, Wireframe and Topographic Object renderers. Its "Canvas" effect is built on [Paper shaders](paper-shaders.md).
+
+## How to recognise it
+
+- **On screen:** WebGL effects laid over live, clickable page content: a glass lens that bends the text under it, liquid chrome objects made from an SVG.
+- **Gives it away:** the page text itself refracts through the effect (HTML-in-canvas), which only works in current Chromium (Brave shows it; our pane falls back).
+- **Not to confuse with:** CSS backdrop-filter glass, which blurs but doesn't bend.
+- **Our frames:** `/lab/canvas-ui`.
 
 ## What it can do, and what it can't
 
@@ -67,7 +73,7 @@ Dry-run on 2 December 2026, then Glass and Chrome Object installed and run in th
 
 ## What we made with it
 
-`app/lab/canvas-ui/`, at http://localhost:3011/lab/canvas-ui in this worktree. The library files live in `components/canvasui/`, where canvas-ui puts them, each with a credit header. The licence notice it requires is in `components/canvasui/LICENSE.md`.
+`app/lab/canvas-ui/`, at http://localhost:3011/lab/canvas-ui. The library files live in `components/canvasui/`, where canvas-ui puts them, each with a credit header. The licence notice it requires is in `components/canvasui/LICENSE.md`.
 - **Glass (Live HTML)** in `_components/glass-demo.tsx` wraps a card of real content (heading, copy, a link, a counter button).
   - Props used: `size={180}` and `aberration={0.6}`.
   - A badge shows whether this browser gets the full effect or the fallback.
@@ -79,4 +85,4 @@ Dry-run on 2 December 2026, then Glass and Chrome Object installed and run in th
 - **The Universal Object renderers** for a hero object (glass, chrome, ASCII, topographic) without building an R3F scene.
 - **Plan for the fallback.** Outside Chrome 157+, Live HTML effects degrade to an overlay or plain HTML. Treat Live HTML effects as progressive enhancement: don't build a design that depends on them. The Claude built-in browser (Chrome 156) can't show them, so agents can't verify them there: ask the user to check in their own browser (Brave worked), or use Claude in Chrome.
 - **Use the Universal effects now.** Chrome Object worked fully in the pane.
-- **HTML-in-canvas** is also the route to the Atlas's rotational motion blur (study 2). canvas-ui's source shows exactly how to use it.
+- **HTML-in-canvas** is also the route to a true rotational motion blur (the flickable compass reference). canvas-ui's source shows exactly how to use it.

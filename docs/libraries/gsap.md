@@ -9,7 +9,6 @@ install: not recommended
 status: rejected
 verdict: skip
 good_for: []
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 GreenSock's animation platform.
+
+## How to recognise it
+
+- **On screen:** no single look. Its tells are scroll-pinned sequences (ScrollTrigger), letters staggering in (SplitText) and SVG paths morphing or drawing on.
+- **From its own demos** (read from its pages, not seen running): https://gsap.com
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [the most complete glass control set (40 items), springy liquid slider and switch and segmented control, glass dock and toast, a bare glass material with refraction and frost props]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 40 transparent glass React components on Base UI with a WebGL core and spring physics, by the liquefy-ui contributors (sponsored via yu5ag). 8 stars, pushed 29 November 2026; npm `@liquefy-ui/core` 1.2.1.
+
+## How to recognise it
+
+- **On screen:** frosted, transparent panels with thick, bright, rounded bezels floating over swirling, colourful paint blobs; springy sliders, switches, docks and toasts.
+- **Gives it away:** the strong edge highlight and the colourful backdrop showing through, with a squash on moving thumbs. Full refraction only in Chromium.
+- **From its own demos** (seen in the browser, 2 December 2026): https://liquefy-ui.com
 
 ## What it can do, and what it can't
 

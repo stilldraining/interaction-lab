@@ -9,7 +9,6 @@ install: SuperSplat runs in the browser
 status: candidate
 verdict: skip
 good_for: [inspecting and cleaning .ply splats (SuperSplat editor)]
-matches: [Last signal]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A separate 3D engine; SuperSplat is its splat editor and scan host.
+
+## How to recognise it
+
+- **On screen:** Gaussian splat scans (SuperSplat) or WebGL 3D scenes, like Spark's look.
+- **From its own demos** (read from its pages, not seen running): https://superspl.at
 
 ## What it can do, and what it can't
 

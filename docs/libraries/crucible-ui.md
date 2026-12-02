@@ -9,7 +9,6 @@ install: npx shadcn@latest add @crucible/contour @crucible/sonar @crucible/stipp
 status: adopted
 verdict: adopt
 good_for: [marching-squares contours, sonar sweep with rings, Bayer dither stipple field, OGL shader backgrounds (plasma and warp and corona and eclipse and ember), progressive blur edge in CSS]
-matches: [contours and pulse rings, generative shader fields, depth-of-field blur]
 tried_on: 2026-12-02
 example: app/lab/instrument-panel/
 ---
@@ -19,6 +18,13 @@ example: app/lab/instrument-panel/
 ## What it is
 
 Animated React components for dark interfaces (original shaders, physical motion, reduced-motion fallbacks) by Crucible; no person is credited and there's no public repo.
+
+## How to recognise it
+
+- **On screen:** dark-interface instrument effects: a live topographic contour map, a phosphor radar sweep with rings and blips, and Bayer-dithered stipple fields in two inks.
+- **Gives it away:** contour lines with a brighter index line every fifth one; a sonar with labelled range rings and a fading afterglow; chunky 8x8 dither cells.
+- **Not to confuse with:** d3 contours (static vector lines unless we animate them), textmode contours (made of glyphs).
+- **Our frames:** `/lab/instrument-panel`.
 
 ## What it can do, and what it can't
 
@@ -44,8 +50,8 @@ Animated React components for dark interfaces (original shaders, physical motion
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Contour is the panel's backdrop behind the odometer; Sonar and Stipple are two of its three tiles.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Contour is the panel's backdrop behind the odometer; Sonar and Stipple are two of its three tiles.
 
 ## When to reach for it
 
-Contours and pulse rings, the Atlas field parts. Try `contour`, `sonar` and `stipple`.
+Contours and pulse rings. Try `contour`, `sonar` and `stipple`.

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [composable SVG gauges with arcs and zones and ticks and needles, spring-driven needles, nested and linear gauges]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 Composable SVG gauge primitives with spring or tween animation, from thordursk on GitHub (the site footer credits "D Doddi"). 194 stars, pushed 23 November 2026.
+
+## How to recognise it
+
+- **On screen:** SVG gauges: arcs with coloured zones, tick marks and a needle that springs to its value; linear gauges and nested gauges.
+- **From its own demos** (read from its pages, not seen running): https://www.gauge-ui.dev
 
 ## What it can do, and what it can't
 

@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [small clean Motion building blocks, sliding and animated numbers, text roll and morph and scramble, magnetic and tilt and spotlight]
-matches: [rolling digits]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 A small, clean set of Motion and Tailwind primitives by ibelick, in an understated product-UI style. About 7,100 stars, pushed September 2026; its README says beta. The site refused our fetch (403).
+
+## How to recognise it
+
+- **On screen:** small, quiet Motion pieces: sliding numbers, text that rolls, morphs or scrambles, a spotlight following the cursor, tilt cards, magnetic buttons.
+- **Gives it away:** restrained product-UI motion; nothing loud.
+- **From its own demos** (read from its pages, not seen running): https://www.motion-primitives.com
 
 ## What it can do, and what it can't
 

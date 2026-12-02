@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [dot-grid loaders in plain CSS (thinking and searching and scanner and sonar and heartbeat), loaders in Server Components]
-matches: [LED dot matrix, contours and pulse rings]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 91 loading animations on a 5x5 dot grid by Rushikesh Mahajan, animated in plain CSS, so they work in Server Components. 5 stars, pushed October 2026.
+
+## How to recognise it
+
+- **On screen:** 5x5 loaders made of square amber-yellow pixels, chunky and bright on black: sweep, ripple, rain, snake, sparkle, heartbeat, scanner, plasma.
+- **Gives it away:** square pixels (not round dots) and a warm amber palette.
+- **From its own demos** (seen in the browser, 2 December 2026): https://soonish.rushikeshmahajan.com
 
 ## What it can do, and what it can't
 

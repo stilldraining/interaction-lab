@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [curved image wall, magnetic dock, spring slider, flip and send buttons]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 Seven hand-tuned interaction components from EaseOut Studio, Darshit Shukla's landing-page studio. 0 stars, pushed November 2026.
+
+## How to recognise it
+
+- **On screen:** a curved wall of images bending away from you, a magnetic dock, a spring slider, flip buttons.
+- **From its own demos** (read from its pages, not seen running): https://www.easeoutstudio.com
 
 ## What it can do, and what it can't
 

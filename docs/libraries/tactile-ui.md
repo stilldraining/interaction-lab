@@ -9,7 +9,6 @@ install: npx shadcn@latest add @tactile/odometer
 status: adopted
 verdict: adopt
 good_for: [carry-aware mechanical odometer, liquid-damped compass, pull-cord lamp, engraved plates and machined footer]
-matches: [rolling digits, drag to rotate with inertia and snap]
 tried_on: 2026-12-02
 example: app/lab/instrument-panel/
 ---
@@ -19,6 +18,13 @@ example: app/lab/instrument-panel/
 ## What it is
 
 Hardware-like UI objects in vanilla JS and CSS (with React, Vue and Svelte wrappers) by Ciprian Titire. Six pieces are free and MIT; the rest of the library is paid. 8 stars on the free repo, pushed October 2026.
+
+## How to recognise it
+
+- **On screen:** a mechanical odometer: printed number drums in a bezelled slot, with wear and lighting, that roll and carry into the next digit.
+- **Gives it away:** the carry: when a digit passes 9, the next drum visibly turns with it, like a real meter.
+- **Not to confuse with:** NumberFlow (digits slide independently), Bevel's number wheel (drums, but flat-lit).
+- **Our frames:** the request counter in `/lab/instrument-panel`.
 
 ## What it can do, and what it can't
 
@@ -37,7 +43,7 @@ Hardware-like UI objects in vanilla JS and CSS (with React, Vue and Svelte wrapp
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. The odometer counts requests in the hero; "Burst" and each deploy roll it forward by a few thousand.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. The odometer counts requests in the hero; "Burst" and each deploy roll it forward by a few thousand.
 
 ## When to reach for it
 

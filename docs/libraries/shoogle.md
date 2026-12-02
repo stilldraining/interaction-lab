@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [searching items across registries from the shadcn CLI, ready install arguments in results, an MCP server for agents]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,10 @@ example: null
 ## What it is
 
 A search engine for shadcn blocks and components across community registries, with a web UI, CLI search and an MCP server. Its maker isn't stated; it's ad-supported.
+
+## How to recognise it
+
+- **Not visual:** a search engine for shadcn registry items. Nothing of its own appears in a piece.
 
 ## What it can do, and what it can't
 

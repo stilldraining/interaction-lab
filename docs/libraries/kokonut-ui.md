@@ -9,7 +9,6 @@ install: npx shadcn@latest add @kokonutui/wheel-picker @kokonutui/detent-dial @k
 status: tried
 verdict: adopt
 good_for: [lens roller (wheel picker with inertia and snap), tactile dials with detents, split-flap boards, physical controls (pull cord and tear button and slide to confirm), glass cards]
-matches: [lens roller (picker wheel), drag to rotate with inertia and snap, LED dot matrix]
 tried_on: 2026-12-02
 example: app/lab/kokonut/
 ---
@@ -21,6 +20,12 @@ example: app/lab/kokonut/
 A shadcn registry of 126 free components by Kokonut Labs (files credit @dorianbaffier). The repo has about 2,500 stars and was pushed 2 December 2026. Many items are physical-feeling controls: detent dial, wheel picker, pull cord, tear button, hold button, slide to confirm, liquid slider, split-flap and glitch text, receipt printer. It's built with Tailwind, Motion and shadcn.
 - **Agent-ready:** its own MCP server (`https://kokonutui.com/mcp`, which adds a skill), `llms.txt`, and the shadcn MCP.
 - **Licence:** free items are MIT, credited in each file's header (`@license: MIT`). Kokonut UI Pro is a paid add-on.
+
+## How to recognise it
+
+- **On screen:** physical-feeling controls: a 3D wheel picker you flick, a knob with tick marks that clicks into steps, a split-flap board, a "Now Playing" card with a spinning disc.
+- **Gives it away:** careful hardware detail (tick marks, detents, drum curvature) in a clean zinc palette.
+- **Our frames:** `/lab/kokonut`: a departures board.
 
 ## What it can do, and what it can't
 
@@ -57,7 +62,7 @@ Tried on 2 December 2026 with four items through shadcn 4.21.4, in Next 16.4, Re
 
 ## What we made with it
 
-`app/lab/kokonut/`, at http://localhost:3011/lab/kokonut in this worktree: a **departures board**.
+`app/lab/kokonut/`, at http://localhost:3011/lab/kokonut: a **departures board**.
 - **The dial** picks a city (nine stops), with a soundcn tick per detent that rises in pitch.
 - **The wheel picker** picks the time, with a soft confirm sound when it settles.
 - **The split-flap board** shows "CITY HH:MM" in [Departure Mono](departure-mono.md).

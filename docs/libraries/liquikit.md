@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [physically based glass refraction (Snell's law displacement map), glass slider and switch and segmented control, claimed support in Chrome and Safari and Firefox]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 37 glass components on Base UI with physically based refraction by Himanshu Aggarwal (aggarwal-h). 11 stars, pushed October 2026.
+
+## How to recognise it
+
+- **On screen:** glassy outlined shapes and icons on near-black, with refracting rims that glow (a yellow-rimmed pill, a magnifier, a cursor), plus glass sliders, switches and a draggable segmented pill.
+- **Gives it away:** physically based refraction at the edges only, and glow on the rims.
+- **From its own demos** (seen in the browser, 2 December 2026): https://liquikit.dev
 
 ## What it can do, and what it can't
 

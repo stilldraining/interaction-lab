@@ -9,7 +9,6 @@ install: npx shadcn@latest add @soundcn/use-sound @soundcn/switch-on @soundcn/sw
 status: tried
 verdict: adopt
 good_for: [UI click and toggle and notification sounds installed as source, a small Web Audio useSound hook with volume and an enabled flag, opt-in sound on controls]
-matches: []
 tried_on: 2026-12-02
 example: app/lab/soundcn/
 ---
@@ -19,6 +18,11 @@ example: app/lab/soundcn/
 ## What it is
 
 816 short UI sound effects (clicks, switches, notifications, transitions, game sounds) installed as source through the shadcn CLI, by Kapish Dima. The repo is MIT, last pushed June 2026, with about 1,000 stars. **It's our first entry in the sound layer.**
+
+## How to recognise it
+
+- **Sound, not sight:** short, soft UI sounds (clicks, switch on and off) from Kenney's CC0 packs.
+- **Our frames:** `/lab/soundcn`: an opt-in settings card.
 
 ## What it can do, and what it can't
 
@@ -51,7 +55,7 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/soundcn/`, at http://localhost:3011/lab/soundcn in this worktree: a settings card.
+`app/lab/soundcn/`, at http://localhost:3011/lab/soundcn: a settings card.
 - **Master switch:** "UI sounds", off by default, and silent itself.
 - **Volume:** a slider.
 - **Three settings switches:** switch-on and switch-off sounds.

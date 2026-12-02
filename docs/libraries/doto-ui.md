@@ -9,7 +9,6 @@ install: npx shadcn@latest add @doto-ui/dots @doto-ui/dotfont
 status: tried
 verdict: try
 good_for: [Nothing OS-style dot-matrix primitives (dots and dot font and dot canvas), dot lens, hold to confirm, flip clock, swipe deck]
-matches: [LED dot matrix]
 tried_on: 2026-12-02
 example: app/lab/instrument-panel/
 ---
@@ -19,6 +18,13 @@ example: app/lab/instrument-panel/
 ## What it is
 
 Dot-matrix React components in the style of Nothing OS, by Ahmad Raza (MrReal). The repo is new (0 stars, pushed 29 November 2026).
+
+## How to recognise it
+
+- **On screen:** Nothing OS-style dot matrix: round white dots on black, with a single red accent dot or two, sometimes glowing.
+- **Gives it away:** monochrome plus exactly one red accent, and round dots (not square pixels).
+- **Not to confuse with:** Soonish (square amber pixels in 5x5 grids), dotmatrix (tiny grey and white loaders), React Bits' DotGrid (a springy background grid).
+- **Our frames:** "EDGE · LONDON" in `/lab/instrument-panel`; its own site's hero shows the red-and-white dot field.
 
 ## What it can do, and what it can't
 
@@ -39,7 +45,7 @@ Dot-matrix React components in the style of Nothing OS, by Ahmad Raza (MrReal). 
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. `DotText` (our SVG renderer over `textCells`) spells "EDGE · LONDON" at the top.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. `DotText` (our SVG renderer over `textCells`) spells "EDGE · LONDON" at the top.
 
 ## When to reach for it
 

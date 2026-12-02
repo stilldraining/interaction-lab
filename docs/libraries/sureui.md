@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [hold to confirm, type to confirm, undo toast, approvals and danger zones]
-matches: [dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Confirmation components for shadcn/ui on Base UI, by Aidan McAlister: undo, hold to confirm, type to confirm, approvals. 2 stars, pushed 30 November 2026.
+
+## How to recognise it
+
+- **On screen:** shadcn-looking confirm patterns: a button you hold to confirm (it fills while held), a field where you type a word to confirm, an undo toast, approval blocks and a danger zone.
+- **Gives it away:** plain shadcn styling with a fill or countdown on the action.
+- **From its own demos** (read from its pages, not seen running): https://sureui.com
 
 ## What it can do, and what it can't
 

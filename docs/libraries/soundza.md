@@ -9,7 +9,6 @@ install: npx shadcn@latest add @soundza/ui-feel-crisp @soundza/tick-1 @soundza/c
 status: adopted
 verdict: adopt
 good_for: [CC0 UI sounds with hit-point (syncMs) metadata, sound timed to motion, four swappable UI sound styles (soft and crisp and playful and retro), a Remotion component for video]
-matches: [feedback sounds]
 tried_on: 2026-12-02
 example: app/lab/instrument-panel/
 ---
@@ -19,6 +18,11 @@ example: app/lab/instrument-panel/
 ## What it is
 
 A shadcn registry of CC0 sound effects and music beds by Soundza. Each sound is a base64 MP3 in a TS module that records where its main hit lands. It also ships a Remotion component and four "UI feel" style packs. 21 stars, pushed 26 November 2026; the sounds are stated to be non-AI.
+
+## How to recognise it
+
+- **Sound, not sight:** crisp UI sounds (ticks, clicks, chimes, whooshes), each with a marked hit point so it can land exactly on a visual change.
+- **Our frames:** the deploy ticks and the done chime in `/lab/instrument-panel`.
 
 ## What it can do, and what it can't
 
@@ -41,7 +45,7 @@ A shadcn registry of CC0 sound effects and music beds by Soundza. Each sound is 
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Each deploy step ticks with `tick1`, timed by its `syncMs`, and the chime confirms the end.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Each deploy step ticks with `tick1`, timed by its `syncMs`, and the chime confirms the end.
 
 ## When to reach for it
 

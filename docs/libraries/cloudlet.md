@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: try
 good_for: [toaster that collapses to a pill and morphs into an Island, onboarding spotlight that morphs between targets, swatch that morphs into a colour picker]
-matches: [dismiss or accept stack]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A React toaster by Meerzus whose stack collapses to a pill and morphs into an "Island" card with operations and forms, on in-house springs, themed by shadcn tokens. Also a morphing colour picker, palette, onboarding tour and notification centre. 46 stars, pushed 2 December 2026.
+
+## How to recognise it
+
+- **On screen:** toasts that stack, collapse into a small pill, then morph into an "Island" card with actions; an onboarding spotlight that morphs from one target to the next.
+- **From its own demos** (read from its pages, not seen running): https://cloudlet.dev/toaster
 
 ## What it can do, and what it can't
 

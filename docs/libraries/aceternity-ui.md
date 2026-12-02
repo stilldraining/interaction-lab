@@ -9,7 +9,6 @@ install: npx shadcn@latest add @aceternity/card-stack @aceternity/multi-step-loa
 status: tried
 verdict: watch
 good_for: [marketing showpieces and effect components, looks to rebuild properly, a full-screen staged loader for demos]
-matches: [depth stack with focus pull, step sequence with live status]
 tried_on: 2026-12-02
 example: app/lab/aceternity/
 ---
@@ -22,6 +21,12 @@ A React, Next.js, Tailwind and Motion component library by Aceternity Labs LLC.
 - **Free:** 100+ copy-paste components.
 - **Paid:** 200+ blocks, templates, landing pages and "interactions".
 - **Needs:** React 19, Tailwind v4 and `motion`.
+
+## How to recognise it
+
+- **On screen:** flashy landing-page effects: stacks of cards that cycle on a timer, beams, spotlights, glowing borders, 3D tilting cards.
+- **Gives it away:** high-contrast black or white cards with big shadows, and things that move by themselves every few seconds.
+- **Our frames:** `/lab/aceternity`: the Card Stack and the full-screen Multi Step Loader.
 
 ## What it can do, and what it can't
 
@@ -39,7 +44,7 @@ Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through
 
 **Code quality, read from the installed files:**
 - **Card Stack:**
-  - It's **timer-only:** no drag, click or dismiss, so it isn't the Atlas depth stack (no focus pull).
+  - It's **timer-only:** no drag, click or dismiss, so it isn't a depth stack with focus pull.
   - It keeps its interval in a **module-level variable**, so two stacks on one page share and clobber it.
   - It animates **`top`, not `transform`**, and colours are fixed `neutral-*` / `black` / `white` classes.
 - **Multi Step Loader:**
@@ -52,14 +57,14 @@ Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through
 
 ## What we made with it
 
-`app/lab/aceternity/`, at http://localhost:3011/lab/aceternity in this worktree.
+`app/lab/aceternity/`, at http://localhost:3011/lab/aceternity.
 - **The stack:** four lab notices (deploy, review, usage, library).
 - **"Run deploy":** opens the loader with six deploy steps at 1.2 s each, no loop, plus our own Close button.
 
 ## When to reach for it
 
 - **For showpiece effects:** landing-page heroes, cursor and text effects, glass. Fix timer-driven parts to follow real state before relying on them.
-- **For the Atlas parts:**
+- **For those looks:**
   - dismiss stack: [affectUI](affect-ui.md)'s Notification Stack;
   - depth stack and step sequence: build our own on [Motion](motion.md), driven by real state.
 - **Verdict "watch":** the effects are attractive, but the two parts we tried are timer demos, not reusable parts. Its 100+ other free components are worth trying for showpiece effects.

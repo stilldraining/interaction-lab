@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [riveted plates on lacquer, seams and lames and stat bands, CJK typography]
-matches: []
 tried_on: null
 example: null
 ---
@@ -19,6 +18,11 @@ example: null
 ## What it is
 
 A theme and component set with a "star-riveted helmet" look by Chen Chi-Hsiu (astroicers): plates on a lacquer ground, rivets only on real seams, console and report modes, CJK typography. 0 stars, pushed August 2026.
+
+## How to recognise it
+
+- **On screen:** dark lacquer plates joined by rivets along their seams, like a riveted helmet, with stat bands and CJK type.
+- **From its own demos** (read from its pages, not seen running): https://starseam.astroicers.link
 
 ## What it can do, and what it can't
 

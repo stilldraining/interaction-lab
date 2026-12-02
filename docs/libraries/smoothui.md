@@ -9,7 +9,6 @@ install: npx shadcn@latest add @smoothui/time-machine-stack @smoothui/card-swipe
 status: tried
 verdict: adopt
 good_for: [depth stack with focus pull (Time Machine), swipe to accept or dismiss deck, steppers driven by real state, holographic foil cards, WebGL shader transitions between views]
-matches: [depth stack with focus pull, dismiss or accept stack, step sequence with live status, completed steps stack up, iridescent shockwave wipe]
 tried_on: 2026-12-02
 example: app/lab/smoothui/
 ---
@@ -25,6 +24,12 @@ A shadcn registry of 278 items by Edu Calvo (educlopez on GitHub). The repo is M
 - page sections and AI chat parts.
 
 It's built with React, Tailwind, shadcn and Motion, and has its own CLI and MCP support.
+
+## How to recognise it
+
+- **On screen:** a 3D stack of panels receding with blur (Time Machine), a deck of cards you throw left or right with a tilt, a stepper, a holographic foil card, and shader transitions between views.
+- **Gives it away:** the blur on panels behind the front one, and the throw pivoting from below the card.
+- **Our frames:** `/lab/smoothui`.
 
 ## What it can do, and what it can't
 
@@ -68,7 +73,7 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
 
 ## What we made with it
 
-`app/lab/smoothui/`, at http://localhost:3011/lab/smoothui in this worktree: five parts filled with lab content.
+`app/lab/smoothui/`, at http://localhost:3011/lab/smoothui: five parts filled with lab content.
 - **A swipe deck** of catalogue candidates: right to try, left to skip.
 - **A Time Machine stack** of our last six commits.
 - **A deploy stepper** driven by async steps.

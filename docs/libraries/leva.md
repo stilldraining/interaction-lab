@@ -9,7 +9,6 @@ install: npm i -E leva@0.10.1
 status: adopted
 verdict: adopt
 good_for: [live tuning panels for shader, physics and scene settings in lab routes, sliders, toggles and colours with zero UI code]
-matches: []
 tried_on: 2026-12-02
 example: app/lab/spark/_components/island-scene.tsx
 ---
@@ -19,6 +18,12 @@ example: app/lab/spark/_components/island-scene.tsx
 ## What it is
 
 pmndrs' tweak panel for React. Call `useControls({...})` and a floating panel appears with sliders, checkboxes, colour pickers and folders; the hook returns the current values. 0.10.1 was last published in October 2025, so it's slow-moving, but it supports React 18 and 19. It pulls in Radix portal and tooltip, Stitches, zustand 3 and use-gesture.
+
+## How to recognise it
+
+- **On screen:** a small dark floating panel, top right, with folders, sliders, colour swatches and dropdowns for tuning values live.
+- **Gives it away:** its compact grey styling and monospace labels, and that the values change the scene as you drag.
+- **Our frames:** the tuning panel in `/lab/spark`.
 
 ## What it can do, and what it can't
 

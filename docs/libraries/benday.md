@@ -9,7 +9,6 @@ install: null
 status: candidate
 verdict: watch
 good_for: [turning a logo into an animated Ben-Day dot field, a branded thinking indicator]
-matches: [LED dot matrix]
 tried_on: null
 example: null
 ---
@@ -19,6 +18,12 @@ example: null
 ## What it is
 
 Turns any logo into an animated Ben-Day dot field, as a thinking indicator for AI interfaces, by Kacem Mathlouthi. 46 stars, pushed August 2026.
+
+## How to recognise it
+
+- **On screen:** a logo rebuilt as an animated Ben-Day dot field, used as a "thinking" indicator; a glitch preset.
+- **Gives it away:** comic-print dots forming a recognisable mark.
+- **From its own demos** (read from its pages, not seen running): https://benday.kacemmathlouthi.dev
 
 ## What it can do, and what it can't
 
