@@ -259,6 +259,34 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Pixelact UI](pixelact-ui.md) | `@pixelact-ui` | Material, Behaviour | watch | Pixel-art restyle of 28 standard shadcn components for retro and game-like interfaces. Look only, little motion. |
 | [PluginUI](pluginui.md) | `@pluginui` | Behaviour, Material, Sound | try | Audio-instrument UI: dozens of styled knobs and faders, oscilloscope, spectrogram, Chladni plate, dot matrix displays, 12 themes. |
 
+**Registries 401–500**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [PrequelUI Animate](prequelui-animate.md) | `@prequelui-animate` | Behaviour, Motion, Field | try | Tactile control moments (detent-dial, jelly-pad, rocker-switch) plus animated text, numbers and pointer-reactive fields, all on Motion. |
+| [Prestige UI](prestige.md) | `@prestige` | Behaviour, Motion, Material | watch | Free hold-to-confirm, slide-to-confirm and ink background; the rest (shader heroes, backgrounds) needs a paid licence key. |
+| [RawkitUI](rawkitui.md) | `@rawkitui` | Behaviour, Material | watch | A complete pop-brutalist control set (hard shadows, press physics) when a piece needs that one look. |
+| [React95 UI](react95-ui.md) | `@react95-ui` | Material, Behaviour | watch | A Windows 95 look for the whole shadcn set, with bevel utilities and 59 themes, for a retro desktop-style piece. |
+| [ReactFrame](reactframe.md) | `@reactframe` | Motion, Field, 3D, Material | try | 584 free-to-fetch pieces: cursor effects, plasma and aurora fields, 3D photo galleries, liquid text, glare cards. |
+| [ReactHive](reacthive.md) | `@reacthive` | Motion, Material, Field | try | 25 free, dependency-free WebGL and scroll pieces: arc gallery, warp grid, mercury clock, flap board, sticker trail, kaleido tunnel. |
+| [Remocn](remocn.md) | `@remocn` | Motion, Field, Behaviour | try | 929 Remotion components (text, shader backgrounds, transitions, whole scenes) for making MP4s directly, with a Claude Code plugin and MCP. |
+| [Republic](republic.md) | `@republic` | Motion, Behaviour | try | 13 free Motion pieces: photo-deck, fan-gallery, timeline-scrubber, morph-island, slat-shutter-hero, sector-wheel. |
+| [Riff UI](riff.md) | `@riff` | Behaviour, Motion | watch | 13 small microinteraction pieces: dock, robot-avatar, hover-preview, dot-rings, file-tree; some need beta UI SDK packages. |
+| [sans](sans.md) | `@sans` | Motion | watch | One item: a recreation of the Claude Code CLI terminal spinner (glyph, status label, elapsed time, token counter). |
+| [Satori UI](satori-ui.md) | `@satoriui` | Motion, Field, 3D | try | 15 motion pieces: keyboard, flip-clock, encoded-reveal, repelling-grid, kinetic-grid, fluid-shader, sphere-shader (Three.js bloom). |
+| [scrollfx](scrollfx.md) | `@scrollfx` | Motion, Field | try | Scroll sections whose line art draws itself: flow fields, contours, wireframe globes, harmonographs, hatched charts and ink strokes. |
+| [seamui](seamui.md) | `@seamui` | Behaviour, Motion, Sound | watch | Base UI controls with spring, depth and haptic feedback plus an agent tier: voice-visualizer, voice-avatar, agent-status, composer. |
+| [SF Fleet HUD](sf-fleet-hud.md) | `@sf-fleet-hud` | Material, Field | try | Dark sci-fi HUD kit: radar sweep, interactive dot globe, ring gauges and telemetry bars in one themed look. |
+| [ShitUI](shitui.md) | `@shitui` | Motion, Material, Field | try | 22 playful Motion components: gooey liquid buttons, smoke text, magnetic scatter text, a three.js liquid wave. |
+| [Silicon UI](silicon-ui.md) | `@silicon-ui` | Behaviour, Motion | try | Calm, physical-feeling Motion controls: elastic slider, text morph, slot text, hold-to-confirm, theme-switch wipes. |
+| [Siteplane UI](siteplane.md) | `@siteplane` | Behaviour | watch | Large polished SaaS kit on Base UI and React Aria; few showpiece effects, but useful agent-chat parts. |
+| [snapcn](snapcn.md) | `@snapcn` | Motion, Material | try | Remotion video components that render to MP4: kinetic text, captions, phone frames, terminal sessions, logo stings. |
+| [Sora UI](sora-ui.md) | `@soralabs` | Motion, Material, Field | try | Motion-first primitives plus shader backgrounds (silk, flow lines, liquid metal) and many text-reveal effects. |
+| [Space UI](space-ui.md) | `@spaceui` | Motion, Material, Field, 3D | try | Huge library of expressive parts: shader clouds and gradients, 3D particle orbs, gooey blobs, liquid switches. |
+| [Spark UI](spark-ui.md) | `@spark-ui` | Motion, Material, Field, 3D | watch | Small set of toys: WebGL ghost-ether and gradient fields, image trail, 3D keyboard, dynamic island, draggable pet. |
+| [Stealth UI](stealth-ui.md) | `@stealth` | Behaviour, Motion, Sound | try | 326 micro-interaction components with springs on everything: dial, detent-slider, speed-dial, morph-dialog. |
+| [stickies](stickies.md) | `@stickies` | Behaviour | watch | Sticky note board with drag, resize, pan and clipboard sharing; a single focused toy. |
+
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
 ## Authoring tools and references
