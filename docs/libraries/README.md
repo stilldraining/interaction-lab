@@ -2,7 +2,7 @@
 
 *Kept by the Libraries thread. Read this before building anything; see the "Library catalogue" rule in CLAUDE.md.*
 
-Every library we've looked at, what it can really do, what we made with it, and when to use it. Entries marked **candidate** are seeded from the [research brief](../research/alive-ui-toolkit.md) and haven't been tried yet: treat their claims as unverified. **Tried** and **adopted** entries say what actually happened.
+Every library we've looked at, what it can really do, what we made with it, and when to use it. Entries marked **candidate** are seeded from the [research brief](../research/alive-ui-toolkit.md) or the user's Resources library and haven't been tried yet: treat their claims as unverified. **Tried** and **adopted** entries say what actually happened.
 
 **Status:** candidate (not tried) · tried (built something with it) · adopted (in the project's stack) · rejected.
 **Verdict:** adopt · try · watch · skip. A candidate's verdict is the brief's; it changes once the library is tried.
@@ -26,6 +26,9 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [three.quarks](three-quarks.md) | field, 3D | adopted | adopt | VFX bursts and ambient particles inside R3F scenes; works with Spark splats and post passes |
 | [cobe](cobe.md) | field | adopted | adopt | Dot-matrix globe with markers, animated arcs and a flatten-to-map morph; 0.1 ms/frame |
 | [visx](visx.md) | field | adopted | adopt | Charts styled entirely our way: areas, lines, axes, crosshairs as React SVG |
+| [affectUI](affect-ui.md) | behaviour, motion | adopted | adopt | Dismiss stack (Notification Stack) and agent UI; one self-contained file each, follows our .dark class, themed via --aui-*; a model agent-ready registry |
+| [soundcn](soundcn.md) | sound | adopted | adopt | CC0 UI sounds (1–5 KB each) installed as source, with a Web Audio `useSound` hook; keep sound opt-in; avoid its Blizzard set |
+| [Departure Mono](departure-mono.md) | material | adopted | adopt | Pixel monospace font (OFL) for HUD, ASCII and block-character pieces; crisp at multiples of 11px; no ● ○ |
 | [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
 | [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
 | [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
@@ -39,7 +42,12 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [illos.dev](illos.md) | material, motion, field | tried | try | Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle |
 | [Rive](rive.md) | motion, behaviour | tried | try | Designer-made `.riv` widgets driven from React by two-way data binding; needs the paid editor to make files. Serve its wasm locally |
 | [troika-three-text](troika-three-text.md) | 3D | tried | watch | SDF text in 3D (via drei Text); stops Spark splats rendering, so use DOM labels with splats; fetches fonts from a CDN by default |
+| [Animate UI](animate-ui.md) | motion, behaviour | tried | try | Animated drop-in Radix primitives (sliding tabs) styled like shadcn; Sliding Number lands slowly, use NumberFlow. MIT + Commons Clause |
+| [Aceternity UI](aceternity-ui.md) | motion, material | tried | watch | Effect showpieces to borrow looks from; Card Stack and Multi Step Loader are timer demos, not parts. Licence bars a published kit |
 | [Motion+](motion-plus.md) | motion | candidate | try | Paid ($399 one-off): premium components (Ticker, Carousel, ScrambleText, FX), sections, example source. Not bought; researched from public info |
+| [DesignBookmark Motion](design-bookmark-motion.md) | motion, behaviour, material | candidate | watch | A directory to find parts (wheel picker, fan cards, stacks); go to each item's source for the licence |
+| [MetalForge](metal-forge.md) | material, field, 3D | candidate | watch | Paid three.js effect gallery; source can't be shared, so look reference only next to Paper shaders |
+| [Interfaces DS](interfaces-ds.md) | behaviour | candidate | watch | Agent-first design system; waitlist only for now |
 | [PixiJS](pixi.md) | field | candidate | watch | 2D fields too big for canvas 2D |
 | [Spark Radix](spark-radix.md) | 3D | candidate | watch | WebGPU splats, later |
 | [ShaderGradient](shadergradient.md) | material | candidate | watch | Covered by Paper shaders |
@@ -53,17 +61,30 @@ Every library we've looked at, what it can really do, what we made with it, and 
 
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
+## Authoring tools and references
+
+Apps and reference sites, not code libraries, so they get a line here rather than an entry. Checked from their public pages on 2 December 2026; none tried. [Rive](rive.md) and [Unicorn Studio](unicorn-studio.md) have entries.
+
+| Tool | What it gives the web | Free plan for production? | Price |
+|---|---|---|---|
+| Spline | 3D scenes: embed, or `@splinetool/runtime` (WebGPU/WebGL) | No: free web exports are watermarked; code export needs Pro | Hobby $12–15, Pro $25–30, Max $60–70 per seat a month |
+| Jitter | Video, GIF and Lottie exports (play Lottie with a separate player) | Free exports are 720p and appear watermarked | Paid tiers per editor; prices didn't load |
+| Lottie Creator (LottieFiles) | Lottie JSON and dotLottie (with state machines), GIF, video | Free plan has export limits (the page is inconsistent) | Not read |
+| Lottielab | GIF and MP4 free; Lottie export and CDN hosting on Pro | No Lottie export on the free plan | Pro per editor; price didn't load |
+| [Codrops](https://tympanus.net/codrops/) | Tutorials on experimental effects: technique reference, not a library | n/a | Free (the site refused our fetch; read it in a browser) |
+| [Motion Zajno](https://motion.zajno.com/) | Motion vocabulary: easing, offset and delay, fade, transform and morph, masking, dimension, parallax, zoom | n/a | Free; all rights reserved |
+
 ## Lookup by part
 
 The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built yet, and where to look first. Updated as libraries are tried.
 
 | Part | Layer | Look at first | Then |
 |---|---|---|---|
-| Step sequence with live status | behaviour | Skecher `deployment-process` | a small hook; UI SDK |
-| Dismiss or accept stack | behaviour | sonner logic (not in Skecher) | Motion |
+| Step sequence with live status | behaviour | Skecher `deployment-process` | affectUI Stepper Form / Progress Tracker; a small hook; UI SDK. Aceternity Multi Step Loader is timer-driven, so look only |
+| Dismiss or accept stack | behaviour | **Built:** affectUI Notification Stack, themed with our tokens ([lab](affect-ui.md#what-we-made-with-it)) | swipe to dismiss: affectUI Toaster or sonner; accept: affectUI Approval Gates (Pro); Motion |
 | Drag to rotate, with inertia and snap | behaviour | **Built:** pointer angle + Motion spring to a projected, snapped target ([lab](number-flow.md#what-we-made-with-it)) | Skecher `3d-wheel-carousel`; UI SDK `bindDrag` |
-| Lens roller (picker wheel) | motion | Motion + clip-path | Skecher `3d-wheel-carousel` for the drag and depth blur |
-| Depth stack with focus pull | motion | Skecher `deployment-process` (deck), `morph-stack` | Motion |
+| Lens roller (picker wheel) | motion | Motion + clip-path | Skecher `3d-wheel-carousel` for the drag and depth blur; Kokonut wheel picker (via DesignBookmark) as a reference |
+| Depth stack with focus pull | motion | Skecher `deployment-process` (deck), `morph-stack` | Motion. Aceternity Card Stack is timer-only with no focus pull, so look only |
 | Completed steps stack up | motion | Skecher `deployment-process` | Motion layout |
 | Iridescent shockwave wipe | material | **Built:** Paper shaders `ShaderMount` + own GLSL ([lab](paper-shaders.md#what-we-made-with-it)) | |
 | Depth-of-field blur | material | CSS filter by distance | |
@@ -82,7 +103,7 @@ url:         # homepage or docs
 repo:        # source repo, or null
 licence:
 cost:        # free, or the price
-layers: []   # behaviour / motion / material / field / 3D
+layers: []   # behaviour / motion / material / field / 3D / sound
 install:     # exact, pinned command
 status:      # candidate / tried / adopted / rejected
 verdict:     # adopt / try / watch / skip

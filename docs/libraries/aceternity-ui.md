@@ -1,0 +1,65 @@
+---
+name: Aceternity UI
+url: https://ui.aceternity.com
+repo: null
+licence: Aceternity License for free and paid items (unlimited end products and client work; no redistributing or reselling items, even modified)
+cost: 100+ components free; Pro one-off from $169 (1 year of updates) or $199 lifetime; Team $1,590
+layers: [motion, material]
+install: npx shadcn@latest add @aceternity/card-stack @aceternity/multi-step-loader
+status: tried
+verdict: watch
+good_for: [marketing showpieces and effect components, looks to rebuild properly, a full-screen staged loader for demos]
+matches: [depth stack with focus pull, step sequence with live status]
+tried_on: 2026-12-02
+example: app/lab/aceternity/
+---
+
+# Aceternity UI
+
+## What it is
+
+A React, Next.js, Tailwind and Motion component library by Aceternity Labs LLC.
+- **Free:** 100+ copy-paste components.
+- **Paid:** 200+ blocks, templates, landing pages and "interactions".
+- **Needs:** React 19, Tailwind v4 and `motion`.
+
+## What it can do, and what it can't
+
+Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through shadcn 4.21.4, in Next 16.4 and React 19.3.
+
+**Install:**
+- `@aceternity` is in shadcn's registry directory; the CLI added it to `components.json` by itself. Its health there was "degraded" (sampled items failing validation), but both of our items installed.
+- Each item is one file in `components/ui/`.
+- Multi Step Loader's registry entry added `@tabler/icons-react` (pinned at 3.55.0), but neither file imports it. It's an unused dependency.
+
+**What worked:**
+- **Card Stack:** four cards stacked with a 10 px offset and 6% scale per depth, moved on Motion springs. Every 5 s the back card comes to the front.
+- **Multi Step Loader:** a full-screen blurred overlay whose step list scrolls up as each step completes (`duration` per step, `loop` on or off). It held on the last step.
+- **No console errors.**
+
+**Code quality, read from the installed files:**
+- **Card Stack:**
+  - It's **timer-only:** no drag, click or dismiss, so it isn't the Atlas depth stack (no focus pull).
+  - It keeps its interval in a **module-level variable**, so two stacks on one page share and clobber it.
+  - It animates **`top`, not `transform`**, and colours are fixed `neutral-*` / `black` / `white` classes.
+- **Multi Step Loader:**
+  - Steps advance on a **timer, not real status**, so it can't show a live process.
+  - It's a fixed overlay at z-index 100, with **no close control or Escape key**; we added our own Close button.
+  - **No reduced-motion handling.**
+- **Lint:** both break our React Compiler rules (`immutability`, `set-state-in-effect`, `no-explicit-any`). They carry one-line disables; their code is unchanged.
+
+**Licence:** one Aceternity License covers free and paid items alike. Unlimited end products for us or clients are allowed. Redistributing an item or its source (even modified) isn't, and nor is selling items, themes or templates. So these can't go into a kit or registry we publish.
+
+## What we made with it
+
+`app/lab/aceternity/`, at http://localhost:3011/lab/aceternity in this worktree.
+- **The stack:** four lab notices (deploy, review, usage, library).
+- **"Run deploy":** opens the loader with six deploy steps at 1.2 s each, no loop, plus our own Close button.
+
+## When to reach for it
+
+- **For a look, not code to keep:** a landing-page showpiece, or an idea for how a stack or loader could look.
+- **For the Atlas parts:**
+  - dismiss stack: [affectUI](affect-ui.md)'s Notification Stack;
+  - depth stack and step sequence: build our own on [Motion](motion.md), driven by real state.
+- **Verdict "watch":** the effects are attractive, but the two parts we tried are timer demos, not reusable parts, and the licence keeps them out of a kit.
