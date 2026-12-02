@@ -1,0 +1,43 @@
+---
+name: waves-cn
+url: "https://waves-cn.vercel.app"
+repo: "https://github.com/Ziane-Badreddine/waves-cn"
+licence: MIT
+cost: free
+layers: [sound, behaviour]
+install: null
+status: candidate
+verdict: watch
+good_for: [audio waveform players, voice message recorders, spectrograms and timelines, audio region editing]
+tried_on: null
+example: null
+---
+
+# waves-cn
+
+## What it is
+
+Made by Ziane-Badreddine (with MouadSadik listed) as waveform components on wavesurfer.js and shadcn/ui. The repo has 23 stars and was last pushed 2026-09-16.
+
+## How to recognise it
+
+- **On screen:** A standard audio player card with a drawn waveform; click or drag to seek, with extra variants showing a spectrogram, region markers, a timeline ruler or a minimap.
+- **Gives it away:** All items start with `wave-` and share the `wave-cn` hook; waveform, progress and cursor colours come from CSS variables.
+- **From its own demos** (read from its pages, not seen running): https://waves-cn.vercel.app
+
+## What it can do, and what it can't
+
+From its site, repo and registry index, 501–600. **Not tried yet.**
+
+- Registry has 12 items: `wave-cn` (core hook and player defaults), `wave-player`, `wave-recorder`, `wave-speed`, `wave-zoom`, `wave-video`, `wave-timeline`, `wave-regions`, `wave-minimap`, `wave-spectrogram`, `wave-hover`, `wave-envelope`.
+- Every item depends on wavesurfer.js; 11 also use lucide-react.
+- It plays and visualises audio files; it does not synthesize or generate sound.
+- MIT and free.
+
+## What we made with it
+
+Nothing yet. Found in the shadcn registry directory pass (`@waves-cn`).
+
+## When to reach for it
+
+Reach for it only when a piece shows a real audio waveform or recorder. Try `@waves-cn/wave-player` first, or `wave-spectrogram` for a visual.

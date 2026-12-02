@@ -288,6 +288,39 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Stealth UI](stealth-ui.md) | `@stealth` | Behaviour, Motion, Sound | try | 326 micro-interaction components with springs on everything: dial, detent-slider, speed-dial, morph-dialog. |
 | [stickies](stickies.md) | `@stickies` | Behaviour | watch | Sticky note board with drag, resize, pan and clipboard sharing; a single focused toy. |
 
+**501–600**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [GPUIxUI](sudokw.md) | `@sudokw` | Behaviour, Material | watch | Native-desktop React components drawn by a GPU runtime (no DOM); its shader-layer effects are the only draw for the lab. |
+| [SunUI](sunui.md) | `@sunui` | Motion, Behaviour, 3D | try | 130 free framer-motion blocks: springs, pressed states, cloth and point cloud, text and cursor libraries, anime-style controls. |
+| [svg-scroll-draw](svg-scroll-draw.md) | `@svg-scroll-draw` | Motion | watch | Nine scroll-animation blocks on a 10 KB dependency-free scroll library: self-drawing signature, pinned tours, text reveals. |
+| [Taut UI](taut-ui.md) | `@taut-ui` | Behaviour, Motion, Material | try | Base UI controls with CSS spring easing and shape morphing: buttons, switches, sliders, sheets, toasts that feel tactile. |
+| [TentUI](tentui.md) | `@tentui` | Behaviour, Motion, Sound, Material | try | Tactile motion components with click sounds and haptics: knobs, wheel pickers, scratch card, pull cord, liquid glass, morph dialog. |
+| [tenvell](tenvell.md) | `@tenvell` | Material, Behaviour | watch | Thin liquid-glass React kit with four glass finishes; useful as a glass material reference, small and early (v0.2.1). |
+| [Theme Toggles](toggles.md) | `@toggles` | Motion | watch | 14 animated dark and light mode toggles: sun and moon, eclipse, lightbulb, wall switch, horizon. |
+| [Terrae](terrae.md) | `@terrae` | Field, Motion | try | 40 animated map items on Mapbox GL or MapLibre: arcs, radar, rain, snow, fire, lightning, tsunami over real maps. |
+| [text-ui](text-ui.md) | `@text-ui` | Motion | watch | One item, EchoText: layered stroke text that shifts with the pointer to leave an echo trail. |
+| [The Gridcn](thegridcn.md) | `@thegridcn` | Material, 3D, Field | try | Tron theme system for shadcn with glow levels, HUD frames, radar, gauges, CRT effect and Three.js grid floor and tunnel. |
+| [Tween UI](tween-ui.md) | `@tween-ui` | Motion, 3D | try | GSAP and CSS animated pieces, one file each: text-roll buttons, kinetic type ring, 3D testimonial ring, shutter slider, preloaders. |
+| [tweenly](tweenly.md) | `@tweenly` | Motion, Behaviour, Field | try | 74 Motion and GSAP components with a live prop playground: ascii-image, confetti, textured charts, elastic controls, hero canvases. |
+| [UI Layouts](ui-layouts.md) | `@ui-layouts` | Motion, Material, 3D, Field | try | 331 free items: liquid glass, mesh and shader gradients, cobe globe, R3F blob, image mouse trails, sparkles, Mac genie, Swapy drag. |
+| [UI Patterns](ui-patterns.md) | `@ui-patterns` | Behaviour, Sound | watch | 28 small UX parts: Web Audio feedback sounds, Web Animations feedback motion, haptics, URL-state dialogs, smart inputs. |
+| [UI95](ui95.md) | `@ui95` | Material, Sound, Behaviour | try | Win95-style shadcn parts with Bayer dither, stepped motion, synthesized clicks and a Hardware95 knob and CRT set. |
+| [Arc UI](uiarc.md) | `@uiarc` | Motion, Behaviour | try | Free core of calm Motion-built parts: elastic and ruler sliders, morphing selects, text morph, slot text and animated charts. |
+| [uibrik](uibrik.md) | `@uibrik` | Motion, Field, Behaviour | try | 154 free animated parts: text scrambles and reveals, shader backgrounds (halftone, grain, silk), squishy toggles and elastic sliders. |
+| [UICapsule](uicapsule.md) | `@uicapsule` | Behaviour, Motion, 3D, Field | try | 60 curated interaction concepts: dynamic island, drum picker, shader orbs, ASCII renderer, jiggle mode and tactile volume controls. |
+| [UI Loft](uiloft.md) | `@uiloft` | Motion, Material, Behaviour | try | 1087 items with live previews: object-like buttons and toggles, liquid effects, 493 self-drawing icons, themed text effects and sections. |
+| [UI TripleD](uitripled.md) | `@uitripled` | Motion, Behaviour | watch | 282 Framer Motion components, blocks and pages in shadcn and Base UI flavours; mostly standard, a few cursor and spring pieces. |
+| [Uniquel](uniquel.md) | `@uniquel` | Motion, Field | watch | 65 minimalist SaaS parts; the interesting ones are canvas backgrounds (aurora, neon flow, meteors), coverflow gallery and dotted globe. |
+| [unlumen UI](unlumen-ui.md) | `@unlumen-ui` | Motion, Field, Behaviour | try | Motion primitives plus eye-catching pieces: pixel Navier-Stokes fluid, gravity stars, cursor image trail, LED matrix, dock and tilt cards. |
+| [useLayouts](uselayouts.md) | `@uselayouts` | Motion, Behaviour, Material | try | 69 single-file Motion interactions: 3D book, polaroid pile, analog stick, folder sleeves, wheel pickers and gooey nav. |
+| [UUI](uui.md) | `@uui` | Motion | watch | Inspiration gallery of real product UIs; its registry holds only 6 items, such as a shader card effect and a theme picker. |
+| [vip/ui](vip-ui.md) | `@vip-ui` | Behaviour, Motion | watch | Accessible React Aria parts with a motion-effects set (text scramble and reveal, border beam, layout morph) and 73 chart blocks. |
+| [Watermelon UI](watermelon.md) | `@watermelon` | Motion, Behaviour | watch | 1178 free React items: spring-animated components, blocks, dashboards and templates; wide but mostly generic, with base variants. |
+| [waves-cn](waves-cn.md) | `@waves-cn` | Sound, Behaviour | watch | 11 wavesurfer.js players: recorder, regions, minimap, spectrogram, zoom, hover and volume envelope; for audio UI, not sound design. |
+| [zriz](zriz.md) | `@zriz` | Behaviour, Motion | try | Headless image cropper with the iOS Photos feel: straighten dial, pinch zoom, rubber-band edges and animated rotate and flip. |
+
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
 ## Authoring tools and references
