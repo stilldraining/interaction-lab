@@ -8,7 +8,7 @@ drawn_with: [Pixels, Dots, Vector]
 material: [Glow, Gradient]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
-status: To replicate
+status: Making
 made: []
 analysed: 2026-12-02
 ---
