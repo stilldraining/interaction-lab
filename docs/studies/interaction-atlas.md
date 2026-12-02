@@ -124,7 +124,7 @@ An open-source shadcn registry of more than 25 motion components that you instal
 npx shadcn@latest add CoDesign-Spa27/skecher-ui/apple-mail-tabs
 ```
 
-It matters in two ways: it's a parts bin to draw from, and it shows the exact format our own kit can ship in.
+It matters as a parts bin to draw from, and as a model for how parts can be packaged so an agent can install them.
 
 ## Parts catalogue
 
@@ -156,13 +156,15 @@ Every part seen above, with where we already have it in this project, ready to l
 | Generative shader fields | Field | 6 | No | Paper shaders; fragment shaders |
 | Feedback sounds (tap, tick, confirm) | Sound | none yet | Partly, lab only: app/lab/soundcn (switch on/off, soft click); no step tick or done confirm yet | Soundcn (see docs/libraries/soundcn.md) |
 
-23 parts; 11 we already have in some form, and 5 more exist as lab-only library versions (marked "Lab"). The 11 are built into single components today, not lifted out to be reused. The lab versions are third-party: the MIT ones (Kokonut UI, SmoothUI, Soundcn sounds) can go into the kit with their licence notice; affectUI's licence needs checking first.
+23 parts; 11 we already have in some form, and 5 more exist as lab-only library versions (marked "Lab"). The 11 are built into single components today, not lifted out to be reused. The lab versions come from third-party libraries; any of them can be used in a piece.
 
 ## Plan: turn the project into a kit
 
 1. **Lift the parts.** Pull the 11 parts we have out of their components into `components/lab/`. Each is one small file with its own motion settings, and each records the layer it belongs to and the tool it needs. The existing replicas then use the shared parts, so nothing is lost.
 2. **Fill the gaps.** Build the missing parts that recur most: the depth stack, the lens roller, the step sequence, the iridescent wipe, contours and pulses. Each gets proved by recreating one of the studies from parts alone (studies 1, 3 and 4 first).
-3. **Ship it as a registry.** Publish the kit as a shadcn registry, as Skecher UI does, with a skill telling agents the layers and how parts compose. Then a remix is swapping parts in one layer and leaving the rest.
+3. **Make it composable for agents.** Package the parts like a shadcn registry (as Skecher UI does), with a skill telling agents the layers and how parts compose, for our own use only. Then a remix is swapping parts in one layer and leaving the rest.
+
+The output is MP4 recordings of the pieces, posted to X. The kit and its code are not published, so a library's licence never rules it out (2 December 2026).
 
 **Where the work goes:**
 - The **Replicator** thread lifts and builds the parts.
