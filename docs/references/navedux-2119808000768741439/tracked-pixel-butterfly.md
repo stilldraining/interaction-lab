@@ -8,8 +8,8 @@ drawn_with: [Pixels, Dots, Vector]
 material: [Glow, Gradient]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
-status: Making
-made: []
+status: In review
+made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev]
 analysed: 2026-12-02
 ---
 
@@ -160,4 +160,24 @@ No audio track.
 
 ## What we made from it
 
-*(Empty until something is made.)*
+### 2026-12-02: replica, https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev
+
+Built at `app/tracked-butterfly/` and `components/tracked-butterfly/`, laid out in the clip's own 1080 px and scaled to fit. Checked against the clip at that size, with the pointer placed where the clip's cursor is.
+
+- **Matched:**
+  - **Position and size:** the outline is traced from the clip's extents row by row, so the body column (x 595) and the wingtip (x ~950) fall where the clip's do.
+  - **The cell grid:** 7 px columns and ~9.5 px rows, measured by counting runs along a row and a column. The rendered pills are ~3 × 7 px and the scan's dots sit on the same columns.
+  - **The rendered half:** blue at the body, through violet, to pink at the rim. The cells' brightness is scattered and there's a soft glow. The body is a column of blue pills with bright highlights.
+  - **The scan half:** eroded patches of dim dots, with mint readings flickering on.
+  - **The HUD:** 25 tracked points with boxes and lines to the pointer, coordinate labels in the clip's pixels, TARGET away from the body and LOCK over it. Also the hindwing boxes and the corner label.
+  - **Ripples:** pink outside and cyan inside on the scan, lavender on the rendered half, at ~500 px/s.
+  - **The flap:** the wings fold towards the body and open.
+- **Changed from the recipe:** Canvas 2D, not WebGL. With a few thousand flat cells and no per-pixel effect, Canvas 2D gets the same look, needs no shader, and exports as plainly as the toast stack and terrain. So this didn't test the export step on shader work after all; the toast stack's ring remains the shader proof.
+- **Corrected from the analysis:** the grid isn't a square ~6 px (scaled). It's 7 × 9.5 px at the clip's size, and the pills are ~3 × 7.
+- **Fell short, still different:**
+  - **The outline is approximate.** Mine is a little blockier. The clip's has a softer, feathered rim (cells fade out rather than stop), and its forewing tip is narrower.
+  - **The scan's eroded patches** are noise. The clip's look more like a dissolve along the wing's veins.
+  - **The flap's foreshortening** is a plain squeeze of the wings' width about the body. The clip's looks more 3D: the tips shrink most.
+  - **HUD lines go from every point** to the box. In the clip a few points have no line.
+  - **Not checked:** touch, the artifact viewer itself, phones.
+- **Learned about libraries:** none used.
