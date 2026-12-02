@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react"
 
 // How far the text just outside the ring is pushed outward, at most, in px, and
 // where the push sits relative to the wavefront (in units of the radius: it peaks
-// a little outside it and is gone by half a radius out). Guessed from the frames,
+// a little outside it and is gone by 0.3 of a radius out). Guessed from the frames,
 // where text near the band lifts and slants along it.
-const push = 9
-const profile = { start: 1.0, peak: 1.12, end: 1.5 }
+const push = 3.5
+const profile = { start: 1.0, peak: 1.08, end: 1.3 }
 
 // The displacement map, drawn once: a ring at radius 64 in a 256 px square, each
 // pixel's red and green holding the radial direction (0.5 = no push).

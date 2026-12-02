@@ -1,0 +1,28 @@
+{
+  "title": "Task Toast Stack",
+  "kind": "Replica",
+  "entry": "app/task-toast-stack/page.tsx",
+  "what": [
+    "A deck of dark task cards in depth, worked one at a time. Skip is a shrug: the card sinks under your finger and drops back out of focus while the next one sharpens. Done is a small celebration: the pill squeezes into a dark orb, pops, and a soap-film ring rushes across the card, bending the text ahead of it and leaving \"Done · Just now\" behind. Then that card steps back too.",
+    "Fifteen cards, as in the clip. Model names are stand-ins (Ember, Nova and Cirrus 5.5); everything else is copied exactly."
+  ],
+  "how": [
+    "The stack is Motion: each card animates to its place (smaller, higher, blurrier and dimmer per place back) on one spring, and `AnimatePresence` plays the two exits. Only the front card takes input.",
+    "The ring is our own GLSL on Paper's `ShaderMount`. Its band was measured from the clip, frame by frame: a magenta tail outside, a lavender peak, and a cool glow inside, pinker at the top and tealer at the lower left. Its radius grows as √t, which fits the clip within a few pixels on every frame, and crosses the card in about 185 ms.",
+    "One Motion value, the radius, drives the shader, the CSS mask that hides the task, the mask that reveals the Done state behind it, and an SVG displacement filter that bends the text just ahead of the band. The Done state sharpens from a blur as the ring passes, and the card's edge stays lit.",
+    "Set in Geist and Geist Mono. Colours are named values in `app/globals.css` (`--toast-*`); timings are in `toast-motion.ts`."
+  ],
+  "libraryNotes": {
+    "motion": "the stack, the exits, the pill's squeeze and the one value that drives the ring",
+    "@paper-design/shaders-react": "runs our ring shader with no WebGL boilerplate",
+    "lucide-react": "the circle-check on the Done pill",
+    "@fontsource-variable/geist": "the sans",
+    "@fontsource-variable/geist-mono": "the code chips",
+    "react": "",
+    "react-dom": ""
+  },
+  "reference": {
+    "url": "https://x.com/a1x45h/status/2125954480701329717",
+    "author": "@a1x45h"
+  }
+}

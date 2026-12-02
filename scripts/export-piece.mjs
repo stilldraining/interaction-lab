@@ -73,8 +73,12 @@ const ownFiles = inputs.filter((p) => !p.includes("node_modules/")).map((p) => p
 const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
 const direct = { ...pkg.dependencies, ...pkg.devDependencies }
 const packages = new Map()
-for (const p of inputs) {
-  // The first package on the path is the one the project depends on directly.
+// Only packages the piece's own files import: the export's mount (react-dom, the
+// nuqs stand-in) isn't the piece's choice of library.
+const imported = Object.entries(built.metafile.inputs)
+  .filter(([p]) => !p.includes("node_modules/") && !p.startsWith("<stdin>") && p !== "export-mount.tsx")
+  .flatMap(([, input]) => input.imports.map((i) => i.path))
+for (const p of imported) {
   const name = p.match(/node_modules\/((?:@[^/]+\/)?[^/]+)\//)?.[1]
   if (!name || !(name in direct) || packages.has(name)) continue
   const version = JSON.parse(readFileSync(path.join(root, "node_modules", name, "package.json"), "utf8")).version
@@ -133,7 +137,10 @@ function fontUsed(family) {
   for (let grew = true; grew; ) {
     grew = false
     for (const d of decls)
-      if (d.prop.startsWith("--") && !holders.has(d.prop) && reaches(d.value)) holders.add(d.prop), (grew = true)
+      if (d.prop.startsWith("--") && !holders.has(d.prop) && reaches(d.value)) {
+        holders.add(d.prop)
+        grew = true
+      }
   }
   return decls.some((d) => !d.prop.startsWith("--") && reaches(d.value) && selectorUsed(d.parent?.selector))
   function reaches(value) {

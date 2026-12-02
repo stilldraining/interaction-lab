@@ -183,6 +183,7 @@
   --color-toast-skip-ink: var(--toast-skip-ink);
   --color-toast-done: var(--toast-done);
   --color-toast-done-ink: var(--toast-done-ink);
+  --color-toast-oval: var(--toast-oval);
   --color-toast-orb: var(--toast-orb);
   --color-toast-green: var(--toast-green);
   --color-toast-green-bg: var(--toast-green-bg);
@@ -472,12 +473,13 @@
   --toast-body: #8b8a90;
   --toast-muted: #5d5c62;
   --toast-chip: #222126;
-  --toast-chip-ink: #c9c8cd;
+  --toast-chip-ink: #bdbcc1;
   --toast-skip: #201f22;
   --toast-skip-ink: #8a8a8e;
   --toast-done: #ebeaed;
   --toast-done-ink: #111111;
-  --toast-orb: #2a292d;
+  --toast-oval: #9d9ca0;
+  --toast-orb: #2c2b30;
   --toast-green: #3bbc51;
   --toast-green-bg: #1e2a22;
   --toast-green-line: #294e2f;
