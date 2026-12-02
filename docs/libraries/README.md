@@ -21,6 +21,8 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [d3 modules](d3.md) | field | adopted | adopt | Maths only: live vector contours (2.3 ms/frame) and Voronoi scatter; you draw |
 | [drei](drei.md) | 3D, material | adopted | adopt | R3F helpers; refractive glass that sees Spark splats, procedural environment lighting |
 | [Leva](leva.md) | behaviour | adopted | adopt | Live tuning panels in lab experiments; remove from showcases |
+| [NumberFlow](number-flow.md) | motion | adopted | adopt | Rolling-digit readouts with Intl formats, wrap (digits max) and direction (trend) |
+| [flubber](flubber.md) | motion | adopted | adopt | Morphs between unrelated SVG shapes, split and merge; drive with a Motion value. Motion alone jumps or warps |
 | [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
 | [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
 | [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
@@ -33,8 +35,6 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [three.quarks](three-quarks.md) | field, 3D | candidate | try | VFX emitters inside R3F scenes |
 | [lygia](lygia.md) | material, field | candidate | try | Shader functions for prototypes (licence limits shipping) |
 | [illos.dev](illos.md) | material, motion, field | tried | try | Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle |
-| [NumberFlow](number-flow.md) | motion | candidate | try | Numbers that roll digit by digit (used by Skecher UI) |
-| [flubber](flubber.md) | motion | candidate | try | Morphing between unrelated SVG shapes |
 | [Rive](rive.md) | motion, behaviour | candidate | try | State-machine gauges and characters |
 | [visx](visx.md) | field | candidate | try | Real data charts in React SVG |
 | [cobe](cobe.md) | field | candidate | try | A dotted WebGL globe |
@@ -61,7 +61,7 @@ The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built
 |---|---|---|---|
 | Step sequence with live status | behaviour | Skecher `deployment-process` | a small hook; UI SDK |
 | Dismiss or accept stack | behaviour | sonner logic (not in Skecher) | Motion |
-| Drag to rotate, with inertia and snap | behaviour | Motion drag; Skecher `3d-wheel-carousel` | UI SDK `bindDrag` |
+| Drag to rotate, with inertia and snap | behaviour | **Built:** pointer angle + Motion spring to a projected, snapped target ([lab](number-flow.md#what-we-made-with-it)) | Skecher `3d-wheel-carousel`; UI SDK `bindDrag` |
 | Lens roller (picker wheel) | motion | Motion + clip-path | Skecher `3d-wheel-carousel` for the drag and depth blur |
 | Depth stack with focus pull | motion | Skecher `deployment-process` (deck), `morph-stack` | Motion |
 | Completed steps stack up | motion | Skecher `deployment-process` | Motion layout |

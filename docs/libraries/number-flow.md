@@ -6,28 +6,56 @@ licence: MIT
 cost: free
 layers: [motion]
 install: npm i -E @number-flow/react@0.6.2
-status: candidate
-verdict: try
-good_for: [animated numbers that roll digit by digit, currency and percentage readouts]
-matches: [rolling digits]
-tried_on: null
-example: null
+status: adopted
+verdict: adopt
+good_for: [numbers that roll digit by digit, Intl-formatted readouts (currency, percent, compact), headings and timers that wrap (per-digit max), counters that roll the direction of change (trend)]
+matches: [rolling digits, study 2, study 4]
+tried_on: 2026-12-02
+example: app/lab/motion-extras/
 ---
 
 # NumberFlow
 
 ## What it is
 
-A React component by Maxwell Barvian that animates a formatted number, rolling each digit to its new value. It uses `Intl.NumberFormat`, so currency, percentages and locales work. Found through [Skecher UI](skecher-ui.md), where three components use it.
+An animated number component by Maxwell Barvian. It formats a value with `Intl.NumberFormat`, then rolls each digit to its new value. It's a custom element (`<number-flow-react>`) with a shadow root, wrapped for React; the only other dependency is the `number-flow` core. Found through [Skecher UI](skecher-ui.md), whose add-to-cart, spring-slider and halftone-chart components use it.
 
 ## What it can do, and what it can't
 
-Not yet tested. From its docs: digit-by-digit rolling, formatting through `Intl`, and custom timing. It handles numbers only, not arbitrary text.
+Tried on 2 December 2026 with 0.6.2 in Next 16.4 and React 19.3.
+
+**Formatting** through `format` and `locales`: currency (`{ style: "currency", currency: "GBP" }` with `en-GB` gave £4,820.00), percent with fixed decimals (99.90%), compact notation (1.3m), zero-padding (`minimumIntegerDigits: 3` gave 000°), `prefix` and `suffix`.
+
+**Motion controls:**
+- `trend` (`1`, `-1` or a function) sets which way the digits roll.
+- `digits={{ 2: { max: 3 } }}` makes a digit wrap: for a heading, the hundreds digit wraps 3 to 0, so 359 rolls to 000 rather than back through every number.
+- `plugins={[continuous]}` spins through the numbers in between.
+- `NumberFlowGroup` keeps several readouts animating in step.
+- Timing is set through `transformTiming`, `spinTiming` and `opacityTiming`.
+- It respects reduced motion by default (`respectMotionPreference`).
+
+**What we checked:**
+- The values, formats and suffix rendered correctly.
+- A new value replaced the old one (the Shuffle button).
+- The heading readout followed the dial through drag and keys.
+
+**Not checked:** the roll animation frame by frame, because the pane throttled frames.
+
+**Watch out:**
+- **The digits live in a shadow root.** The light-DOM `textContent` is a stale style string plus the first value, so read values from your own state, or name the control with ARIA, rather than scraping the element.
+- **It can't animate non-numeric text.** For words, use Motion (the blur text swap).
 
 ## What we made with it
 
-Nothing yet. We hand-built a slot roll in Reveal to Copy (`components/reveal-copy/`); compare the two when a readout comes up next.
+`app/lab/motion-extras/`, at http://localhost:3011/lab/motion-extras in this worktree:
+- **Heading dial** (`_components/compass-readout.tsx`): Atlas study 2's parts without the motion blur.
+  - An SVG compass card you drag round, using pointer angle maths. A flick coasts on and settles on the nearest 5°: the throw is projected from its release speed, snapped, and reached with a Motion spring carrying that speed.
+  - A fixed amber needle, and a NumberFlow heading (`000°`) with a cardinal point.
+  - It's a `role="slider"` with arrow keys (5°, or 15° with Shift).
+- **Readouts** (`_components/readouts.tsx`): spend in GBP, uptime in percent, compact requests and an error count, grouped with `NumberFlowGroup`. A Shuffle button, and a switch for the `continuous` plugin.
 
 ## When to reach for it
 
-Any changing numeric readout: totals, timers, a compass heading (Atlas study 2). For text swaps, use Motion (blur text swap).
+- **Any changing number in the UI:** totals, prices, timers, headings, scores. Prefer it to our hand-built slot roll (Reveal to Copy) for anything formatted.
+- **Use `trend` and `digits` max** for values that wrap or move both ways.
+- **For words or icons,** use [Motion](motion.md).
