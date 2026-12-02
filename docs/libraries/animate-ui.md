@@ -19,7 +19,7 @@ example: app/lab/animate-ui/
 ## What it is
 
 Animated versions of the primitives under shadcn/ui, built with Motion by Skyleen (imskyleen on GitHub, about 5,200 stars, last pushed 30 November 2026). It covers Radix, Base UI and React Aria, and has a Vue version and an agent skill (`npx skills add imskyleen/animate-ui`).
-- **Licence:** MIT plus the Commons Clause. It's fine in our apps, including commercial ones, but we can't republish its components in a kit or registry of our own.
+- **Licence:** MIT plus the Commons Clause. It allows use in any product but not reselling the components. We publish recordings, not code, so it doesn't limit us.
 
 ## What it can do, and what it can't
 
@@ -63,4 +63,4 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4, React 19.3 and Mot
 - **A standard shadcn control that should move:** tabs with a sliding highlight, or panels that resize. Install the single item through the registry, not the CLI.
 - **Our own parts:** use [Motion](motion.md) directly.
 - **Rolling numbers:** [NumberFlow](number-flow.md).
-- **Verdict "try":** good parts, but the licence keeps them out of a published kit, and they need lint disables.
+- **Verdict "try":** good parts for standard controls; they need lint disables, and Sliding Number is slow.

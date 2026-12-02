@@ -81,4 +81,4 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
 - **Accept or dismiss by swipe:** `card-swipe-deck`. For a notification pile with close buttons, use [affectUI](affect-ui.md).
 - **Steps with real status:** `animated-stepper`.
 - **View-to-view transitions with a shader look:** `shader-reveal-*`. Our own [Paper shaders](paper-shaders.md) wipe is still the one locked to a CSS mask.
-- **Licence:** it's MIT, so it can go into a kit we publish. Check its 278 items before hand-building a motion part.
+- **Check its 278 items** before hand-building a motion part.

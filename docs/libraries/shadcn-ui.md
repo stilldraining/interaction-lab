@@ -23,7 +23,7 @@ Copy-in React components on Radix (or Base UI) and Tailwind, by shadcn. Also a C
 ## What it can do, and what it can't
 
 - Gives every standard control, owned as source in `components/ui/`.
-- Its registry format is how third-party parts install, and how our own kit could ship.
+- Its registry format is how third-party parts install, and how our own kit could be packaged for our agents.
 - Can't: anything "alive". It's the base the motion, material and field layers sit on.
 
 ## What we made with it

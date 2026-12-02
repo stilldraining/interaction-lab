@@ -88,3 +88,4 @@ Tried on 2 December 2026 with `0.1.0-beta.23` in Next 16.4 and React 19.3.
 - **Behaviours Radix doesn't have** (2D pad, drag to reorder, hold-to-repeat, undo stack) are the other reason. Try those next before writing our own.
 - **Radix stays the default** for ordinary controls, through shadcn.
 - **Revisit adopting it** when shadcn/ui ships a UI SDK base or registry, or at 1.0.
+- **Registries built on it** (found 2 December 2026, not tried): [Kino](kino.md) (about 100 items, motion roles and feels), [uiset](uiset.md) (55 skinned components with sound and haptics), [Liquid Glass Interface](liquid-glass-interface.md) (glass controls) and two items in [Creative UI](creative-ui.md). Most pin a beta (`0.1.0-beta.13` to `beta.20`), so trying them means taking a pinned UI SDK version with them.

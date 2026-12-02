@@ -8,7 +8,7 @@ layers: [motion, behaviour, field, material]
 install: npx shadcn@latest add CoDesign-Spa27/skecher-ui/<component> --view (copy the file by hand; see below)
 status: tried
 verdict: try
-good_for: [finished motion components to read or adapt, Atlas study 4 (deployment deck) almost exactly, a model for shipping our kit as a registry]
+good_for: [finished motion components to read or adapt, Atlas study 4 (deployment deck) almost exactly, a model for packaging our kit as a registry for our own agents]
 matches: [step sequence with live status, depth stack with focus pull, completed steps stack up, LED dot matrix, blur text swap, lead and trail stretch, goo join, rolling digits, drag to rotate with inertia and snap, study 4]
 tried_on: 2026-12-02
 example: app/lab/skecher-ui/
@@ -35,7 +35,7 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 - Canvas fields are written carefully. `deployment-process` draws its dot matrix in alpha buckets, uses a Bayer threshold and handles DPR.
 
 **What to watch:**
-- **Licence: none.** The README says "open source, see the repository licence", but there's no LICENSE file, and the package.json has no `license` field. Legally, that means all rights are reserved. Keep anything installed in lab routes until the author adds a licence, or ask them.
+- **Licence: none.** The README says "open source, see the repository licence", but there's no LICENSE file, and the package.json has no `license` field. Legally, that means all rights are reserved. We publish recordings, not code, so it doesn't stop us using it; credit the author.
 - **Nucleo icons.** Four components import `nucleo-ui-essential-fill-duo-18` (or other `nucleo-*` icon packages) from Nucleo. The npm package states no licence. Swap these for `lucide-react` when installing.
 - **Inline styles and hard-coded colours.** Components use inline `style` for computed values and hex colours (for example the deployment stage accents), not our tokens. Expect to retheme.
 - **One big file each.** `deployment-process` is 825 lines containing six parts. That's good for owning the code, but you'd have to split it to reuse a part, which is the opposite of our parts-kit plan.
@@ -65,7 +65,7 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 
 ## What we made with it
 
-`app/lab/skecher-ui/`, at http://localhost:3011/lab/skecher-ui in this worktree. Lab only, because there's no licence. Each copied file carries a credit header, and every change we made is marked `LAB`.
+`app/lab/skecher-ui/`, at http://localhost:3011/lab/skecher-ui in this worktree. Each copied file carries a credit header, and every change we made is marked `LAB`.
 
 **How we installed (and why not the plain CLI):**
 - `--path` is ignored for these `registry:ui` items. The dry run still targeted `components/ui/`.
@@ -96,7 +96,7 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 ## When to reach for it
 
 - **Before building a motion part from scratch,** check the table above. Read the matching Skecher component even if you don't install it; its source is a good worked example.
-- **Install** only into lab routes while it has no licence. Take the files from `shadcn add … --view` (or GitHub) instead of letting the CLI write into `components/ui/` and add unpinned dependencies.
-- **`deployment-process`** is the fastest route to Atlas study 4. If it's ever cleared for use, split it into the parts it contains (deck, matrix track, caption swap) rather than keeping one 825-line file.
+- **Install** by taking the files from `shadcn add … --view` (or GitHub) instead of letting the CLI write into `components/ui/` and add unpinned dependencies.
+- **`deployment-process`** is the fastest route to Atlas study 4. To reuse it, split it into the parts it contains (deck, matrix track, caption swap) rather than keeping one 825-line file.
 - **Prefer our own parts** where we already have one that matches a reference (Jelly Control, Code Input, Segmented Nav). Skecher's are general-purpose, not replicas.
 - **As a model for our kit,** it shows the registry format (`registry.json` plus one file per item, installed by `shadcn add owner/repo/name`). That's the shape the Atlas plan's step 3 wants, but with smaller, layered parts rather than one file per finished component.

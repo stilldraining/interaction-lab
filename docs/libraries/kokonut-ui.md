@@ -70,4 +70,4 @@ Tried on 2 December 2026 with four items through shadcn 4.21.4, in Next 16.4, Re
 - **The lens roller:** `wheel-picker`.
 - **A rotary control with snap:** `detent-dial`.
 - **Pair it with [soundcn](soundcn.md)** for ticks and confirms, and with [Departure Mono](departure-mono.md) for boards and HUDs.
-- **Licence:** it's MIT, so unlike Aceternity or Animate UI, it can go into a kit we publish (keep the file headers).
+- **Credit:** keep the author headers in the files.

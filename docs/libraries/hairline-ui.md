@@ -1,0 +1,42 @@
+---
+name: Hairline UI
+url: https://hairlineui.com/ui
+repo: null
+licence: MIT (265 free components and blocks, including everything in the public registry); templates, Pro blocks and mascots under a paid licence
+cost: free registry; templates $39 each; All-Access $159; Mascots $49
+layers: [motion, behaviour, material]
+install: null
+status: candidate
+verdict: try
+good_for: [every state change morphs in one dependency-free file, odometer number roll, lens bars, aperture camera key, wheel picker, card deck, status button and delete with undo and shatter away]
+matches: [rolling digits, lens roller (picker wheel), depth-of-field blur, dismiss or accept stack]
+tried_on: null
+example: null
+---
+
+# Hairline UI
+
+## What it is
+
+Interaction-first React components where every state change morphs, one file each, with no animation library and hairline borders, by Hairline UI. There's no public component repo; read the source through the registry.
+
+## What it can do, and what it can't
+
+From its site, repo and registry index, 2 December 2026. **Not tried yet.**
+
+- **Registry:** about 280 components and blocks (1,472 entries with icons).
+  - numbers: `number-roll` (odometer-style), `tick-tape`, `dot-meter`;
+  - lens and depth: `lens-bars` (bars spread under the pointer), `camera-key` (seven aperture blades);
+  - pickers and decks: `wheel-picker`, `card-deck` (fan, follow the hand, deal), `toast-stack`;
+  - state morphs: `status-button` (Save, Saving, Saved), `hold-to-confirm`, `delete-undo`, `shatter-away`, `clear-to-dust`, `text-morph`, `icon-morph`, `liquid-tabs`;
+  - effects: `afterglow`, `dither-veil`.
+- **Needs:** only `lucide-react`; many items share `ui-interaction-motion.ts`.
+- **Paid:** templates, Pro blocks (a token) and WebGL2 mascots, which need the user's OK.
+
+## What we made with it
+
+Nothing yet. Candidate from the shadcn registry index (`@hairline`), passed on by the main thread.
+
+## When to reach for it
+
+Small, single-file, dependency-light parts: the closest fit to the lab's nested-parts idea. Try `number-roll`, `status-button` and `camera-key`.

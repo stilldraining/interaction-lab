@@ -32,7 +32,7 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [Kokonut UI](kokonut-ui.md) | behaviour, motion, material | adopted | adopt | Physical-feeling controls (MIT): wheel picker (lens roller), detent dial, split-flap board, pull cord, slide to confirm |
 | [SmoothUI](smoothui.md) | motion, behaviour, material, field | adopted | adopt | 278 MIT parts: Time Machine depth stack with focus pull, swipe deck, stepper, holographic foil, WebGL shader transitions |
 | [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
-| [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
+| [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence stated |
 | [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
 | [ui-feed.dev](ui-feed.md) | behaviour, motion, material | tried | try | Specs for skeuomorphic controls (reference, not code to copy) |
 | [canvas-ui](canvas-ui.md) | material, field, 3D | tried | try | WebGL effects over live, clickable DOM (work in current Chromium such as Brave; not in Claude's built-in browser); 3D object renderers like liquid chrome from an SVG |
@@ -40,15 +40,15 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [React Three Fiber](react-three-fiber.md) | 3D | adopted | adopt | three.js as React components |
 | [postprocessing](postprocessing.md) | 3D, material | adopted | adopt | Full-screen effects on R3F scenes; our sRGB posterise and dither for pixel art. Needs an opaque canvas with splats |
 | [tsParticles](tsparticles.md) | field | tried | try | One-call confetti and generic ambient backgrounds; v4 has option and plugin-registration traps |
-| [lygia](lygia.md) | material, field | tried | try | GLSL building blocks (fbm, voronoi, palettes, dither) for lab shader fields; inline its includes on the server. Prosperity licence: not for commercial work unpaid |
+| [lygia](lygia.md) | material, field | tried | try | GLSL building blocks (fbm, voronoi, palettes, dither) for lab shader fields; inline its includes on the server. |
 | [illos.dev](illos.md) | material, motion, field | tried | try | Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle |
 | [Rive](rive.md) | motion, behaviour | tried | try | Designer-made `.riv` widgets driven from React by two-way data binding; needs the paid editor to make files. Serve its wasm locally |
 | [troika-three-text](troika-three-text.md) | 3D | tried | watch | SDF text in 3D (via drei Text); stops Spark splats rendering, so use DOM labels with splats; fetches fonts from a CDN by default |
 | [Animate UI](animate-ui.md) | motion, behaviour | tried | try | Animated drop-in Radix primitives (sliding tabs) styled like shadcn; Sliding Number lands slowly, use NumberFlow. MIT + Commons Clause |
-| [Aceternity UI](aceternity-ui.md) | motion, material | tried | watch | Effect showpieces to borrow looks from; Card Stack and Multi Step Loader are timer demos, not parts. Licence bars a published kit |
+| [Aceternity UI](aceternity-ui.md) | motion, material | tried | watch | Effect showpieces to borrow looks from; Card Stack and Multi Step Loader are timer demos, not parts. |
 | [Motion+](motion-plus.md) | motion | candidate | try | Paid ($399 one-off): premium components (Ticker, Carousel, ScrambleText, FX), sections, example source. Not bought; researched from public info |
 | [DesignBookmark Motion](design-bookmark-motion.md) | motion, behaviour, material | candidate | watch | A directory to find parts (wheel picker, fan cards, stacks); go to each item's source for the licence |
-| [MetalForge](metal-forge.md) | material, field, 3D | candidate | watch | Paid three.js effect gallery; source can't be shared, so look reference only next to Paper shaders |
+| [MetalForge](metal-forge.md) | material, field, 3D | candidate | watch | Paid three.js effect gallery (account needed; full set is a subscription); compare with Paper shaders |
 | [Interfaces DS](interfaces-ds.md) | behaviour | candidate | watch | Agent-first design system; waitlist only for now |
 | [PixiJS](pixi.md) | field | candidate | watch | 2D fields too big for canvas 2D |
 | [Spark Radix](spark-radix.md) | 3D | candidate | watch | WebGPU splats, later |
@@ -60,6 +60,83 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [Theatre.js](theatre-js.md) | motion | rejected | skip | Nothing; stale |
 | [GSAP](gsap.md) | motion | rejected | skip | Nothing; Motion covers it |
 | [p5.js](p5.md) | field | rejected | skip | Nothing; canvas 2D covers it |
+
+### From the shadcn registry index
+
+Candidates read from [shadcn's registry index](https://ui.shadcn.com/r/registries.json) on 2 December 2026 (licence, items and dependencies from each repo and registry; nothing installed yet). Install any of them with `npx shadcn add @<registry>/<item>`, then move the files to `components/lab-vendor/<registry>/`.
+
+**Atlas gaps**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [shad-fx](shad-fx.md) | `@sekei` | field | try | Bayer-dithered or ASCII canvas effects; sonar pulse rings; fire and fluid and beam and bolt and rain and snow |
+| [Tactile UI](tactile-ui.md) | `@tactile` | behaviour, motion, material | try | Carry-aware mechanical odometer; liquid-damped compass; pull-cord lamp |
+| [Bevel](bevel.md) | `@bevel` | behaviour, material, sound | try | Skeuomorphic controls modelled on real objects (guarded switch and annunciator and motorized fader and keycap); mechanical number wheel; split-flap board |
+| [Ding](ding.md) | `@ding` | motion, behaviour | try | One spring-physics toast that morphs in place instead of stacking |
+| [Fluid Functionalism](fluid-functionalism.md) | `@fluid` | motion, behaviour | try | Proximity hover; spring presets; font-weight transitions |
+| [microinteractions.dev](microinteractions.md) | `@microinteractions` | behaviour, motion | try | Interaction studies with demo and timing and easing and source; hold confirm; gooey radio group |
+| [Kino](kino.md) | `@kino` | motion, behaviour | try | Motion-first components on UI SDK; six motion roles and a global feel setting; odometer roll |
+| [uiset](uiset.md) | `@uiset` | behaviour, sound, material | try | Styled UI SDK components in plain CSS; five skins each with its own look and sound and feel; number ticker that rolls or counts or steps |
+| [Hairline UI](hairline-ui.md) | `@hairline` | motion, behaviour, material | try | Every state change morphs in one dependency-free file; odometer number roll; lens bars |
+| [Relic UI](relic-ui.md) | `@relic-ui` | behaviour, motion, sound | try | Physical objects with procedural WebAudio sound (geiger counter and metronome and tape reel and rotary tuner); combination-lock number input; ticket toast that tears off |
+| [Cloudlet](cloudlet.md) | `@cloudlet` | motion, behaviour | try | Toaster that collapses to a pill and morphs into an Island; onboarding spotlight that morphs between targets; swatch that morphs into a colour picker |
+| [Kinematic](kinematic.md) | `@kinematic` | behaviour, motion | try | One live activity surface that morphs between uploads and agents and timers and calls; a toast that becomes an island |
+| [Doto UI](doto-ui.md) | `@doto-ui` | material, field, behaviour | try | Nothing OS-style dot-matrix primitives (dots and dot font and dot canvas); dot lens; hold to confirm |
+| [dotmatrix](dotmatrix.md) | `@dotmatrix` | field | watch | Dot-matrix loading animations in square and circular and triangle and hex grids |
+| [Soonish](soonish.md) | `@soonish` | field | try | Dot-grid loaders in plain CSS (thinking and searching and scanner and sonar and heartbeat); loaders in Server Components |
+| [Benday](benday.md) | `@benday` | field | watch | Turning a logo into an animated Ben-Day dot field; a branded thinking indicator |
+| [SureUI](sureui.md) | `@sureui` | behaviour | try | Hold to confirm; type to confirm; undo toast |
+| [Pie Menu](pie-menu.md) | `@jpmarques` | behaviour, motion | try | Radial pie menu (press and drag and release); keyboard and ARIA menu roles |
+| [Gauge UI](gauge-ui.md) | `@gauge-ui` | motion, field | try | Composable SVG gauges with arcs and zones and ticks and needles; spring-driven needles; nested and linear gauges |
+| [Kinetic](kinetic.md) | `@kinetic` | behaviour, motion | try | Figma-style drag-to-scrub number field; digit roll through Calligraph |
+| [Isometric](isometric.md) | `@isometric` | material, behaviour | try | Pointer-reactive isometric SVG figures (keys and rack and laptop and cube and reactor); isometric buttons and cards and switches and sliders; game-style meters and hotbars |
+| [Doodle Icons](doodle-icons.md) | `@doodle-icons` | motion, material | try | Hand-drawn icons that draw themselves in and wiggle |
+| [EaseOut UI](easeout.md) | `@easeout` | motion, behaviour | watch | Curved image wall; magnetic dock; spring slider |
+| [Interior](interior.md) | `@interior` | behaviour, motion | try | Micro-interactions as a headless hook plus a styled example in one file; hold to confirm; live activity |
+
+**Fields, glass and 3D**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [dotgrain](dotgrain.md) | `@dotgrain` | field, material | try | Dither and ASCII rendering that keeps real DOM text; dithered backgrounds under live content; live dither or ASCII images and video |
+| [Morphiq](morphiq.md) | `@morphiq` | field, material, motion | try | Cursor-reactive ASCII field; CMYK halftone with a loupe; caustic surface |
+| [shaderscn](shaderscn.md) | `@shaderscn` | material, field | try | Ready shadcn sections built on Paper shaders; dithering and halftone heroes; grain gradient cards |
+| [Atelier UI](atelier-ui.md) | `@atelier` | 3D, field, motion | try | Many WebGL effects on one shared R3F canvas; fluid distortion; magnetic dot grid |
+| [Crucible UI](crucible-ui.md) | `@crucible` | field, motion | try | Marching-squares contours; sonar sweep with rings; Bayer dither stipple field |
+| [Hazeglow](hazeglow.md) | `@hazeglow` | material, field | try | Animated grainy and mesh gradients; dither and ASCII and halftone and pixel and glass looks on a gradient; theme-mapped gradient colours |
+| [Liquid Glass Interface](liquid-glass-interface.md) | `@liquid-glass` | material, behaviour | try | A full glass control set drawn by one WebGL2 lens; slide to confirm; slider and switch whose thumbs open into lenses |
+| [Liquefy UI](liquefy-ui.md) | `@liquefy-ui` | material, behaviour | try | The most complete glass control set (40 items); springy liquid slider and switch and segmented control; glass dock and toast |
+| [Liquikit](liquikit.md) | `@liquikit` | material, behaviour | try | Physically based glass refraction (Snell's law displacement map); glass slider and switch and segmented control; claimed support in Chrome and Safari and Firefox |
+| [threecn](threecn.md) | `@threecn` | 3D | watch | R3F scenes coloured by shadcn tokens; metaballs and Verlet cloth and refractive crystal; curl flow and strange attractor and warp tunnel and voronoi shatter |
+
+**Sound, material styles, kit models and tools**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [Soundza SoundKit](soundza.md) | `@soundza` | sound | try | CC0 UI sounds with hit-point (syncMs) metadata; sound timed to motion; four swappable UI sound styles (soft and crisp and playful and retro) |
+| [audio-ui](audio-ui.md) | `@audio-ui` | behaviour, material | watch | Accessible audio controls (knobs and faders and XY pads and meters and LEDs and LCDs); sequencers and piano rolls and spectrum analysers; a transport clock tied to steps |
+| [Visant UI](visant.md) | `@visant` | sound, behaviour, material | try | Synthesised analog click sounds with zero audio files; a built-in sound mute toggle; vintage rig controls (button and knob and meter and soundboard pad) |
+| [Starseam](starseam.md) | `@starseam` | material | watch | Riveted plates on lacquer; seams and lames and stat bands; CJK typography |
+| [mangacn](mangacn.md) | `@mangacn` | material, motion | try | The shadcn set redrawn in ink and screentone; speech bubbles and panels and speed lines and SFX lettering; 12fps stepped motion |
+| [frame12](frame12.md) | `@frame12` | material, motion | try | 12fps on-twos stepped motion hooks; ink-framed comic panels; screentone charts |
+| [Plop UI](plop-ui.md) | `@plopui` | material, sound | watch | Hand-drawn sticker buttons and washi-tape tags; marker font; soft plop sounds and haptics (off by default) |
+| [Ephemera](ephemera.md) | `@ephemera` | material, motion | try | Paper and stationery material; receipts and tickets and boarding passes and polaroids; rubber stamps and wax seals and envelopes |
+| [Creative UI](creative-ui.md) | `@creative-ui` | material, motion | watch | Art-directed 3D carousels; tear and scratch reveals; halftone and duotone image effects and grain overlay |
+| [AI Canvas](aicanvas.md) | `@aicanvas` | behaviour, motion | watch | Per-component remix prompts for AI builders; a read-only MCP with install and props and audit tools; blind-pull and glass toggles |
+| [registry.directory](registry-directory.md) | `@registrydirectory` | tool | try | Item-level keyword search across 142 registries from one static file; a markdown view of any item |
+| [Shoogle](shoogle.md) | `@shoogle` | tool | try | Searching items across registries from the shadcn CLI; ready install arguments in results; an MCP server for agents |
+| [Mozaika](mozaika.md) | `@mozaika` | material | watch | Measured colour and type and radius tokens from live product UIs; a reference for turning a replica into tokens |
+
+**Big general kits**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [Magic UI](magic-ui.md) | `@magicui` | motion, material, field | try | Landing-page polish; glyph-matrix dot display; dither |
+| [React Bits](react-bits.md) | `@react-bits` | field, material, motion, 3D, sound | try | WebGL and canvas backgrounds; contour lines and pulse rings; dot grids |
+| [Motion Primitives](motion-primitives.md) | `@motion-primitives` | motion | watch | Small clean Motion building blocks; sliding and animated numbers; text roll and morph and scramble |
+| [Cult UI](cult-ui.md) | `@cult-ui` | material, field, motion | try | Lens blur and edge blur; distorted and fluted glass; Paper-shader heroes (dithering, liquid metal, heatmap) |
+| [Skiper UI](skiper-ui.md) | `@skiper-ui` | motion | watch | Scroll-driven editorial effects; progressive blur; 3D perspective text |
+| [Fancy Components](fancy-components.md) | `@fancy` | motion, behaviour | try | Matter-js physics with draggable bodies; cursor-reactive variable-font text; pixel and image trails |
 
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
@@ -89,15 +166,17 @@ The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built
 | Depth stack with focus pull | motion | **Built:** SmoothUI Time Machine Stack, blur behind the front panel ([lab](smoothui.md#what-we-made-with-it)); Skecher `deployment-process` (deck), `morph-stack` | Motion. Aceternity Card Stack is timer-only with no focus pull, so look only |
 | Completed steps stack up | motion | Skecher `deployment-process` | Motion layout |
 | Iridescent shockwave wipe | material | **Built:** Paper shaders `ShaderMount` + own GLSL ([lab](paper-shaders.md#what-we-made-with-it)) | |
-| Depth-of-field blur | material | CSS filter by distance | |
-| Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) |
+| Depth-of-field blur | material | CSS filter by distance | Cult UI `shader-lens-blur` and `edge-blur`; Magic UI `progressive-blur`; Crucible `haze`; React Bits `GradualBlur`; Morphiq `depth-of-field` (Pro) |
+| Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) ; registry candidates: Crucible `contour` and `sonar`, React Bits `Topography` and `MagicRings`, shad-fx `shad-fx-rings`, Soonish `sonar` |
+| Rolling digits (odometer) | motion | NumberFlow (built, [lab](number-flow.md#what-we-made-with-it)) | Tactile UI `odometer` (true carry); Hairline `number-roll`; Kino `roll`; Bevel `number-wheel`; Kinetic `scrub-number-field`; React Bits `Counter` |
+| LED dot matrix | field | cobe dot globe (built, [lab](cobe.md#what-we-made-with-it)) | Doto UI `dots` and `dotfont` (Nothing OS style); Magic UI `glyph-matrix`; Cult UI `lightboard`; Soonish and dotmatrix loaders; React Bits `DotGrid` |
 | Rotational motion blur | field | Motion's HTML-in-canvas guide | Motion+; cheap fallback: velocity-scaled CSS blur, as in Skecher `3d-wheel-carousel` |
-| Generative shader fields | field | **Built (lab only):** lygia fbm, voronoi and Bayer dither on `ShaderMount`, with a pointer lens ([lab](lygia.md#what-we-made-with-it)); for shipping, Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL |
-| Feedback sounds (tap, tick, confirm) | sound | **Built (lab):** soundcn on an opt-in settings card ([lab](soundcn.md#what-we-made-with-it)); a tick per detent and a confirm when the wheel settles ([Kokonut lab](kokonut-ui.md#what-we-made-with-it)) | a tick per step on a stepper, timed to the motion |
+| Generative shader fields | field | **Built:** lygia fbm, voronoi and Bayer dither on `ShaderMount`, with a pointer lens ([lab](lygia.md#what-we-made-with-it)); also Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL ; registry candidates: React Bits (Silk, LiquidChrome, Ferrofluid), Crucible OGL backgrounds, shaderscn, dotgrain, Hazeglow |
+| Feedback sounds (tap, tick, confirm) | sound | **Built (lab):** soundcn on an opt-in settings card ([lab](soundcn.md#what-we-made-with-it)); a tick per detent and a confirm when the wheel settles ([Kokonut lab](kokonut-ui.md#what-we-made-with-it)) | a tick per step on a stepper, timed to the motion ; Soundza (hit-point `syncMs` for timing to motion), Bevel `feedback` and Visant `sfx-bus` (synthesised), Relic UI objects |
 
 ## Installing from shadcn registries
 
-Registry installs are lab code, not kit code. The shadcn CLI writes into `components/ui/`, `hooks/` and `lib/` by default. After each install, move the files to `components/lab-vendor/<registry>/` and rewrite their `@/` imports, so the kit lift can't take code whose licence limits redistribution (Aceternity, Animate UI) by accident. Vendored files stay as installed, apart from a one-line, rule-specific `eslint-disable` at the top when they break our React Compiler rules. Check the licence before any install, and dry-run first (`npx shadcn add <item> --dry-run`), because some items add CSS variables to `globals.css` (SmoothUI's tokens) or unused packages (Aceternity's `@tabler/icons-react`).
+The shadcn CLI writes into `components/ui/`, `hooks/` and `lib/` by default. After each install, move the files to `components/lab-vendor/<registry>/` and rewrite their `@/` imports. The folder records provenance: it shows at a glance which code came from which registry. (We publish MP4 recordings, not code, so licences never rule a library out; the `licence` field is a plain fact.) Vendored files stay as installed, apart from a one-line, rule-specific `eslint-disable` at the top when they break our React Compiler rules. Dry-run before any install (`npx shadcn add <item> --dry-run`), because some items add CSS variables to `globals.css` (SmoothUI's tokens) or unused packages (Aceternity's `@tabler/icons-react`).
 
 ## How an entry is written
 

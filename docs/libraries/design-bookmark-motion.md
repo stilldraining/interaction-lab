@@ -33,7 +33,7 @@ From the site, 2 December 2026. **It's a directory, not one library.**
   - text: Word roll, Typewriter, Scramble text;
   - controls: Magnetic button, Goo menu.
 - **Code:** per item, with varying dependencies. The Glass lens we read is plain HTML, CSS and JS.
-- **Licence:** the directory's terms state no licence for the listed code. For Kokonut and SmoothUI items, the licence is on those sites. Treat DesignBookmark's own items as "look, don't copy" until an item states a licence.
+- **Licence:** the directory's terms state no licence for the listed code. For Kokonut and SmoothUI items, the licence is on those sites. We publish recordings, not code, so we can copy and adapt any item for the lab; credit its author.
 
 ## What we made with it
 
@@ -41,4 +41,4 @@ Nothing yet. Candidate from the user's Resources library, passed on by the main 
 
 ## When to reach for it
 
-When looking for a reference for a missing part. Then go to the item's real source (Kokonut UI, SmoothUI or the author) and check its licence before copying anything.
+When looking for a reference for a missing part. Then go to the item's real source (Kokonut UI, SmoothUI or the author) for the full code, and credit them.

@@ -29,7 +29,7 @@ From its site, 2 December 2026. **Not tried:** downloading needs an account.
 - **Licence:** the terms are marked as a draft pending legal review.
   - You may ship the generated code in your own personal or commercial apps.
   - You may not publish, share, open-source or sell the shader source.
-  - So it must stay out of any public repo or kit.
+  - We publish recordings, not code, so this doesn't limit the lab.
 - **There's no npm package.** Code is copied per effect.
 
 ## What we made with it
@@ -38,4 +38,4 @@ Nothing. Candidate from the user's Resources library, passed on by the main thre
 
 ## When to reach for it
 
-Mainly as a look reference next to [Paper shaders](paper-shaders.md) (free, an npm package, our own GLSL). Its source can't be shared, so it doesn't fit a kit; and its web effects are three.js, which we already run ourselves.
+For tuned glass, liquid and holo effects next to [Paper shaders](paper-shaders.md). The free set (367 effects) needs an account, which is the user's call; the full set is a subscription. Its web effects are three.js, which we already run.

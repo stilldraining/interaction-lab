@@ -32,7 +32,7 @@ Each function is its own file that `#include`s what it needs, with include guard
 - Anyone given a copy must also get the licence text.
 - Commercial use after the trial needs the paid Patron licence.
 
-So our use is lab-only.
+We publish recordings, not code, so the licence doesn't limit the lab; it stays here as a fact.
 
 ## What it can do, and what it can't
 
@@ -57,7 +57,7 @@ The program linked first time; no edits to lygia were needed.
 - Cosine palettes drift in hue unless the phases (`d`) are close to equal. Our first try came out brown.
 - Domain-warped fbm gets busy fast. Scale about 1.5 across the card and warp amounts near 1 read calmly; 2.6 and 3.5 looked like marble.
 
-**Can't:** be used in client or commercial work without a Patron licence (after one 30-day trial per company). It's also functions only: no renderer, no uniforms, no React. Pair it with Paper's ShaderMount or three.js.
+**Can't:** do anything on its own; it's functions only: no renderer, no uniforms, no React. Pair it with Paper's ShaderMount or three.js.
 
 **Not measured:** GPU cost per frame (Paper's render call returned at once, so a timer query would be needed).
 
@@ -72,4 +72,4 @@ The program linked first time; no edits to lygia were needed.
 ## When to reach for it
 
 - **Prototyping a shader field or material in the lab:** take the noise, SDF, palette or dither functions instead of writing them, through the server-side include resolver.
-- **Anything that ships commercially:** rewrite the functions used (most are short and well known), use [Paper shaders](paper-shaders.md)' stock shaders, or buy a Patron licence.
+- **Stock looks without writing GLSL:** [Paper shaders](paper-shaders.md).

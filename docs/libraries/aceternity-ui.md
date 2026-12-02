@@ -48,7 +48,7 @@ Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through
   - **No reduced-motion handling.**
 - **Lint:** both break our React Compiler rules (`immutability`, `set-state-in-effect`, `no-explicit-any`). They carry one-line disables; their code is unchanged.
 
-**Licence:** one Aceternity License covers free and paid items alike. Unlimited end products for us or clients are allowed. Redistributing an item or its source (even modified) isn't, and nor is selling items, themes or templates. So these can't go into a kit or registry we publish.
+**Licence:** one Aceternity License covers free and paid items alike. Unlimited end products for us or clients are allowed. Redistributing an item or its source (even modified) isn't, and nor is selling items, themes or templates. (A plain fact: we publish recordings, not code, so it doesn't limit us.)
 
 ## What we made with it
 
@@ -58,8 +58,8 @@ Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through
 
 ## When to reach for it
 
-- **For a look, not code to keep:** a landing-page showpiece, or an idea for how a stack or loader could look.
+- **For showpiece effects:** landing-page heroes, cursor and text effects, glass. Fix timer-driven parts to follow real state before relying on them.
 - **For the Atlas parts:**
   - dismiss stack: [affectUI](affect-ui.md)'s Notification Stack;
   - depth stack and step sequence: build our own on [Motion](motion.md), driven by real state.
-- **Verdict "watch":** the effects are attractive, but the two parts we tried are timer demos, not reusable parts, and the licence keeps them out of a kit.
+- **Verdict "watch":** the effects are attractive, but the two parts we tried are timer demos, not reusable parts. Its 100+ other free components are worth trying for showpiece effects.

@@ -1,0 +1,36 @@
+---
+name: Cloudlet
+url: https://cloudlet.dev/toaster
+repo: https://github.com/Meerzus/cloudlet
+licence: MIT
+cost: free
+layers: [motion, behaviour]
+install: null
+status: candidate
+verdict: try
+good_for: [toaster that collapses to a pill and morphs into an Island, onboarding spotlight that morphs between targets, swatch that morphs into a colour picker]
+matches: [dismiss or accept stack]
+tried_on: null
+example: null
+---
+
+# Cloudlet
+
+## What it is
+
+A React toaster by Meerzus whose stack collapses to a pill and morphs into an "Island" card with operations and forms, on in-house springs, themed by shadcn tokens. Also a morphing colour picker, palette, onboarding tour and notification centre. 46 stars, pushed 2 December 2026.
+
+## What it can do, and what it can't
+
+From its site, repo and registry index, 2 December 2026. **Not tried yet.**
+
+- **Registry:** 5 items: `toaster`, `notification-center`, `onboarding` (a cutout that morphs from target to target), `color-picker`, `color-palette`.
+- **Needs:** `@cloudlet/toast` 1.6.0 from npm for the toaster and notification centre; you own a toast controller.
+
+## What we made with it
+
+Nothing yet. Candidate from the shadcn registry index (`@cloudlet`), passed on by the main thread.
+
+## When to reach for it
+
+Morphing notification surfaces. Compare with [Ding](ding.md), [Kinematic](kinematic.md) and [affectUI](affect-ui.md). Try `toaster` and `onboarding`.
