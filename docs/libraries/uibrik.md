@@ -27,7 +27,7 @@ Made by Malay146 as an MCP-installable kit for AI agents; the site says 378 comp
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry lists 154 items (134 components, 19 blocks, one lib).
 - Standouts: `halftone`, `dither-gradient`, `grain-gradient`, `riso-flow`, `silk-cloth`, `silk-vortex`, `caustics`, `topographic-lines`, `balloon-button` (WebGL shader), `particle-scatter`, `scatter-text`, `hover-weight`, `draggable-letters`, `tactile-toggles`, `elastic-slider`, `jiggle-grid`, `tear-off-tabs`, `liquid-progress`.

@@ -27,7 +27,7 @@ By the tweenly project (mirukullacode on GitHub). Animated React components for 
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 77 items: 73 components, plus a reduced-motion hook, a lib, a font and a theme.
 - Standouts: `ascii-image`, `hero-background`, `confetti`, `ai-voice`, `ai-recorder`, `dock`, `curved-carousel`, `stamp-card`, `envelope`, `like-button`, `elastic-switch`, `hold-button`, `slide-button`, `swipe-row`, `smooth-scroll` (Lenis with GSAP ScrollTrigger), `page-transition`, `chart-rings`, `chart-heatmap`, `chart-kpi`, `page-loader`.

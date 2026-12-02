@@ -27,7 +27,7 @@ A UI inspiration site for saving and copying screens and component code, with no
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 6 items: `cards-shader-effect`, `dropbox-upload`, `family-signin-drawer`, `snapchat-loader`, `sora-theme-picker`, `text-shimmer-animation-on-hover`.
 - Dependencies: motion on two items and one shader library on `cards-shader-effect`.

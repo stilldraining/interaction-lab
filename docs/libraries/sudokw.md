@@ -27,7 +27,7 @@ By sudo-kw. A shadcn-style library of 175 items that renders through GPUix (GPUI
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 175 items (167 components, 9 runtime libs, counted from the index): primitives, data tables and trees, charts, editor and file pieces, dock layouts, media, and an `fx-` effects set.
 - Standout effect items: `fx-shader-layer` (fire, liquid metal, glass, backdrop), `fx-particles`, `fx-fireworks`, `fx-gravity-stars`, `fx-bubbles`, `fx-hexagon`, `components-glyph` (a wall of generated characters), `components-knob`, `components-sliding-number`, `fx-liquid-button`, `fx-magnetic`.

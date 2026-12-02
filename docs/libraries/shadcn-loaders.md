@@ -27,7 +27,7 @@ A public registry that ships a single Loader component with 50 built-in variants
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - Registry has 1 item: loader (registry:ui), 50 variants, configurable size, Tailwind dark mode support.
 - Zero dependencies, pure CSS. The install adds @keyframes snake and shimmer plus animate-snake and animate-shimmer utilities to your CSS, so check where they land in globals.css.

@@ -27,7 +27,7 @@ Credited to TentUI (srbcode on X; repo under sourabhs701). 49 animated component
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 64 items (49 components, 15 blocks).
 - Standouts: `rotary-knob`, `wheel-picker`, `tick-ruler`, `time-ring`, `elastic-slider`, `range-span`, `morph-dialog`, `morph-lightbox`, `liquid-glass-menu`, `liquid-glass-carousel`, `glass-toggle`, `ink-filter-bar`, `ripple-reveal`, `scratch-card`, `pull-cord`, `bubble-wrap`, `text-scramble`, `ascii-decode-text`, `variable-font-hover`, `interactive-sprite`, `tile-field`, `dynamic-island`, `hold-to-confirm`.

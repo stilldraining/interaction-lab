@@ -27,7 +27,7 @@ By StaticMania (as shown on the site). 34 components and 37 blocks, each a singl
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 142 index items: 34 `registry:ui`, 37 `registry:block`, 71 `registry:example` demos. The real count is about 71.
 - Standouts: `kinetic-type-ring`, `testimonial-ring`, `gyro-gallery`, `cube-roll-item`, `shutter-slider`, `strip-wipe`, `logo-orbit`, `svg-draw`, `morphing-text`, `wordmark-reveal`, `loader-line-fold`, `loader-iris-ring`, `navbar-gooey-bloom`, `spring-tooltip`, `elastic-slider`, `pixel-fill-button`.

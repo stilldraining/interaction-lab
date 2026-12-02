@@ -27,7 +27,7 @@ Made by Colorlib. A free MIT library of 101 animated React components and 31 mar
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - Registry index lists 132 items: 100 components plus 31 free blocks (hero-*, features-*, pricing-*, testimonials-*, cta-*, faq-*, footer-*, auth-*).
 - Standouts by description: globe (dotted canvas globe, markers, arcs, drag), particles (canvas particle field), aurora-background, lamp, animated-beam, number-ticker, text-reveal, smooth-cursor, container-scroll.

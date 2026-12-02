@@ -27,7 +27,7 @@ Made by iurvish as free animated components on Motion and Tailwind, copied as a 
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 69 components, all `registry:component`.
 - Standouts: `tactile-button` (liquid-glass rocker), `theme-toggle` (physical switch), `analog-stick`, `holographic-referral-card`, `liquid-index` (WebGL liquid gradient badge), `stacked-outline-text`, `set-timer` (morphs into a wheel picker), `paywall` (detent slider), `slider`, `infinite-grid`, `magnified-bento`, `polaroid-drag`, `curve-drawer`, `flower-menu`.

@@ -27,7 +27,7 @@ Made by kuratlielia as a React library for AI agents, with Markdown docs, llms.t
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry lists 147 items (122 ui, 22 blocks, foundation tokens and an agent skill); the site says 259 components and 134 blocks in total, so the rest is Pro and not in this free registry.
 - Standouts: `elastic-slider`, `ruler-slider`, `range-histogram-slider`, `scrub-input`, `text-morph`, `slot-text`, `wave-text`, `icon-morph`, `signature-pad`, `hold-to-confirm`, `toast-stack`, `card-stack`, `line-chart`, `streamgraph`, `treemap`, `donut-chart`, `theme-switch-eclipse`.

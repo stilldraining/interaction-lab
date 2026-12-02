@@ -27,7 +27,7 @@ By Sun (SunZhi-Will on GitHub). A registry of animated React and Tailwind blocks
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 130 free items (126 blocks and 4 ui, counted from the index); 102 depend on `framer-motion`, no other animation dependency.
 - Motion libraries as single items: `animate-presets` (62 named animations), `button-effects` (16), `card-effects` (14), `cursor-effects` (7), `image-effects` (11), `text-effects` (21), `loading-effects` (26), `micro-interactions` (27), `scene-transitions` (21), `camera-moves` (21), `photo-looks` (24), `motion-principles` (18), `background-effects` (13), `svg-effects` (10).

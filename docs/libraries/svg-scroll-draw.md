@@ -27,7 +27,7 @@ By the svg-scroll-draw author (DhruvilChauahan0210 on GitHub, repo named ink-scr
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 9 items, all `registry:block`: `signature-draw`, `reveal-cards`, `stat-counter-row`, `sticky-feature`, `headline-text-reveal`, `pinned-feature-tour`, `horizontal-case-strip`, `video-scrub`, `reading-progress`.
 - Depends on the `svg-scroll-draw` npm package (about 10 KB, no dependencies; version ^2.20.0 pinned in one item). Library also supports Vue, Svelte, Solid, Angular, Astro.

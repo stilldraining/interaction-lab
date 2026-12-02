@@ -27,7 +27,7 @@ Made by thevipinmishra: accessible React components on React Aria and Tailwind v
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 292 items: 122 ui, 124 blocks, 31 themes, 11 fonts and 2 libs. 73 are chart examples (area, bar, line, streamgraph).
 - Standouts: `animated-number`, `border-beam`, `text-scramble`, `text-reveal`, `text-shimmer`, `highlighter`, `layout-morph`, `marquee`, `presence-list`, `spotlight-card`, `signature-pad`, `color-wheel`, `chart`, `lightbox`, `carousel`.

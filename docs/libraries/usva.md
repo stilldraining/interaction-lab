@@ -27,7 +27,7 @@ Built by Matt Pasek (matt-pasek). A React design language in three themes (kajo 
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - 83 registry items: about 37 primitives (button, knob, slider, switch, toast, terminal, spinner and so on), about 27 patterns (bento-grid, dashboard-grid, roadmap-timeline, stat-bento), the sula-* set (sula-field, sula-frame, sula-loader, sula-nav, sula-fab, sula-segmented) and 8 atmosphere items.
 - Standout items: hehku (incandescent coil, a torus-knot filament), loimu (distant blaze), routa (frost heave), vare (surface ripple), kuulto (soft translucence), utu (morning haze), kajastus (horizon glow), kynnos (turned earth). All install atmospheres-core.

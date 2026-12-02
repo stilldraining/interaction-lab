@@ -27,7 +27,7 @@ Built and maintained by Kaiyu Hsu (kyh) as a curated gallery where every entry i
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 60 items, all `registry:block`.
 - Standouts: `dynamic-island`, `drum-picker`, `vibe-dial`, `radial-slider`, `pattern-unlock`, `sakuga-vfx`, `liquid-orb`, `gradient-orb`, `particle-orb`, `wireframe-orb`, `chibi-plants` (raymarched SDF), `ascii-renderer` (any 3D model to ASCII), `terminal-disintegrate`, `spinner-pixel-grid` (20 dot-matrix loaders), `carousel-3d` (WebGPU), `diffusion-reveal`, `voice-dictator` (dithered WebGL ring).

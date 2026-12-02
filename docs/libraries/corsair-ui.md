@@ -27,7 +27,7 @@ By KevinGirelli, as credited in the repo. Copy-and-own React components for Tail
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - 148 items: 5 themes plus the default, hooks (use-in-view, use-entrance, use-scroll-spy), about 110 components and 16 page blocks (hero, pricing, dashboard, login-form).
 - Standout items: scramble-text, split-flap, dissolve-text, blur-text, wave-text, roll-text, magnetic, spotlight, custom-cursor, aurora, particles (CSS only), topography and warp-gradient and light-rays (WebGL2 shaders, no library), scroll-scene, wipe-transition, signature and text-signature (opentype.js), path-beam, number-ticker, dock.

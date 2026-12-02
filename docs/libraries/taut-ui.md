@@ -27,7 +27,7 @@ By Williamlp-dev. A Base UI component set (not Radix) with tactile spring motion
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 239 index items: 39 `registry:ui` components, 7 libs (incl. `morph`, `ripple`, `utils`, and Base UI helpers), 1 hook, and 192 `registry:example` variants named `p-<component>-<n>` (for example `p-button-10` Morph and Selected, `p-tooltip-4` Morphing Toolbar, `p-number-field-2` Scrub Area).
 - Dependencies: `@base-ui/react` (39 items), `lucide-react`, `class-variance-authority`. No motion, GSAP or three.

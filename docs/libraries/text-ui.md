@@ -27,7 +27,7 @@ By joelachance (as shown on GitHub). A single-item shadcn registry holding EchoT
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 1 item: `echo-text` (`registry:component`), no npm dependencies beyond `utils` (React state tracks the pointer offset).
 - Repo has a demo gif and mp4. No licence file found in the README or listing.

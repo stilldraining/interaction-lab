@@ -27,7 +27,7 @@ By stereobooster (as credited on the site). Components and hooks for small inter
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 28 items: 10 `registry:ui`, 7 hooks, 11 libs.
 - Standouts: `feedback-sound`, `feedback-motion`, `feedback-haptics`, `use-url-toggle` (dialog open state in the URL), `pan-zoom`, `use-delayed-pending`, `top-progress-bar`, `password-strength-meter`, `card-number-input`, `email-input`, `barcode-input` (camera scan via `@undecaf/zbar-wasm`).

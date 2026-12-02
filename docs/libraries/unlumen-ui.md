@@ -27,7 +27,7 @@ Made by Léo (leovvx), an independent designer and developer, forked from Animat
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 235 items (136 ui, 79 examples, 12 components, hooks, libs); many are `demo-*` examples. The listing tool marked it degraded, but the index loaded fine.
 - Standouts: `pixel-liquid-bg` (full Navier-Stokes fluid with pixelated output), `gravity-stars`, `pixel`, `matrix`, `matrix-image`, `cursor-image-trail`, `clipped-circle`, `dock`, `magnetic-button`, `tilt-card`, `scramble-text`, `animate-digits`, `primitives-effects-particles`, `primitives-effects-click`, `pixel-scroll-transition`, `perspective-flow`.

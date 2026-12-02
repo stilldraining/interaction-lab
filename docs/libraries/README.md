@@ -288,7 +288,7 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Stealth UI](stealth-ui.md) | `@stealth` | Behaviour, Motion, Sound | try | 326 micro-interaction components with springs on everything: dial, detent-slider, speed-dial, morph-dialog. |
 | [stickies](stickies.md) | `@stickies` | Behaviour | watch | Sticky note board with drag, resize, pan and clipboard sharing; a single focused toy. |
 
-**501–600**
+**Registries 501–600**
 
 | Library | Registry | Layer | Verdict | Use it for |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [waves-cn](waves-cn.md) | `@waves-cn` | Sound, Behaviour | watch | 11 wavesurfer.js players: recorder, regions, minimap, spectrogram, zoom, hover and volume envelope; for audio UI, not sound design. |
 | [zriz](zriz.md) | `@zriz` | Behaviour, Motion | try | Headless image cropper with the iOS Photos feel: straighten dial, pinch zoom, rubber-band edges and animated rotate and flip. |
 
-**601–631**
+**Registries 601–631**
 
 | Library | Registry | Layer | Verdict | Use it for |
 |---|---|---|---|---|

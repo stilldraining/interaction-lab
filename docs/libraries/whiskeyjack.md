@@ -27,7 +27,7 @@ Made under the whiskeyjack-net GitHub org (no named author on the pages). A Taur
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - 62 items: about 33 components, plus lib items and many hooks (use-pull-to-refresh, use-swipe-navigation, use-drag-reorder, use-sliding-indicator, use-scroll-fade, use-reduced-motion).
 - Standout items: confirm-button, reorder-list, bottom-nav, tab-bar, sidebar-tabs, beam (travelling light around an element edge), calendar-heatmap, pull-to-refresh-indicator, action-pill.

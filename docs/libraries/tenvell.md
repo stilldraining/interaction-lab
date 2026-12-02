@@ -27,7 +27,7 @@ By the tenvell project (raven-ai-esh on GitHub). A React 19 UI kit for glassmorp
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 14 items: `tenvell` (full kit), `provider`, `button`, `checkbox`, `switch`, `card`, `glass`, `select`, `menu`, `dialog`, `primitives`, `disclosure`, `charts`, plus a `button-demo` example.
 - Dependencies: `@base-ui/react@1.8.0`, `lucide-react@1.59.0`, optional `recharts@3.10.1` for charts.

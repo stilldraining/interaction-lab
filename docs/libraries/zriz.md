@@ -27,7 +27,7 @@ Made by pqoqubbw: a headless image cropper for React, written in TypeScript, pub
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 6 items: `cropper`, `avatar-cropper` (crop to a circle in a dialog), `image-crop-dialog` (aspect-ratio switch), `cover-cropper`, `image-editor` (straighten, rotate, flip), `image-crop-field` (form field).
 - All depend on @zriz/react and @zriz/core ^0.2.0, so installs add npm packages rather than a pile of source files.

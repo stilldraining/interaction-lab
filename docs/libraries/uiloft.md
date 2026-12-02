@@ -27,7 +27,7 @@ Made by UI Loft (no individual credited on the pages read); the site lists 1,464
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 1087 items: 954 components and 133 blocks. Site counts: 493 icons, 128 buttons, 112 text effects, 70 theme toggles, 54 backgrounds, 122 sections.
 - Standouts: `magnetic-button`, `ferrofluid-toggle`, `liquid-glass-toggle`, `particle-toggle`, `bubble-wrap-button`, `upload-button`, `tilt-card`, `particle-text`, `glitch-text`, `ring-text`, `drum-word-text`, `gyroscope-loader`, `twist-cube-loader`.

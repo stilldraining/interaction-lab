@@ -27,7 +27,7 @@ Made by WatermelonCorp as an open-source React UI platform of animated component
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 1178 items: 778 components, 359 ui, 33 blocks, 5 hooks and 2 libs; roughly 688 are non-base, non-ui components.
 - Standouts: `radial-carousel`, `carousel-slider`, `fractional-picker` (draggable ruler), `dialog-stack`, `dock`, `draw-signature`, `emoji-spree-choice-chips` (exploding emoji particles), `fluid-tabs`, `switch-mode`, `cursor` and `liquid` ui items.

@@ -27,7 +27,7 @@ By alfiejones (repo theme-toggles; docs at toggles.dev). Animated theme toggles 
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 14 `registry:block` items, no listed dependencies or registry dependencies.
 - Free. The repo's GitHub licence field is empty but the README says MIT.

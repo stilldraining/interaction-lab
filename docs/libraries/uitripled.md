@@ -27,7 +27,7 @@ Open-source set from the moumen-soliman repo, described as production-ready bloc
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry index read directly: 282 items (165 components, 74 blocks, 23 pages, 20 ui). The listing tool marked the registry degraded, but the index loaded fine.
 - Standouts: `liquid-cursor-shadcnui`, `native-magnetic`, `native-follow-cursor`, `native-notch-shadcnui`, `native-liquid-button-shadcnui`, `holographic-wall-shadcnui`, `spotlight-section-shadcnui`, `elastic-switch-shadcnui`, `drag-to-confirm-slider-shadcnui`, `credit-card-shadcnui` (3D flip).

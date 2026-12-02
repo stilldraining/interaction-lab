@@ -27,7 +27,7 @@ By educlopez (repo thegridcn-ui). A Tron-inspired shadcn/ui theme system with Gr
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 144 items: 139 components, 3 fonts and 2 base bundles (`radix-vega`, `base-vega`) so it works on Radix or Base UI.
 - Standouts: `hud`, `hud-corner-frame`, `crt-effect`, `circuit-background`, `grid-floor` and `tunnel` (both use `three` and `@react-three/fiber`), `grid-scan-overlay`, `radar`, `reticle`, `gauge`, `waveform`, `data-stream`, `boot-sequence`, `diagnostics-panel`, `derez-timer`, `glow-container`, `terminal`, `kanban-board`.

@@ -27,7 +27,7 @@ By the site trupal.me (no named author on its pages). A registry of animated Rea
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - 15 registry items, all type component. Standouts: button (canvas snowflake particles), flip-button (3D flip), glass-button, fan-folder, open-folder, lift-folder, flip-card, navbar, orbiting-avatars, hand-toggle.
 - Dependencies are small: motion (navbar), lucide-react (flip-card and hand-toggle), next-themes (hand-toggle). Most buttons use no libraries beyond shadcn conventions.

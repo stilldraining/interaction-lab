@@ -27,7 +27,7 @@ Made by Ziane-Badreddine (with MouadSadik listed) as waveform components on wave
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 12 items: `wave-cn` (core hook and player defaults), `wave-player`, `wave-recorder`, `wave-speed`, `wave-zoom`, `wave-video`, `wave-timeline`, `wave-regions`, `wave-minimap`, `wave-spectrogram`, `wave-hover`, `wave-envelope`.
 - Every item depends on wavesurfer.js; 11 also use lucide-react.

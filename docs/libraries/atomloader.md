@@ -27,7 +27,7 @@ Made by HimanshuTamoli24 (as credited in the repo link). Lightweight CSS-animate
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - 591 registry items: one universal atom-loader (500+ patterns) plus about 590 single-pattern loaders. Largest families are circle (45), triangle (40), abstract (35), square (30), hex (25), space (25).
 - Standout items: atom-loader, dot-pulse-loader, grid-matrix-rain-loader, grid-radar-sweep-loader, diamond-orbit-smooth-loader, grid-spiral-traverse-loader.

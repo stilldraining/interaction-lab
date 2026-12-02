@@ -27,7 +27,7 @@ Made by viberdy.dev. Animated React and Tailwind components grouped in design st
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 601–631. **Not tried yet.**
+From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 
 - Registry index lists 187 items, all marked free tier. Pro items need an API key and are not in the public index. The site says 468 assets in total.
 - Standouts: liquid-glass-button, liquid-glass-switch, magnetic-button, signal-field (dot grid lit by waves), pointer-warp-dot-field, ascii-halftone-canvas, bayer-dissolve, dither-develop-card, detent-dial-input, aura-dial, heat-haze-heading, hold-to-ignite-button, sand-dissolve-button, squash-press-button, liquid-blob-cursor.

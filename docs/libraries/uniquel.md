@@ -27,7 +27,7 @@ Created by @vinicsr, a UI library for SaaS websites installable with the shadcn 
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - Registry has 65 components, all `registry:component`.
 - Standouts: `aurora`, `neon-flow`, `wavy-tide`, `meteor-shower`, `desert-dune`, `background-grid`, `dotted-globe` (canvas, no dependencies), `coverflow-gallery`, `arch-gallery`, `signature`, `svg-blob-animation`, `liquid-button`, `confetti-fireworks`.

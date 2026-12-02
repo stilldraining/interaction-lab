@@ -27,7 +27,7 @@ By UI Layouts (ui-layouts on GitHub). Components, effects, design tools and bloc
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 501–600. **Not tried yet.**
+From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 
 - 331 items (257 components, 74 blocks), counted from the registry index.
 - Standouts: `liquid-glass` set (weather, mobile icons, notification, sidebar-menu), `liquid-gradient`, `liquid-button`, `mesh-shadergradient`, `mesh-gradient-background`, `r3f-blob`, `globe` and `card-globe`, `image-mousetrail-explorer` (seven canvas trails), `sparkles`, `animated-beam`, `spotlight`, `mac-genie`, `linear-modal`, `swapy` drag-reorder, `number-flow-trading`, `motion-number-slider`, `color-picker`.
