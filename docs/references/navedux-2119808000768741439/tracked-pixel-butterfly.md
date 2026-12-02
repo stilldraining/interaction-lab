@@ -89,7 +89,7 @@ analysed: 2026-12-02
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
 | Butterfly | S | Centred, wings spread | ~380×260 | measured × 0.5 |
-| Cell grid | S | Fine grid over the wings | pitch ~6 px | measured × 0.5 |
+| Cell grid | S | Fine grid over the wings, its cells taller than wide | 7 px columns × 9.5 px rows at the clip's size (3.5 × 4.75 at the working size) | measured (by Making, counting runs along a row and a column) |
 | Halves | S | Right half rendered, left half wireframe, split at the body | — | measured |
 | Region boxes | F | Hairline boxes round each hindwing with a label tab on top | — | measured |
 | HUD box | F | Square ~25 px with a label tab to its right | — | estimated |
@@ -126,7 +126,7 @@ analysed: 2026-12-02
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Two cell styles | S | Rendered half: short vertical pills; wireframe half: round dots | pills ~2×5 px, dots ~3 px | measured × 0.5 |
+| Two cell styles | S | Rendered half: short vertical pills; wireframe half: round dots on the same columns | pills ~3 × 7 px at the clip's size (1.5 × 3.5 at the working size); dots ~3 px at the working size | measured (pills by Making), estimated (dots) |
 | HUD vectors | S | Lines, boxes and labels over the cells | — | measured |
 
 **How the marks move.**
@@ -144,8 +144,7 @@ No audio track.
 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
-| Butterfly cells, halves and ripple | **Custom: a fragment shader or Canvas 2D** sampling a butterfly mask onto a grid. Per cell: inside the mask? which half? colour by distance from the body; ripple = cells whose distance from a click point is within a moving band; flap = scale x about the body before sampling | strong | The post says "mostly webgl and custom code"; our pixel canvases (Vibe Select, Particle Toggle) do the same cell drawing in Canvas 2D |
-| A home for the shader | **Paper shaders** `ShaderMount` (our own GLSL with no WebGL setup) | guess | How we ran the ring shader in `/lab/paper-shaders` |
+| Butterfly cells, halves and ripple | **Custom: Canvas 2D** sampling a butterfly mask onto a 7 × 9.5 px grid (clip size). Per cell: inside the mask? which half? colour by distance from the body; ripple = cells whose distance from a click point is within a moving band; flap = scale x about the body before sampling. No shader needed: a few thousand flat cells with no per-pixel effect | confirmed | Made this way and matched (see "What we made from it"). The post says "mostly webgl", but Canvas 2D gives the same look |
 | HUD overlay | **Motion** on an SVG layer: the box springs after the pointer; lines and labels recomputed each frame | strong | Plain lines and boxes over the canvas |
 | Palette and HUD style | **illos.dev** "Shader" theme as a reference for the look | guess | Named in the post; our catalogue knows illos as spot illustrations, not a renderer, so it's a style source only |
 | Semantics and focus | Decorative (`aria-hidden`); a pointer toy | | |
