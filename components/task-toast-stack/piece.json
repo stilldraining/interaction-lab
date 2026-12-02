@@ -16,6 +16,7 @@
     "motion": "the stack, the exits, the pill's squeeze and the one value that drives the ring",
     "@paper-design/shaders-react": "runs our ring shader with no WebGL boilerplate",
     "lucide-react": "the circle-check on the Done pill",
+    "cn": "joins Tailwind classes",
     "@fontsource-variable/geist": "the sans",
     "@fontsource-variable/geist-mono": "the code chips",
     "react": "",
