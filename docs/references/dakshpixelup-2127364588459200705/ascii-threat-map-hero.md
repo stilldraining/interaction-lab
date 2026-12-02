@@ -8,7 +8,7 @@ drawn_with: [Glyphs, Dots]
 material: [Flat, Glow]
 motion_feel: [Smooth]
 libraries: [textmode.js, d3 modules, Motion]
-status: To remix
+status: Making
 made: []
 analysed: 2026-12-02
 ---
