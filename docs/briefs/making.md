@@ -15,7 +15,7 @@ Goal 1 of the lab: make rich, alive interface interactions and generative art pi
 
 For each piece the Lab Inbox hands you:
 1. **Start.** Reply to the inbox that you've taken it. Set its status to **Making**, in the concept's file and its Notion row.
-2. **Watch first.** Look at the reference's video and frames yourself (`reference/x-*/`) before reading the analysis's numbers. The analysis helps; the reference is the truth.
+2. **Study the reference in depth before building.** Go through the reference's video and frames yourself (`reference/x-*/`), moment by moment, at full frame rate, before reading the analysis's numbers. Write your own list of everything you see (every element, timing, colour, movement, layering and text treatment) in the concept's "What we made from it". Your build and your self-check both work from that list. The analysis helps; the reference is the truth. *(The user's review of the first replica, 2026-12-02: "the making agent hasn't reviewed the reference in enough depth.")*
 3. **Build it in the project.** The recipe is a starting suggestion, not a requirement. If it can't reach the look, change it, and record what you changed and why in "What we made from it".
 4. **If you need a library learned,** ask Libraries and set **Waiting on Libraries** while you wait.
 5. **If you have a question,** ask the main thread. When the user wants quick back-and-forth to tune a piece, they may talk to you directly. Write their words, verbatim, into "What we made from it".
