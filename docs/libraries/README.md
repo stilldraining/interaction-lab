@@ -91,6 +91,7 @@ The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built
 | Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) |
 | Rotational motion blur | field | Motion's HTML-in-canvas guide | Motion+; cheap fallback: velocity-scaled CSS blur, as in Skecher `3d-wheel-carousel` |
 | Generative shader fields | field | **Built (lab only):** lygia fbm, voronoi and Bayer dither on `ShaderMount`, with a pointer lens ([lab](lygia.md#what-we-made-with-it)); for shipping, Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL |
+| Feedback sounds (tap, tick, confirm) | sound | **Built (lab):** soundcn switch-on, switch-off and click-soft on an opt-in settings card ([lab](soundcn.md#what-we-made-with-it)) | a tick per step and a confirm on done, timed to the motion, not built yet |
 
 ## How an entry is written
 
