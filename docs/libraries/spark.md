@@ -61,6 +61,7 @@ Proved by the Libraries thread on 2 December 2026: 2.4.0 with three 0.187.0 and 
   - **Grass:** tufts are short stacks of thin upright splats.
   - **GPU effects:** one dyno modifier sways the grass and runs a pulse ring that lifts and lights the splats as it crosses the island.
   - **Controls:** `Send pulse` (or a click) triggers the pulse, `?px=0.25|0.5|1` sets the pixel ratio, and `?post=off|depth|srgb|dither` picks the colour pass (see [postprocessing](postprocessing.md)).
+  - **Glass crystal and tuning panel:** a [drei](drei.md) `MeshTransmissionMaterial` crystal floats on the grass, and it refracts the splats; a [Leva](leva.md) panel tunes it and the orbit speed (`island-crystal.tsx`).
   - **Files:** `island-sdf.ts` (SDF and sampler), `pulse-modifier.ts` (dyno), `island-build.ts` (mesh plus `tick`), `island-scene.tsx` (R3F), `island-stage.tsx` (`next/dynamic` and controls).
 
 - **"Last signal"** (in progress, Generative Art thread): a pixel-art splat diorama of an overgrown rooftop with a satellite dish, whose pulse ripples through the weeds.

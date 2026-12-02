@@ -18,6 +18,9 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [Dots UI (dots-swarm)](dots-swarm.md) | behaviour, field | adopted | watch | Only when a reference uses it; its particle handoff is fixed |
 | [Paper shaders](paper-shaders.md) | material, field | adopted | adopt | 30 stock shaders (gradients, dither, rings, glow), and running our own GLSL with no WebGL setup |
 | [textmode.js](textmode-js.md) | field | tried | adopt | Animated glyph and ASCII fields on WebGL2; per-cell GPU logic with material shaders |
+| [d3 modules](d3.md) | field | adopted | adopt | Maths only: live vector contours (2.3 ms/frame) and Voronoi scatter; you draw |
+| [drei](drei.md) | 3D, material | adopted | adopt | R3F helpers; refractive glass that sees Spark splats, procedural environment lighting |
+| [Leva](leva.md) | behaviour | adopted | adopt | Live tuning panels in lab experiments; remove from showcases |
 | [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
 | [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
 | [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
@@ -25,10 +28,7 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [canvas-ui](canvas-ui.md) | material, field, 3D | tried | try | WebGL effects over live, clickable DOM (work in current Chromium such as Brave; not in Claude's built-in browser); 3D object renderers like liquid chrome from an SVG |
 | [three.js](three.md) | 3D, field | adopted | adopt | Any 3D; TSL pixel and dither passes |
 | [React Three Fiber](react-three-fiber.md) | 3D | adopted | adopt | three.js as React components |
-| [drei](drei.md) | 3D, material | candidate | adopt | R3F helpers; refractive glass |
 | [postprocessing](postprocessing.md) | 3D, material | adopted | adopt | Full-screen effects on R3F scenes; our sRGB posterise and dither for pixel art. Needs an opaque canvas with splats |
-| [Leva](leva.md) | behaviour | candidate | adopt | Live tuning panels in lab experiments |
-| [d3 modules](d3.md) | field | candidate | adopt | Maths for fields and HUDs: scales, contours, Voronoi |
 | [tsParticles](tsparticles.md) | field | candidate | try | Cheap confetti and ambient particles |
 | [three.quarks](three-quarks.md) | field, 3D | candidate | try | VFX emitters inside R3F scenes |
 | [lygia](lygia.md) | material, field | candidate | try | Shader functions for prototypes (licence limits shipping) |
@@ -67,7 +67,7 @@ The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built
 | Completed steps stack up | motion | Skecher `deployment-process` | Motion layout |
 | Iridescent shockwave wipe | material | **Built:** Paper shaders `ShaderMount` + own GLSL ([lab](paper-shaders.md#what-we-made-with-it)) | |
 | Depth-of-field blur | material | CSS filter by distance | |
-| Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)) | d3 modules (`d3-contour`) for vector contours; in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) |
+| Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) |
 | Rotational motion blur | field | Motion's HTML-in-canvas guide | Motion+; cheap fallback: velocity-scaled CSS blur, as in Skecher `3d-wheel-carousel` |
 | Generative shader fields | field | Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL |
 

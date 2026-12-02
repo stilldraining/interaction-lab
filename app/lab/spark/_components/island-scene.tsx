@@ -2,9 +2,11 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { SparkRenderer } from "@sparkjsdev/spark"
+import { folder, useControls } from "leva"
 import { useEffect, useMemo, useRef } from "react"
 
 import { buildIsland } from "./island-build"
+import { IslandCrystal } from "./island-crystal"
 import { createPixelPost } from "./pixel-post"
 import type { PostMode } from "./post-modes"
 
@@ -12,7 +14,15 @@ export type IslandStats = { splats: number; buildMs: number; frameMs: number }
 
 // Spark inside React Three Fiber. Spark's objects are plain three.js objects,
 // so they go in with <primitive>; R3F owns the renderer, camera and loop.
-function Island({ onStats, pulseKey }: { onStats: (s: IslandStats) => void; pulseKey: number }) {
+function Island({
+  onStats,
+  pulseKey,
+  orbitSpeed,
+}: {
+  onStats: (s: IslandStats) => void
+  pulseKey: number
+  orbitSpeed: number
+}) {
   const gl = useThree((s) => s.gl)
 
   // Spark needs one SparkRenderer in the scene, made from R3F's WebGLRenderer.
@@ -38,8 +48,8 @@ function Island({ onStats, pulseKey }: { onStats: (s: IslandStats) => void; puls
     clock.current = state.clock.elapsedTime
     island.tick(clock.current, clock.current - pulseAt.current)
 
-    // Slow orbit.
-    const a = clock.current * 0.15
+    // Slow orbit, speed from the Leva panel.
+    const a = clock.current * orbitSpeed
     state.camera.position.set(Math.sin(a) * 2.6, 1.25, Math.cos(a) * 2.6)
     state.camera.lookAt(0, -0.15, 0)
 
@@ -89,6 +99,21 @@ export default function IslandScene({
   onPulse: () => void
   onStats: (s: IslandStats) => void
 }) {
+  // Leva (pmndrs): a live tuning panel. It renders its own floating panel,
+  // and the values come back as plain props.
+  const tuning = useControls({
+    orbitSpeed: { value: 0.15, min: 0, max: 1, step: 0.01, label: "orbit speed" },
+    crystal: folder({
+      showCrystal: { value: true, label: "show" },
+      ior: { value: 1.5, min: 1, max: 2.4, step: 0.01 },
+      thickness: { value: 0.6, min: 0, max: 3, step: 0.05 },
+      chromaticAberration: { value: 0.25, min: 0, max: 1, step: 0.01, label: "aberration" },
+      roughness: { value: 0.05, min: 0, max: 1, step: 0.01 },
+      distortion: { value: 0.2, min: 0, max: 1, step: 0.01 },
+    }),
+  })
+  const { orbitSpeed, showCrystal, ...crystal } = tuning
+
   return (
     <Canvas
       dpr={pixelRatio}
@@ -101,7 +126,8 @@ export default function IslandScene({
       role="img"
     >
       <color attach="background" args={["#0c0d12"]} />
-      <Island onStats={onStats} pulseKey={pulseKey} />
+      <Island onStats={onStats} pulseKey={pulseKey} orbitSpeed={orbitSpeed} />
+      {showCrystal && <IslandCrystal settings={crystal} />}
       {post !== "off" && <PixelPost mode={post} />}
     </Canvas>
   )
