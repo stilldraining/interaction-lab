@@ -8,7 +8,7 @@ drawn_with: [Dots]
 material: [Flat]
 motion_feel: [Smooth]
 libraries: []
-status: Analysing
+status: To replicate
 made: []
 analysed: 2026-12-02
 ---

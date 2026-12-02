@@ -8,7 +8,7 @@ drawn_with: [Glyphs, Pixels]
 material: [Flat]
 motion_feel: [Smooth, Stepped]
 libraries: []
-status: Analysing
+status: Documented
 made: []
 analysed: 2026-12-02
 ---
