@@ -23,6 +23,7 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [Leva](leva.md) | behaviour | adopted | adopt | Live tuning panels in lab experiments; remove from showcases |
 | [NumberFlow](number-flow.md) | motion | adopted | adopt | Rolling-digit readouts with Intl formats, wrap (digits max) and direction (trend) |
 | [flubber](flubber.md) | motion | adopted | adopt | Morphs between unrelated SVG shapes, split and merge; drive with a Motion value. Motion alone jumps or warps |
+| [three.quarks](three-quarks.md) | field, 3D | adopted | adopt | VFX bursts and ambient particles inside R3F scenes; works with Spark splats and post passes |
 | [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
 | [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
 | [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
@@ -31,8 +32,7 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [three.js](three.md) | 3D, field | adopted | adopt | Any 3D; TSL pixel and dither passes |
 | [React Three Fiber](react-three-fiber.md) | 3D | adopted | adopt | three.js as React components |
 | [postprocessing](postprocessing.md) | 3D, material | adopted | adopt | Full-screen effects on R3F scenes; our sRGB posterise and dither for pixel art. Needs an opaque canvas with splats |
-| [tsParticles](tsparticles.md) | field | candidate | try | Cheap confetti and ambient particles |
-| [three.quarks](three-quarks.md) | field, 3D | candidate | try | VFX emitters inside R3F scenes |
+| [tsParticles](tsparticles.md) | field | tried | try | One-call confetti and generic ambient backgrounds; v4 has option and plugin-registration traps |
 | [lygia](lygia.md) | material, field | candidate | try | Shader functions for prototypes (licence limits shipping) |
 | [illos.dev](illos.md) | material, motion, field | tried | try | Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle |
 | [Rive](rive.md) | motion, behaviour | candidate | try | State-machine gauges and characters |
