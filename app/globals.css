@@ -192,6 +192,22 @@
   --shadow-toast-card: var(--toast-shadow-card);
   /* Green dot terrain */
   --color-terrain-ground: var(--terrain-ground);
+  /* Sonar (remix of dakshpixelup's ASCII hero) */
+  --color-sonar-stage: var(--sonar-stage);
+  --color-sonar-abyss: var(--sonar-abyss);
+  --color-sonar-ink: var(--sonar-ink);
+  --color-sonar-dim: var(--sonar-dim);
+  --color-sonar-body: var(--sonar-body);
+  --color-sonar-muted: var(--sonar-muted);
+  --color-sonar-glass: var(--sonar-glass);
+  --color-sonar-glass-line: var(--sonar-glass-line);
+  --color-sonar-panel: var(--sonar-panel);
+  --color-sonar-rule: var(--sonar-rule);
+  --color-sonar-cross: var(--sonar-cross);
+  --color-sonar-glow: var(--sonar-glow);
+  --color-sonar-tag: var(--sonar-tag);
+  --color-sonar-tag-line: var(--sonar-tag-line);
+  --color-sonar-tag-ink: var(--sonar-tag-ink);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -491,6 +507,23 @@
   /* Green dot terrain (dakshpixelup): the ground behind the canvas, sampled. The dot colours live in
      components/green-dot-terrain/terrain-config.ts, because the canvas draws them. */
   --terrain-ground: #022512;
+  /* Sonar: a remix of dakshpixelup's ASCII threat-map hero, as bioluminescent sonar under dark glass.
+     The canvas colours live in components/sonar-hero/sonar-config.ts. */
+  --sonar-stage: #010507;
+  --sonar-abyss: #02090d;
+  --sonar-ink: #eafcf8;
+  --sonar-dim: #5d8f8c;
+  --sonar-body: #9fc2bf;
+  --sonar-muted: #6f9894;
+  --sonar-glass: rgb(4 22 27 / 0.55);
+  --sonar-glass-line: rgb(190 255 245 / 0.14);
+  --sonar-panel: rgb(2 12 16 / 0.62);
+  --sonar-rule: rgb(160 230 225 / 0.16);
+  --sonar-cross: rgb(180 240 235 / 0.45);
+  --sonar-glow: #7ff2cf;
+  --sonar-tag: rgb(200 255 245 / 0.14);
+  --sonar-tag-line: rgb(200 255 245 / 0.32);
+  --sonar-tag-ink: #e6fffa;
 }
 
 .dark {

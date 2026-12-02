@@ -1,0 +1,22 @@
+{
+  "title": "Sonar",
+  "kind": "Remix",
+  "entry": "app/sonar-hero/page.tsx",
+  "what": [
+    "A remix of dakshpixelup's ASCII threat-map hero. The structure is the clip's: a monospace field of drifting noise bands with their edges drawn as dots on the grid, events that send a ring of glyphs out from a point and drop a tag, a still headline panel under the live field, and a hairline frame over both.",
+    "The feel is new: bioluminescent deep-sea sonar under dark glass. The bands are slow teal currents in a near-black abyss, the contours glow like plankton, each event is a sonar ping carrying a soap-film sheen (the task-toast stack's), and the headline sits on a slab of frosted glass with the field drifting blurred beneath it. The copy is rewritten to listen rather than attack, around a stand-in brand, Nexil.",
+    "Click the field to send a ping of your own."
+  ],
+  "how": [
+    "One canvas draws the whole field on an 8.5 px monospace grid: two layers of drifting simplex noise decide the currents, cells where the noise crosses a level become glowing beads coloured along a five-stop gradient, and punctuation gathers just outside them. Pings are cells within a growing ring's band, on thin-film highlight squares that cool and fade.",
+    "The poster is laid out at 540 × 675 (the clip's size at half scale) and scaled to fit. The panel is real text on a backdrop-blurred glass slab; tags are Motion pills; the frame and grain are SVG. Set in Geist and Geist Mono."
+  ],
+  "libraryNotes": {
+    "motion": "the tags popping in and fading",
+    "react": ""
+  },
+  "reference": {
+    "url": "https://x.com/dakshpixelup/status/2127364588459200705",
+    "author": "@dakshpixelup"
+  }
+}
