@@ -169,6 +169,26 @@
   --shadow-ptoggle-knob-day: var(--ptoggle-shadow-knob-day);
   --shadow-ptoggle-rim-night: var(--ptoggle-shadow-rim-night);
   --shadow-ptoggle-rim-day: var(--ptoggle-shadow-rim-day);
+  /* Task-toast stack */
+  --color-toast-stage: var(--toast-stage);
+  --color-toast-card: var(--toast-card);
+  --color-toast-edge: var(--toast-edge);
+  --color-toast-title: var(--toast-title);
+  --color-toast-title-done: var(--toast-title-done);
+  --color-toast-body: var(--toast-body);
+  --color-toast-muted: var(--toast-muted);
+  --color-toast-chip: var(--toast-chip);
+  --color-toast-chip-ink: var(--toast-chip-ink);
+  --color-toast-skip: var(--toast-skip);
+  --color-toast-skip-ink: var(--toast-skip-ink);
+  --color-toast-done: var(--toast-done);
+  --color-toast-done-ink: var(--toast-done-ink);
+  --color-toast-orb: var(--toast-orb);
+  --color-toast-green: var(--toast-green);
+  --color-toast-green-bg: var(--toast-green-bg);
+  --color-toast-green-line: var(--toast-green-line);
+  --color-toast-tick: var(--toast-tick);
+  --shadow-toast-card: var(--toast-shadow-card);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -442,6 +462,28 @@
   --split-pill-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(0 0 0 / 0.045),
     0 2px 5px rgb(0 0 0 / 0.06), 0 8px 14px -8px rgb(0 0 0 / 0.12);
+  /* Task-toast stack (a1x45h): one dark card on near-black. Sampled from the reference
+     frames where marked in docs/references/a1x45h-2125954480701329717/task-toast-stack.md. */
+  --toast-stage: #0f0f0f;
+  --toast-card: #161518;
+  --toast-edge: rgb(255 255 255 / 0.05);
+  --toast-title: #ececf0;
+  --toast-title-done: #c2c1c4;
+  --toast-body: #8b8a90;
+  --toast-muted: #5d5c62;
+  --toast-chip: #222126;
+  --toast-chip-ink: #c9c8cd;
+  --toast-skip: #201f22;
+  --toast-skip-ink: #8a8a8e;
+  --toast-done: #ebeaed;
+  --toast-done-ink: #111111;
+  --toast-orb: #2a292d;
+  --toast-green: #3bbc51;
+  --toast-green-bg: #1e2a22;
+  --toast-green-line: #294e2f;
+  --toast-tick: #051d07;
+  --toast-shadow-card:
+    0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 36px -12px rgb(0 0 0 / 0.7), 0 4px 10px rgb(0 0 0 / 0.35);
 }
 
 .dark {
