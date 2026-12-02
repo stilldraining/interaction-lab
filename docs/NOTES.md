@@ -358,3 +358,4 @@ A second Opus 5.5 reviewer judged the whole setup. Its verdict: the plan is soun
     - The catalogue's title is fixed (by Libraries).
     - Structure-or-feel marks stay for the first five, then you decide.
     - Making's one-line fix to the toggle's click area is kept, as Claude had recommended. It's a bug fix with no visual change, and the approved artifact is untouched.
+- **The export step is proven for interface pieces** (2026-12-02). You compared the exported toggle (https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H) with the approved one: "Yep, the exported toggle looks the same as the approved one." Heavy 3D and shader pieces are still unproven.
