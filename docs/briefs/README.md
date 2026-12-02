@@ -33,6 +33,13 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 - **When you're opened or restarted,** check your queue in the concept files (`docs/references/*/*.md`) for the statuses that are yours: To replicate, To remix and Making for Making; Waiting on Libraries for Libraries.
 - **If a thread is closed, messages can't wake it.** The user opens it and says "check your queue". Tell the main thread when that's needed, and it tells the user.
 
+**Where lessons go** (one home for each, so they don't drift)
+- How to measure → `docs/references/README.md`.
+- A quirk of a library → that library's catalogue entry.
+- A process lesson for Making → the Lessons list in `making.md`.
+- The user's words about taste → NOTES.md.
+- Facts about one piece → its concept file.
+
 **Talking to the user**
 - **The user talks in the main thread and the Lab Inbox.** Questions, reviews, and anything that costs money or needs an account go to the main thread.
 - **Making is the exception.** When the user wants quick back-and-forth to tune a piece, they may talk to Making directly. Making writes their words, verbatim, into the concept's "What we made from it".

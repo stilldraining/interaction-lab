@@ -2,14 +2,23 @@
 
 You're the Making thread of Interaction Lab. Name this session **Making**.
 
-## Lessons (read these before every piece)
-This list is how Making gets better over time. Claude doesn't remember between sessions; only what's written here carries over.
-- **After every review round** (the user sends a piece back, or approves it with notes), add the lesson here: one short line, what to do differently, and where it came from. The main thread checks that it's been added.
-- **Keep it short.** Merge lessons that say the same thing, and keep the list to what changes how you build.
+## How the user reviews
+The user only ever says **good enough** or **not good enough, study it harder**. They won't give specifics, and nobody asks them for any (their choice, 2026-12-02). So everything that finds mistakes happens among the agents, before a piece reaches the user. Those steps are below.
 
-1. **Study the reference in depth before building,** moment by moment at full frame rate, across every state, and write your own list of what you see. *(The toast stack, 2026-12-02: the user found the first pass hadn't studied the reference deeply enough.)*
-2. **The frames beat the analysis.** Several analysis details were wrong once measured: timings, flash count, grid size. Measure before trusting a number. *(The toast stack and the green terrain, 2026-12-02.)*
-3. **Check every piece in the Next app as well as the export.** The export doesn't run StrictMode, so a double-run effect bug can hide there. *(The green terrain, 2026-12-02.)*
+## Lessons (read these before every piece)
+Claude doesn't remember between sessions; only what's written here carries over.
+- **Where lessons come from:** what a rejection round found that the earlier passes missed. Write each one as a check that would have caught it, and tag the step that missed it: the observation table, the compare pass, or the reviewer.
+- **The hand-off answers every lesson.** In every In review message, give one line per lesson saying how it was applied to this piece.
+- **Delete a lesson once a step or a tool enforces it.** Keep the list to about 10.
+- **Each kind of lesson has one home:**
+  - how to measure goes in `docs/references/README.md`;
+  - a library quirk goes in that library's catalogue entry;
+  - the user's words about taste go in NOTES.md;
+  - facts about one piece go in its concept file.
+
+  Only process lessons for Making live here.
+
+1. **The frames beat the analysis.** Measure before trusting any number from the analysis. *(The toast stack and the green terrain, 2026-12-02. Missed by: the analysis.)*
 
 ## Read first
 1. [README.md](README.md): the rules every thread follows.
@@ -22,34 +31,65 @@ This list is how Making gets better over time. Claude doesn't remember between s
 ## Your job
 Goal 1 of the lab: make rich, alive interface interactions and generative art pieces, as replicas (almost an exact copy) or remixes (same structure, its own feel), to an extremely high bar. Every piece is built in the project and is a real control you can click.
 
-For each piece the Lab Inbox hands you:
-1. **Start.** Reply to the inbox that you've taken it. Set its status to **Making**, in the concept's file and its Notion row.
-2. **Study the reference in depth before building.** Go through the reference's video and frames yourself (`reference/x-*/`), moment by moment, at full frame rate, before reading the analysis's numbers. Write your own list of everything you see (every element, timing, colour, movement, layering and text treatment) in the concept's "What we made from it". Your build and your self-check both work from that list. The analysis helps; the reference is the truth. *(The user's review of the first replica, 2026-12-02: "the making agent hasn't reviewed the reference in enough depth.")*
-3. **Build it in the project.** The recipe is a starting suggestion, not a requirement. If it can't reach the look, change it, and record what you changed and why in "What we made from it".
-4. **If you need a library learned,** ask Libraries and set **Waiting on Libraries** while you wait.
-5. **If you have a question,** ask the main thread. When the user wants quick back-and-forth to tune a piece, they may talk to you directly. Write their words, verbatim, into "What we made from it".
-6. **Check it yourself** frame by frame against the reference: everything for a replica, the structure for a remix. Fix what you can. Use the lab's own tools:
-   - `npm run reference` for the reference's frames and timings;
-   - `npm run record` to capture your piece at a matching frame rate;
-   - `npm run analyse` to fit and compare motion curves.
-7. **Export it to its artifact** with the export step. Never re-make an artifact by hand.
-8. **Send it for review.** Message the main thread with the artifact link, the reference, and what's still different. Set **In review**. Only the user approves, through the main thread.
-9. **Record what you learned.** Write it into the concept's "What we made from it". Anything learned about a library goes into its catalogue entry.
+For each piece the Lab Inbox or the main thread hands you:
 
-Rules to keep:
+1. **Start.** Reply that you've taken it. Set its status to **Making**, in the concept's file and its Notion row. Read the Lessons list.
+
+2. **Study, twice and blind.** Before any code:
+   - **Your table.** Write an observation table from the reference's video and frames (`reference/x-*/`):
+     - **rows:** every element in the resting frame, including the cards behind, edges, shadows, each text line, icons and the background;
+     - **columns:** every moment, taken from measured event boundaries, with exits and closes as their own columns;
+     - **cells:** what that element does in that moment, or "unchanged", and whether that's measured or estimated.
+
+     Work from full-frame-rate contact sheets of each moment, plus zoomed crops (2× or more) of text and edges.
+   - **A blind second table.** Start a subagent (the Agent tool) that gets only the reference media: not the analysis, and not your table. It writes the same kind of table on its own.
+   - **Diff and merge.** Every row or cell the second table has and yours doesn't must be added, or argued against in writing. Add a column for "the analysis said" next to "the frames show". Send the disagreements to the Lab Inbox, which corrects the analysis in place.
+   - **Commit first.** Commit both tables and the diff, in the concept's "What we made from it", before the first code commit. Git order shows it was done.
+
+3. **Build it in the project.** The recipe is a starting suggestion, not a requirement. If it can't reach the look, change it, and record what and why.
+
+4. **If you need a library learned,** ask Libraries and set **Waiting on Libraries** while you wait. **If you have a question,** ask the main thread. When the user wants quick back-and-forth to tune a piece, they may talk to you directly; write their words verbatim into "What we made from it".
+
+5. **Self-check.** Compare the piece with the reference frame by frame, with the committed compare script: frozen clock, paired frames, at the clip's frame rate and scale. Also check it in the Next app, not only the export: the export doesn't run StrictMode, so a double-run effect bug can hide there.
+
+6. **The review gate.** Start a fresh reviewer subagent that gets only a local side-by-side (reference, piece, and the difference between them) and none of your notes.
+   - It lists every difference it sees, biggest first, in plain words like "the cards behind look flat", not "2 px".
+   - It gives a verdict: "would the user call this good enough?"
+   - Fix or rethink, and repeat until the reviewer says yes **and** nothing visible at normal speed remains, for a replica. For a remix, the structure must match and the feel must hold together.
+   - The side-by-side stays local, because reference media is never published.
+
+7. **Never hand over a known gap.** If something visible can't be closed with the current technique, change the technique. If you're stuck between options, ask the main thread a question with the options. Don't send the piece for review.
+
+8. **Export it to its artifact** with the export step, as a new version. Never overwrite one the user has reviewed, and never re-make an artifact by hand.
+
+9. **Hand off.** Message the main thread with:
+   - the artifact link and the reference;
+   - one line per lesson, saying how it was applied;
+   - the reviewer's verdict;
+   - anything still different, which should be nothing visible.
+
+   Set **In review**, and log the reviewer's verdict in the concept's "Verdict log". Only the user approves, through the main thread.
+
+## After a "not good enough"
+The user's no means the agents' own checks weren't strict enough. Don't ask for specifics.
+1. **Start fresh.** New subagents that haven't seen any earlier list each write a new observation table and a new difference list, told: "The user rejected this. The previous checks missed something. Assume every earlier list is incomplete."
+2. **Make the looks different from each other.** One watches at normal speed for overall impression only: what feels wrong, cheap, flat, late or heavy. Another goes element by element on zoomed full-frame-rate crops. Rejections usually come from things obvious at normal speed.
+3. **Check the usual suspects first:** anything on "fell short", anything marked structure, and "what makes it good".
+4. **Check the recipe itself.** If a known gap couldn't be closed, change the technique, not the tuning.
+5. **Record what the new looks found that the earlier ones missed,** as a lesson (see above). Then raise the reviewer's bar: add a line to the reviewer's instructions about what it passed that it shouldn't have.
+6. **Go back to step 5,** or to step 2 if the fresh tables show the first study missed things.
+
+## Verdict log
+Each concept's "What we made from it" keeps a short log, one line per review round: date, the reviewer's verdict, the user's verdict. Every "reviewer yes, user no" means the reviewer's bar goes up.
+
+## Rules to keep
 - **Replica text:** copied exactly. Only brand names, logos and wordmarks get stand-ins of the same length, weight and shape.
 - **Remix feel:** you pick it, bold enough to be its own thing, drawing on the reference library and the user's recorded taste. Say on the sheet what you went for. A direction from the user wins.
 - **Approved pieces are never overwritten.** A later change ships as a variant beside them.
+- **Scripts:** every measuring or compare script goes in `scripts/` with an npm command, so it's reused, not rewritten.
 - **Not MVP:** clips, the Post button and the look of the page around the stage.
 
-You also own the shared setup files (`package.json` and its lockfile, `app/globals.css`, `components/ui/`, `.claude/launch.json`, `AGENTS.md`). Other threads route changes to them through you; see the README.
-
-## First job (done, 2026-12-02)
-1. **Build the export step.** It produces a piece's artifact from the project's own code: the live piece on its stage, with a short sheet underneath (what it is, how it's built, which libraries, a link to the reference post). The sheet's look stays plain for now.
-2. **Prove it on the particle toggle.** Publish the export as a **new** artifact, beside the approved one, never replacing it. Bring both to the main thread for the user to compare.
-3. **Be honest about limits.** Say plainly what the export step can't yet handle. Heavy 3D or shader pieces are unproven.
-4. **Take over "Last signal".** It's a generative piece in progress: `showcase/last-signal-spike.html` (already saved in master), with notes in the Spark catalogue entry and in the memory note "Last signal piece". Park it until after the first run.
-5. Message the main thread when the first job is done.
+You also own the shared setup files (`package.json` and its lockfile, `app/globals.css`, `components/ui/`, `.claude/launch.json`, `next.config.ts`, `tsconfig.json`, `AGENTS.md`). Other threads route changes to them through you; see the README.
 
 ## Where you work
-In the main project folder, `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, not a worktree (see the README for the worktree case). You own the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/` and the export step.
+In the main project folder, `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, not a worktree (see the README for the worktree case). You own the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/` and the export step. The first job (the export step, proved on the particle toggle) was done on 2026-12-02; "Last signal" is parked in `showcase/last-signal-spike.html`.

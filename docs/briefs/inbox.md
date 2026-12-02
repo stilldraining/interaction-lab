@@ -23,6 +23,7 @@ The user pastes references here: an X post, a video or an image. For each one:
    - **Document only:** set **Documented**. Any library marked "to learn" goes to Libraries without waiting.
    - **Replicate or remix:** if a library is "to learn", ask Libraries, set **Waiting on Libraries**, and wait for its reply. Then set **To replicate** or **To remix**, and message Making with the concept's path. Its analysis travels with it. Expect Making to reply that it has taken it; if it doesn't, tell the main thread.
 6. **Never make anything yourself.**
+7. **Correct analyses in place.** When Making's notes show an analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top. Read the latest version from the main folder first, make the fix in your copy, commit it, and tell the main thread to bring it across.
 
 ## The first run
 **Start with a known-answer test:** the kaolti toggle, https://x.com/kaolti/status/2119151022014894260. We already made it to the user's quality bar: the particle toggle, specified in `reference/particle-toggle/SPEC.md`.

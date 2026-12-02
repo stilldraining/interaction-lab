@@ -396,3 +396,13 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   - Requests from the Lab Inbox and Making still come first.
 - **Remotion's licence** (2026-12-02): "the Remotion licence doesn't apply to me". Remotion (and remocn, its shadcn components, which render to MP4) is free for you to use. It's relevant when clips come back into scope.
 - **Making learns through its brief** (2026-12-02): you asked whether Making gets better the more it does. Claude said it does, but only through what's written down, and you agreed to a habit: after every review round, Making adds the lesson to a short "Lessons" list at the top of its brief, which it reads before every piece. The main thread checks it's been added.
+- **How pieces get checked now** (2026-12-02): "I don't want to be involved in the mix here... I'm just going to tell you if it's not good enough and to go back and study it harder." The evaluator redesigned the loop around that, and Claude applied it to the briefs:
+  - a blind second study of every reference before building;
+  - an independent reviewer agent that has to say "good enough" before you see anything;
+  - no hand-off with a known visible gap;
+  - after your "no", fresh looks that assume every earlier check missed something, and a stricter reviewer;
+  - a verdict log per piece;
+  - lessons written as checks, each kind in one place;
+  - analyses corrected in place.
+
+  You're never asked for specifics.
