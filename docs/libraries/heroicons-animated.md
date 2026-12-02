@@ -1,0 +1,42 @@
+---
+name: Heroicons Animated
+url: "https://www.heroicons-animated.com/"
+repo: "https://github.com/Aniket-508/heroicons-animated"
+licence: MIT
+cost: free (sponsorship link)
+layers: [motion]
+install: null
+status: candidate
+verdict: watch
+good_for: [animated icons on hover, micro-interaction icon swaps]
+tried_on: null
+example: null
+---
+
+# Heroicons Animated
+
+## What it is
+
+By Aniket-508 (211 stars, last push 2026-09-14). An open-source set of 316 animated Heroicons.
+
+## How to recognise it
+
+- **On screen:** Familiar Heroicons outline shapes that wiggle, draw, rotate or bounce on hover.
+- **Gives it away:** Item names follow Heroicons exactly (arrow-path, bell-snooze, chat-bubble-left-ellipsis) and every item depends on motion.
+- **From its own demos** (read from its pages, not seen running): https://www.heroicons-animated.com/
+
+## What it can do, and what it can't
+
+From its site, repo and registry index, Registries 201–300. **Not tried yet.**
+
+- 316 registry:ui items, one per icon, all depending on motion.
+- Free under MIT; a GitHub sponsors link is present, no paid tier.
+- Icons only: no controls, fields or effects.
+
+## What we made with it
+
+Nothing yet. Found in the shadcn registry directory pass (`@heroicons-animated`).
+
+## When to reach for it
+
+Reach for it when a UI piece needs icons that react on hover. Try bell or arrow-path first.

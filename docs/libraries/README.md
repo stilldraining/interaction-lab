@@ -201,6 +201,33 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [suiss/ui](suiss-ui.md) | `@esuiss` | Behaviour | watch | Big cross-platform kit with a minimal look; mine island, wheel-picker, swipe-actions and preview-menu for iOS-style interactions. |
 | [Fancy UI](fancy-ui.md) | `@fancy-ui` | Motion, Field, Sound | try | Strongest effects pick: fluid-cursor, datamosh-transition, pixel-scene, displacement-text, fireworks-hdr and a synthesised sound engine. |
 
+**Registries 201–300**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [Formetry](formetry.md) | `@formetry` | Behaviour, Motion, Sound | try | Hand-tuned interactions with sound, cursors and liquid glass; the sound and tactile controls are the draw. |
+| [framecn](framecn.md) | `@framecn` | Motion | watch | Fifteen animated caption styles for video, built on Editframe; interesting for MP4 output but tied to that engine. |
+| [Furin](furin.md) | `@furin` | Motion, Material, Field | try | 92 free dependency-free animated pieces: living backgrounds, text effects, cursors, foil and metal materials. |
+| [GetUrUI](geturui.md) | `@geturui` | Behaviour, Motion | watch | Motion-based animated components, blocks, charts and AI-chat UI; solid but mostly familiar app pieces. |
+| [Glass UI](glass-ui.md) | `@glass-ui` | Material | watch | A broad set of frosted glass shadcn-style controls; useful as a look, thin on interaction. |
+| [glasscn](glasscn.md) | `@glasscn` | Material, Motion | watch | Apple-inspired glass versions of Base UI controls, with a few liquid-glass and shader pieces. |
+| [Glassy UI](glassyui.md) | `@glassyui` | Material, Behaviour | try | A glass system with real refraction: a WebGL scene, a draggable lens and 37 glass controls. |
+| [Glint UI](glint-ui.md) | `@glint-ui` | Motion, Field, Material | try | 369 free effects: fluids, dithered waves, text effects, cursors, physics and odd tactile controls. |
+| [Goose UI](goose-ui.md) | `@gooseui` | Behaviour, Motion, Sound | watch | Radix and Tailwind kit with a few gems: Web Audio UI sounds, a dither background, a rotary dial and a gauge. |
+| [Heroicons Animated](heroicons-animated.md) | `@heroicons-animated` | Motion | watch | 316 Heroicons with Motion hover animations; handy for small icon motion, nothing more. |
+| [Honest UI](honest-ui.md) | `@honestui` | Motion, Field, Behaviour | try | Editable-source shaders, dither, halftone and fluid effects plus animated controls; no account needed. |
+| [Hugeicons Animated](hugeicons-animated.md) | `@hugeicons-animated` | Motion | try | Animated Hugeicons for React: icons that move on hover, each installed as one source file. |
+| [Hyperblur](hyperblur.md) | `@hyperblur` | Motion, Field, Material | try | Large free set of dependency-free canvas backgrounds, text effects, cursor effects and buttons. |
+| [ibiUI](ibiui.md) | `@ibiui` | Motion, Behaviour | watch | Spring-physics React components with AI-interface pieces; about half are Pro-only. |
+| [Jyotirmoy Das](jyotirmoydas.md) | `@jyotirmoydas` | Material, Motion, Behaviour | try | iOS 26-style liquid glass slider, searchbox and slide-to-unlock with SVG refraction, plus small motion pieces. |
+| [karaUI](karaui.md) | `@karaui` | Motion, Behaviour | try | 213 Motion-based components and blocks, including odd slider variants, text effects and AI agent controls. |
+| [kavynUI](kavynui.md) | `@kavynui` | Motion, Material, Field | try | Monochrome animated components and page sections, with gooey buttons, scroll scenes and shader backgrounds. |
+| [Keyframery](keyframery.md) | `@keyframery` | Motion, Behaviour | watch | Motion layer for Vercel's UI SDK, with CSS-written motion and agent views. Needs beta SDK packages. |
+| [KeyframeUI](keyframeui.md) | `@keyframeui` | Motion, 3D | try | Section-sized animated components with one signature move each, on Motion and GSAP. 300 items including demos. |
+| [Krave Docs (Vision Lab)](krave-docs.md) | `@krave-docs` | Behaviour | watch | Three MediaPipe webcam components: face detection, hand landmarks and face landmarks. |
+| [Liquid Charts](liquid-charts.md) | `@liquid-charts` | Material, Field, Sound | try | Charts drawn as glass, liquid and light on a WebGL2 painter, with 17 chart families. |
+| [Loading UI](loading-ui.md) | `@loading-ui` | Motion | try | 47 spinners and loading animations, from rings and dots to ASCII-block loaders and thinking text. |
+
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
 ## Authoring tools and references
