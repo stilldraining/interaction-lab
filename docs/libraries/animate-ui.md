@@ -59,7 +59,7 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4, React 19.3 and Mot
 
 ## What we made with it
 
-`app/lab/animate-ui/`, at http://localhost:3011/lab/animate-ui: Day / Week / Month spend tabs.
+`app/lab/animate-ui/`, at http://localhost:3010/lab/animate-ui: Day / Week / Month spend tabs.
 - **Left:** Animate UI's Tabs with a Sliding Number figure.
 - **Right:** our stock shadcn Tabs, sharing the same state, for comparison.
 

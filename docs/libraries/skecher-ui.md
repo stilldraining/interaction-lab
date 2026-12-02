@@ -70,7 +70,7 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 
 ## What we made with it
 
-`app/lab/skecher-ui/`, at http://localhost:3011/lab/skecher-ui. Each copied file carries a credit header, and every change we made is marked `LAB`.
+`app/lab/skecher-ui/`, at http://localhost:3010/lab/skecher-ui. Each copied file carries a credit header, and every change we made is marked `LAB`.
 
 **How we installed (and why not the plain CLI):**
 - `--path` is ignored for these `registry:ui` items. The dry run still targeted `components/ui/`.

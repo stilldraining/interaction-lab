@@ -5,7 +5,7 @@
 Every library we've looked at: what it can do, what we made with it, when to reach for it, and **how to recognise it by eye**. The inbox matches references against the "How to recognise it" sections to write a recipe (see [the reference library](../references/README.md)).
 
 - **Candidate** entries haven't been tried. Treat their claims as unverified; their "How to recognise it" describes the library's own demos and says so.
-- **Tried** and **adopted** entries say what actually happened, and their "How to recognise it" points to our own frames (the lab routes under `app/lab/`, at http://localhost:3011/lab/... when the Libraries dev server runs, and the pieces' `showcase/` pages).
+- **Tried** and **adopted** entries say what actually happened, and their "How to recognise it" points to our own frames (the lab routes under `app/lab/`, at http://localhost:3010/lab/... when the Libraries dev server runs, and the pieces' `showcase/` pages).
 - **Licence is a plain fact** in each entry, never a reason to rule a library out: we publish recordings, not code.
 
 **Status:** candidate (not tried) · tried (built something with it) · adopted (in the project's stack) · rejected.

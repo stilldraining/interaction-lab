@@ -74,7 +74,7 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
 
 ## What we made with it
 
-`app/lab/smoothui/`, at http://localhost:3011/lab/smoothui: five parts filled with lab content.
+`app/lab/smoothui/`, at http://localhost:3010/lab/smoothui: five parts filled with lab content.
 - **A swipe deck** of catalogue candidates: right to try, left to skip.
 - **A Time Machine stack** of our last six commits.
 - **A deploy stepper** driven by async steps.

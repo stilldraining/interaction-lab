@@ -69,7 +69,7 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
 
 ## What we made with it
 
-`app/lab/paper-shaders/`, at http://localhost:3011/lab/paper-shaders.
+`app/lab/paper-shaders/`, at http://localhost:3010/lab/paper-shaders.
 
 **1. Iridescent wipe** (from a1x45h's toast study): `_components/done-card.tsx`, `wipe-ring.tsx`, `film-ring-shader.ts`.
 - **What happens:** a task card's "Mark done" button collapses into a dark orb with a turning conic sheen. The orb bursts into a thin-film ring, pink to green to blue with twinkling specks. The ring sweeps past the far corner, and the "Done · Just now" state is revealed just behind its wavefront.

@@ -57,7 +57,7 @@ Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through
 
 ## What we made with it
 
-`app/lab/aceternity/`, at http://localhost:3011/lab/aceternity.
+`app/lab/aceternity/`, at http://localhost:3010/lab/aceternity.
 - **The stack:** four lab notices (deploy, review, usage, library).
 - **"Run deploy":** opens the loader with six deploy steps at 1.2 s each, no loop, plus our own Close button.
 

@@ -67,7 +67,7 @@ The program linked first time; no edits to lygia were needed.
 
 ## What we made with it
 
-`app/lab/lygia/`, at http://localhost:3011/lab/lygia: a "signal field" card (`_components/signal-field.tsx`, shader in `signal-field-shader.ts`).
+`app/lab/lygia/`, at http://localhost:3010/lab/lygia: a "signal field" card (`_components/signal-field.tsx`, shader in `signal-field-shader.ts`).
 - **The field:** violet domain-warped fbm, with a drifting voronoi lattice of teal nodes that ride the warp.
 - **Pointer lens:** the pointer magnifies the field under it, calms the warp and brightens the nodes, with a faint rim. Motion springs feed `u_pointer` and `u_pull` through `setUniforms`.
 - **Dither:** a Smooth / Bayer dither toggle with a levels slider (2–8).

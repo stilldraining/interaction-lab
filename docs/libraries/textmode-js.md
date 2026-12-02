@@ -68,7 +68,7 @@ HUD tags and labels are DOM overlays. Convert a cell to pixels with `(gx + cols 
 
 ## What we made with it
 
-`app/lab/textmode/`, at http://localhost:3011/lab/textmode: **a glyph field after dakshpixelup's "more ascii"**, with our own look.
+`app/lab/textmode/`, at http://localhost:3010/lab/textmode: **a glyph field after dakshpixelup's "more ascii"**, with our own look.
 - **Noise bands:** drifting noise is cut into six bands. Odd bands fill with alternating `+` and `x`, and even bands are empty.
 - **Contours:** cells where the band changes become `o` dots, shaded pink to blue to yellow across the field. These are the contours.
 - **Pulse rings:** a ring of white `#` expands from a point and fades over 2.4 s. One fires every 2.6 s, or on a click or "Send pulse". This is the "pulse rings" part.

@@ -55,7 +55,7 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/soundcn/`, at http://localhost:3011/lab/soundcn: a settings card.
+`app/lab/soundcn/`, at http://localhost:3010/lab/soundcn: a settings card.
 - **Master switch:** "UI sounds", off by default, and silent itself.
 - **Volume:** a slider.
 - **Three settings switches:** switch-on and switch-off sounds.

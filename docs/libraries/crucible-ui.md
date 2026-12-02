@@ -50,7 +50,7 @@ Animated React components for dark interfaces (original shaders, physical motion
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Contour is the panel's backdrop behind the odometer; Sonar and Stipple are two of its three tiles.
+`app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Contour is the panel's backdrop behind the odometer; Sonar and Stipple are two of its three tiles.
 
 ## When to reach for it
 

@@ -47,7 +47,7 @@ Skeuomorphic React components on Base UI and Tailwind v4 by hiteshbandhu, each m
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Burst, Abort and Deploy are Bevel keys (Deploy latches while the deploy runs), and November spend is a Number Wheel.
+`app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Burst, Abort and Deploy are Bevel keys (Deploy latches while the deploy runs), and November spend is a Number Wheel.
 
 ## When to reach for it
 

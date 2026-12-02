@@ -53,7 +53,7 @@ Tried on 2 December 2026 with 0.6.2 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/motion-extras/`, at http://localhost:3011/lab/motion-extras:
+`app/lab/motion-extras/`, at http://localhost:3010/lab/motion-extras:
 - **Heading dial** (`_components/compass-readout.tsx`): a flickable compass's parts, without the motion blur.
   - An SVG compass card you drag round, using pointer angle maths. A flick coasts on and settles on the nearest 5°: the throw is projected from its release speed, snapped, and reached with a Motion spring carrying that speed.
   - A fixed amber needle, and a NumberFlow heading (`000°`) with a cardinal point.

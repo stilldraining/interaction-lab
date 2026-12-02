@@ -62,7 +62,7 @@ Tried on 2 December 2026 with four items through shadcn 4.21.4, in Next 16.4, Re
 
 ## What we made with it
 
-`app/lab/kokonut/`, at http://localhost:3011/lab/kokonut: a **departures board**.
+`app/lab/kokonut/`, at http://localhost:3010/lab/kokonut: a **departures board**.
 - **The dial** picks a city (nine stops), with a soundcn tick per detent that rises in pitch.
 - **The wheel picker** picks the time, with a soft confirm sound when it settles.
 - **The split-flap board** shows "CITY HH:MM" in [Departure Mono](departure-mono.md).

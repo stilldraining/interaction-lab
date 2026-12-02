@@ -73,7 +73,7 @@ Dry-run on 2 December 2026, then Glass and Chrome Object installed and run in th
 
 ## What we made with it
 
-`app/lab/canvas-ui/`, at http://localhost:3011/lab/canvas-ui. The library files live in `components/canvasui/`, where canvas-ui puts them, each with a credit header. The licence notice it requires is in `components/canvasui/LICENSE.md`.
+`app/lab/canvas-ui/`, at http://localhost:3010/lab/canvas-ui. The library files live in `components/canvasui/`, where canvas-ui puts them, each with a credit header. The licence notice it requires is in `components/canvasui/LICENSE.md`.
 - **Glass (Live HTML)** in `_components/glass-demo.tsx` wraps a card of real content (heading, copy, a link, a counter button).
   - Props used: `size={180}` and `aberration={0.6}`.
   - A badge shows whether this browser gets the full effect or the fallback.

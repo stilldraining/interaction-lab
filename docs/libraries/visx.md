@@ -44,7 +44,7 @@ Tried on 2 December 2026 with 4.0.0 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/visx/_components/usage-chart.tsx`, at http://localhost:3011/lab/visx: 30 days of seeded daily spend.
+`app/lab/visx/_components/usage-chart.tsx`, at http://localhost:3010/lab/visx: 30 days of seeded daily spend.
 - **Marks:** a violet gradient area under a lighter line, faint gridlines, a £ axis and date ticks.
 - **Hover:** a teal dashed crosshair with a ringed point.
 - **Readout:** a [NumberFlow](number-flow.md) figure that rolls from the month's total to the hovered day's spend.

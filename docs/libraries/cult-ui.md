@@ -46,7 +46,7 @@ Polished UI pieces, shader heroes and glass by Nolly Studio (credited @nolansym)
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. The lens shape is the third tile, in our violet and teal.
+`app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. The lens shape is the third tile, in our violet and teal.
 
 ## When to reach for it
 

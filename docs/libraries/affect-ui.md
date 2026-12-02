@@ -59,7 +59,7 @@ Tried on 2 December 2026 with `@affectui/notification-stack` through shadcn 4.21
 
 ## What we made with it
 
-`app/lab/affect-ui/`, at http://localhost:3011/lab/affect-ui: four lab notices (deploy, review, usage, library) in the stack.
+`app/lab/affect-ui/`, at http://localhost:3010/lab/affect-ui: four lab notices (deploy, review, usage, library) in the stack.
 - **Controls:** "Add notice", "Reset", and an "Our tokens / Stock" toggle.
 - **Readout:** a list of what was dismissed.
 

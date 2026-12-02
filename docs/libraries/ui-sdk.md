@@ -60,7 +60,7 @@ Tried on 2 December 2026 with `0.1.0-beta.23` in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/ui-sdk/`, at http://localhost:3011/lab/ui-sdk: **a cradle switch, built twice.** The idea comes from Chris Tate's Newton's cradle switch on [ui-feed.dev](ui-feed.md); the design and physics are our own.
+`app/lab/ui-sdk/`, at http://localhost:3010/lab/ui-sdk: **a cradle switch, built twice.** The idea comes from Chris Tate's Newton's cradle switch on [ui-feed.dev](ui-feed.md); the design and physics are our own.
 
 **The cradle:** four chrome balls hang from a frame. The switch's thumb is a fifth ball sitting in a recessed track in the middle of the row, with an LED that glows green when on.
 - Pull an outer ball out and let it go: it knocks through the row, and a hard enough throw sends the thumb across, which flips the switch.

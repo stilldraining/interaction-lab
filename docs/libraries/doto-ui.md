@@ -46,7 +46,7 @@ Dot-matrix React components in the style of Nothing OS, by Ahmad Raza (MrReal). 
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. `DotText` (our SVG renderer over `textCells`) spells "EDGE · LONDON" at the top.
+`app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. `DotText` (our SVG renderer over `textCells`) spells "EDGE · LONDON" at the top.
 
 ## When to reach for it
 

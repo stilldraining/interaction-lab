@@ -59,7 +59,7 @@ Tried on 2 December 2026 with 4.41.0 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/rive/`, at http://localhost:3011/lab/rive.
+`app/lab/rive/`, at http://localhost:3010/lab/rive.
 - **The file:** Rive's own `stocks.riv` from the [rive-react examples](https://github.com/rive-app/rive-react/tree/main/examples/public) (MIT, © 2021 Rive). It's fetched at runtime from GitHub and isn't in our repo.
 - **The page:** a data-bound dashboard (`_components/stocks-panel.tsx`) with three sliders, a "Live feed" switch (new values every 2 s), a logo-shape select and a "Spin logo" button. Under the sliders are colour swatches and a press count read back from Rive.
 

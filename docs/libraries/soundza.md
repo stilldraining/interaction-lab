@@ -45,7 +45,7 @@ A shadcn registry of CC0 sound effects and music beds by Soundza. Each sound is 
 
 ## What we made with it
 
-`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Each deploy step ticks with `tick1`, timed by its `syncMs`, and the chime confirms the end.
+`app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Each deploy step ticks with `tick1`, timed by its `syncMs`, and the chime confirms the end.
 
 ## When to reach for it
 

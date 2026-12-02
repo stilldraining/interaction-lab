@@ -72,7 +72,7 @@ Dry-run on 2 December 2026, then both items installed and run in the lab the sam
 
 ## What we made with it
 
-`app/lab/illos/`, at http://localhost:3011/lab/illos. The library files are in `components/illos/`, each with a credit and licence header.
+`app/lab/illos/`, at http://localhost:3010/lab/illos. The library files are in `components/illos/`, each with a credit and licence header.
 - **What it shows:** HUD "monitoring" and Shader "vector-search", each twice side by side. On the left is stock (its own palette, following the OS); on the right is ours (the `--lab-illos-*` tokens, following the site's `.dark` class; press "d").
 - **How:** `page.tsx` is a Server Component; the illustration components are `"use client"` themselves. The SVGs are made fluid with `[&_svg]:w-full [&_svg]:h-auto`.
 

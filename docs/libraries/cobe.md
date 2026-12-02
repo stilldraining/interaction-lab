@@ -57,7 +57,7 @@ Tried on 2 December 2026 with 2.1.0 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/globe/_components/edge-globe.tsx`, at http://localhost:3011/lab/globe:
+`app/lab/globe/_components/edge-globe.tsx`, at http://localhost:3010/lab/globe:
 - **The scene:** a London hub (gold) and nine edge locations (teal), with violet arcs that draw out from the hub, hold, then let their tail chase the head away, staggered across the locations.
 - **Motion:** it idles with a slow spin; dragging spins it, with a little momentum on release.
 - **"Flatten to map"** springs `flatten` between 0 and 1 with Motion.

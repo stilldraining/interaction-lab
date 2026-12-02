@@ -46,7 +46,7 @@ Tried on 2 December 2026 with v1.500 in Next 16.4.
 
 ## What we made with it
 
-`app/lab/departure-mono/`, at http://localhost:3011/lab/departure-mono.
+`app/lab/departure-mono/`, at http://localhost:3010/lab/departure-mono.
 - **A HUD panel:** "NODE-07 · 99.9%", a ticking uptime readout, "EDGE · LONDON" at 33 px, req/s, p99 and error stats at 22 px, and a block-character progress bar.
 - **A size ladder** (11, 22, 33 and 16 px), an ASCII ramp and a symbol row.
 

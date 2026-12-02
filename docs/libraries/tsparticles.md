@@ -51,7 +51,7 @@ Tried on 2 December 2026 with 4.6.0 in Next 16.4 and React 19.3.
 
 ## What we made with it
 
-`app/lab/tsparticles/`, at http://localhost:3011/lab/tsparticles:
+`app/lab/tsparticles/`, at http://localhost:3010/lab/tsparticles:
 - **Network background** (`_components/network-card.tsx`):
   - 70 linked nodes in a contained card. Hover repulses them and a click pushes in three more.
   - It's mounted after the provider has loaded.
