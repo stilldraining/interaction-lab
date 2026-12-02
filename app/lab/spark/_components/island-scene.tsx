@@ -7,6 +7,13 @@ import { useEffect, useMemo, useRef } from "react"
 
 import { buildIsland } from "./island-build"
 import { IslandCrystal } from "./island-crystal"
+import {
+  DomLabel,
+  DomLabelTracker,
+  labelModes,
+  TroikaLabel,
+  type LabelMode,
+} from "./island-label"
 import { createIslandSparks } from "./island-sparks"
 import { createPixelPost } from "./pixel-post"
 import type { PostMode } from "./post-modes"
@@ -39,7 +46,7 @@ function Island({
       spark.dispose()
       sparks.dispose()
     },
-    [island, spark, sparks],
+    [island, spark, sparks]
   )
 
   const pulseAt = useRef(-99)
@@ -67,7 +74,11 @@ function Island({
     f.push(delta * 1000)
     if (f.length === 120) {
       const sorted = [...f].sort((x, y) => x - y)
-      onStats({ splats: island.count, buildMs: island.buildMs, frameMs: sorted[60] })
+      onStats({
+        splats: island.count,
+        buildMs: island.buildMs,
+        frameMs: sorted[60],
+      })
       f.length = 0
     }
   })
@@ -92,9 +103,15 @@ function PixelPost({ mode }: { mode: Exclude<PostMode, "off"> }) {
   const camera = useThree((s) => s.camera)
   const size = useThree((s) => s.size)
   const dpr = useThree((s) => s.viewport.dpr)
-  const post = useMemo(() => createPixelPost(gl, scene, camera, mode), [gl, scene, camera, mode])
+  const post = useMemo(
+    () => createPixelPost(gl, scene, camera, mode),
+    [gl, scene, camera, mode]
+  )
 
-  useEffect(() => post.setSize(size.width, size.height), [post, size.width, size.height, dpr])
+  useEffect(
+    () => post.setSize(size.width, size.height),
+    [post, size.width, size.height, dpr]
+  )
   useEffect(() => () => post.dispose(), [post])
   useFrame((_, delta) => post.render(delta), 1)
   return null
@@ -116,34 +133,62 @@ export default function IslandScene({
   // Leva (pmndrs): a live tuning panel. It renders its own floating panel,
   // and the values come back as plain props.
   const tuning = useControls({
-    orbitSpeed: { value: 0.15, min: 0, max: 1, step: 0.01, label: "orbit speed" },
+    orbitSpeed: {
+      value: 0.15,
+      min: 0,
+      max: 1,
+      step: 0.01,
+      label: "orbit speed",
+    },
     fireflies: { value: true, label: "fireflies (three.quarks)" },
+    label: {
+      value: "dom" as LabelMode,
+      options: [...labelModes],
+      label: "label",
+    },
     crystal: folder({
       showCrystal: { value: true, label: "show" },
       ior: { value: 1.5, min: 1, max: 2.4, step: 0.01 },
       thickness: { value: 0.6, min: 0, max: 3, step: 0.05 },
-      chromaticAberration: { value: 0.25, min: 0, max: 1, step: 0.01, label: "aberration" },
+      chromaticAberration: {
+        value: 0.25,
+        min: 0,
+        max: 1,
+        step: 0.01,
+        label: "aberration",
+      },
       roughness: { value: 0.05, min: 0, max: 1, step: 0.01 },
       distortion: { value: 0.2, min: 0, max: 1, step: 0.01 },
     }),
   })
-  const { orbitSpeed, fireflies, showCrystal, ...crystal } = tuning
+  const { orbitSpeed, fireflies, label, showCrystal, ...crystal } = tuning
+  const labelRef = useRef<HTMLDivElement>(null)
 
   return (
-    <Canvas
-      dpr={pixelRatio}
-      // Opaque: Spark leaves alpha below 1 in render targets (see pixel-post.ts).
-      gl={{ antialias: false, alpha: false }}
-      camera={{ fov: 40, near: 0.05, far: 50, position: [0, 1.25, 2.6] }}
-      onPointerDown={onPulse}
-      className="size-full cursor-pointer [image-rendering:pixelated]"
-      aria-label="Floating island made of splats"
-      role="img"
-    >
-      <color attach="background" args={["#0c0d12"]} />
-      <Island onStats={onStats} pulseKey={pulseKey} orbitSpeed={orbitSpeed} fireflies={fireflies} />
-      {showCrystal && <IslandCrystal settings={crystal} />}
-      {post !== "off" && <PixelPost mode={post} />}
-    </Canvas>
+    <div className="relative size-full">
+      <Canvas
+        dpr={pixelRatio}
+        // Opaque: Spark leaves alpha below 1 in render targets (see pixel-post.ts).
+        gl={{ antialias: false, alpha: false }}
+        camera={{ fov: 40, near: 0.05, far: 50, position: [0, 1.25, 2.6] }}
+        onPointerDown={onPulse}
+        className="size-full cursor-pointer [image-rendering:pixelated]"
+        aria-label="Floating island made of splats"
+        role="img"
+      >
+        <color attach="background" args={["#0c0d12"]} />
+        <Island
+          onStats={onStats}
+          pulseKey={pulseKey}
+          orbitSpeed={orbitSpeed}
+          fireflies={fireflies}
+        />
+        {showCrystal && <IslandCrystal settings={crystal} />}
+        {label === "troika" && <TroikaLabel />}
+        {label === "dom" && <DomLabelTracker target={labelRef} />}
+        {post !== "off" && <PixelPost mode={post} />}
+      </Canvas>
+      {label === "dom" && <DomLabel ref={labelRef} />}
+    </div>
   )
 }

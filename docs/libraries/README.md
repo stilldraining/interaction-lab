@@ -24,6 +24,8 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [NumberFlow](number-flow.md) | motion | adopted | adopt | Rolling-digit readouts with Intl formats, wrap (digits max) and direction (trend) |
 | [flubber](flubber.md) | motion | adopted | adopt | Morphs between unrelated SVG shapes, split and merge; drive with a Motion value. Motion alone jumps or warps |
 | [three.quarks](three-quarks.md) | field, 3D | adopted | adopt | VFX bursts and ambient particles inside R3F scenes; works with Spark splats and post passes |
+| [cobe](cobe.md) | field | adopted | adopt | Dot-matrix globe with markers, animated arcs and a flatten-to-map morph; 0.1 ms/frame |
+| [visx](visx.md) | field | adopted | adopt | Charts styled entirely our way: areas, lines, axes, crosshairs as React SVG |
 | [Spark](spark.md) | 3D, field | adopted | adopt | Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack |
 | [Skecher UI](skecher-ui.md) | motion, behaviour, field, material | tried | try | 34 polished motion components; `deployment-process` is Atlas study 4. No licence yet: lab routes only |
 | [UI SDK](ui-sdk.md) | behaviour | tried | try | Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only |
@@ -36,9 +38,7 @@ Every library we've looked at, what it can really do, what we made with it, and 
 | [lygia](lygia.md) | material, field | candidate | try | Shader functions for prototypes (licence limits shipping) |
 | [illos.dev](illos.md) | material, motion, field | tried | try | Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle |
 | [Rive](rive.md) | motion, behaviour | candidate | try | State-machine gauges and characters |
-| [visx](visx.md) | field | candidate | try | Real data charts in React SVG |
-| [cobe](cobe.md) | field | candidate | try | A dotted WebGL globe |
-| [troika-three-text](troika-three-text.md) | 3D | candidate | try | Crisp text inside a 3D scene |
+| [troika-three-text](troika-three-text.md) | 3D | tried | watch | SDF text in 3D (via drei Text); stops Spark splats rendering, so use DOM labels with splats; fetches fonts from a CDN by default |
 | [Motion+](motion-plus.md) | motion | candidate | try | Paid: examples, transition editor, Studio "apply to code" |
 | [PixiJS](pixi.md) | field | candidate | watch | 2D fields too big for canvas 2D |
 | [Spark Radix](spark-radix.md) | 3D | candidate | watch | WebGPU splats, later |

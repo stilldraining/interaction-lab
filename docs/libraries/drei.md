@@ -35,6 +35,8 @@ Tried on 2 December 2026 with 10.7.9, R3F 9.8.2, three 0.187.0 and Spark 2.4.0.
 - **Props pass straight through,** so the crystal's `ior`, `thickness`, `chromaticAberration`, `roughness` and `distortion` came from a [Leva](leva.md) panel without any glue.
 
 **Watch out:**
+- **`<Html>`:** in the Spark island scene, its wrapper div appeared next to the canvas but its content never rendered (React 19.3). We project a DOM label ourselves instead.
+- **`<Text>` (troika):** it stopped Spark's splats rendering (see [troika-three-text](troika-three-text.md)).
 - **Glass over a dark background looks black.** Transmission shows what's behind it; place it in front of something.
 - **The transmission render is a second full-scene render** at `resolution` px. Fine for one hero object; costly for many.
 
