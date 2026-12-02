@@ -88,6 +88,7 @@ export function ParticleIcon({ mode }: { mode: "night" | "day" }) {
   const particles = useRef<Particle[]>([])
   const colours = useRef<Record<Tone, number[]> | null>(null)
   const clock = useRef(0)
+  const shown = useRef<"night" | "day" | null>(null)
   const reduced = useReducedMotion()
   const size = toggleSize.knob
 
@@ -99,7 +100,11 @@ export function ParticleIcon({ mode }: { mode: "night" | "day" }) {
     colours.current ??= readTones(el)
     const cells: Cell[] = [...icons[mode]].sort((a, b) => angle(a.x, a.y) - angle(b.x, b.y))
     const list = particles.current
-    const first = list.length === 0
+    // Only a real change of picture bursts. StrictMode runs this effect twice on
+    // mount, and the second run must not scatter the first picture.
+    if (shown.current === mode) return
+    const first = shown.current === null
+    shown.current = mode
     while (list.length < Math.max(icons.night.length, icons.day.length)) {
       list.push({ x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, rgba: [255, 255, 255, 0], goal: [255, 255, 255, 0], releaseAt: 0 })
     }
@@ -140,7 +145,7 @@ export function ParticleIcon({ mode }: { mode: "night" | "day" }) {
     if (!el || !ctx) return
     const dt = Math.min(0.05, delta / 1000)
     clock.current += dt
-    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    const dpr = Math.min(4, window.devicePixelRatio || 1)
     if (el.width !== Math.round(size * dpr)) {
       el.width = Math.round(size * dpr)
       el.height = Math.round(size * dpr)

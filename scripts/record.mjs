@@ -257,6 +257,34 @@ const recipes = {
       { click: "[aria-label='Show card number']", hold: 4800 },
     ],
   },
+  // Day, night, day, night, like the reference's taps. Framed like its crop (track
+  // in the middle with room for the glow).
+  "particle-toggle": {
+    path: "/particle-toggle",
+    stage: "main",
+    viewport: { width: 400, height: 260 },
+    scale: 3,
+    hold: 900,
+    steps: [
+      { click: "[role=switch]", hold: 1300 },
+      { click: "[role=switch]", hold: 1300 },
+      { click: "[role=switch]", hold: 1300 },
+      { click: "[role=switch]", hold: 1500 },
+    ],
+  },
+  // The same at 62.5fps, for `npm run analyse` timing.
+  "particle-toggle-measure": {
+    path: "/particle-toggle",
+    stage: "main",
+    viewport: { width: 400, height: 260 },
+    scale: 2,
+    fps: 62.5,
+    hold: 600,
+    steps: [
+      { click: "[role=switch]", hold: 1200 },
+      { click: "[role=switch]", hold: 1200 },
+    ],
+  },
   "ascii-field": {
     path: "/ascii-field",
     stage: "main",
