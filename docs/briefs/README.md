@@ -7,7 +7,7 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 | Main | Interaction Lab | `local_73eed78f-eb83-484d-a8b0-1dad43f8b7ff` | [main.md](main.md) | `docs/DEFINITION.md`, `docs/NOTES.md`, `docs/briefs/`, `CLAUDE.md` |
 | Libraries | Libraries | `local_f000ed37-f61f-441a-9416-be0d9cb93f3c` | [libraries.md](libraries.md) | `docs/libraries/`, `app/lab/`, `components/lab-vendor/` |
 | Making | Making | `local_d8ef6c0a-66fb-4955-81c2-d106259a716c` | [making.md](making.md) | the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/`, the export step, and the shared setup files (below) |
-| Lab Inbox | Lab Inbox | added here when it starts | [inbox.md](inbox.md) | `docs/references/`, `reference/x-*/` |
+| Lab Inbox | Lab Inbox | `local_73004052-1588-4f41-9358-2b7c2a2a1904` | [inbox.md](inbox.md) | `docs/references/`, `reference/x-*/` |
 
 "Inbox" alone is the user's Second Brain inbox, a different project. Never message a thread by name: use the session ID in this table.
 
