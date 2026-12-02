@@ -4,6 +4,15 @@
 
 Generated from C:\Users\Jack\.openclaw\shared\cursor\rules. Edit the shared rules, not this file, unless the rule is project-specific.
 
+# Interaction Lab: read this first (project-specific)
+
+**What this project is:** `docs/DEFINITION.md`, agreed with the user. Every thread works from it and nothing else. `docs/NOTES.md` holds the user's own words and every decision, dated.
+
+**Where this project overrides the shared rules below** (the user's decisions, 2026-12-02):
+- **Libraries are chosen per piece from the catalogue** (`docs/libraries/`), not from the fixed stack in "Library Stack". shadcn and Motion are the favourites, but no piece has to use them. Use whatever makes the piece best. This also loosens "Shadcn First": it applies to ordinary UI around a piece, not to the piece itself.
+- **"Recreating a UI from a reference" below is replaced by the reference library.** Don't write `reference/<name>/SPEC.md`. A reference's analysis lives in `docs/references/<author>-<post id>/` (format in `docs/references/README.md`), and it does the spec's job. The user reviews finished pieces in the main thread against the reference, so that's where comparing happens.
+- **Only the user decides a piece is finished.** It goes "In review" in the main thread, never straight to Replicated or Remixed.
+
 # Library Stack
 
 Reach for libraries in this order. Start at the top, only go deeper when the layer above can't do it.
@@ -73,12 +82,13 @@ Reference images live in `reference/`. Treat them as the source of truth for loo
 
 - **Documents are Markdown in `docs/`.** That covers anything that's mostly words and tables: research briefs (`docs/research/`), studies and teardowns (`docs/studies/`), plans and catalogues. Don't publish these as styled web pages. Agents read them as input, and the user gets them as files.
 - **Pages are only for things that move or are played with:** component showcases, generative pieces, live demos.
-- Specs that live next to a reference stay in `reference/<name>/SPEC.md`.
+- **Reference analyses are Markdown in `docs/references/`.** The reference's own media stays local in `reference/x-*/`, out of git and out of anything published.
 
 # Library catalogue (project-specific)
 
 `docs/libraries/` is the record of every library we've explored: what it can do, what we made with it, and when to use it. `docs/libraries/README.md` is the index. The Libraries thread maintains it.
 
-- **Before building anything** (a replica, a rich interaction, a generative piece), read the index and the relevant entries. Prefer a library we've proved over hand-writing the same thing.
-- In the spec or the summary of the work, name which libraries you chose and why.
+- **Before building anything** (a replica, a remix, a generative piece), read the index and the relevant entries. Prefer a library we've proved over hand-writing the same thing.
+- **Every entry says how to recognise the library by eye.** The inbox matches references against those signatures.
+- In the reference's analysis or the summary of the work, name which libraries you chose and why.
 - If you learn something new about a library while using it (a limit, a trick, a bug), add it to that library's entry.
