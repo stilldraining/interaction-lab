@@ -86,8 +86,12 @@ const libraries = [...packages].sort(([a], [b]) => a.localeCompare(b))
 const globalsPath = path.join(root, "app", "globals.css")
 const globals = readFileSync(globalsPath, "utf8")
 if (!globals.includes('@import "tailwindcss";')) fail('globals.css no longer has @import "tailwindcss";')
+// app/layout.tsx sets Inter with next/font; the export brings the same font from
+// fontsource itself, so it doesn't depend on globals.css importing it.
+const layoutFontImport = '@import "@fontsource-variable/inter";'
 const cssInput =
   globals.replace('@import "tailwindcss";', '@import "tailwindcss" source(none);') +
+  (globals.includes(layoutFontImport) ? "" : `\n${layoutFontImport}`) +
   "\n" +
   ownFiles.map((f) => `@source ${JSON.stringify(slash(f))};`).join("\n") +
   "\n"
