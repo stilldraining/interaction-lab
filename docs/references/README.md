@@ -51,6 +51,8 @@ A **concept** is one thing someone could make and use on its own: a component, a
   - **Fit expansions to a law.** If a ring or wave grows like √t, or linearly, give the law, not an easing curve.
   - **Check bright colours against samples.** Estimates of glowing colours tend to come out too bright.
   - **Note layering and how things dim.** Say which element stays on top during a move, and whether things behind darken or fade.
+  - **Time recurring events by measuring them.** Track a quantity frame by frame (white coverage, for example), never time events from a low-frame-rate strip.
+  - **Sample marks at their centres, and count grids exactly.** The brightest pixels are compression ringing and read about 10% too bright. Give a grid as columns × rows, plus its pitch and offset.
 - **How sure the build is.** Each library or technique is one of:
   - **confirmed:** we've made it ourselves with that library and it matched;
   - **strong:** it carries that library's visual signature, and that look has actually been seen, in our own frames or a demo the catalogue entry says was watched running;

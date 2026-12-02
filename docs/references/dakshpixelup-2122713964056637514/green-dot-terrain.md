@@ -23,6 +23,15 @@ analysed: 2026-12-02
 
 **Scale:** 1080×1350 (4:5 portrait poster), shown at its own size. It's art, not a control, so sizes are canvas px at 1080 wide.
 
+
+> **Corrected after the replica (2026-12-02):** where these conflict with the body below, these win.
+> - **Shoreline:** the mint is a 2–3-cell-thick shoreline (coasts, lakes, narrow channels), not a one-cell outline. The rule is: land within 2–3 cells of water.
+> - **Flashes:** three per loop, at 0.72, 2.33 and 3.80 s, all identical. Each is a band that sweeps across the land and drains, not a patch growing in place.
+> - **Twinkles:** they step at 10 Hz, with about one in ten changing per step.
+> - **Grid:** 80 × 100 cells, pitch 13.5 px, offset (7.5, 6).
+> - **Colours** (sampled at dot centres): mint #83dc90, mid #418e58, dark #24623f, small #336148.
+> - **Shares of the cells:** water 44%, mint 12%, small 20%, dark 15%, mid 7%.
+
 ## What makes it good
 
 **Stillness broken by light.** The map itself never moves, so each white flash reads as an event, as if the system were scanning or something were happening there. The bright outline row makes the noise shapes read as coastlines rather than blobs.
