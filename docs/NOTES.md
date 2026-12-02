@@ -379,5 +379,5 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   - the rim sometimes swings the other way;
   - small details, such as the sun being 65 cells.
 
-  *Claude's suggestion, not yet agreed:* make these a variant of the toggle after the first run, never changing the approved one.
+  **Agreed (2026-12-02):** Making builds these as a variant of the toggle after the first run, beside the approved one, never changing it.
 - **Where the inbox works.** It couldn't write into the main folder from its own copy, because the app's guard blocked it. You chose to reopen it directly in the main folder (option A). The kaolti analysis was moved across.
