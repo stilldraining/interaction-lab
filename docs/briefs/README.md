@@ -11,7 +11,7 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 
 ## Rules for every thread
 
-- **Work in the main project folder,** `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, never in a copy of your own. Everyone sees the same files and reference media.
+- **Work in the main project folder,** `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, never in a copy of your own. Everyone sees the same files and reference media. If your session was opened in a worktree, work in the main folder by its full path anyway, and run git there with `git -C <main folder>`.
 - **Touch only what you own.** Commit your own files when a piece of work is done. Never push.
 - **Talk to other threads by message,** addressed by session name. A message wakes a thread that's open but idle. If a thread isn't running, the status in Notion is the record, and it picks the work up when it's opened.
 - **The user only talks in the main thread and the inbox.** Questions, reviews, and anything that costs money or needs an account go to the main thread ("Interaction Lab").

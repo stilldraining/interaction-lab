@@ -33,8 +33,8 @@ Rules to keep:
 1. **Build the export step.** It produces a piece's artifact from the project's own code: the live piece on its stage, with a short sheet underneath (what it is, how it's built, which libraries, a link to the reference post). The sheet's look stays plain for now.
 2. **Prove it on the particle toggle.** Publish the export as a **new** artifact, beside the approved one, never replacing it. Bring both to the main thread for the user to compare.
 3. **Be honest about limits.** Say plainly what the export step can't yet handle. Heavy 3D or shader pieces are unproven.
-4. **Take over "Last signal".** It's a generative piece in progress: `showcase/last-signal-spike.html`, uncommitted in `.claude/worktrees/dreamy-chatelet-71a3b1`, with notes in the Spark catalogue entry. Copy it into the main folder and commit it so it can't be lost, then park it until after the first run.
+4. **Take over "Last signal".** It's a generative piece in progress: `showcase/last-signal-spike.html` (already saved in master), with notes in the Spark catalogue entry and in the memory note "Last signal piece". Park it until after the first run.
 5. Message the main thread when the first job is done.
 
 ## Where you work
-In the main project folder, not a worktree. You own the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/` and the export step.
+In the main project folder, `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, not a worktree (see the README for the worktree case). You own the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/` and the export step.
