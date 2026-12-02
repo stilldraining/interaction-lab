@@ -1,0 +1,25 @@
+{
+  "title": "Deployment Deck",
+  "kind": "Replica",
+  "entry": "app/deployment-deck/page.tsx",
+  "what": [
+    "A deploy you can feel progressing. Each stage's card fills an LED track in its own colour, with chevrons of light running through it; when the stage is done the card folds into a slim row on top of the deck, glowing for a moment, and the next stage rises in. At the end the deck settles on a \"Deployed\" card with each stage's time.",
+    "Tick \"Fail the build next time\" and press Redeploy: the build turns to red static at Building and stops."
+  ],
+  "how": [
+    "Motion runs the deck: every stage is one card that animates between its places (front, then row one, two and three, each narrower), so finishing a stage is a single fold. Log lines and the card's content swap with a blur.",
+    "The LED track is a canvas of ~178 × 16 tiny cells, the clip's grid: cells behind the fill edge light in the stage colour through a 4 × 4 Bayer dither whose density rides on moving chevrons and packs solid towards a bright edge; ahead of it the colour glows out into dim grey cells that twinkle. Stage times, colours and log lines are the clip's.",
+    "Built rather than adapted from Skecher UI's deployment-process: the clip's clean filled rows and its finer LED grid were closer from scratch, and this keeps unlicensed code out of the published page."
+  ],
+  "libraryNotes": {
+    "motion": "the folds, the rising cards and the blur swaps",
+    "lucide-react": "the stage icons (the clip's are duotone glyphs)",
+    "radix-ui": "under the shadcn Checkbox and Label",
+    "cn": "joins Tailwind classes",
+    "react": ""
+  },
+  "reference": {
+    "url": "https://x.com/stoicdesignn/status/2127646050039267684",
+    "author": "@stoicdesignn"
+  }
+}
