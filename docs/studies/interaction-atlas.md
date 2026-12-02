@@ -1,5 +1,11 @@
 # Interaction Atlas: rich UI is small parts, stacked
 
+> **Retired, 2 December 2026.** The reference library (`docs/references/`) has taken its place, organised per concept. Two things carry over:
+> - **The seven studies** are starting notes for the inbox when it analyses those posts (kshvbgde, a1x45h, stoicdesignn, dakshpixelup x2, motiondotdev, kyleanthony). Anything taken from here gets re-checked against the frames.
+> - **The "Have" column** of the parts catalogue says which existing pieces already do something (a width morph in Collapsing Sidebar, for example). The Libraries thread folds these into the catalogue's "what we made with it".
+>
+> Its layers live on as the analysis template's property sections. Nothing else here is current, and nothing here is a plan.
+
 *Study, 1 December 2026. Written from frame-by-frame studies of each post's video. None of their media is included; the designs belong to the people credited.*
 
 None of the seven pieces is one clever effect. Each is four to six single-interaction parts, one per layer, composed into one moment. Many of those parts already exist somewhere in this project. The job is to make them a kit an agent can compose.

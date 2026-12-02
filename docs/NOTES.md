@@ -244,5 +244,95 @@ This is context, not a plan. None of it is agreed as the way forward.
 - ~~**Made of marks:**~~ **Answered (2026-12-02):** it's common in this set rather than the core. It's very popular at the moment, and you like it.
 - ~~**UI over art:**~~ **Answered (2026-12-02):** a one-off you liked there, "but it's still cool".
 - ~~**More moments of use:**~~ **Answered (2026-12-02):** they get defined as they happen. "The difference between this project and another one is that the other one is very easy for me to define because I know exactly what I want, whereas with this, I don't know as much about what we're making here."
-- **Made of marks:** most of your references are built from dots, pixels, glyphs or particles. Is that the core of what you want, or just common in this set?
-- **UI over art:** is putting interface pieces over generative or painted backdrops (disarto) a direction, or a one-off?
+
+## The independent review (2026-12-02)
+An Opus 5.5 reviewer read the documents cold (commit 064d5b6), without Claude's opinions. It found 15 issues; 8 block the first run. Claude fixed the purely mechanical ones straight away:
+- the clip line in DEFINITION.md;
+- duplicate open questions in this file;
+- the folder naming in the reference library;
+- a broken header in the library index;
+- the corrupted particle toggle spec, now repaired, with its colours matched to the tuned version;
+- `reference/README.md`, which still pointed at the old SPEC.md routine.
+
+The rest are questions for you, below.
+
+**Blocking the first run**
+1. **How threads hand work to each other.** Nothing says how the inbox reaches Making, how Libraries tells the inbox it's done, or how your answers here reach Making. Each thread is a separate session that nothing wakes up.
+2. **Shared files.** Threads run in their own copies of the project. The reference media is kept out of git, so Making would never see the inbox's frames, and work on separate copies has to be merged by someone.
+3. **Making checking its own work.** The CLAUDE.md change removed the step where the maker compares its piece frame by frame with the reference and fixes the differences. Without it, every obvious mismatch becomes a review round for you.
+4. **Recognising libraries by eye.**
+   - It can't spot a library we don't know.
+   - Much top work is custom code: Navedux's post says "mostly webgl and custom code", and the toggle is hand-written. Those pieces would wait on Libraries for a library that may not exist.
+   - Ignoring the post's text throws away evidence: Navedux names illos.dev, which is in the catalogue. You said we shouldn't *need* to read the post; the documents turned that into a ban.
+5. **Older rules still loaded.** Claude's memory still tells threads things DEFINITION.md doesn't say or contradicts: the Post button on every page, placeholder copy instead of real brand names, variants next to approved work, asking before installs (with no way for Making or Libraries to ask you).
+6. **Judging the analyses.** The first five are meant to prove the format, but nothing says who reads them, where, or what "right" looks like. You never see the structure or feel marks.
+7. **What the artifact is.** The toggle's artifact is a hand-made copy of the project's component, with different library versions and colours that had already drifted. Is the artifact the piece itself, or a copy? Which one do you approve?
+8. **The "how to recognise it" sections.** None exist yet. Most libraries have never been used, so there are no frames of "what we made with it".
+
+**Not blocking**
+9. **What the concept template is missing.** It can't hold:
+   - continuous or pointer-driven motion;
+   - source assets and mappings, such as the Navedux wing shape;
+   - the card copy;
+   - the reference's scale (most clips are 2× retina);
+   - behaviour the clip never shows but a real control needs.
+
+   Sound can't be judged by ear. Nothing says how to split a post into concepts.
+10. **Where a remix's new feel comes from.** Claude picks it, it's taken from another reference, or you give a direction.
+11. **Gaps in the statuses.** Nothing says:
+    - who marks a piece approved;
+    - how to keep the post's table in step;
+    - which comes first, the row or the file;
+    - how one concept can be both replicated and remixed.
+12. **Shared rules that still apply where they shouldn't.** "No custom CSS or inline styles" sits badly with canvas and shader pieces.
+13. **Scope.**
+    - Structure or feel marks on every property, even for "document only".
+    - Recognition sections for all ~100 libraries before the first run, rather than only the ones the first five need.
+    - "Document only" waiting on Libraries.
+
+**Your answers to the review**
+- **1. How threads reach each other** (2026-12-02): option B of Claude's three. The threads message each other directly, and a message wakes a thread that's open but idle. Notion's status is the record of where everything is, so a thread that has been closed picks up its work from Notion when you open it next. *(The other options were A, you carry every hand-off, and C, threads only watch Notion.)*
+- **2. Where threads work** (2026-12-02): option A of Claude's two. All threads work in the main project folder, so everyone sees the same files and reference media straight away. Each thread owns its own files and commits them: the inbox owns `docs/references/`, Libraries owns `docs/libraries/`, and Making owns the pieces. *(The other option was B, separate copies merged after every hand-off.)*
+- **3. Making checks its own work first** (2026-12-02): option A of Claude's two. Before a piece comes to you, Making compares it frame by frame with the reference, fixes what it can, and tells you what's still different. A replica is compared on everything; a remix only on its structure, since its feel is meant to differ. *(The other option was B, you as the only check.)*
+- **4. What the artifact is** (2026-12-02): option B of Claude's three. Each piece is built in the project, which is the source of truth. A small export step packs that same code into the artifact page, so nothing is re-made by hand and what you approve is the real piece. The export step doesn't exist yet, so it's a foundation to build before the first run. *Claude's note:* it's confident for interface pieces, not yet proved for heavy 3D or shader pieces. *(The other options were A, build straight into the artifact, and C, re-make the artifact by hand as today.)*
+- **5. How it's built** (2026-12-02): option B of Claude's two. It's a recipe: what we should use to make the piece, not a guess at what the author used.
+  - It's worked out mainly by looking at the piece and matching it against the catalogue.
+  - The post's text counts as supporting evidence. You'd said we shouldn't *need* to read it; Claude had written that down as a ban.
+  - "Custom technique" is a valid answer, described well enough to build from, and it doesn't make anything wait.
+  - The inbox only asks Libraries, and waits, when a library looks like it would do the job better than custom code.
+
+  *(The other option was A, what the author actually used.)*
+- **6. The "how to recognise it" sections** (2026-12-02): option A. Every catalogue entry gets one before the first run. You asked whether this one was important, and Claude agreed it was more important than it had first made out: it's the core of the second goal, and it decides whether a recipe uses a proven library or falls back to custom code. Claude had first suggested B, doing only the libraries the first five references need. For libraries we've never used, a section describes the library's own demos and says so. Our own frames replace that once we've made something with it.
+- **7a. The Post button note in Claude's memory** (2026-12-02): removed (option A), so no thread builds Post buttons. It stays in DEFINITION.md under "later". The old pages that already have one keep it.
+- **7b. Real copy, stand-in brands** (2026-12-02): option A of Claude's two. A replica copies the reference's text exactly: titles, labels, status messages, numbers. Only brand names, logos and wordmarks get neutral stand-ins, matched in length, weight and shape so the layout doesn't move. *(Claude explained why: a published artifact can't pass itself off as a real company. The other option was B, the older, looser placeholder rule.)*
+- **7c. Approved pieces are never overwritten** (2026-12-02): option A. Kept, and now written into DEFINITION.md. Once you've approved a piece, a later change ships as a variant next to it. *(Your rule from 2026-10-11, after Claude replaced the "snap" nav version you liked.)*
+- **7d. Installs** (2026-12-02): option B of Claude's three. Free packages install freely from the official package registry, pinned to an exact version and recorded in the library catalogue. Spending money and creating accounts always need your yes, which isn't optional. *(The other options were A, approve every install, and C, free installs plus a daily list.)*
+- **7e. The garment range note** (2026-12-02): option A. It's moved out of this project's memory into your home-folder memory (there's no garment project folder), so Interaction Lab threads no longer read it.
+- **8. Judging the analyses** (2026-12-02): option A of Claude's three. For the first five, each analysis comes to this thread as a short summary in plain terms: what the piece is, what makes it good, the recipe, what was marked structure and what feel, and anything guessed. You correct what's wrong, and the corrections go back into the format. The format counts as right once your corrections stop being about the format itself. *(The other options were B, you read the files or Notion yourself, and C, no separate check.)*
+- **9. What the template couldn't hold** (2026-12-02): yes, all added.
+  - **Scale:** most clips are 2×, and every size is given at 1×.
+  - **Content:** exact text, with stand-ins for brands only.
+  - **Source assets and their mappings.**
+  - **Motion that's always moving or follows the pointer.**
+  - **Behaviour not shown in the clip,** marked "invented". Every value is now measured, estimated or invented.
+  - **A rule for splitting a post into concepts.**
+  - **Sound:** "has an audio track" only, since Claude can't listen.
+- **10. Where a remix's new feel comes from** (2026-12-02): "go with what you think is right here." Claude's suggestion, A with B as one of the ways it chooses and C as an override:
+  - Making picks the new feel itself, bold enough to be its own thing.
+  - It draws on the whole reference library, which includes taking the feel from another reference, and on your taste as recorded in this file.
+  - The piece's sheet says what feel it went for and what inspired it.
+  - When you do have a direction ("make it glass"), yours wins.
+- **11. The status gaps** (2026-12-02): yes to all of Claude's fixes.
+  - This thread marks a piece approved or sends it back, on your word.
+  - Status lives only in the concept's file and its Notion row, not in the post's table.
+  - The file is written first, then the Notion row.
+  - One status per concept shows the latest, and every piece made is listed under "Made".
+  - Making uses "Waiting on Libraries" too.
+- **12. The shared styling rules** (2026-12-02): option A of Claude's two. No custom CSS, no inline styles and Tailwind only cover ordinary UI: standard controls, page layout and the sheet under a piece. Inside a piece, Making uses whatever gets the result (canvas, shaders, custom CSS where it's needed), and still keeps colours and sizes as named values where it can, so a remix can swap them. Written into CLAUDE.md as a project-specific override; the shared rules themselves are untouched. *(The other option was B, strict everywhere.)*
+- **13a. Structure-or-feel marks on every analysis** (2026-12-02): option A. Every analysis is marked, not only remixes, so any documented reference can feed a later remix, and there are more examples for finding your line. *(The other option was B, marks only when you choose remix.)*
+- **13b. "Document only" never waits** (2026-12-02): option A. The analysis notes any library still to learn, and the Libraries thread learns it in its own time. Only replicate and remix wait for Libraries, because Making needs the full recipe. That means the inbox now asks its question before any waiting happens. *(The other option was B, everything waits.)*
+- **13c. The Atlas** (2026-12-02): "I think the references have kind of become the atlas, right? … Is there anything that we can obtain from the atlas that's useful? Otherwise, just retire it." Retired. Two things carry over:
+  - **The seven studies** are starting notes for the inbox when it analyses those same posts, re-checked against the frames.
+  - **Which existing pieces already do what** gets folded into the catalogue's "what we made with it".
+
+  Its layers already live on as the template's property sections. The catalogue's Atlas-based organisation (the "lookup by part" table and the "matches" fields) is retired as the Libraries thread writes the recognition sections.

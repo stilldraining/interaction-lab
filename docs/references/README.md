@@ -10,7 +10,7 @@ docs/references/
   hand-picked.md            your hand-picked set, the first to go in
   _template/post.md         the template for a post
   _template/concept.md      the template for a concept
-  <author>-<post id>/       one folder per post
+  <author>-<post id>/       one folder per post, named like the grabber names it: lowercase, with anything that isn't a letter or digit turned into a hyphen (@disarto_max → disarto-max-2030687616652193795)
     README.md               the post: where it came from, and its concepts
     <concept>.md            one analysis per concept
 ```
@@ -24,23 +24,33 @@ docs/references/
 1. **Grab it.** `npm run reference -- <link or file>` saves the media, frames and timings in `reference/`.
 2. **Split it into concepts** and write the post's README.md.
 3. **Analyse each concept** with [_template/concept.md](_template/concept.md).
-4. **Match how it's built against the library catalogue** (`docs/libraries/`) by looking at it. If a library we don't know is involved, or nothing in the catalogue could have made it, ask the Libraries thread and wait for it.
+4. **Work out how we should make it** (the recipe). Look at it and match it against the library catalogue (`docs/libraries/`), using the post's text as supporting evidence. "Custom technique" is a valid answer and doesn't wait on anyone. When a library we don't know looks like the best way (the post names one, or the look clearly comes from a library rather than custom code), note it in the recipe as "to learn".
 5. **Describe it to you, and ask: replicate, remix or document only?**
-6. **For replicate or remix,** hand the concept to the Making thread. Its analysis travels with it.
+6. **For document only,** stop there. Any library marked "to learn" goes to the Libraries thread without waiting, and the recipe is updated once it's learned.
+7. **For replicate or remix,** first ask the Libraries thread to learn any library marked "to learn", and wait for it (status: Waiting on Libraries). Then hand the concept to the Making thread. Its analysis travels with it.
+
+## Splitting a post into concepts
+
+A **concept** is one thing someone could make and use on its own: a component, a control, a scene.
+- Everything that belongs to that thing stays in its concept, even when it's a separate little moment (a1x45h's Done button squishing is part of the card deck, not a concept of its own).
+- A post gets a second concept only when it shows a second independent thing: another clip of something different, or one clip showing two things that don't depend on each other.
+- When in doubt, keep it as one concept and say so in the post's notes.
 
 ## Rules for every analysis
 
 - **Structure or feel.** Every property is marked **S** (structure: a remix keeps it) or **F** (feel: a remix changes it). Your corrections to these marks are how we find where your line sits.
 - **Words, then values.** Every property has its feel in plain words, then its exact values.
-- **Measured or estimated.** Every value says how it's known:
+- **Measured, estimated or invented.** Every value says how it's known:
   - **measured:** from the analyser, picked from a frame, or counted from frames;
-  - **estimated:** judged by eye.
+  - **estimated:** judged by eye;
+  - **invented:** the clip doesn't show it, so it was made up (behaviour a real control needs, for example).
+- **Sizes are at 1×.** Note the clip's scale first (most are 2×), then give every size as CSS pixels at 1×.
 - **How sure the build is.** Each library or technique is one of:
   - **confirmed:** we've made it ourselves with that library and it matched;
   - **strong:** it carries that library's visual signature, as described in the catalogue;
   - **guess:** a plausible way to make it, not yet backed by a signature.
 
-  The match is made by looking at the piece, not by reading the post.
+  The match is made mainly by looking at the piece. The post's text is supporting evidence, never the only evidence.
 - **What we made from it.** When something is made from a concept, its analysis records what matched, what fell short and what fixed it. Anything learned about a library goes into that library's catalogue entry too.
 
 ## Tags
@@ -64,15 +74,16 @@ The status moves through these in order, and Notion shows it as it changes (agre
 | Status | Meaning | Who has it |
 |---|---|---|
 | Analysing | The inbox is breaking it down | Inbox |
-| Waiting on Libraries | The inbox needs a library learned or found first | Libraries |
+| Waiting on Libraries | The inbox, or Making mid-build, needs a library learned or found first | Libraries |
 | Documented | Analysed and saved, nothing more asked | no one |
 | To replicate / To remix | You chose to make it; it's queued for Making | Making |
 | Making | The Making thread is working on it | Making |
 | In review | Making thinks it's ready; you're judging it in the main thread | You |
 | Replicated / Remixed | You approved it; "Made" links to the artifact | no one |
 
-- **Only you move a piece out of review.** Approved → Replicated or Remixed. Not good enough → back to Making, with your notes written into the concept's "What we made from it" section.
-- Whichever thread changes a status updates the concept's file and its Notion row together.
+- **Only you move a piece out of review.** Approved → Replicated or Remixed. Not good enough → back to Making, with your notes written into the concept's "What we made from it" section. The main thread makes the change, on your word.
+- **The file comes first.** The inbox writes the concept's file (status Analysing), then creates its Notion row. Whichever thread changes a status updates the file and the Notion row together. Status isn't kept anywhere else.
+- **One status per concept, showing the latest.** If a concept is replicated and also remixed, or remixed again, every piece made from it is listed under "Made" and in "What we made from it".
 
 ## The Notion mirror
 

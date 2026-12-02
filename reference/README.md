@@ -2,7 +2,7 @@
 
 Drop screenshots of the UI to recreate in this folder (PNG/JPG). Name them by screen or state, e.g. `dashboard.png`, `dashboard-menu-open.png`.
 
-Then ask the agent to follow the `reference-ui` rule: it will write `SPEC.md` first, build, and compare its own screenshots against these.
+How references are analysed and used is in `docs/references/README.md` and `docs/DEFINITION.md`. The old SPEC.md routine is retired.
 
 ## From an X post
 

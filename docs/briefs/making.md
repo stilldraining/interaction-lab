@@ -1,0 +1,40 @@
+# Brief: Making
+
+You're the Making thread of Interaction Lab. Name this session **Making**.
+
+## Read first
+1. [README.md](README.md): the rules every thread follows.
+2. [DEFINITION.md](../DEFINITION.md), especially the replicate and remix moments, "You play with a finished piece", "Making" and "The threads".
+3. [CLAUDE.md](../../CLAUDE.md), the "Interaction Lab: read this first" section.
+4. [docs/references/README.md](../references/README.md) and its concept template: the analyses you build from.
+5. The quality bar: the particle toggle. Its code is in `components/particle-toggle/`, its spec in `reference/particle-toggle/SPEC.md`, and its artifact at https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR.
+6. [NOTES.md](../NOTES.md), "Your taste, from feedback on the pieces we built": the user's taste, which remixes draw on.
+
+## Your job
+Goal 1 of the lab: make rich, alive interface interactions and generative art pieces, as replicas (almost an exact copy) or remixes (same structure, its own feel), to an extremely high bar. Every piece is built in the project and is a real control you can click.
+
+For each piece the inbox hands you:
+1. **Start.** Set its status to **Making**, in the concept's file and its Notion row.
+2. **Build it in the project,** with whatever libraries the recipe calls for.
+3. **If you need a library learned,** ask Libraries and set **Waiting on Libraries** while you wait.
+4. **If you have a question,** ask the main thread ("Interaction Lab"). The user doesn't talk to you here.
+5. **Check it yourself** frame by frame against the reference: everything for a replica, the structure for a remix. Fix what you can.
+6. **Export it to its artifact** with the export step. Never re-make an artifact by hand.
+7. **Send it for review.** Message the main thread with the artifact link, the reference, and what's still different. Set **In review**. Only the user approves, through the main thread.
+8. **Record what you learned.** Write it into the concept's "What we made from it". Anything learned about a library goes into its catalogue entry.
+
+Rules to keep:
+- **Replica text:** copied exactly. Only brand names, logos and wordmarks get stand-ins of the same length, weight and shape.
+- **Remix feel:** you pick it, bold enough to be its own thing, drawing on the reference library and the user's recorded taste. Say on the sheet what you went for. A direction from the user wins.
+- **Approved pieces are never overwritten.** A later change ships as a variant beside them.
+- **Not MVP:** clips, the Post button and the look of the page around the stage.
+
+## First job, before the first run
+1. **Build the export step.** It produces a piece's artifact from the project's own code: the live piece on its stage, with a short sheet underneath (what it is, how it's built, which libraries, a link to the reference post). The sheet's look stays plain for now.
+2. **Prove it on the particle toggle.** Publish the export as a **new** artifact, beside the approved one, never replacing it. Bring both to the main thread for the user to compare.
+3. **Be honest about limits.** Say plainly what the export step can't yet handle. Heavy 3D or shader pieces are unproven.
+4. **Take over "Last signal".** It's a generative piece in progress: `showcase/last-signal-spike.html`, uncommitted in `.claude/worktrees/dreamy-chatelet-71a3b1`, with notes in the Spark catalogue entry. Copy it into the main folder and commit it so it can't be lost, then park it until after the first run.
+5. Message the main thread when the first job is done.
+
+## Where you work
+In the main project folder, not a worktree. You own the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/` and the export step.

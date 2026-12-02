@@ -21,6 +21,8 @@ analysed: YYYY-MM-DD
 
 **Frames:** `reference/x-<author>-<id>/<states or media folder>/` (local only)
 
+**Scale:** <the clip's size and its scale, for example "1200×920 at 2×, so 600×460 at 1×". Every size below is given at 1×, as CSS pixels.>
+
 ## What makes it good
 
 <The single idea it hinges on. If you took this away, it would stop being this piece.>
@@ -31,12 +33,38 @@ Its states and the moves between them, in order.
 
 | # | State or move | What you see | Time | How known |
 |---|---|---|---|---|
-| 1 | <state> | <what's on screen> | <how long it holds> | measured or estimated |
-| 2 | → <move> | <what changes> | <duration, curve if known> | measured or estimated |
+| 1 | <state> | <what's on screen> | <how long it holds> | measured, estimated or invented |
+| 2 | → <move> | <what changes> | <duration, curve if known> | measured, estimated or invented |
+
+**Always moving or following the pointer.** Motion that isn't a step from one state to the next: loops, idle movement, things that track the pointer or react to where it is.
+
+| What moves | How it moves | Speed, period or range | How known |
+|---|---|---|---|
+| <what> | <continuously, on hover, following the pointer> | <values> | measured, estimated or invented |
+
+**Not shown in the clip.** Behaviour a real, clickable piece needs that the clip never shows: what an untried button does, what happens after the last item, keyboard use, the empty or idle state. Each one is marked invented, so you can see exactly what was made up.
+
+| Situation | What we'll make it do | Why that choice |
+|---|---|---|
+| <situation> | <behaviour> | <what in the clip suggests it> |
 
 ## Properties
 
 Every property is marked **S** (structure: a remix keeps it) or **F** (feel: a remix changes it). The feel comes first, in plain words, then the exact values.
+
+### Content
+The exact text, numbers and names on screen, so a replica copies them word for word. Brand names, logos and wordmarks are listed with the stand-in that replaces them (same length, weight and shape).
+
+| Where | Exact content | Stand-in (brands only) |
+|---|---|---|
+| <element> | <text, number or name as shown> | <stand-in, or blank> |
+
+### Source assets
+What the picture is made from beyond code: shapes and outlines, images, meshes, scans, fonts, and the mappings that turn them into marks (for example, brightness to dot size).
+
+| Asset | What it is | How it maps to what you see | How known |
+|---|---|---|---|
+| <asset> | <outline, image, mesh, font> | <the mapping> | measured, estimated or invented |
 
 ### Behaviour
 What it does: input, states, what each action causes.
@@ -74,7 +102,7 @@ Dots, pixels, glyphs, particles, shaders, splats, meshes: what the picture is bu
 | | | | | |
 
 ### Sound
-Leave as "none" if the clip has no sound.
+Claude can't listen to audio. Write "no audio track" or "has an audio track", and describe only what can be seen to go with it (for example, events that look timed to a sound). Fill in the sound properly only if you describe it.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
@@ -82,11 +110,11 @@ Leave as "none" if the clip has no sound.
 
 ## How it's built
 
-Matched by looking at the piece against the library catalogue (`docs/libraries/`), not by reading the post.
+The recipe: what we should use to make it, not a guess at what the author used. Matched mainly by looking at the piece against the library catalogue (`docs/libraries/`), with the post's text as supporting evidence. "Custom technique" is a valid answer: describe it well enough to build from.
 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
-| <which part of the piece> | <library name from the catalogue, or a technique> | confirmed, strong or guess | <the visual signature that matched> |
+| <which part of the piece> | <library name from the catalogue, or "custom: <technique>"> | confirmed, strong or guess | <the visual signature that matched, or what the post says> |
 
 **Sent to the Libraries thread:** <date and what was asked, or "nothing needed">
 

@@ -21,9 +21,11 @@ concepts: [<concept-file>, <concept-file>]
 
 ## Concepts
 
-| Concept | Kind | In one line | Status |
-|---|---|---|---|
-| [<Concept name>](<concept-file>.md) | Interface or Generative | <what it is> | Documented |
+| Concept | Kind | In one line |
+|---|---|---|
+| [<Concept name>](<concept-file>.md) | Interface or Generative | <what it is> |
+
+(Each concept's status lives in its own file and its Notion row, not here.)
 
 ## Notes
 

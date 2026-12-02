@@ -1,4 +1,4 @@
-try (tried)| Library | Layer | Status | Verdict | Use it for |
+| Library | Layer | Status | Verdict | Use it for |
 |---|---|---|---|---|
 | [shadcn/ui](shadcn-ui.md) | behaviour, material | adopted | adopt | Every standard control; the registry format other kits install through |
 | [Radix UI](radix-ui.md) | behaviour | adopted | adopt | Accessible behaviour under shadcn |

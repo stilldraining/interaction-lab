@@ -12,15 +12,20 @@ practical toggle (video px × 0.2). Its proportions are kept.
 - Rim: a 2px ring 4px outside the knob. It shows a 108° arc plus 10° fades, which reaches about 13% up the knob's sides.
 
 ## Night (off)
-- Stage: deep blue-black (`#1a1b23` → `#0e0f14`).
+- Stage: deep blue-black (`#1d1e27` → `#0c0d11`).
 - Track: near-black `#08080b`, set into the surface with a deep inner shadow.
-- Knob: frosted glass, grey `#5b5b63` at the top fading to `#3b3a55` at the bottom, with a lavender glow rising from its base.
-- A neon lavender rim line (`#c9c6ff` core, `#7a76ff` glow) wraps the knob's lower edge, 4px outside it, with a soft blue halo on the stage.
+- Knob: frosted glass, grey `#52525a` at the top through `#3c3b48`, warming to violet `#7774d8` at the base, with a lavender glow rising from it.
+- A neon lavender rim line (`#ecebff` core, violet glow) wraps the knob's lower edge, 4px outside it, with a soft blue halo on the stage.
 - Moon: a 13-cell disc. 74 lit warm-white cells form the crescent; the rest is a dim checkerboard (16–40%, fading to the top right). Three stars sit just off the grid, top right; the biggest has four dim arms.
 
 ## Day (on)
-- Stage: warm off-white (`#ecebe8` → `#dcdad5`) with an amber haze behind the knob.
-- Track: `#ecebe8`, raised, w## Motion (measured from the source video at 15fps from the tap, then matched frame by frame)
+- Stage: warm off-white (`#f1f0ec` → `#d8d5cf`) with an amber haze behind the knob.
+- Track: `#ecebe8`, raised, with a soft drop shadow and a faint inner edge.
+- Knob: cream white (`#f8f6f2` at the bottom, `#f6ebd6` in the middle), with amber light (`#f7c978`) washing down from its top edge.
+- A neon amber rim line (`#ffd43b`) wraps the knob's upper edge, with a warm haze behind it.
+- Sun: a solid disc of dark-grey cells with eight short rays.
+
+## Motion (measured from the source video at 15fps from the tap, then matched frame by frame)
 - **Theme:** stage, track, knob, rim and haze crossfade in about 0.16s. The original shows a single mid-grey frame.
 - **Knob:** the leading edge springs faster than the trailing one (0.22s, bounce 0.2 against 0.34s, bounce 0.1), so the knob stretches about 1.25× and thins. It reaches the far end at about 0.2s and settles by about 0.35s. A press dips it to 0.97.
 - **Rim:** it doesn't just crossfade. It swings round the knob's leading side (bottom → right → top going to day, top → left → bottom going back). That is always counter-clockwise on screen, half a turn per toggle, on a spring of 0.7s with bounce 0.1. It lands at about 0.65s, well after the knob.
@@ -30,12 +35,6 @@ practical toggle (video px × 0.2). Its proportions are kept.
   3. Colours follow the new picture within about 0.1s. Spare cells fade out in the cloud, and missing ones fade in.
 - **Reduced motion:** the knob slides without stretching, the rim jumps, and the icon swaps without the burst.
 - **Not measured:** the analyser can't isolate the knob on a pixel row (it's lighter than the night track in both themes), so the knob springs are matched by eye against the frame sheets.
-
-s fade out, and missing ones fade in from the cloud.
-  - Colours blend from the old icon's to the new one's along the way.
-- **Theme:** stage, track, knob, rim and haze crossfade over about 0.45s.
-- **Press:** the knob dips slightly (scale 0.97).
-- **Reduced motion:** the knob moves without stretching, and the icon swaps without the burst.
 
 ## Build
 - shadcn `Switch` as an invisible layer over the whole track: role, keyboard, focus and checked state.
