@@ -1,15 +1,4 @@
-# Library catalogue
-
-*Kept by the Libraries thread. Read this before building anything; see the "Library catalogue" rule in CLAUDE.md.*
-
-Every library we've looked at, what it can really do, what we made with it, and when to use it. Entries marked **candidate** are seeded from the [research brief](../research/alive-ui-toolkit.md) or the user's Resources library and haven't been tried yet: treat their claims as unverified. **Tried** and **adopted** entries say what actually happened.
-
-**Status:** candidate (not tried) · tried (built something with it) · adopted (in the project's stack) · rejected.
-**Verdict:** adopt · try · watch · skip. A candidate's verdict is the brief's; it changes once the library is tried.
-
-## Index
-
-| Library | Layer | Status | Verdict | Use it for |
+try (tried)| Library | Layer | Status | Verdict | Use it for |
 |---|---|---|---|---|
 | [shadcn/ui](shadcn-ui.md) | behaviour, material | adopted | adopt | Every standard control; the registry format other kits install through |
 | [Radix UI](radix-ui.md) | behaviour | adopted | adopt | Accessible behaviour under shadcn |
@@ -166,13 +155,13 @@ The [Interaction Atlas](../studies/interaction-atlas.md) parts that aren't built
 | Depth stack with focus pull | motion | **Built:** SmoothUI Time Machine Stack, blur behind the front panel ([lab](smoothui.md#what-we-made-with-it)); Skecher `deployment-process` (deck), `morph-stack` | Motion. Aceternity Card Stack is timer-only with no focus pull, so look only |
 | Completed steps stack up | motion | Skecher `deployment-process` | Motion layout |
 | Iridescent shockwave wipe | material | **Built:** Paper shaders `ShaderMount` + own GLSL ([lab](paper-shaders.md#what-we-made-with-it)) | |
-| Depth-of-field blur | material | CSS filter by distance | Cult UI `shader-lens-blur` and `edge-blur`; Magic UI `progressive-blur`; Crucible `haze`; React Bits `GradualBlur`; Morphiq `depth-of-field` (Pro) |
-| Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)) ; registry candidates: Crucible `contour` and `sonar`, React Bits `Topography` and `MagicRings`, shad-fx `shad-fx-rings`, Soonish `sonar` |
-| Rolling digits (odometer) | motion | NumberFlow (built, [lab](number-flow.md#what-we-made-with-it)) | Tactile UI `odometer` (true carry); Hairline `number-roll`; Kino `roll`; Bevel `number-wheel`; Kinetic `scrub-number-field`; React Bits `Counter` |
-| LED dot matrix | field | cobe dot globe (built, [lab](cobe.md#what-we-made-with-it)) | Doto UI `dots` and `dotfont` (Nothing OS style); Magic UI `glyph-matrix`; Cult UI `lightboard`; Soonish and dotmatrix loaders; React Bits `DotGrid` |
+| Depth-of-field blur | material | CSS filter by distance | Cult UI `edge-blur` (its `shader-lens-blur` is a pointer lens, not a blur); Magic UI `progressive-blur`; Crucible `haze`; React Bits `GradualBlur`; Morphiq `depth-of-field` (Pro) |
+| Contours and pulse rings | field | **Built:** textmode.js material shader ([lab](textmode-js.md#what-we-made-with-it)); vector contours with d3-contour ([lab](d3.md#what-we-made-with-it)) | in 3D, a Spark dyno pulse ring ([lab](spark.md#what-we-made-with-it)); also built: Crucible `contour` and `sonar` ([lab](crucible-ui.md#what-we-made-with-it)); candidates: React Bits `Topography` and `MagicRings`, shad-fx `shad-fx-rings`, Soonish `sonar` |
+| Rolling digits (odometer) | motion | **Built:** Tactile UI `odometer`, carrying drums ([lab](tactile-ui.md#what-we-made-with-it)); Bevel `number-wheel`; NumberFlow ([lab](number-flow.md#what-we-made-with-it)) | Hairline `number-roll`; Kino `roll`; Kinetic `scrub-number-field`; React Bits `Counter` |
+| LED dot matrix | field | **Built:** Doto UI `dotfont` drawn as an SVG dot matrix ([lab](doto-ui.md#what-we-made-with-it)); cobe dot globe ([lab](cobe.md#what-we-made-with-it)) | Magic UI `glyph-matrix`; Cult UI `lightboard`; Soonish and dotmatrix loaders; React Bits `DotGrid` |
 | Rotational motion blur | field | Motion's HTML-in-canvas guide | Motion+; cheap fallback: velocity-scaled CSS blur, as in Skecher `3d-wheel-carousel` |
 | Generative shader fields | field | **Built:** lygia fbm, voronoi and Bayer dither on `ShaderMount`, with a pointer lens ([lab](lygia.md#what-we-made-with-it)); also Paper shaders (`Dithering` fits study 6 green; `Voronoi` roughly fits violet) | own GLSL on `ShaderMount` (lattice walkers); three.js TSL ; registry candidates: React Bits (Silk, LiquidChrome, Ferrofluid), Crucible OGL backgrounds, shaderscn, dotgrain, Hazeglow |
-| Feedback sounds (tap, tick, confirm) | sound | **Built (lab):** soundcn on an opt-in settings card ([lab](soundcn.md#what-we-made-with-it)); a tick per detent and a confirm when the wheel settles ([Kokonut lab](kokonut-ui.md#what-we-made-with-it)) | a tick per step on a stepper, timed to the motion ; Soundza (hit-point `syncMs` for timing to motion), Bevel `feedback` and Visant `sfx-bus` (synthesised), Relic UI objects |
+| Feedback sounds (tap, tick, confirm) | sound | **Built (lab):** soundcn on an opt-in settings card ([lab](soundcn.md#what-we-made-with-it)); a tick per detent and a confirm when the wheel settles ([Kokonut lab](kokonut-ui.md#what-we-made-with-it)) | **Built:** a Soundza tick per stepper step, timed by its `syncMs`, a chime on done, and Bevel synthesised key clicks ([lab](soundza.md#what-we-made-with-it)); still to try: Visant `sfx-bus`, Relic UI objects |
 
 ## Installing from shadcn registries
 

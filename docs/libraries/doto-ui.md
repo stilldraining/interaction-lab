@@ -5,13 +5,13 @@ repo: https://github.com/MrRealORG/doto-ui
 licence: MIT
 cost: free
 layers: [material, field, behaviour]
-install: null
-status: candidate
+install: npx shadcn@latest add @doto-ui/dots @doto-ui/dotfont
+status: tried
 verdict: try
 good_for: [Nothing OS-style dot-matrix primitives (dots and dot font and dot canvas), dot lens, hold to confirm, flip clock, swipe deck]
 matches: [LED dot matrix]
-tried_on: null
-example: null
+tried_on: 2026-12-02
+example: app/lab/instrument-panel/
 ---
 
 # Doto UI
@@ -22,7 +22,13 @@ Dot-matrix React components in the style of Nothing OS, by Ahmad Raza (MrReal). 
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 2 December 2026. **Not tried yet.**
+**Tried on 2 December 2026** with `dots` and `dotfont` through shadcn 4.21.4, in Next 16.4.
+- **What they are:** `dotfont` is a 5x7 dot alphabet (A to Z, 0 to 9, space and `· - ! ? : . ♥`); `textCells(text)` returns the lit cells. `dots` is `DotIcon`, 15 hand-built dot icons (sun, bolt, heart, bell, wifi, battery, clock and more).
+- **We drew the text ourselves:** an SVG of every cell, lit ones solid and unlit ones at 8%, so it reads as a Nothing OS-style matrix. It's crisp at any size.
+- **The install brings its theme:** `doto-theme` added three font packages (Doto, Inter and JetBrains Mono from Fontsource, pinned 5.3.0), `@import`s of their CSS into `globals.css`, and `--doto-*` colours and `font-dot` utilities. None of our tokens changed, but every page now loads those font CSS files, which the dot font doesn't need.
+- **No console errors.**
+
+**From the registry pass** (site, repo and registry index, 2 December 2026):
 
 - **Registry:** 83 items.
   - dot matrix: `dots`, `dotfont`, `dot-canvas`, `dot-lens`, `interactive-dot-grid`, `glyph-progress`;
@@ -33,7 +39,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 ## What we made with it
 
-Nothing yet. Candidate from the shadcn registry index (`@doto-ui`), passed on by the main thread.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. `DotText` (our SVG renderer over `textCells`) spells "EDGE · LONDON" at the top.
 
 ## When to reach for it
 

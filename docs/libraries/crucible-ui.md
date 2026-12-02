@@ -5,13 +5,13 @@ repo: null
 licence: MIT (free registry components); Pro is a single-seat personal licence
 cost: 118 items free; Pro $79 lifetime early-bird
 layers: [field, motion]
-install: null
-status: candidate
-verdict: try
+install: npx shadcn@latest add @crucible/contour @crucible/sonar @crucible/stipple
+status: adopted
+verdict: adopt
 good_for: [marching-squares contours, sonar sweep with rings, Bayer dither stipple field, OGL shader backgrounds (plasma and warp and corona and eclipse and ember), progressive blur edge in CSS]
 matches: [contours and pulse rings, generative shader fields, depth-of-field blur]
-tried_on: null
-example: null
+tried_on: 2026-12-02
+example: app/lab/instrument-panel/
 ---
 
 # Crucible UI
@@ -22,7 +22,16 @@ Animated React components for dark interfaces (original shaders, physical motion
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 2 December 2026. **Not tried yet.**
+**Tried on 2 December 2026** with `contour`, `sonar` and `stipple` through shadcn 4.21.4, in Next 16.4 and React 19.3.
+- **Install:** each item wrote its component to `components/crucible/`, and they share three hooks (`use-visibility-pause`, `use-reduced-motion`, `use-dpr-cap`) and `lib/ogl-canvas.tsx`. We moved them all to `components/lab-vendor/crucible/`. `stipple` added `ogl` (pinned 1.0.11).
+- **Contour:** a live topographic map drawn with marching squares on Canvas 2D: thin lines, a brighter index line, slowly morphing terrain. It took our two colours through `colors`, and `lineGap` set the density.
+- **Sonar:** a phosphor sweep with labelled range rings, decaying blips and a crosshair (`hud`).
+- **Stipple:** an 8x8 Bayer dither field in two inks on OGL that bends around the pointer and drifts by itself when idle.
+- **Watch out:** `sonar` and `stipple` position themselves `absolute inset-0 -z-10`. Give the parent `relative isolate`, or they fill the whole page behind its background. Our first sonar did, and looked blank.
+- **Lint:** four files break our React Compiler rules (`refs`, `set-state-in-effect`); each carries a one-line disable.
+- **No console errors.**
+
+**From the registry pass** (site, repo and registry index, 2 December 2026):
 
 - **Registry:** 118 free items.
   - `contour`: marching-squares topographic contours (Canvas 2D);
@@ -35,7 +44,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 ## What we made with it
 
-Nothing yet. Candidate from the shadcn registry index (`@crucible`), passed on by the main thread.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Contour is the panel's backdrop behind the odometer; Sonar and Stipple are two of its three tiles.
 
 ## When to reach for it
 

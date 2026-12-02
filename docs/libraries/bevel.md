@@ -5,13 +5,13 @@ repo: https://github.com/hiteshbandhu/bevel
 licence: MIT
 cost: free
 layers: [behaviour, material, sound]
-install: null
-status: candidate
-verdict: try
+install: npx shadcn@latest add @bevel/number-wheel @bevel/key @bevel/feedback
+status: adopted
+verdict: adopt
 good_for: [skeuomorphic controls modelled on real objects (guarded switch and annunciator and motorized fader and keycap), mechanical number wheel, split-flap board, synthesised feedback sound and haptics]
 matches: [rolling digits, feedback sounds]
-tried_on: null
-example: null
+tried_on: 2026-12-02
+example: app/lab/instrument-panel/
 ---
 
 # Bevel
@@ -22,7 +22,15 @@ Skeuomorphic React components on Base UI and Tailwind v4 by hiteshbandhu, each m
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 2 December 2026. **Not tried yet.**
+**Tried on 2 December 2026** with `number-wheel`, `key` and `feedback` through shadcn 4.21.4, in Next 16.4.
+- **Number Wheel:** each digit is a printed drum that turns to its figure, with fixed plates for "£" and ",". Black or ivory `tone`. It rolled from £4,812.40 to £4,839.24 after a deploy.
+- **Key:** a keycap that goes down on press and **latches down while `pending`**, popping back when the work ends. Variants: primary (amber), secondary, ghost and danger.
+- **Feedback:** `<BevelFeedback sound>` synthesises clicks, detents, thunks and toggles with Web Audio (filtered noise and a low thump), with no audio files. Keys play `click` on pointer down: a real press played one Web Audio burst, while a scripted `.click()` plays nothing.
+- **Install:** files went into `components/ui/` and `lib/`; we moved them to `components/lab-vendor/bevel/`. It added `@base-ui/react` (pinned 1.9.0).
+- **Its CSS is large:** the `bevel` foundation, `key` and `number-wheel` added `--bevel-*` and `--key-*` tokens, `.dark` overrides, `@utility bevel-*` materials and per-component rules to `globals.css`. With Doto's theme, this batch added about 1,100 lines there. They're new names only, so none of ours changed.
+- **Lint:** `key` breaks `set-state-in-effect`; one-line disable.
+
+**From the registry pass** (site, repo and registry index, 2 December 2026):
 
 - **Registry:** 58 items plus demos; every component needs the `bevel` foundation item (CSS tokens).
   - numbers and boards: `number-wheel`, `split-flap`;
@@ -33,7 +41,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 ## What we made with it
 
-Nothing yet. Candidate from the shadcn registry index (`@bevel`), passed on by the main thread.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Burst, Abort and Deploy are Bevel keys (Deploy latches while the deploy runs), and November spend is a Number Wheel.
 
 ## When to reach for it
 

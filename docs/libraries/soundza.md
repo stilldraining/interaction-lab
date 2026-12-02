@@ -5,13 +5,13 @@ repo: https://github.com/soundza/soundkit
 licence: MIT code; CC0 1.0 audio
 cost: free
 layers: [sound]
-install: null
-status: candidate
-verdict: try
+install: npx shadcn@latest add @soundza/ui-feel-crisp @soundza/tick-1 @soundza/confirm-ui-chime
+status: adopted
+verdict: adopt
 good_for: [CC0 UI sounds with hit-point (syncMs) metadata, sound timed to motion, four swappable UI sound styles (soft and crisp and playful and retro), a Remotion component for video]
 matches: [feedback sounds]
-tried_on: null
-example: null
+tried_on: 2026-12-02
+example: app/lab/instrument-panel/
 ---
 
 # Soundza SoundKit
@@ -22,7 +22,15 @@ A shadcn registry of CC0 sound effects and music beds by Soundza. Each sound is 
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, 2 December 2026. **Not tried yet.**
+**Tried on 2 December 2026** with `ui-feel-crisp`, `tick-1` and `confirm-ui-chime` through shadcn 4.21.4, in Next 16.4.
+- **Install:** the style pack wrote 12 sounds into a root `sounds/` folder, plus `lib/soundza.ts` and `lib/ui-sound.ts` (`uiSound()` for click, hover, toggle, open, close, send, notify, success, error, delete and typing). We moved them to `components/lab-vendor/soundza/`.
+- **Names:** the exports are `tick1` and `confirmUiChime` (no `Sound` suffix, unlike soundcn).
+- **Timing to motion works:** `tick1` is 22 ms with its hit at 5 ms; `confirmUiChime` is 1.6 s with its hit at 0. Our `hitAt` helper starts the sound, waits its `syncMs`, then makes the visual change, so the hit and the step land together. A deploy played three ticks (one per step) and then the chime.
+- **The chime needs a beat:** fired straight after the last tick, it landed 6 ms later and blurred into it. A 420 ms pause before it reads as "done".
+- **Playback:** `playSound()` reuses one `HTMLAudioElement` per sound, with volume only. For overlapping or pitched playback, soundcn's Web Audio hook is better.
+- **No console errors.**
+
+**From the registry pass** (site, repo and registry index, 2 December 2026):
 
 - **Registry:** 306 items: 304 sounds, `ui-sounds` (about 200 UI sounds), `remotion`.
   - standouts: `tick-1` (22 ms), `ui-click` (48 ms), `confirmation-1`, `confirm-ui-chime`, `success-beep`, `glass-ding` (550 ms), `air-whoosh`;
@@ -33,7 +41,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 ## What we made with it
 
-Nothing yet. Candidate from the shadcn registry index (`@soundza`), passed on by the main thread.
+`app/lab/instrument-panel/`, at http://localhost:3011/lab/instrument-panel in this worktree: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Each deploy step ticks with `tick1`, timed by its `syncMs`, and the chime confirms the end.
 
 ## When to reach for it
 
