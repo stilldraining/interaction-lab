@@ -37,6 +37,7 @@ To check a page before publishing, start the `export-preview` server from `.clau
 | Piece | Artifact | Made by |
 |---|---|---|
 | Particle toggle | https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR | by hand (approved, keep) |
+| Particle toggle (export) | https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H | export step, commit 1794648, 2026-12-02. In review: the first proof of the step |
 
 ## What it can't handle yet
 
