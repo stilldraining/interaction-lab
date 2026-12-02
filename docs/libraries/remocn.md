@@ -34,6 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Dependencies: remotion on 882, @remotion/google-fonts on 505, @remotion/transitions on 42, @remotion/captions on 32, @remotion/paths on 19.
 - Also: hosted MCP at remocn.dev/mcp, a /remocn:video storyboard-to-render workflow, and a scene-reviewer agent. README says 935 components.
 - Needs a Remotion project (npx create-video). Remotion licence terms were read from the Remotion repo LICENSE.
+- **Free for us:** the user confirmed on 2 December 2026 that Remotion's company licence doesn't apply to them, so Remotion and remocn are free to use here. Clips are "later, not MVP", so it isn't queued to try yet.
 
 ## What we made with it
 
