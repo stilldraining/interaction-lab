@@ -8,7 +8,7 @@ drawn_with: [Plain UI, Dots]
 material: [Matte, Glow]
 motion_feel: [Smooth]
 libraries: [Skecher UI, Motion]
-status: To replicate
+status: Making
 made: []
 analysed: 2026-12-02
 ---
