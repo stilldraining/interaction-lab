@@ -4,7 +4,7 @@
 
 None of the seven pieces is one clever effect. Each is four to six single-interaction parts, one per layer, composed into one moment. Many of those parts already exist somewhere in this project. The job is to make them a kit an agent can compose.
 
-**The four layers**
+**The five layers**
 
 | Layer | What it covers |
 |---|---|
@@ -12,6 +12,9 @@ None of the seven pieces is one clever effect. Each is four to six single-intera
 | Motion | How it moves |
 | Material | What it's made of: surface, light, depth |
 | Field | Canvas or shader layers: dots, glyphs, particles, noise |
+| Sound | What it sounds like: taps, ticks, confirmations, timed to the motion |
+
+Sound was added on 2 December 2026, after the Libraries thread catalogued Soundcn. The seven studies were read from muted frames, so none of them records a sound part yet.
 
 ## Anatomy of one piece
 
@@ -23,6 +26,7 @@ kshvbgde's "Submit expense" button (study 1), taken apart by layer. ✅ marks pa
 | Motion | lens roller · width morph ✅ · spinner to check ✅ · collapse to result |
 | Material | dark lens pill · white chips · depth-of-field blur |
 | Field | none needed |
+| Sound | not studied (frames only); a tick per check and a confirm on done would fit |
 
 ## The seven studies
 
@@ -150,8 +154,9 @@ Every part seen above, with where we already have it in this project, ready to l
 | Contours and pulse rings | Field | 5 | No | Marching squares on the same grid |
 | Rotational motion blur | Field | 2 | No | HTML-in-canvas + WebGPU (Chrome only) |
 | Generative shader fields | Field | 6 | No | Paper shaders; fragment shaders |
+| Feedback sounds (tap, tick, confirm) | Sound | none yet | No | Soundcn (see docs/libraries/soundcn.md) |
 
-22 parts; 11 we already have in some form. They're built into single components today, not lifted out to be reused.
+23 parts; 11 we already have in some form. They're built into single components today, not lifted out to be reused.
 
 ## Plan: turn the project into a kit
 
