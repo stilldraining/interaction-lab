@@ -1,0 +1,27 @@
+{
+  "title": "Particle Toggle",
+  "kind": "Replica",
+  "entry": "app/particle-toggle/page.tsx",
+  "what": [
+    "A tactile night and day switch on a stage that follows it. The glass knob stretches across the track as it goes, a neon rim swings round its leading side, and the pixel moon bursts into a cloud of cells that springs back together as a sun.",
+    "Click it, or focus it and press Space."
+  ],
+  "how": [
+    "A shadcn `Switch` sits invisibly over the whole track and does the work: role, keyboard, focus and checked state. Everything you see is drawn underneath and follows it.",
+    "The knob's two edges ride separate Motion springs, the leading one faster, so it stretches about 1.25× and thins, then contracts as it lands. The rim is a ring masked by a conic gradient whose angle springs half a turn each toggle.",
+    "The icon is a 2D canvas of a few dozen square cells. On a toggle each cell gets a random kick, drifts with drag, and is released 0.05–0.13s later onto a spring (k 260, damping 0.72) towards a cell of the new picture, blending its colour on the way.",
+    "Stage, track, knob, rim and haze are night and day layers crossfaded in 0.16s. Colours are named values in `app/globals.css` (`--ptoggle-*`); timings are in `particle-toggle-motion.ts`."
+  ],
+  "libraryNotes": {
+    "cn": "joins and de-conflicts Tailwind classes",
+    "motion": "the knob's springs, the rim's swing, the crossfades and the canvas's frame loop",
+    "radix-ui": "under the shadcn Switch",
+    "nuqs": "keeps the theme in the URL in the project; in the artifact it lives in memory",
+    "react": "",
+    "react-dom": ""
+  },
+  "reference": {
+    "url": "https://x.com/kaolti/status/2119151022014894260",
+    "author": "@kaolti"
+  }
+}

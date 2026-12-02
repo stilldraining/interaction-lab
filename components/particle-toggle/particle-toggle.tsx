@@ -53,7 +53,7 @@ export function ParticleToggle() {
             onPointerDown={() => setPressed(true)}
             onPointerUp={() => setPressed(false)}
             onPointerLeave={() => setPressed(false)}
-            className="absolute inset-0 size-full cursor-pointer rounded-[32px] border-0 bg-transparent opacity-0 shadow-none focus-visible:opacity-100 focus-visible:ring-ptoggle-focus data-checked:bg-transparent data-unchecked:bg-transparent dark:data-unchecked:bg-transparent [&>span]:hidden"
+            className="absolute inset-0 size-full data-[size=default]:size-full cursor-pointer rounded-[32px] border-0 bg-transparent opacity-0 shadow-none focus-visible:opacity-100 focus-visible:ring-ptoggle-focus data-checked:bg-transparent data-unchecked:bg-transparent dark:data-unchecked:bg-transparent [&>span]:hidden"
           />
         </div>
       </main>

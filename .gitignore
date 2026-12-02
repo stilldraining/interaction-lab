@@ -47,6 +47,10 @@ showcase/media/analysis/
 showcase/media/*-measure.mp4
 showcase/media/analyse-calibration.mp4
 
+# Export step output: rebuilt from the code by scripts/export-piece.mjs
+showcase/export/*/
+showcase/export/.bundle/
+
 # Side-by-side comparisons that include frames of third-party reference videos
 reference/*-compare.png
 

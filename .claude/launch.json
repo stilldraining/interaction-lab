@@ -21,6 +21,14 @@
         "3011"
       ],
       "port": 3011
+    },
+    {
+      "name": "export-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve-export.mjs"
+      ],
+      "port": 3021
     }
   ]
 }
