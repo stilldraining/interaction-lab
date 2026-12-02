@@ -2,7 +2,7 @@
 concept: Green dot terrain
 post: dakshpixelup-2122713964056637514
 author: "@dakshpixelup"
-what_it_is: A dark green dot-matrix map of noise "land", outlined in bright dots, with white flashes washing across it.
+what_it_is: A dark green dot-matrix map of noise "land" edged by thick mint shorelines, with a band of white light sweeping across it now and then.
 kind: Generative
 drawn_with: [Dots]
 material: [Flat]
@@ -15,49 +15,41 @@ analysed: 2026-12-02
 
 # Green dot terrain
 
-> A dark green dot-matrix map of noise "land", outlined in bright dots, with white flashes washing across it.
+> A dark green dot-matrix map of noise "land" edged by thick mint shorelines, with a band of white light sweeping across it now and then.
 
-**What it's like to watch:** a still, mossy map on an old phosphor screen. Nothing moves except the odd yellow or white dot blinking, until a wash of white light floods one stretch of land like a searchlight or a scan, holds a beat, and drains away. Then another, somewhere else.
+**What it's like to watch:** a still, mossy map on an old phosphor screen. Nothing moves except dots blinking white or yellow in quick steps, until a band of white light sweeps across the land like a scan, swelling as it crosses the middle, and drains away. A moment later the same sweep comes again.
 
 **Frames:** `reference/x-dakshpixelup-2122713964056637514/media-1/` (local only)
 
 **Scale:** 1080×1350 (4:5 portrait poster), shown at its own size. It's art, not a control, so sizes are canvas px at 1080 wide.
 
 
-> **Corrected after the replica (2026-12-02):** where these conflict with the body below, these win.
-> - **Shoreline:** the mint is a 2–3-cell-thick shoreline (coasts, lakes, narrow channels), not a one-cell outline. The rule is: land within 2–3 cells of water.
-> - **Flashes:** three per loop, at 0.72, 2.33 and 3.80 s, all identical. Each is a band that sweeps across the land and drains, not a patch growing in place.
-> - **Twinkles:** they step at 10 Hz, with about one in ten changing per step.
-> - **Grid:** 80 × 100 cells, pitch 13.5 px, offset (7.5, 6).
-> - **Colours** (sampled at dot centres): mint #83dc90, mid #418e58, dark #24623f, small #336148.
-> - **Shares of the cells:** water 44%, mint 12%, small 20%, dark 15%, mid 7%.
-
 ## What makes it good
 
-**Stillness broken by light.** The map itself never moves, so each white flash reads as an event, as if the system were scanning or something were happening there. The bright outline row makes the noise shapes read as coastlines rather than blobs.
+**Stillness broken by light.** The map itself never moves, so each white flash reads as an event, as if the system were scanning or something were happening there. The thick mint shoreline round every coast, lake and channel makes the noise shapes read as land and water rather than blobs.
 
 ## What happens
 
 | # | State or move | What you see | Time | How known |
 |---|---|---|---|---|
-| 1 | The map | Land (dots) against empty dark green; outlines bright; interior dots mid-green in mixed sizes | holds the whole clip; the land shape doesn't change | measured (frames) |
-| 2 | → flash | A white region grows over part of the land, its shape organic (another noise layer), only on land | grows over ~0.2 s | measured (5 fps frames) |
-| 3 | → flash holds and drifts | The white patch slides a little across the land | ~0.3 s | estimated |
-| 4 | → flash drains | White dots return to green | ~0.2 s | estimated |
-| 5 | Repeats | A new flash somewhere else | about every 1.4 s; seen at ~1.2, ~2.6, ~4.0 s and ~5.6 s | measured (5 fps frames) |
+| 1 | The map | Land (dots) against empty dark green; a 2–3-cell mint shoreline round every coast, lake and channel; interior dots dark, mid and small in patches | holds the whole clip; the land shape doesn't change | measured (frames) |
+| 2 | → flash sweeps in | A band of white enters from the left-centre, on land only: solid patches with dithered edges | starts at 0.72 s | measured (white coverage per frame) |
+| 3 | → flash peaks | The band swells as it crosses the middle diagonally, at ~5.5% of the canvas white | ~0.4 s after it starts | measured (white coverage per frame) |
+| 4 | → flash drains | The band shrinks and ends low on the canvas; dots return to their greens | ends ~0.75 s after it starts | measured (white coverage per frame) |
+| 5 | Repeats | The same flash, replayed identically | at 0.72, 2.33 and 3.80 s (every ~1.5 s), then none to the end of the 6 s clip | measured (white coverage per frame) |
 
 **Always moving or following the pointer.**
 
 | What moves | How it moves | Speed, period or range | How known |
 |---|---|---|---|
-| Twinkle dots | A few dots across the land switch to yellow or white and back | a few dozen lit at any moment, each for a few frames | estimated |
+| Twinkle dots | Land dots switch to white (about three-quarters) or yellow (a quarter) and back, in steps | steps at 10 Hz; about one in ten lit dots changes per step; ~1.6% of cells lit | measured (by Making, frame by frame) |
 | Nothing follows the pointer | It's a video piece | — | — |
 
 **Not shown in the clip.**
 
 | Situation | What we'll make it do | Why that choice |
 |---|---|---|
-| Looping | Loops seamlessly at 6 s (flashes timed on a cycle, twinkles seeded) | It's a 6 s poster clip |
+| Looping | Loops seamlessly at 6 s: the three flashes at the clip's times, twinkles seeded | It's a 6 s poster clip |
 | A new seed | Each seed gives a new coastline | Lets one piece make many posters |
 
 ## Properties
@@ -69,24 +61,26 @@ No text.
 
 | Asset | What it is | How it maps to what you see | How known |
 |---|---|---|---|
-| Land noise | A smooth 2D noise (fbm, a few octaves), static | Cell is land where noise > threshold; about half the canvas is land | estimated |
-| Interior noise | A second, finer noise | Interior dot size and shade | estimated |
-| Flash noise | A third noise, moving slowly | Cells where it's above a high threshold, and on land, turn white | estimated |
+| Land noise | A smooth 2D noise (fbm, a few octaves), static | Cell is land where noise > threshold; water is 44% of the cells | estimated (noise), measured (share) |
+| Interior noise | A second, finer noise | Splits land into patches of dark, mid and small dots | estimated |
+| Flash path | One flash shape that travels: a band entering left-centre, crossing the middle diagonally, ending low | Land cells under the band turn white; replayed three times | measured (frames and white coverage) |
 
 ### Behaviour
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
 | Static map, moving light | S | The shape never changes; only light moves over it | — | measured (frames) |
-| Flash cadence | F | Regular, unhurried events | ~1 every 1.4 s, ~0.7 s each | measured (frames) |
+| Flash cadence | F | Regular, unhurried events, all the same | 3 per clip, every ~1.5 s, ~0.75 s each | measured (white coverage per frame) |
+| Twinkles step | F | Blinks change on a clock, not smoothly | 10 Hz | measured (by Making) |
 
 ### Layout
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Dot grid | S | A fine square grid of round dots over the whole canvas | pitch ~14 px (~77 columns × 96 rows) | measured (counted) |
-| Coastline | S | One row of bright dots traces every edge between land and empty | 1 cell thick | measured (frames) |
-| Empty ground | S | Large empty areas with only a rare stray dot | — | measured (frames) |
+| Dot grid | S | A fine square grid of round dots over the whole canvas | 80 columns × 100 rows, pitch 13.5 px, first centre at (7.5, 6) | measured (fitted to dot centres) |
+| Shoreline | S | A band of bright mint dots on the land side of every edge between land and water: coasts, lakes, narrow channels | 2–3 cells thick (land within 2–3 cells of water); 12% of the cells | measured (frames, cell classification) |
+| Empty ground | S | Large empty areas with only a rare stray dot | 44% of the cells | measured |
+| Interior mix | F | The rest of the land in patches | small dots 20%, dark 15%, mid 7% of the cells | measured (cell classification) |
 
 ### Motion
 
@@ -94,8 +88,8 @@ No text.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Flash spread | F | Grows like a soft flood, not a hard wipe | ~0.2 s in, ~0.3 s hold, ~0.2 s out | estimated |
-| Twinkle | F | Quick blinks | a few frames each | estimated |
+| Flash sweep | S | A band that travels across the land, swelling in the middle and shrinking at the end, with dithered edges; not a patch growing in place | ~0.4 s to peak, ~0.35 s to drain | measured (white coverage per frame) |
+| Twinkle | F | Stepped blinks | 10 Hz steps | measured (by Making) |
 
 ### Material
 
@@ -104,8 +98,8 @@ No text.
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
 | Ground | F | Very dark green | #022512 | measured (sampled) |
-| Coastline dots | F | Bright mint green | ~#8fe39a | estimated |
-| Interior dots | F | Mid to dark greens, mixed | ~#498860 to ~#1f5a35 | measured (one sample), estimated (range) |
+| Shoreline dots | F | Bright mint green | #83dc90 | measured (average of dot centres) |
+| Interior dots | F | Mid, dark and small greens | mid #418e58, dark #24623f, small #336148 | measured (average of dot centres) |
 | Twinkle dots | F | Warm yellow and near-white | #fad44f, #dff0e0 | measured (sampled) |
 | Flash | F | Near-white with a green cast, dense | ~#dff0e0 | estimated |
 
@@ -113,15 +107,15 @@ No text.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Round dots | S | Filled circles on the grid | coastline ~11 px across; interior 4–10 px, varying cell to cell | measured (frames) |
+| Round dots | S | Filled circles on the grid | shoreline ~11 px across; interior 4–10 px, varying by patch | measured (frames) |
 | Fine pattern patches | F | A few interior areas show small vertical dashes or tighter dots, like texture blocks | — | measured (frames) |
 
 **How the marks move.**
 
 | Phase | What the marks do | Values | How known |
 |---|---|---|---|
-| Twinkle | A dot changes colour, then back | a few frames | estimated |
-| Flash | Dots under the moving flash mask swap to white | in ~0.2 s, out ~0.2 s | estimated |
+| Twinkle | A dot changes to white or yellow, then back, on a 10 Hz clock | about one in ten lit dots per step | measured (by Making) |
+| Flash | Land dots under the travelling band swap to white | band crosses in ~0.75 s | measured (white coverage per frame) |
 
 ### Sound
 No audio track.
@@ -130,8 +124,8 @@ No audio track.
 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
-| The dot map and flashes | **Custom: Canvas 2D** (or a fragment shader). For each grid cell: land = noise > threshold; coastline = land cell with an empty neighbour (drawn larger and brighter); interior size and shade from a second noise; flash = land cell where a slowly moving third noise is above a high threshold (white). Draw circles. | strong | Our ASCII Field and Vibe Select already draw noise on a grid on a canvas (catalogue: "Pixel or particle field on a canvas") |
-| A shortcut for the base look | **Paper shaders** `Dithering` (`shape="simplex"`, `type="4x4"`) | guess | Libraries found it "close straight out of the box" in `/lab/paper-shaders`, but it has no coastline row, no size variation and no flashes |
+| The dot map and flashes | **Custom: Canvas 2D** (or a fragment shader). For each grid cell: land = noise > threshold; shoreline = land cell within 2–3 cells of water (drawn larger and mint); interior patches of dark, mid and small dots from a second noise; twinkles re-rolled on a 10 Hz clock; flash = land cells under one travelling band (a wave from the left, roughened by noise), replayed at 0.72, 2.33 and 3.80 s. Draw circles. | confirmed | Made this way and matched (see "What we made from it") |
+| A shortcut for the base look | **Paper shaders** `Dithering` (`shape="simplex"`, `type="4x4"`) | guess | Libraries found it "close straight out of the box" in `/lab/paper-shaders`, but it has no shoreline, no size variation and no flashes |
 | Semantics and focus | None: a video piece | | |
 | Where state lives | A seed and the time | | |
 
@@ -139,8 +133,8 @@ No audio track.
 
 ## What a remix keeps and changes
 
-- **Keeps (structure):** a static noise map quantised to a dot grid, a bright one-cell coastline, interior dots varied by a second noise, and light that moves over the still map in occasional flashes.
-- **Changes (feel):** the colours, the dot shape and sizes, the flash colour and cadence, the twinkles, the texture patches.
+- **Keeps (structure):** a static noise map quantised to a dot grid, a bright shoreline 2–3 cells thick round every coast, lake and channel, interior dots in patches from a second noise, and a band of light that sweeps across the still map from time to time.
+- **Changes (feel):** the colours, the dot shape and sizes, the flash colour, path and cadence, the twinkles and their step rate, the texture patches.
 
 ## What we made from it
 
