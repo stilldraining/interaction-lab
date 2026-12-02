@@ -1,3 +1,8 @@
+// The vendors' styles, scoped to this page (not in globals.css).
+import "@/components/lab-vendor/bevel/bevel.css"
+import "@/components/lab-vendor/doto-ui/doto-ui.css"
+import "@/components/lab-vendor/smoothui/smoothui.css"
+
 import { InstrumentPanel } from "./_components/instrument-panel"
 
 export const metadata = { title: "Instrument panel · Lab · Interaction Lab" }

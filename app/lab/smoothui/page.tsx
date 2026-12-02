@@ -1,3 +1,6 @@
+// SmoothUI's tokens and utilities, scoped to this page (not in globals.css).
+import "@/components/lab-vendor/smoothui/smoothui.css"
+
 import { SmoothDemo } from "./_components/smooth-demo"
 
 export const metadata = { title: "SmoothUI · Lab · Interaction Lab" }
