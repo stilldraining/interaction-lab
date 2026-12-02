@@ -392,6 +392,5 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 ## The libraries database (2026-12-02)
 - **A database you can browse** (2026-12-02): option A of Claude's three. It's a 📚 Libraries database in your Second Brain under Work, next to References, with one row per library. It mirrors the catalogue in `docs/libraries/` the way References mirrors `docs/references/`. It's added to the Second Brain filing rules and the lookup skill.
 - **The whole shadcn directory** (2026-12-02): "I was expecting the libraries thread to go through everything in there (as well as the ones that it already has done) and build up a huge database of all the libraries based on the ones that it's catalogued." So the Libraries thread goes through all 631 registries, not only the ones your references call for.
-  - Every registry gets at least a "Listed" row: what it is, the link, its layers, and whether it's worth a closer look.
-  - The ones relevant to the lab get full catalogue entries, with recognition sections, as before.
+  - **Corrected the same day:** "there's no need for every one of those 631 directories to get a basic row, right? It's just the ones that are relevant to what we're doing." Only the relevant registries get catalogued, with full entries and recognition sections. The rest are skipped.
   - Requests from the Lab Inbox and Making still come first.

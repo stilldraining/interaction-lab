@@ -123,7 +123,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - It explores everything, whatever the licence. Nothing is published as code: the output is clips.
 - The catalogue it has built so far carries on.
 - **You can browse it** in a 📚 Libraries database in your Second Brain, under Work, mirrored from the catalogue (the files stay the master copy). *(Option A, 2026-12-02.)*
-- **It covers the whole shadcn registry directory,** all 631 registries, not only what your references call for. Every registry gets at least a "Listed" row (what it is, link, layers, worth a closer look or not), and the ones relevant to the lab get full entries. Requests from the Lab Inbox and Making still come first. *(Your direction, 2026-12-02.)*
+- **It covers the whole shadcn registry directory,** all 631 registries, not only what your references call for. Only the ones relevant to the lab get catalogued, with full entries; the rest are skipped. *(Corrected by you, 2026-12-02.)* Requests from the Lab Inbox and Making still come first. *(Your direction, 2026-12-02.)*
 
 ### The threads
 - **Lab Inbox:** new. You paste here. It's called Lab Inbox so it can't be mixed up with your Second Brain "Inbox". *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
