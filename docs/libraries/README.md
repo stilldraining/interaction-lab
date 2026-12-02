@@ -142,6 +142,40 @@ Read from [shadcn's registry index](https://ui.shadcn.com/r/registries.json) on 
 | [Skiper UI](skiper-ui.md) | `@skiper-ui` | motion | watch | Scroll-driven editorial effects; progressive blur; 3D perspective text |
 | [Fancy Components](fancy-components.md) | `@fancy` | motion, behaviour | try | Matter-js physics with draggable bodies; cursor-reactive variable-font text; pixel and image trails |
 
+### From the registry directory pass
+
+The relevant registries from a pass over all 631 in [shadcn's registry directory](https://ui.shadcn.com/r/registries.json) (2 December 2026). Ones we can't make pieces with (AI chat kits, dashboards, tables, forms, auth, billing, editors) are skipped and not listed.
+
+**Registries 1–100**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [000h by Cojeev](000h-cojeev.md) | `@000h-cojeev` | Motion, Field, 3D | try | Quirky sculpture, particle and distortion pieces with an organic hand-made feel, plus a full component set |
+| [01orbital](01orbital.md) | `@01orbital` | Material, Motion | watch | Painted orbs, grain textures and scene backgrounds for calm hero art; much of the library is paid |
+| [0nlyType](0nlytype.md) | `@0nlytype` | Motion, Behaviour | try | Controls and effects drawn entirely from set type: text wakes, calligrams, word dials and sliders |
+| [1st-Pouf](1st-pouf.md) | `@1st-pouf` | Material | watch | Puffy pastel claymorphism control set; a strong look but standard behaviour |
+| [shadcn-3d-viewer](3d-viewer.md) | `@3d-viewer` | 3D | watch | Composable React Three Fiber model viewer with cameras, animation controls, inspector and screenshots |
+| [8bitcn/ui](8bitcn.md) | `@8bitcn` | Material | watch | Retro 8-bit styled controls and game screens; the look is the value, the behaviour is standard |
+| [Afterglow UI](afterglowui.md) | `@afterglowui` | Material, Motion, Field | try | Liquid-glass lens controls, WebGL chrome and a flame field, all on one warm glow and shared springs |
+| [Agentfaces](agentfaces.md) | `@agentfaces` | Motion | try | Expressive animated faces for AI agents with six work states and voice lip sync |
+| [Akoder](akoder.md) | `@akoder` | Motion, Behaviour, Material | try | Small hand-tuned pieces: matter.js pill cloud, dotted maps, press button, rolodex stack and a dot-lattice snake |
+| [Akssora UI](akssoraui.md) | `@akssoraui` | Motion, Material, 3D | try | Silk or edge, void or obsidian variants: gooey liquid controls, refractive glass lens, GSAP text, a three.js warp tunnel |
+| [AnimateIcons](animateicons.md) | `@animateicons` | Motion | try | 1500 animated Lucide and Huge style icons in motion/react, each a single editable file |
+| [Ashutosh Tiwari Labs](ashutoshdm1.md) | `@ashutoshdm1` | Motion, Field | watch | A dozen micro-interactions: canvas particle text, circular-reveal theme toggle, blur shimmer text and a spring palette |
+| [audiocn](audiocn.md) | `@audiocn` | Sound, Behaviour, Material | try | Audio UI kit: meters, knobs, faders, visualizers and sound pads; use for sound-reactive pieces and tactile audio controls |
+| [audiocn Solid](audiocn-solid.md) | `@audiocn-solid` | Behaviour, Material, Sound | watch | Studio-style audio controls and visualisers, but written for Solid not React; use as a design reference. |
+| [Avara UI](avara-ui.md) | `@avara-ui` | Behaviour, Motion | try | Big set of animated sections and showpiece components, many with GSAP; check the odd ones (folders, split-flap, dock). |
+| [bash/ui](bash.md) | `@bash` | Motion, Material | try | Theme-swappable animated components on one token set; small inventive interactions like Thanos-snap delete and gooey input. |
+| [Bricked UI](bricked-ui.md) | `@bricked` | Material, Behaviour | try | Complete pixel-art control kit in orange and ink bricks, plus playful toys (dice, coin flip, wall builder). |
+| [Chewypixel](chewypixel.md) | `@chewypixel` | Motion, Behaviour | try | Squishy Motion-driven controls with frosted panels; one tidy set of tactile basics. |
+| [crd-ui](crd-ui.md) | `@crd-ui` | Behaviour, 3D | watch | One credit-card preview with a 3D flip; a neat single object, narrow in scope. |
+| [DavinciUI](davinciui.md) | `@davinciui` | Motion, Field, 3D | try | Many showpiece effects: cursors, shader fields, particle text, preloaders and UI sounds, mostly with few dependencies. |
+| [AwwwardWinning UI](awwwardedui.md) | `@awwwardedui` | Field, Motion | try | Four self-contained WebGL shader backgrounds with cursor effects and no dependencies; small but directly usable. |
+| [Braille Loader](braille-loader.md) | `@baraile-loader` | Motion | try | Unicode braille loaders in 25 patterns with zero dependencies; a cheap glyph-animation piece or texture. |
+| [beUI](beui.md) | `@beui` | Motion, Behaviour, Sound | try | Large Motion kit: morphing surfaces, six slider styles, rolling digits, text effects and a full UI sound set. |
+| [Björk UI](bjork-ui.md) | `@bjork-ui` | Motion, Field, 3D | try | Animated components, text effects and rare custom controls (click wheel, spring tuner, draggable rope) on framer-motion. |
+| [blobatar](blobatar.md) | `@blobatar` | Material, Behaviour | watch | Generated geometric faces from any string, with a few characterful examples such as a face that watches the caret. |
+
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
 ## Authoring tools and references
