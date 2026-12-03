@@ -85,7 +85,7 @@ The status moves through these in order, and Notion shows it as it changes (agre
 |---|---|---|
 | Analysing | The reference's thread is breaking it down | That thread |
 | Waiting on Libraries | The reference's thread needs a library learned or found first | Libraries |
-| Documented | Analysed and saved, nothing more asked | no one |
+| Documented | Saved for later (a light record, or a full one nobody is making) | no one |
 | To replicate / To remix | You chose to make it; its thread is waiting on Libraries or about to start building | The piece's thread |
 | Making | The piece's own thread is working on it | The piece's thread |
 | In review | The piece's thread thinks it's ready; you're judging it in the piece's own thread | You |
@@ -99,6 +99,7 @@ The status moves through these in order, and Notion shows it as it changes (agre
 
 - **Database:** 🎞️ References, under Work in your Second Brain: https://app.notion.com/p/42a2b168f27f8168aaf4cd762d3ffdbe
 - **Data source:** `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`
-- **A row per concept.** The row's other fields are What it is (the one-line description), Post (the link), Made (links to what was made from it), Analysis (the path of the concept's file here) and Analysed (the date).
+- **A row per concept.** The row's other fields are What it is (the one-line description), Post (the link), Made (links to what was made from it), Analysis (the path of the concept's file here), Added (the date) and Looks (1–4 words from `docs/libraries/TAGS.md`, "What you'd see").
 - **The project is the master copy; Notion is a view.** When a concept's file changes, its Notion row is updated to match. Nothing is edited in Notion first.
-- **Each row has a "Still":** one representative frame, so you can browse by eye. The database is private, and the still is only ever there and in `reference/`.
+- **Each row has "Media":** the reference's own images, and each video as a GIF under 10 MB (`npm run media:gif`), so the Gallery view shows the real motion. The database is private; the media is only ever there and in `reference/`, never in git or anything published. Threads always measure from the original files, never from the GIFs. (Rows from before 2026-12-03 have one still frame here instead.)
+- **Two kinds of record** (`record:` in the file): **light** for a documented reference (what it is, tags, media; [briefs/document.md](../briefs/document.md)) and **full** once it's analysed for making ([briefs/analyse.md](../briefs/analyse.md)). A light record becomes full in the same file when the user chooses to make it.

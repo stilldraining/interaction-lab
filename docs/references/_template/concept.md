@@ -7,10 +7,12 @@ kind: Interface
 drawn_with: []
 material: []
 motion_feel: []
+looks: []        # 1-4 words from docs/libraries/TAGS.md, "What you'd see"
+record: light    # light (documented: the fields above only) or full (analysed for making)
 libraries: []
 status: Analysing
 made: []
-analysed: YYYY-MM-DD
+added: YYYY-MM-DD
 thread:      # the piece thread's session ID, filled in by that thread when it starts
 slot:        # its dev-server slot, e.g. piece-slot-1, filled in by that thread when building starts (none until then)
 task:        # replicate, remix or document: the user's choice
