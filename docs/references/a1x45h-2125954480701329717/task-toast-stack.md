@@ -8,8 +8,8 @@ drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
 libraries: [Motion, Paper shaders]
-status: Making
-made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz]
+status: In review
+made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz, https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw]
 analysed: 2026-12-02
 ---
 
@@ -321,6 +321,43 @@ Two fresh subagents watched only the clip, told that the user had rejected the f
 9. The stack: deeper offsets (−12.6 and −26 CSS px), narrower (scale 0.94 and 0.88), blank and darker back cards; it fans out on hover, and the card keeps its tilt as it comes forward.
 10. Hover states: Done white with a dark-green check; Skip bg #272629 with a near-white label.
 11. Colours and sizes: body #858488, model and "Just now" #515054, chips #cdcdcf on #212023 with a #2b2a2d border; card 362 × 250, radius 17; body text a hair smaller.
+
+### 2026-12-03: replica, round 2, https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw
+
+A new artifact beside the first (which stays as the user reviewed it). Built from the merged list above, then put through nine review gates. Each gate was a fresh subagent that saw only side-by-side sheets: the clip's frame, the piece's frame and their difference, 6 frames a sheet, a Done (frames 1–72) and a Skip (1–30). It had to say "good enough" with nothing visible at normal speed. Between gates I checked every claim against the frames myself, by measuring the card's brightness, the pill's width and pixel columns, before changing anything.
+
+**Libraries:** Motion for the stack, the exits, the squeeze and the one radius value that drives the ring; Paper shaders' `ShaderMount` for our own ring GLSL; SVG displacement filters for the lens, the pull toward the pill and the pill's wobble; lucide for the check; Geist and Geist Mono from Fontsource. Same as round 1: nothing in the catalogue does a soap-film sweep, and the stack needs real state.
+
+**How it differs from round 1, all measured on the clip at a true 54 fps:**
+- **Timing:** the clip is variable frame rate. Extracting it without resampling padded it to ~2.2× the frames, so round 1's ring and several beats were timed wrong. `npm run frames:ref` now always resamples. The ring is back to ~0.19 s from burst to corner (r = 800·√t CSS px), matching the clip's brightness within 0.4 levels on every frame from 11 to 28.
+- **Squeeze:** the pill narrows 142 → 107 video px over ~10 frames and rounds out into a full ellipse (border radius 16.5 → 42.5 px across), its outline wobbling, while the card's content is pulled toward it. Then one frame of a blurred grey blob in a dotted ring of specks, a dark orb, and the ring.
+- **Ring:** wider teal haze just inside the band, a dimmer white line, a dark interior; the Done state comes up to full brightness over ~0.2 s after the ring clears, the check sharpening last.
+- **Done exit:** the whole card goes see-through, fast at first (~0.78 of its opacity a frame), the sheet behind showing through. The next sheet stays put and opaque under it, then comes forward, its content fading in as the old card goes.
+- **Skip:** a fall from the click (ease-in, then faster), tipping, shrinking a little and blurring, a ghost in front of the next card for ~15 frames. The next card arrives faint and firms up; its Done pill lights as it arrives.
+- **Pile, with the pointer on the card:** three sheets, 24, 50 and 79 video px above the front, nearly as light as the card (0.91, 0.87, 0.82), each tipped right side up (−1.1°, −1.7°, −2.6°).
+
+**Still different (gate 9, all frame-only):** the orb and ring are about a frame late at frames 12–13, then a frame ahead at 14 (the clip repeats frames 12/13 and 15/16); the Done text sharpens a frame late and the check a frame early; the Done fade runs about a frame early; the next card's text comes in 1–2 frames early; the Skip fall is smooth where the clip has a 10 px capture hitch. The Next app matches the export within 0.5 brightness levels on every frame. Not checked: Safari and Firefox, phones.
+
+**Verdict log (review gates on round 2):**
+
+| Gate | Verdict | What it found that mattered |
+|---|---|---|
+| 1 | not good enough | 12 items: ring timing, pill beats, exits, pile |
+| 2 | not good enough | 12 items |
+| 3 | not good enough | 13 items |
+| 4 | not good enough | 9 smaller items: the next card early after Done, the ring starting too big, squeeze shape and icon colour, Skip tilt and blur, specks not moving |
+| 5 | not good enough | squeeze too slight and crisp; milky bubble and long afterglow; dark blink in the Done swap; Skip card leaving too soon |
+| 6 | not good enough | the Done card's fade late and slow, its text showing through the next card |
+| 7 | not good enough | the squeezed pill stayed a capsule; the clip's is an ellipse |
+| 8 | not good enough | the pile too dark and flat; no teal haze in the ring; the Done card should fade as a whole (gate 6's fix had faded only its content) |
+| 9 | **good enough** | only frame-level offsets of 1–2 frames, the size of the clip's own repeated frames |
+
+**Lessons:**
+- Always resample a VFR clip to a steady rate before counting frames.
+- Reviewers contradict each other and themselves (crisp or soft ring, content or whole-card fade). Settle each claim on the clip's frames, not on the latest review.
+- A reviewer sees what the sheets show: the pile was only caught at gate 8, once it looked at rest frames with the pointer on the card.
+- A node edit script that throws on a missing anchor half-applies across files. Check every anchor first, then write.
+- Paper's `ShaderMount` mounts asynchronously; keep it mounted from the press, or the first uniforms are lost.
 
 <details><summary>Blind table A: at normal speed, overall impression (as written)</summary>
 

@@ -3,13 +3,13 @@
   "kind": "Replica",
   "entry": "app/task-toast-stack/page.tsx",
   "what": [
-    "A deck of dark task cards in depth, worked one at a time. Skip is a shrug: the card sinks under your finger and drops back out of focus while the next one sharpens. Done is a small celebration: the pill squeezes into a dark orb, pops, and a soap-film ring rushes across the card, bending the text ahead of it and leaving \"Done · Just now\" behind. Then that card steps back too.",
+    "A deck of dark task cards in depth, worked one at a time. Point at it and the sheets behind fan up and tip. Skip is a shrug: the card falls away, tipping and blurring, a ghost in front of the next one as it comes forward. Done is a small celebration: the pill squeezes into an ellipse, pulling the card's text toward it, collapses into a dark orb in a spray of specks, and a soap-film ring rushes across the card, bending the text ahead of it and leaving \"Done · Just now\" behind. Then that card fades where it stands and the next comes forward.",
     "Fifteen cards, as in the clip. Model names are stand-ins (Ember, Nova and Cirrus 5.5); everything else is copied exactly."
   ],
   "how": [
-    "The stack is Motion: each card animates to its place (smaller, higher, blurrier and dimmer per place back) on one spring, and `AnimatePresence` plays the two exits. Only the front card takes input.",
+    "The stack is Motion: each card tweens to its place (smaller, higher, dimmer and blurrier per place back, tipped when fanned), and `AnimatePresence` plays the two exits. Only the front card takes input. Every timing was measured from the clip at a true 54 fps and checked frame by frame against it.",
     "The ring is our own GLSL on Paper's `ShaderMount`. Its band was measured from the clip, frame by frame: a magenta tail outside, a lavender peak, and a cool glow inside, pinker at the top and tealer at the lower left. Its radius grows as √t, which fits the clip within a few pixels on every frame, and crosses the card in about 185 ms.",
-    "One Motion value, the radius, drives the shader, the CSS mask that hides the task, the mask that reveals the Done state behind it, and an SVG displacement filter that bends the text just ahead of the band. The Done state sharpens from a blur as the ring passes, and the card's edge stays lit.",
+    "One Motion value, the radius, drives the shader, the CSS mask that hides the task, the masks that reveal the Done state behind it, and an SVG displacement filter that bends the text just ahead of the band. Before the burst, a second displacement filter pulls the content toward the pill and a turbulence filter makes the squeezed pill's outline wobble.",
     "Set in Geist and Geist Mono. Colours are named values in `app/globals.css` (`--toast-*`); timings are in `toast-motion.ts`."
   ],
   "libraryNotes": {

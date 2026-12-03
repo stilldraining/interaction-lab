@@ -38,7 +38,8 @@ To check a page before publishing, start the `export-preview` server from `.clau
 |---|---|---|
 | Particle toggle | https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR | by hand (approved, keep) |
 | Particle toggle (export) | https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H | export step, commit 1794648, 2026-12-02. The user found it the same as the approved one |
-| Task toast stack | https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz | export step, commit 8ed581b, 2026-12-02. In review |
+| Task toast stack | https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz | export step, commit 8ed581b, 2026-12-02. Rejected by the user; kept as reviewed |
+| Task toast stack (round 2) | https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw | export step, code at commit 14bcf66, 2026-12-03. In review. Passed review gate 9 |
 | Green dot terrain | https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj | export step, commit a2e3004, 2026-12-02. In review. The first canvas piece |
 | Sonar (remix of the daksh ASCII hero) | https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m | export step, commit 5d96718, 2026-12-02. In review. The first remix |
 | Tracked pixel butterfly | https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev | export step, commit 0802205, 2026-12-02. In review. Interactive canvas (pointer and clicks) |
