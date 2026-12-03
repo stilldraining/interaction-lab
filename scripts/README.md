@@ -6,7 +6,7 @@ The lab's tools: getting a reference, measuring it, checking a piece against it,
 
 | Script | npm command | What it does | Used by |
 |---|---|---|---|
-| `reference.mjs` | `npm run reference -- <post url or file>` | Fetches an X post's media into `reference/x-<author>-<id>/`: `source/`, `states/`, `transitions/`, `overview.png`, `post.json` | analysing |
+| `reference.mjs` | `npm run reference -- <post url or file> [--light]` · `npm run reference -- --complete --name <folder>` | Fetches an X post's media into `reference/x-<author>-<id>/`: `source/`, `states/`, `transitions/`, `overview.png`, `post.json`, `MOTION.md`. `--light` (documenting) skips `states/` and `transitions/` (about 5× smaller); `--complete` adds them to a light folder later without downloading again. It refuses a folder that exists: never delete one | analysing, documenting |
 | `analyse.mjs` (+ `analyse-presets.mjs`, `analyse-calibration.html`) | `npm run analyse -- <video> --row <y>` | Tracks an element along one pixel row and fits each move as a spring and as eases, against known library presets. Validated on the calibration page | Lab Inbox, pieces |
 | `edge-track.mjs` | `node scripts/edge-track.mjs <video> --row <y>` (or `--col <x>`) | An element's two edges along one line, frame by frame | analysing, pieces |
 | `sample-colours.mjs` | `node scripts/sample-colours.mjs <video> <time> name:x:y …` | Average colour of small patches in one frame, as hex | analysing, pieces |

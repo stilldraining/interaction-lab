@@ -14,7 +14,7 @@
 // vxtwitter, and downloads only from X's CDN (*.twimg.com). Only public posts work.
 
 import { execFileSync } from "node:child_process"
-import { copyFile, mkdir, readdir, stat, writeFile } from "node:fs/promises"
+import { copyFile, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
 
 import ffmpeg from "ffmpeg-static"
@@ -26,15 +26,21 @@ const PIXEL_NOISE = 6 // a pixel counts as changed if it moves more than this (o
 
 const args = process.argv.slice(2)
 const option = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined)
-const input = args.find((arg, i) => !arg.startsWith("--") && !args[i - 1]?.startsWith("--"))
+const VALUE_FLAGS = new Set(["--name", "--threshold", "--novelty"])
+const input = args.find((arg, i) => !arg.startsWith("--") && !VALUE_FLAGS.has(args[i - 1]))
 // A frame is moving when more than this many analysis pixels change. Small UI motion
 // only touches a few hundred pixels, so an average over the whole frame would hide it.
 const threshold = Number(option("--threshold") ?? 4)
 // A calm moment becomes a new state when this many analysis pixels differ from the last state.
 const novelty = Number(option("--novelty") ?? 150)
+// --light (documenting): keep the media, post.json, overview.png and MOTION.md's timeline,
+// but skip the full-size state frames and transition sheets (about 15x the media's size).
+// --complete: finish a light folder later, when a piece is made, without re-downloading.
+const light = args.includes("--light")
+const complete = args.includes("--complete")
 
-if (!input) {
-  console.error("Usage: npm run reference -- <post-url | tweet-id | file> [--name <folder>] [--threshold 4] [--novelty 150]")
+if (!input && !(complete && option("--name"))) {
+  console.error("Usage: npm run reference -- <post-url | tweet-id | file> [--name <folder>] [--light] [--threshold 4] [--novelty 150]\n       npm run reference -- --complete --name <folder>")
   process.exit(1)
 }
 
@@ -222,15 +228,19 @@ async function analyseClip(file, outDir, label) {
   const { states, transitions, peak } = segment(file, fps)
   const statesDir = path.join(outDir, "states")
   const transitionsDir = path.join(outDir, "transitions")
-  await mkdir(statesDir, { recursive: true })
-  await mkdir(transitionsDir, { recursive: true })
+  await mkdir(outDir, { recursive: true })
+  if (!light) {
+    await mkdir(statesDir, { recursive: true })
+    await mkdir(transitionsDir, { recursive: true })
+  }
   const at = (frame) => (frame + 0.5) / fps
 
   const rows = []
   for (const [i, state] of states.entries()) {
     const name = `${String(i + 1).padStart(2, "0")}-at-${seconds(at(state.frame))}.png`
-    ff(["-ss", at(state.frame).toFixed(3), "-i", file, "-frames:v", "1", path.join(statesDir, name)])
-    rows.push(`| State ${i + 1} | ${seconds(at(state.frame))} | ${state.still ? "still" : "between moves"} | states/${name} |`)
+    if (!light) ff(["-ss", at(state.frame).toFixed(3), "-i", file, "-frames:v", "1", path.join(statesDir, name)])
+    const stateFrame = light ? "(light: not extracted)" : `states/${name}`
+    rows.push(`| State ${i + 1} | ${seconds(at(state.frame))} | ${state.still ? "still" : "between moves"} | ${stateFrame} |`)
 
     const t = transitions[i]
     if (!t) continue
@@ -240,13 +250,14 @@ async function analyseClip(file, outDir, label) {
     const tiles = Math.ceil(count / step)
     const columns = Math.min(6, tiles)
     const sheet = `${String(i + 1).padStart(2, "0")}-${seconds(at(t.from))}-${seconds(at(t.to))}.png`
-    ff([
+    if (!light) ff([
       "-ss", (t.from / fps).toFixed(3), "-t", (count / fps).toFixed(3), "-i", file,
       "-vf", `fps=${fps / step},scale=360:-2,tile=${columns}x${Math.ceil(tiles / columns)}:padding=4:color=white`,
       "-frames:v", "1", path.join(transitionsDir, sheet),
     ])
     const moving = (t.moveEnd - t.moveStart + 1) / fps
-    rows.push(`| ↳ Transition ${i + 1} | ${seconds(at(t.from))} → ${seconds(at(t.to))} | moving ~${ms(moving)} | transitions/${sheet} (${tiles} frames${step > 1 ? `, every ${step}` : ""}) |`)
+    const sheetCell = light ? "(light: not extracted)" : `transitions/${sheet} (${tiles} frames${step > 1 ? `, every ${step}` : ""})`
+    rows.push(`| ↳ Transition ${i + 1} | ${seconds(at(t.from))} → ${seconds(at(t.to))} | moving ~${ms(moving)} | ${sheetCell} |`)
   }
 
   const tiles = Math.max(1, Math.round(length * 4))
@@ -267,9 +278,38 @@ async function analyseClip(file, outDir, label) {
 
 // ---------- Main ----------
 
+let name = option("--name")
+
+// --complete: the folder already exists (a light grab). Re-run the analysis on its saved
+// media, adding states/ and transitions/, and rewrite MOTION.md. Nothing is downloaded.
+if (complete) {
+  name ??= input && path.basename(input)
+  const root = path.resolve("reference", name)
+  const saved = JSON.parse(await readFile(path.join(root, "post.json"), "utf8").catch(() => "null"))
+  if (!saved) {
+    console.error(`reference/${name}/post.json not found. Give the folder name: --complete --name x-author-123`)
+    process.exit(1)
+  }
+  const files = (await readdir(path.join(root, "source"))).filter((f) => /^media-\d+\./.test(f)).sort()
+  const sections = []
+  for (const [index, f] of files.entries()) {
+    const file = path.join(root, "source", f)
+    const type = saved.media?.[index]?.type ?? (/\.(png|jpe?g|webp)$/i.test(f) ? "photo" : "video")
+    const label = `Media ${index + 1} (${type})`
+    if (type === "photo") {
+      sections.push(`## ${label}\n\nA still image: source/${f}`)
+      continue
+    }
+    const outDir = files.length > 1 ? path.join(root, `media-${index + 1}`) : root
+    sections.push(await analyseClip(file, outDir, label))
+  }
+  await writeMotion(root, name, saved, sections)
+  console.log(`Completed reference/${name}: states/ and transitions/ added, MOTION.md rewritten`)
+  process.exit(0)
+}
+
 const isFile = await stat(input).then((s) => s.isFile()).catch(() => false)
 let post
-let name = option("--name")
 
 if (isFile) {
   const ext = path.extname(input).slice(1).toLowerCase()
@@ -304,7 +344,7 @@ if (isFile) {
 const root = path.resolve("reference", name)
 const existing = await readdir(root).catch(() => [])
 if (existing.length > 0) {
-  console.error(`reference/${name} already exists. Pick another --name or delete it first.`)
+  console.error(`reference/${name} already exists. To add the full frames to a light folder: --complete --name ${name}. Never delete a reference folder.`)
   process.exit(1)
 }
 
@@ -332,6 +372,10 @@ await writeFile(
   path.join(root, "post.json"),
   JSON.stringify({ ...post, media: post.media.map(({ type, url }) => ({ type, url })) }, null, 2) + "\n"
 )
+await writeMotion(root, name, post, sections)
+console.log(`Wrote reference/${name}/MOTION.md${light ? " (light: no states/ or transitions/; finish later with --complete)" : ""}`)
+
+async function writeMotion(root, name, post, sections) {
 await writeFile(
   path.join(root, "MOTION.md"),
   [
@@ -346,4 +390,4 @@ await writeFile(
     "",
   ].join("\n")
 )
-console.log(`Wrote reference/${name}/MOTION.md`)
+}
