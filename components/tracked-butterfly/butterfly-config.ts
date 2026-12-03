@@ -34,11 +34,11 @@ export const flap = {
   every: 1.15,
   // The gaps between flap starts vary: 72, 69 and 62 frames (f12, 84, 153, 215); the
   // next would come after the first click (f284), so the clicks hold it off.
-  gaps: [72 / 60, 69 / 60, 62 / 60, 75 / 60],
-  first: f(11),
-  afterWave: 1.37, // none while a wave runs, and for ~82 frames after its front leaves the wing (W3: f575 → f657)
+  gaps: [70 / 60, 72 / 60, 72 / 60, 72 / 60], // deepest folds f39, 109, 181, 253
+  first: f(12),
+  afterWave: 1.35, // none while a wave runs, and for ~76 frames after its front leaves the wing (flap 5 deepest at f685)
   lift: 18,
-  light: 0.8, // how far a fully folded forewing mixes toward `ink.lit`, cell by cell from half that to all of it (the hindwing a fifth as far)
+  light: 0.65, // how far a fully folded forewing mixes toward `ink.lit`, cell by cell from half that to all of it (the hindwing a fifth as far)
   hindwing: 0.82, // how far the hindwings narrow against the forewings
   boxSqueeze: 0.85, // the hindwing boxes narrow a little less than the wings (53% at full fold)
 }
@@ -74,9 +74,9 @@ export const ink = {
   lit: [206, 202, 246], // a fully folded wing turns pale lavender-white (#cac9f5 / #dcc5f6)
   navyLit: [92, 105, 208], // the navy cells by the body in the fold (#5c69d0)
   scan: [26, 56, 44], // a scan cell at its brightest (#1a382c, averaged over 390 cells)
-  sparkle: [[108, 176, 137], [123, 161, 138], [118, 248, 161], [165, 243, 212]],
+  sparkle: [[76, 163, 140], [80, 172, 134], [92, 214, 158], [118, 232, 190]],
   antenna: "#c5c5e1",
-  line: "rgba(226, 226, 236, 0.4)", // the tracking lines, peak #646464–#737373
+  line: "rgba(226, 226, 236, 0.3)", // the tracking lines, peak #646464–#737373
   point: "#b0b0c6", // the tracked points' squares
   rect: "#363636", // the hindwing rectangles
   tab: "#55555c", // the label tabs' borders
@@ -91,9 +91,10 @@ export const ink = {
 // soft glow. The scan's cells are softer and dimmer, 5 px wide.
 export const cells = {
   core: { w: 2, h: 7 },
-  block: { w: 7, h: 8, alpha: 0.24 },
+  block: { w: 7, h: 7, alpha: 0.33 },
+  colour: 0.95, // the sampled colours are the cores' brighter half; this brings the peaks to the clip's
   scan: { w: 4, h: 8, alpha: 0.45 },
-  glow: { blur: 2, alpha: 0.35 },
+  glow: { blur: 2, alpha: 0.15 },
   // Sparkles: random scan cells switch hard to mint for 4–8 frames, sometimes 2–3
   // along a row; others switch off for a while.
   sparkle: { share: 0.035, off: 0.03, frames: [4, 8] as [number, number] },
@@ -106,16 +107,16 @@ export const cells = {
 // (scan cells off, rendered cells at ~65%) that recovers. Only cells inside the
 // butterfly's outline light.
 export const wave = {
-  r0: 58, // the press frame already shows a disc ~115 px across
-  speed: 380,
+  r0: 95, // the press frame already shows a disc ~105 px in radius
+  speed: 340, // W1's front: ~350 px at +46 frames, ~470 at +66
   recover: 176, // the furthest any band reaches behind the front
   fadeRendered: 1.2, // the band on the rendered half softens as it goes (to half by ~1.2 s)
   // Each half's band, from the front inward (px): where each colour ends, then the
   // dark wake (cells at `dim`) and where they're back to full.
-  rendered: { front: 12, core: 44, back: 64, wake: 120, recover: 176, dim: 0.65, strength: 0.85,
-    colours: { front: [222, 190, 250], core: [245, 150, 226], back: [156, 115, 236], inner: [120, 236, 214] } },
+  rendered: { front: 12, core: 44, back: 64, wake: 120, recover: 176, dim: 0.65, strength: 1,
+    colours: { front: [236, 206, 252], core: [250, 196, 240], pink: [246, 146, 222], back: [156, 115, 236], inner: [120, 236, 214] } },
   scan: { front: 12, core: 44, back: 84, wake: 104, recover: 150, dim: 0.05, strength: 1,
-    colours: { front: [70, 238, 236], core: [238, 160, 234], back: [27, 184, 180] } },
+    colours: { front: [96, 244, 240], core: [246, 172, 240], late: [112, 244, 228], back: [27, 184, 180] } },
 }
 
 // Pings: one tracked point at a time lights up, 1–3 at once, each ~27 frames.
@@ -130,7 +131,8 @@ export const ping = {
   ring: [15, 45] as [number, number],
   cyan: [80, 236, 236],
   teal: [20, 120, 112],
-  pink: [249, 200, 240],
+  pink: [252, 206, 242],
+  pinkDim: [120, 60, 120],
   // Running on the clip's first frame: (375, 628) 14 frames in, (812, 683) 2 in.
   start: [[20, f(14)], [12, f(2)]] as [number, number][],
 }

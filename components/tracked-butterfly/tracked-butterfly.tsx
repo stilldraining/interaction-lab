@@ -224,15 +224,20 @@ export function TrackedButterfly() {
       lctx.setTransform(k, 0, 0, k, 0, 0)
       const c = lctx
       c.globalCompositeOperation = "lighter"
-      // A glowing cell: a dim block, then the core (its middle 5 rows brightest).
+      // A glowing cell: a dim block, then the core (its middle 5 rows brightest). Both
+      // sit on whole pixels, as in the clip (a column's core is pixels 7k + 3 and 7k + 4),
+      // or the 2 px core smears over three half-lit pixels.
       const cell = (x: number, y: number, col: Rgb, a: number, bw: number, bh: number, ba: number) => {
+        const cx = x + 0.5
+        const cy = Math.round(y) + 0.5
         c.fillStyle = rgb(col)
         c.globalAlpha = ba * a
-        c.fillRect(x - bw / 2, y - bh / 2, bw, bh)
+        // (the block's half-pixel edges meet its neighbours' and add up to an even fill)
+        c.fillRect(cx - bw / 2, Math.round(cy - bh / 2), bw, bh)
         c.globalAlpha = (1 - ba) * 0.62 * a
-        c.fillRect(x - cells.core.w / 2, y - cells.core.h / 2, cells.core.w, cells.core.h)
+        c.fillRect(cx - 1, cy - 3.5, cells.core.w, cells.core.h)
         c.globalAlpha = (1 - ba) * 0.38 * a
-        c.fillRect(x - cells.core.w / 2, y - 2.5, cells.core.w, 5)
+        c.fillRect(cx - 1, cy - 2.5, cells.core.w, 5)
       }
       const flick = t * 60
 
@@ -254,16 +259,18 @@ export function TrackedButterfly() {
           let navy = false
           if (bodyCol) {
             lv = 3
-            base = cellColour(kw === 75 ? 78 : kw, jw)
+            // The two middle columns run white-hot down the body.
+            base = kw === 76 || kw === 77 ? scale(cellColour(kw, jw), 1.15) : cellColour(kw === 75 ? 78 : kw, jw)
           } else if (right) {
             lv = level(kw, jw)
             if (lv) {
-              base = cellColour(kw, jw)
+              base = scale(cellColour(kw, jw), cells.colour)
               navy = lv === 1 && rimDepth(kw, jw) > 0 && luma(base) < 60
             }
           } else {
             lv = scanLevel(kw, jw)
-            if (!lv && insideScan(kw, jw)) lv = -1
+            // A gap in the scan lights only beside a scan cell, so a wave never leaves the wing.
+            if (!lv && insideScan(kw, jw) && (scanLevel(kw - 1, jw) || scanLevel(kw + 1, jw) || scanLevel(kw, jw - 1) || scanLevel(kw, jw + 1))) lv = -1
           }
           const inside = lv !== 0
           if (!inside && !pingNow.length) continue
@@ -280,14 +287,25 @@ export function TrackedButterfly() {
               const d = r - Math.hypot(x - wv.x, y - wv.y)
               const pal = scanSide ? wave.scan : wave.rendered
               if (d < -2 || d > pal.recover) continue
-              const soft = scanSide ? 1 : Math.max(0.5, 1 - (t - wv.born) / (2 * wave.fadeRendered))
+              const age = t - wv.born
+              const soft = scanSide ? (0.7 + 0.2 * h) + 0.1 * hash(kk, j, Math.floor(flick / 3), 31) : Math.max(0.5, 1 - age / (2 * wave.fadeRendered))
               let a = 0
               let col: Rgb = pal.colours.core
               if (d < pal.front) {
                 a = clamp01((d + 2) / 4)
                 col = pal.colours.front
-              } else if (d < pal.core) {
+              } else if (d < pal.core + Math.max(0, 60 - age * 400)) {
+                // (just after the press the core fills the whole disc)
                 a = 1
+                // On the scan the pink only shows near the start; then the band runs teal.
+                // (counted from when the front reaches the scan half: a click on the rendered half
+                // shows pink on the scan only as the wave crosses the body)
+                if (scanSide) {
+                  const reach = Math.max(0, wv.x - body.x - wave.r0) / wave.speed
+                  col = hash(kk, j, 33) < 1 - smooth(reach + 0.25, reach + 0.5, age) ? pal.colours.core : wave.scan.colours.late
+                }
+                // On the rendered half it's a mix of pink-white and deeper pink cells.
+                else if (h > 0.4) col = wave.rendered.colours.pink
               } else if (d < pal.back) {
                 a = 1 - 0.6 * ((d - pal.core) / (pal.back - pal.core))
                 // On the rendered half a broken cyan arc rides just inside the pink core.
@@ -313,7 +331,7 @@ export function TrackedButterfly() {
             if (dx < 13 && dy < 13) {
               // (On the scan half they light only briefly; the ring carries it.)
               const a = p.left ? 1 - smooth(2, 8, p.a) : 1 - smooth(12, 27, p.a)
-              const col = p.left ? ping.cyan : h > 0.3 ? ping.pink : ping.cyan
+              const col = p.left ? ping.cyan : h > 0.15 ? ping.pink : ping.cyan
               if (a > hot) {
                 hot = a
                 hotCol = col
@@ -321,11 +339,12 @@ export function TrackedButterfly() {
             }
             if (p.a > 3) {
               const side = ping.ring[0] + (ping.ring[1] - ping.ring[0]) * smooth(3, 14, p.a)
-              const dd = Math.pow(dx ** 4 + (dy * 0.9) ** 4, 0.25)
+              // A rounded square on the scan, a round ring of lit wing cells on the rendered half.
+              const dd = p.left ? Math.pow(dx ** 4 + (dy * 0.9) ** 4, 0.25) : Math.hypot(dx, dy * 0.9)
               const off = Math.abs(dd - side / 2)
-              if (off < 4.5) {
+              if (off < 4.5 && (p.left || inside)) {
                 const life = 1 - smooth(14, 27, p.a)
-                const col = mix(ping.teal, p.left || off > 2.5 ? ping.cyan : ping.pink, smooth(0, 0.6, life))
+                const col = p.left ? mix(ping.teal, ping.cyan, smooth(0, 0.6, life)) : mix(ping.pinkDim, ping.pink, smooth(0, 0.6, life))
                 const a = life * (1 - off / 6)
                 if (a > hot) {
                   hot = a
@@ -342,11 +361,14 @@ export function TrackedButterfly() {
               const period = cells.sparkle.frames[0] + Math.floor(hash(kk, j, 21) * (cells.sparkle.frames[1] - cells.sparkle.frames[0] + 1))
               const slot = Math.floor(flick / period + hash(kk, j, 22))
               const off = hash(kk, j, slot, 23) < cells.sparkle.off
-              const lit = hash(kk, j, slot, 24) < cells.sparkle.share || (hash(kk - 1, j, Math.floor(flick / period + hash(kk - 1, j, 22)), 24) < cells.sparkle.share && h < 0.5)
+              const share = cells.sparkle.share * (1 + 2 * fold)
+              const lit = hash(kk, j, slot, 24) < share || (hash(kk - 1, j, Math.floor(flick / period + hash(kk - 1, j, 22)), 24) < share && h < 0.5)
               const g = scale(ink.scan, Math.min(1.3, (30 + 10 * lv) / 56) * (1 + 0.8 * fold))
               if (!off) cell(x, y, g, dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
-              if (lit && !off) cell(x, y, ink.sparkle[Math.floor(hash(kk, j, slot, 25) * 4)], dim * (1 - hot), cells.block.w, cells.block.h, 0.22)
+              if (lit && !off && hot < 0.5) cell(x, y, ink.sparkle[Math.floor(hash(kk, j, slot, 25) * 4)], dim * (1 - hot), cells.block.w, cells.block.h, 0.22)
             }
+            // In the fold the scan fills in: its gaps light as dim cells.
+            else if (fold > 0.05 && hash(kk, j, 32) < fold * 0.6) cell(x, y, scale(ink.scan, 0.9 + 0.6 * fold), dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
             if (hot > 0.02) cell(x, y, hotCol, hot, cells.block.w, cells.block.h, 0.3)
           } else if (inside) {
             // Rendered (and the body): the clip's colour for this cell, lightened as the wing folds.
