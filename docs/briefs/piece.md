@@ -113,6 +113,7 @@ Everything is in `scripts/`; [scripts/README.md](../../scripts/README.md) has ea
 | Command | What it does |
 |---|---|
 | `npm run reference -- <post url>` | Fetches a post's media and frames into `reference/x-<author>-<id>/` (the main thread runs it before starting you) |
+| `npm run reference -- --complete --name <folder>` | Adds `states/` and `transitions/` to a light (documented) folder, without downloading again |
 | `npm run analyse -- <video>` | First-pass motion analysis of a clip |
 | `npm run frames:ref -- <video> <dir> --from s --to s [--fps 54] [--crop w:h:x:y]` | The clip's frames at a steady rate |
 | `npm run frames:piece -- <url or file> <dir> --frames n --fps 54 --viewport WxH --scale k --steps '<json>'` | The piece's frames on a frozen clock |
@@ -122,7 +123,7 @@ Everything is in `scripts/`; [scripts/README.md](../../scripts/README.md) has ea
 | `npm run measure:stack -- <dir> <first> <last> [step]` | Each card's top edge per frame in a stack: spread and tilt (the toast stack's; adapt the thresholds for another piece) |
 | `npm run measure:cells -- <frames dir> [--grid CxR] [--pitch p] [--origin x,y]` | Every grid cell's state in every frame: lit-cell events, twinkles, ring speed (dot-grid pieces) |
 | `npm run measure:cellmap -- <frames dir> --frames a-b [--grid CxR] [--pitch p]` | A dot grid's still layout from quiet frames (dot-grid pieces) |
-| `npm run media:gif -- <video> <out.gif>` | A GIF under 10 MB for a Notion row; never measure from it |
+| `npm run media:gif -- <video> <out.gif>` | Not used for now (2026-12-03): Notion rows link the media folder instead. A GIF under 10 MB; never measure from it |
 | `npm run probe:gl -- <url or file> [--angle d3d11\|vulkan]` | The WebGL safety probe |
 | `node scripts/export-piece.mjs <piece>` | The export step (probes too) |
 | `npm run record -- <piece>` | An MP4 of the piece, the lab's output |

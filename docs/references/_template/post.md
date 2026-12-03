@@ -1,7 +1,7 @@
 ---
 url: https://x.com/<author>/status/<id>
 author: "@<author>"
-posted: YYYY-MM-DD
+posted:          # YYYY-MM-DD if known; post.json has no date, so it's often empty
 added: YYYY-MM-DD
 media: reference/x-<author>-<id>/
 concepts: [<concept-file>, <concept-file>]

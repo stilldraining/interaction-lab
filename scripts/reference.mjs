@@ -1,6 +1,10 @@
 // Builds a motion reference from an X post (or a local video/GIF/image).
 //
-//   npm run reference -- <post-url | tweet-id | path/to/file> [--name <folder>] [--threshold 4] [--novelty 150]
+//   npm run reference -- <post-url | tweet-id | path/to/file> [--name <folder>] [--light] [--threshold 4] [--novelty 150]
+//   npm run reference -- --complete --name <folder>
+//
+// --light skips states/ and transitions/ (for documenting); --complete adds them to a
+// light folder later, from its saved media, without downloading again.
 //
 // For each image, GIF or video it writes reference/<name>/:
 //   source/            the original media, untouched
@@ -34,7 +38,7 @@ const threshold = Number(option("--threshold") ?? 4)
 // A calm moment becomes a new state when this many analysis pixels differ from the last state.
 const novelty = Number(option("--novelty") ?? 150)
 // --light (documenting): keep the media, post.json, overview.png and MOTION.md's timeline,
-// but skip the full-size state frames and transition sheets (about 15x the media's size).
+// but skip the full-size state frames and transition sheets (a light folder is about 5× smaller).
 // --complete: finish a light folder later, when a piece is made, without re-downloading.
 const light = args.includes("--light")
 const complete = args.includes("--complete")
@@ -287,7 +291,7 @@ if (complete) {
   const root = path.resolve("reference", name)
   const saved = JSON.parse(await readFile(path.join(root, "post.json"), "utf8").catch(() => "null"))
   if (!saved) {
-    console.error(`reference/${name}/post.json not found. Give the folder name: --complete --name x-author-123`)
+    console.error(`reference/${name}/post.json not found. Either the folder name is wrong (it's the folder in reference/, e.g. --complete --name x-author-123), or the grab never finished: run it again first (npm run reference -- --light <link>), then --complete.`)
     process.exit(1)
   }
   const files = (await readdir(path.join(root, "source"))).filter((f) => /^media-\d+\./.test(f)).sort()

@@ -100,7 +100,7 @@ The status moves through these in order, and Notion shows it as it changes (agre
 
 - **Database:** 🎞️ References, under Work in your Second Brain: https://app.notion.com/p/42a2b168f27f8168aaf4cd762d3ffdbe
 - **Data source:** `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`
-- **A row per concept.** The row's other fields are What it is (the one-line description), Post (the link), Made (links to what was made from it), Analysis (the path of the concept's file here), Added (the date) and Looks (1–4 words from `docs/libraries/TAGS.md`, "What you'd see").
+- **A row per concept.** The row's other fields are What it is (the one-line description), Post (the link), Made (links to what was made from it), Analysis (the post's folder here, `docs/references/<author>-<id>/`, ending in "/" so Notion doesn't turn it into a link), Folder (below), Added (the date) and Looks (1–4 words from `docs/libraries/TAGS.md`, "What you'd see").
 - **The project is the master copy; Notion is a view.** When a concept's file changes, its Notion row is updated to match. Nothing is edited in Notion first.
 - **Each row has "Folder":** the full path of the reference's media folder on this computer (`reference/<folder>/`), to copy into File Explorer. Media isn't uploaded to Notion (the user's decision, 2026-12-03); the media is never in git or anything published. (Rows from before 2026-12-03 also have one still frame in "Media".)
 - **Two kinds of record** (`record:` in the file): **light** for a documented reference (what it is, tags, media; [briefs/document.md](../briefs/document.md)) and **full** once it's analysed for making ([briefs/analyse.md](../briefs/analyse.md)). A light record becomes full in the same file when the user chooses to make it.

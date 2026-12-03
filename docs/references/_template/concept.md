@@ -1,6 +1,6 @@
 ---
 concept: <Concept name>
-post: <author>-<id>
+post: <author>-<id>   # the post's folder name here (local-<short-name> for a file); Notion's Post holds the link
 author: "@<author>"
 what_it_is: <one plain-English line>
 kind: Interface
