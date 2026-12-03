@@ -484,10 +484,9 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - **Told:** one line: "Documented: <name>, <Notion link>" (or "Already saved…" / "Couldn't save it…").
 - *Your words:* "If I haven't decided to replicate or remix it, then what do you think the reason is why I want to document it?" → keep it for later. "documentation should fully download whatever the assets are". "We don't need a … still". "Let's do the linking for now." Walking through it: "Yeah, and does it store it lightly?" → yes.
 
-## 3. Replicate or remix: starting the piece's thread — being walked through
-- **First, always step 2 (document)**, exactly as agreed, unless the reference is already documented. *(Your words, 2026-12-03: "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon.")*
-- **Then:** Main puts up a card naming the saved reference and the task (replicate or remix, plus anything you said); you click it; the piece's thread starts, nested under Main, from the saved reference. *(The rest of this step is still to walk through.)*
-- *Earlier words:* "if we have the video grabber code... why not just provide the thread with the media". Threads nested under Main and cards are fine ("It's not a deal breaker").
+## 3. Replicate or remix — agreed (2026-12-03)
+- **What happens:** the documentation step (step 2) as agreed, then Main starts a new thread with the media it downloaded. That's it for this step.
+- *Your words:* "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon." / "if I choose to replicate or remix, you send a new thread with the media that you download. That's it."
 
 ## 4. A post with several pieces — agreed in principle
 - The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
