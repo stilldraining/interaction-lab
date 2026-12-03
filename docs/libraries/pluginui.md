@@ -7,7 +7,7 @@ cost: free to install; no prices found
 layers: [behaviour, material, sound]
 install: null
 status: candidate
-verdict: try
+verdict: watch
 good_for: [tactile knobs and faders, oscilloscope and spectrogram visualizers, dot matrix and segment displays, Chladni plate and piano roll]
 tried_on: null
 example: null
