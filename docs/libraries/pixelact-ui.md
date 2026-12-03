@@ -1,16 +1,12 @@
 ---
 name: Pixelact UI
-url: "https://pixelactui.com"
-repo: "https://github.com/pixelact-ui/pixelact-ui"
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [pixel-art bordered shadcn components, retro game style UI, quick 8-bit look]
-tried_on: null
-example: null
+use_it_for: Pixel-art restyle of 28 standard shadcn components for retro and game-like interfaces. Look only, little motion
+category: [Controls and dials, Line art and illustration]
+tags: []
+tried: no
+made_with: []
+link: "https://pixelactui.com"
+price: Free
 ---
 
 # Pixelact UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Pixelact UI: a playful pixel-art style React component library built on shadcn/ui. Repo has 124 stars, last pushed 2026-07-29.
+
+Source: https://github.com/pixelact-ui/pixelact-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Free, MIT. Nothing in it is a motion or generative piece; value is the pixel styling.
 - Homepage text is thin (the page is a client-rendered app), so details beyond the item list are not found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@pixelact-ui`).
 

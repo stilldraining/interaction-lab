@@ -1,16 +1,12 @@
 ---
 name: dotgrain
-url: https://dotgrain.space
-repo: https://github.com/SachPlayZ/dotgrain
-licence: MIT
-cost: free (a Pro registry is planned)
-layers: [field, material]
-install: null
-status: tried
-verdict: idea bank
-good_for: [dither and ASCII rendering that keeps real DOM text, dithered backgrounds under live content, live dither or ASCII images and video, a full shadcn control set rendered as dither]
-tried_on: 2026-12-03
-example: null
+use_it_for: Dither and ASCII rendering that keeps real DOM text; dithered backgrounds under live content; live dither or ASCII images and video
+category: ["Dot, pixel and dither fields", Glyph and ASCII fields]
+tags: []
+tried: yes
+made_with: []
+link: "https://dotgrain.space"
+price: Free (a Pro registry is planned)
 ---
 
 # dotgrain
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A shadcn-style set of 74 items by SachPlayZ in which every visual is rendered as dither or ASCII by one shared WebGL2 engine, with the real DOM text kept in the page. 2 stars, pushed 21 November 2026; a month old.
+
+Source: https://github.com/SachPlayZ/dotgrain · MIT
 
 ## How to recognise it
 
@@ -44,7 +42,9 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Theming:** a `DitherProvider` sets mode, pattern, cell size, palette (ink, gameboy, amber, phosphor, cga, riso) and glyphs for a subtree.
 - **Versus [textmode.js](textmode-js.md):** textmode is a creative-coding canvas for bespoke glyph art; dotgrain is ready-made React UI that dithers real content.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03.
 
 Nothing yet. Candidate from the shadcn registry index (`@dotgrain`), passed on by the main thread.
 

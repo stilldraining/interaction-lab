@@ -1,16 +1,12 @@
 ---
 name: Radix UI
-url: https://www.radix-ui.com
-repo: https://github.com/radix-ui/primitives
-licence: MIT
-cost: free
-layers: [behaviour]
-install: comes with shadcn (radix-ui package)
-status: adopted
-verdict: adopt
-good_for: [accessible behaviour, focus and keyboard, popups]
-tried_on: 2026-10-12
-example: components/vibe-select/
+use_it_for: Accessible behaviour under shadcn
+category: [Controls and dials]
+tags: []
+tried: yes
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+link: "https://www.radix-ui.com"
+price: Free
 ---
 
 # Radix UI
@@ -18,6 +14,8 @@ example: components/vibe-select/
 ## What it is
 
 Unstyled accessible primitives by WorkOS. The behaviour layer under shadcn/ui.
+
+Source: https://github.com/radix-ui/primitives · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,9 @@ Unstyled accessible primitives by WorkOS. The behaviour layer under shadcn/ui.
   - There's **no controller and no change reason**. Physics has to set React state directly, and every `onCheckedChange` is a user press.
   - **The UI SDK agent bridge can't see it.**
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-10-12; install `comes with shadcn (radix-ui package)`; example `components/vibe-select/`.
 
 Used through shadcn everywhere. Used directly in Vibe Select (`components/vibe-select/`), where plain Radix `Select.Content` replaced Dots UI's handoff, and in the Radix half of the cradle switch (`app/lab/ui-sdk/_components/cradle-radix.tsx`).
 

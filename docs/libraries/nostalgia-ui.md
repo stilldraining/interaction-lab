@@ -1,16 +1,12 @@
 ---
 name: nostalgia-ui
-url: "https://nostalgia-ui.com"
-repo: "https://github.com/giorgioliapakis/nostalgia-ui"
-licence: none stated (no LICENSE file found in the repo root); visual design based on a Figma Mac OS 9 UI Kit under CC BY 4.0
-cost: free
-layers: [behaviour, material, sound]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Mac OS 9 platinum bevel controls, desktop and window shell with boot screen, Finder and installer style blocks, retro AI chat UI]
-tried_on: null
-example: null
+use_it_for: Mac OS 9 platinum components and whole desktop screens (boot, Finder, installer, sad Mac) for nostalgic UI pieces
+category: [Hardware and instrument panels, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://nostalgia-ui.com"
+price: Free
 ---
 
 # nostalgia-ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Giorgio Liapakis: Mac OS 9 styled React components in pure CSS with no image assets, built on UI SDK. Repo has 7 stars, last pushed 2026-11-14.
+
+Source: https://github.com/giorgioliapakis/nostalgia-ui · none stated (no LICENSE file found in the repo root); visual design based on a Figma Mac OS 9 UI Kit under CC BY 4.0
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Depends on `@ui-sdk/core` and `@ui-sdk/react` pinned to 0.1.0-beta.1 (npm now at 0.1.0-beta.23), so installs lean on a beta package; also react-hook-form, recharts, @tanstack/react-table, class-variance-authority.
 - No licence file found for the code; the look credits Michael Feeney's Mac OS 9 UI Kit (CC BY 4.0).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@nostalgia-ui`).
 

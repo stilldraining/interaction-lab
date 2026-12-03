@@ -1,16 +1,12 @@
 ---
 name: Canvas 2D glyph field (custom technique)
-url: null
-repo: null
-licence: our own code
-cost: free
-layers: [field]
-install: none (our own code, about 180 lines in one file)
-status: tried
-verdict: adopt
-good_for: [glyph fields of geometric marks, squares brackets slashes and hatching, noise strands, re-rolling marks, mixed colours within a strand]
-tried_on: 2026-12-03
-example: app/lab/compare/glyph/ours/
+use_it_for: Glyph fields of geometric marks; won the glyph-field comparison
+category: [Glyph and ASCII fields]
+tags: []
+tried: yes
+made_with: []
+link: null
+price: Free
 ---
 
 # Canvas 2D glyph field (custom technique)
@@ -18,6 +14,8 @@ example: app/lab/compare/glyph/ours/
 ## What it is
 
 Our own code, no library: a grid of geometric marks drawn as shapes with Canvas 2D (`fillRect`, `strokeRect`, paths, a clipped hatch). Each cell is lit when it sits on a band of drifting noise, and its mark and colour re-roll many times a second. A fresh agent wrote it in the [glyph-field comparison](comparisons/glyph-fields.md), where it **won** ("strong (won comparison)", 1st in the blind review and within a few points of the reference on every measure).
+
+Source: no public repo · our own code
 
 ## How to recognise it
 
@@ -36,7 +34,9 @@ Our own code, no library: a grid of geometric marks drawn as shapes with Canvas 
 - **Can't, as written:** real text or ASCII (use [textmode.js](textmode-js.md)), GPU speed on much larger grids (textmode.js does it with zero JavaScript per frame), or smooth strand shapes (it fell short there; a smoother noise or a distance field would help).
 - **Short of the reference in the comparison:** strands were blotchier and more grid-bound than the clip's loops, pink and teal were sparser, and the hatching leaned the wrong way.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `none (our own code, about 180 lines in one file)`; example `app/lab/compare/glyph/ours/`.
 
 - The comparison build, `app/lab/compare/glyph/ours/_components/glyph-web-canvas.tsx`. No piece has shipped yet; the violet glyph web replica should start from it.
 - ASCII Field (a piece) uses the same approach with simplex noise, drawing characters with `fillText`.

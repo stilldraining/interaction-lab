@@ -1,16 +1,12 @@
 ---
 name: Colorshot
-url: "https://orshot.com/open-source/colorshot"
-repo: "https://github.com/rishimohan/colorshot"
-licence: MIT
-cost: free
-layers: [behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [gradient picker with conic and radial modes, OKLCH colour selection, eyedropper and swatch groups]
-tried_on: null
-example: null
+use_it_for: One colour and gradient picker with conic gradients, OKLCH and eyedropper; handy as a tuning control
+category: [Controls and dials, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://orshot.com/open-source/colorshot"
+price: Free
 ---
 
 # Colorshot
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Colorshot is an open-source colour and gradient picker from Orshot, repo owner rishimohan (16 stars, last push 2026-11-01). The registry holds a single item that wraps an npm package.
+
+Source: https://github.com/rishimohan/colorshot · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Free and MIT; no paid tier found.
 - Thin on its own: it is one control, not an effects library.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@colorshot`).
 

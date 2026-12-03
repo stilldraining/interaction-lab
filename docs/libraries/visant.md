@@ -1,16 +1,12 @@
 ---
 name: Visant UI
-url: https://ui.visantlabs.com
-repo: null
-licence: none stated for the registry items
-cost: free (one skill needs a Visant Labs account)
-layers: [sound, behaviour, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [synthesised analog click sounds with zero audio files, a built-in sound mute toggle, vintage rig controls (button and knob and meter and soundboard pad)]
-tried_on: null
-example: null
+use_it_for: Synthesised analog click sounds with zero audio files; a built-in sound mute toggle; vintage rig controls (button and knob and meter and soundboard pad)
+category: [Hardware and instrument panels, Sound and sound-reactive]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.visantlabs.com"
+price: Free (one skill needs a Visant Labs account)
 ---
 
 # Visant UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A brand-aware React kit by Visant Labs (pedrojaques99 on GitHub): components, blocks, shaders and agent skills, including a "vintage rig" of hardware-style controls and an analog sound bus. The site is in Portuguese; the registry's source repo wasn't found.
+
+Source: no public repo · none stated for the registry items
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Agent hints:** some items carry "use when" and "avoid when" fields (in Portuguese).
 - **Theme:** `vintage-theme` sets fonts (Orbitron, Red Hat Mono) and `--vintage-*` colours.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@visant`), passed on by the main thread.
 

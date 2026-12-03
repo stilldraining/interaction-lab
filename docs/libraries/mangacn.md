@@ -1,16 +1,12 @@
 ---
 name: mangacn
-url: https://mangacn.romain-sonnet.fr
-repo: https://github.com/Romcharted/mangacn
-licence: MIT (fonts SIL OFL)
-cost: free
-layers: [material, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [the shadcn set redrawn in ink and screentone, speech bubbles and panels and speed lines and SFX lettering, 12fps stepped motion]
-tried_on: null
-example: null
+use_it_for: The shadcn set redrawn in ink and screentone; speech bubbles and panels and speed lines and SFX lettering; 12fps stepped motion
+category: [Kits and sections, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://mangacn.romain-sonnet.fr"
+price: Free
 ---
 
 # mangacn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 The whole shadcn set redrawn in ink and screentone, plus manga pieces (speech bubbles, panels, speed lines, SFX lettering) and 14 full interfaces, by Romcharted. 0 stars, pushed 30 November 2026.
+
+Source: https://github.com/Romcharted/mangacn · MIT (fonts SIL OFL)
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Install path:** the docs recommend `npx shadcn add Romcharted/mangacn/<item>`. Its dependencies are GitHub-style paths, and targets use `@ui/manga` and `@components/manga` aliases, so `@mangacn/<item>` may not resolve cleanly; check with a dry run. The bare `cn` dependency is fine here, because we already use the `cn` package.
 - **Fonts:** Atkinson Hyperlegible Next, Patrick Hand SC, Dela Gothic One, Zen Kaku Gothic New (OFL).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@mangacn`), passed on by the main thread.
 

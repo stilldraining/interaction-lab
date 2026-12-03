@@ -1,16 +1,12 @@
 ---
 name: Motion+
-url: https://motion.dev/plus
-repo: null
-licence: mostly MIT once added to a site; FX and a few APIs under the Motion+ Licence (use anywhere, no redistributing or porting)
-cost: Personal $399 one-off (one developer, lifetime updates); teams on a yearly per-seat plan
-layers: [motion]
-install: buy, link GitHub for the private repo, then npx motion-ai --plus for the Motion+ MCP (sign in via /mcp)
-status: candidate
-verdict: idea bank
-good_for: [premium Motion UI components such as Ticker and Carousel and ScrambleText, Motion FX, 50 animated sections, 570+ example sources, Motion Studio apply to code]
-tried_on: null
-example: null
+use_it_for: "Paid ($399 one-off): premium components (Ticker, Carousel, ScrambleText, FX), sections, example source. Not bought; researched from public info"
+category: [Interface motion, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://motion.dev/plus"
+price: "Personal $399 one-off (one developer, lifetime updates); teams on a yearly per-seat plan"
 ---
 
 # Motion+
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 The paid tier of [Motion](motion.md), made by Matt Perry and the Motion team. We haven't bought it and the user hasn't signed in, so this entry comes from the public [Motion+ page](https://motion.dev/plus), read on 2 December 2026, and from the free `motion` MCP's search results. **Nothing here has been tried.**
+
+Source: no public repo · mostly MIT once added to a site; FX and a few APIs under the Motion+ Licence (use anywhere, no redistributing or porting)
 
 ## How to recognise it
 
@@ -49,7 +47,9 @@ The paid tier of [Motion](motion.md), made by Matt Perry and the Motion team. We
 
 **Can't (for us, today):** be evaluated hands-on. Claude doesn't make purchases, and the `motion-plus` MCP needs the user to sign in through `/mcp`.
 
-## What we made with it
+## What we tried
+
+*Install, from its docs (not run):* `buy, link GitHub for the private repo, then npx motion-ai --plus for the Motion+ MCP (sign in via /mcp)`
 
 Nothing. The free `motion` MCP did show that some searches return paid matches. For example, "motion blur rotation" returned two Motion+ examples (Loading ripple, Fill text) and one section (Feature expand bento), with free alternatives listed beside them.
 

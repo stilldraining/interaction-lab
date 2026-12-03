@@ -1,16 +1,12 @@
 ---
 name: easeUI
-url: "https://easeui.dev"
-repo: "https://github.com/rjcuff/easeui"
-licence: MIT (LICENSE file credits Ryan Cuff with portions by Saurabh Chauhan; GitHub reports it as unrecognised)
-cost: free (54 components); Pro $99/year or $159 lifetime; Studio from $750
-layers: [behaviour, motion]
-install: null
-status: tried
-verdict: idea bank
-good_for: [Dynamic island and morphing search layout animations, Hold-to-confirm and pull-to-refresh gestures, Notification stacks and expandable tabs, AI streaming and loading states]
-tried_on: 2026-12-03
-example: null
+use_it_for: "Compact set of well-described motion components: dynamic-island, notification-stack, hold-to-confirm, theme-toggle reveal"
+category: [Interface motion, Toasts and card stacks]
+tags: []
+tried: yes
+made_with: []
+link: "https://easeui.dev"
+price: "Free (54 components); Pro $99/year or $159 lifetime; Studio from $750"
 ---
 
 # easeUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by rjcuff (copyright Ryan Cuff, as in the LICENSE). React components with spring and easing animation installed as source through the shadcn CLI. Repo has 23 stars, last pushed 2026-10-22.
+
+Source: https://github.com/rjcuff/easeui · MIT (LICENSE file credits Ryan Cuff with portions by Saurabh Chauhan; GitHub reports it as unrecognised)
 
 ## How to recognise it
 
@@ -38,7 +36,9 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Pro is a separate paid set on pro.easeui.dev (23 components, blocks, templates): $99 per year or $159 lifetime for one seat. A Studio service starts from $750.
 - Install through standard shadcn CLI as source files; no extra package.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03.
 
 A comparison build, 3 December 2026: `app/lab/compare/toast/easeui/` (notification-stack, restyled through slots we added).
 

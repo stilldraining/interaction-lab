@@ -1,16 +1,12 @@
 ---
 name: Corr UI
-url: "https://ui.corr.sh"
-repo: null
-licence: none stated
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [restrained Motion-wrapped primitives, NumberFlow animated numbers, drag-and-drop kanban and timeline blocks, EvilCharts chart wrappers]
-tried_on: null
-example: null
+use_it_for: Quiet Motion and NumberFlow wrappers plus dnd-kit blocks; useful parts, little spectacle
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.corr.sh"
+price: Free
 ---
 
 # Corr UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Corr UI is a registry of shadcn-based components and blocks built up over time; author and source repo not found. The site is a client-rendered page with little readable text.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - 9 recharts-based chart items (area, bar, radar, sankey and more).
 - Licence and cost not stated anywhere found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@corr`).
 

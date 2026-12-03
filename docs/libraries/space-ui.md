@@ -1,16 +1,12 @@
 ---
 name: Space UI
-url: "https://www.spaceui.one"
-repo: "https://github.com/usespaceui/ui"
-licence: MIT (repo); Pro components are gated by licence
-cost: free for 1,077 items; Pro $129 once (individual) or $499 once (10 seats)
-layers: [motion, material, field, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [shader and WebGPU surfaces, gooey and liquid controls, 3D orb loaders, morphing text and dither carousels]
-tried_on: null
-example: null
+use_it_for: "Huge library of expressive parts: shader clouds and gradients, 3D particle orbs, gooey blobs, liquid switches"
+category: [Shaders and backgrounds, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://www.spaceui.one"
+price: "Free for 1,077 items; Pro $129 once (individual) or $499 once (10 seats)"
 ---
 
 # Space UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Space UI, published under the usespaceui GitHub organisation (no individual credited on the pages I read). Motion-powered React, TypeScript and Tailwind components. 1,149 registry items; the repo has 68 stars and was last pushed 2026-10-11.
+
+Source: https://github.com/usespaceui/ui · MIT (repo); Pro components are gated by licence
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Pro (served as `pro_component_locked` without a token): the fluid and silk shaders (`components-shader-fluid-distortion-image`, `components-shader-silk-gradient`), `components-spaceui-slosh-slider`, `components-spaceui-pixel-fill-button`, `components-spaceui-scatter-text`, `block-liquid-gooey-carousel`.
 - Dependencies: `motion`, `vgpu` (WebGPU, with a `lib-gpu-runtime` item), `@paper-design/shaders-react`, Base UI, and `@usespaceui/*` packages for avatars and squircles. Installs pull in many small lib items.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@spaceui`).
 

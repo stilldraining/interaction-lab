@@ -1,16 +1,12 @@
 ---
 name: Agentfaces
-url: "https://ajibadedapo.github.io/agentfaces/"
-repo: "https://github.com/ajibadedapo/agentfaces"
-licence: MIT
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [animated agent status faces, thinking and listening and speaking states, voice lip sync]
-tried_on: null
-example: null
+use_it_for: Expressive animated faces for AI agents with six work states and voice lip sync
+category: [Kits and sections, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://ajibadedapo.github.io/agentfaces/"
+price: Free
 ---
 
 # Agentfaces
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by ajibadedapo (GitHub owner), a small component that wraps the agentfaces npm package. The repo has 6 stars and was last pushed 2026-12-01. The registry lists 1 item.
+
+Source: https://github.com/ajibadedapo/agentfaces · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - The only dependency is the agentfaces package; the demo site is a single-page app with almost no readable text, so details beyond the description were not checked.
 - Very new and small (6 stars). Free and MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@agentfaces`).
 

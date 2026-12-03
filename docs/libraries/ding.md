@@ -1,16 +1,12 @@
 ---
 name: Ding
-url: https://ding.yusufcengiz.dev
-repo: https://github.com/YusufCeng1z/ding
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [one spring-physics toast that morphs in place instead of stacking]
-tried_on: null
-example: null
+use_it_for: One spring-physics toast that morphs in place instead of stacking
+category: [Toasts and card stacks]
+tags: []
+tried: no
+made_with: []
+link: "https://ding.yusufcengiz.dev"
+price: Free
 ---
 
 # Ding
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A spring-physics toast by Yusuf Cengiz: one toast stays on screen and each new call morphs it in place. 894 stars, pushed 23 November 2026; on npm as `@yusufceng1z/ding-react` 0.0.9.
+
+Source: https://github.com/YusufCeng1z/ding · MIT
 
 ## How to recognise it
 
@@ -32,7 +30,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 1 item, `ding`, a thin wrapper (`components/ding-toaster.tsx`) over the npm package.
 - **No other dependencies.** It's version 0.0.9, so early.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@ding`), passed on by the main thread.
 

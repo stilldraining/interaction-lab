@@ -1,16 +1,12 @@
 ---
 name: Uniquel
-url: "https://uniquel.io"
-repo: null
-licence: none stated
-cost: free components (no account); All Access $79 for one year covers templates and pro blocks
-layers: [motion, field]
-install: null
-status: candidate
-verdict: watch
-good_for: [canvas animated backgrounds, 3D coverflow and arch galleries, dotted rotating globe, self-signing signature text]
-tried_on: null
-example: null
+use_it_for: 65 minimalist SaaS parts; the interesting ones are canvas backgrounds (aurora, neon flow, meteors), coverflow gallery and dotted globe
+category: [Shaders and backgrounds, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://uniquel.io"
+price: "Free components (no account); All Access $79 for one year covers templates and pro blocks"
 ---
 
 # Uniquel
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Created by @vinicsr, a UI library for SaaS websites installable with the shadcn CLI. No public repo found.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Pro blocks, landing templates and Design System Pro Sections are paid (All Access, $79 for one year, no auto-renewal); they are not in this registry.
 - No licence file or repo found, so the terms are not stated.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uniquel`).
 

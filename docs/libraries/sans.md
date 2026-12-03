@@ -1,16 +1,12 @@
 ---
 name: sans
-url: "https://sans.sansorigin.com"
-repo: "https://github.com/sansalgo/sans"
-licence: MIT
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [a Claude Code style terminal spinner, agent status and token counter pieces]
-tried_on: null
-example: null
+use_it_for: "One item: a recreation of the Claude Code CLI terminal spinner (glyph, status label, elapsed time, token counter)"
+category: [Dot-matrix displays and loaders, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://sans.sansorigin.com"
+price: Free
 ---
 
 # sans
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by sans, a developer's personal site (the registry homepage). Repo has 0 stars, last pushed 2026-10-11; the registry holds one item.
+
+Source: https://github.com/sansalgo/sans · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Described as reverse-engineered; may be handy for an agent-themed piece but it is a single thing.
 - Whether the licence in the repo covers this item: MIT on the repo.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@sans`).
 

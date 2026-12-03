@@ -1,16 +1,12 @@
 ---
 name: illos.dev
-url: https://illos.dev
-repo: null
-licence: Free and Pro illustrations may be used in personal, commercial and client work, edited, with no credit; not resold as a pack or used to build a rival library (illos.dev/license)
-cost: 79 free with no account; Pro $49 one-off; Team $299
-layers: [material, motion, field]
-install: npx shadcn@latest add https://illos.dev/r/<theme>/<subject>.json --view, then copy into components/illos/ (see below)
-status: tried
-verdict: idea bank
-good_for: [animated spot illustrations for empty states and sections, HUD-style system diagrams, shader-rendered illustration looks, themeable through CSS variables]
-tried_on: 2026-12-02
-example: app/lab/illos/
+use_it_for: "Animated spot illustrations (79 free; HUD and Shader themes fit our look). Theme them through --illos-* or they follow the OS, not our toggle"
+category: [Line art and illustration]
+tags: []
+tried: yes
+made_with: []
+link: "https://illos.dev"
+price: "79 free with no account; Pro $49 one-off; Team $299"
 ---
 
 # illos.dev
@@ -18,6 +14,8 @@ example: app/lab/illos/
 ## What it is
 
 Animated illustrations by Naved Alam. There are 192 in five themes: Shader (41), HUD (31), Isometric (56), Interface (44) and Cybernetics (20). Each comes in light and dark, and 79 are free with no account. Pro adds the rest plus agent skills that draw new illustrations in a theme's style. There's also an MCP server. For agents, `https://illos.dev/llms.txt` describes everything, `https://illos.dev/r/registry.json` lists all 172 registry items with `meta.access` (free or pro) and `meta.theme`, and any page's address with `.md` added gives it as Markdown.
+
+Source: no public repo · Free and Pro illustrations may be used in personal, commercial and client work, edited, with no credit; not resold as a pack or used to build a rival library (illos.dev/license)
 
 ## How to recognise it
 
@@ -70,7 +68,9 @@ Dry-run on 2 December 2026, then both items installed and run in the lab the sam
 - **HUD:** monitoring, latency-heatmap, log-stream, threat-detection, incident-timeline, cost-meter, api-status.
 - **Shader:** vector-search, streaming-tokens, data-pipeline, queue-backlog, tool-calls, rag.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add https://illos.dev/r/<theme>/<subject>.json --view, then copy into components/illos/ (see below)`; example `app/lab/illos/`.
 
 `app/lab/illos/`, at http://localhost:3010/lab/illos. The library files are in `components/illos/`, each with a credit and licence header.
 - **What it shows:** HUD "monitoring" and Shader "vector-search", each twice side by side. On the left is stock (its own palette, following the OS); on the right is ours (the `--lab-illos-*` tokens, following the site's `.dark` class; press "d").

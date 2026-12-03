@@ -1,16 +1,12 @@
 ---
 name: PrequelUI Animate
-url: "https://prequeluianimate.terravidhal.me"
-repo: "https://github.com/prequelui/prequelui-animate"
-licence: MIT
-cost: free
-layers: [behaviour, motion, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [tactile physical micro-moments (dials and rocker switches), animated text and rolling numbers, pointer-reactive dot and star fields, Base UI primitives with reduced-motion fallbacks]
-tried_on: null
-example: null
+use_it_for: Tactile control moments (detent-dial, jelly-pad, rocker-switch) plus animated text, numbers and pointer-reactive fields, all on Motion
+category: [Hardware and instrument panels, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://prequeluianimate.terravidhal.me"
+price: Free
 ---
 
 # PrequelUI Animate
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by the PrequelUI team (terravidhal host); animated primitives for React, Vue, Svelte, Solid and plain JavaScript, with a CLI, an MCP server and agent skills. Repo has 1 star, last pushed 2026-11-27.
+
+Source: https://github.com/prequelui/prequelui-animate · MIT
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Moments and icons are React-first; other frameworks cover the 31 Base UI primitives.
 - Not seen running; descriptions are one line each.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@prequelui-animate`).
 

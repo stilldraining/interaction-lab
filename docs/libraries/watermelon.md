@@ -1,16 +1,12 @@
 ---
 name: Watermelon UI
-url: "https://ui.watermelon.sh"
-repo: "https://github.com/WatermelonCorp/watermelon-platform"
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [spring-animated disclosure components, radial and gesture carousels, ruler-style pickers, dashboard and template references]
-tried_on: null
-example: null
+use_it_for: "1178 free React items: spring-animated components, blocks, dashboards and templates; wide but mostly generic, with base variants"
+category: [Interface motion, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.watermelon.sh"
+price: Free
 ---
 
 # Watermelon UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by WatermelonCorp as an open-source React UI platform of animated components, blocks, dashboards and templates. The repo has 308 stars and was last pushed 2026-12-01.
+
+Source: https://github.com/WatermelonCorp/watermelon-platform · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Free and MIT; has an MCP, llms.txt and OpenAPI for agents.
 - Size means a lot of near-duplicates; search by name before browsing.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@watermelon`).
 

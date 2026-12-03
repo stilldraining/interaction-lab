@@ -1,16 +1,12 @@
 ---
 name: Motion Lexicon
-url: "https://motion-lexicon.pages.dev"
-repo: "https://github.com/Ryan-yang125/motion-lexicon"
-licence: MIT code; CC BY 4.0 for original editorial content
-cost: free
-layers: [motion, behaviour, 3d, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [named motion primitives like spring and hold-to-confirm, scroll-driven hero and story blocks, image trail and distortion effects, 3D product viewer and globe]
-tried_on: null
-example: null
+use_it_for: 150 copy-ready blocks, components and named motion primitives (spring, hold-to-confirm, morph) with reduced-motion paths
+category: [Interface motion, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://motion-lexicon.pages.dev"
+price: Free
 ---
 
 # Motion Lexicon
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A bilingual (English and Chinese) catalogue by Ryan-yang125 under the Motionboard name: 10 page blocks, 100 components and 44 motion primitives. Repo has 76 stars and was pushed 2026-12-02; the repo description is mostly about launch videos and a HyperFrames skill, with the registry as part of the site.
+
+Source: https://github.com/Ryan-yang125/motion-lexicon · MIT code; CC BY 4.0 for original editorial content
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - The primitive-* items teach a single behaviour each (spring, hold-to-confirm, drag-to-reorder, number-ticker).
 - Descriptions are brief, so check source before relying on look. Ships an agent skill.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@motion-lexicon`).
 

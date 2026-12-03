@@ -1,16 +1,12 @@
 ---
 name: Yi UI
-url: "https://yiui.dev"
-repo: "https://github.com/Travins/yi-ui"
-licence: MIT
-cost: free
-layers: [motion, field, 3d]
-install: null
-status: tried
-verdict: watch
-good_for: [character field backgrounds, dot-matrix WebGL globe, orbit and ripple graphics, scramble text decode]
-tried_on: 2026-12-03
-example: null
+use_it_for: Line-grid style kit with a glyph-field canvas, a dot globe, orbit and ripple motifs, a shuffle grid and an XY pad
+category: [Glyph and ASCII fields, 3D and splats]
+tags: []
+tried: yes
+made_with: []
+link: "https://yiui.dev"
+price: Free
 ---
 
 # Yi UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Yi UI by Travins (as the repo owner), a Chinese-first line-grid React component library on Base UI, distributed as a shadcn registry. Repo has 128 stars, last pushed 2026-11-23.
+
+Source: https://github.com/Travins/yi-ui · MIT
 
 ## How to recognise it
 
@@ -38,7 +36,9 @@ From its site, repo and registry index, Second look (3 December 2026). **Not tri
 - Dependencies: motion, cobe, @base-ui/react, class-variance-authority, recharts, ai SDK, tanstack table.
 - Free, MIT. Descriptions are in Chinese; components pause when off-screen.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03.
 
 A comparison build, 3 December 2026: `app/lab/compare/glyph/yiui/` (`glyph-field` with `flow-tone`).
 

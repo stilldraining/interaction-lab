@@ -1,16 +1,12 @@
 ---
 name: Ashutosh Tiwari Labs
-url: "https://www.ashutoshtiwari.is-a.dev/labs"
-repo: null
-licence: none stated
-cost: free
-layers: [motion, field]
-install: null
-status: candidate
-verdict: watch
-good_for: [canvas particle text, spring command palette, circular theme toggle reveal, blur shimmer text loop]
-tried_on: null
-example: null
+use_it_for: "A dozen micro-interactions: canvas particle text, circular-reveal theme toggle, blur shimmer text and a spring palette"
+category: [Particles, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://www.ashutoshtiwari.is-a.dev/labs"
+price: Free
 ---
 
 # Ashutosh Tiwari Labs
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Labs page of Ashutosh Tiwari: tactile micro-interactions and design-engineering primitives. No public repo was found. The registry lists 12 ui items.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - The theme toggles use the View Transitions API.
 - Free; licence not stated and no repo found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@ashutoshdm1`).
 

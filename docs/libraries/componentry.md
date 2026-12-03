@@ -1,16 +1,12 @@
 ---
 name: Componentry
-url: "https://componentry.fun"
-repo: "https://github.com/harshjdhv/componentry"
-licence: MIT
-cost: free
-layers: [motion, field, material]
-install: null
-status: tried
-verdict: idea bank
-good_for: [dither and ASCII image effects, WebGL liquid and glass backgrounds, cursor trails and magnetic fields, scroll choreography and text morphs]
-tried_on: 2026-12-03
-example: null
+use_it_for: Dither gradients, ASCII art, WebGL liquid and cursor-driven image trails in one free registry
+category: ["Dot, pixel and dither fields", Glyph and ASCII fields]
+tags: []
+tried: yes
+made_with: []
+link: "https://componentry.fun"
+price: Free
 ---
 
 # Componentry
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Componentry is a set of interactive React and Tailwind components credited to harshjdhv on GitHub (676 stars, last push 2026-11-27), backed by the Vercel OSS Program.
+
+Source: https://github.com/harshjdhv/componentry · MIT
 
 ## How to recognise it
 
@@ -40,7 +38,9 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Spotted dependencies: framer-motion (older name for motion), gsap, three, clsx and tailwind-merge. Several items use framer-motion rather than motion.
 - Free and MIT; no paid tier found.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03.
 
 A comparison build, 3 December 2026: `app/lab/compare/terrain/componentry/` (eight `DitheredLogo` layers fed per-cell masks).
 

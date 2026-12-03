@@ -1,16 +1,12 @@
 ---
 name: Interior
-url: https://www.interior.dev
-repo: https://github.com/ddoemonn/interior
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [micro-interactions as a headless hook plus a styled example in one file, hold to confirm, live activity, number stepper and value flash, quota rings and segment meters and slider detents, swipe deck]
-tried_on: null
-example: null
+use_it_for: Micro-interactions as a headless hook plus a styled example in one file; hold to confirm; live activity
+category: [Interface motion, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://www.interior.dev"
+price: Free
 ---
 
 # Interior
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 63 copy-paste React micro-interactions by ozzy (ddoemonn on GitHub). Each file exports a headless hook and a styled component together (for example `useHoldToConfirm` with `HoldToConfirm`). About 1,300 stars, pushed 26 November 2026.
+
+Source: https://github.com/ddoemonn/interior · MIT
 
 ## How to recognise it
 
@@ -38,7 +36,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - also `swipe-deck`, `icon-morph`, `command-palette`, `drawer`, `streaming-text`, `wizard-steps` and more.
 - **The hook and style split** is close to our behaviour and motion layers: take the hook, restyle the rest.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@interior`), passed on by the main thread.
 

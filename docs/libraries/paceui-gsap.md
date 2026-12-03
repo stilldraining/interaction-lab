@@ -1,16 +1,12 @@
 ---
 name: PaceUI GSAP
-url: "https://gsap.paceui.com"
-repo: null
-licence: none stated for the registry; only a community feedback repo (paceui/community) was found, no source repo
-cost: free GSAP set (29 items); the wider PaceUI Pro is a $179 one-off, Team $499, Enterprise $899
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [GSAP text effects like squash and scramble, spring buttons and swap, liquid cursor and glass overlay, stagger on scroll]
-tried_on: null
-example: null
+use_it_for: "Free GSAP timeline components: text squash and bounce, spring buttons, liquid cursor, liquid glass overlay, scroll staggers"
+category: [Kinetic type, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://gsap.paceui.com"
+price: "Free GSAP set (29 items); the wider PaceUI Pro is a $179 one-off, Team $499, Enterprise $899"
 ---
 
 # PaceUI GSAP
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 PaceUI GSAP is the free GSAP collection of the PaceUI component business (credited as PaceUI). No source repo found; the paceui/community repo has 18 stars, last pushed 2026-07-31.
+
+Source: no public repo · none stated for the registry; only a community feedback repo (paceui/community) was found, no source repo
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Free. The paid PaceUI main site sells one-off Pro ($179: 142 components, 374 blocks, 8 templates), Team ($499, 15 seats) and Enterprise ($899).
 - No licence text or source repo found for the free set.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@paceui-gsap`).
 

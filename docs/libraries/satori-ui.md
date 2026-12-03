@@ -1,16 +1,12 @@
 ---
 name: Satori UI
-url: "https://satoriui.site"
-repo: "https://github.com/Harit007x/satoriui"
-licence: MIT
-cost: free
-layers: [motion, field, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [interactive keyboard hero that lights up as you type, pointer-repelling and click-rippling grids, WebGL fluid and bloom sphere shaders, decrypting and blur-in text reveals]
-tried_on: null
-example: null
+use_it_for: "15 motion pieces: keyboard, flip-clock, encoded-reveal, repelling-grid, kinetic-grid, fluid-shader, sphere-shader (Three.js bloom)"
+category: [Kinetic type, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://satoriui.site"
+price: Free
 ---
 
 # Satori UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Satori UI (repo owner Harit007x); animated React components and complete design systems for shadcn/ui, with an MCP server. Repo has 0 stars, last pushed 2026-11-13.
+
+Source: https://github.com/Harit007x/satoriui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Free and MIT. Install is shadcn only; an early npm upload exists but is unmaintained.
 - The repo owner mapping is based on the repo README naming satoriui.site.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@satoriui`).
 

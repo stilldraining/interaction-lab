@@ -1,16 +1,12 @@
 ---
 name: Arc UI
-url: "https://uiarc.dev"
-repo: "https://github.com/kuratlielia/arc-library"
-licence: MIT (free core); Pro is commercial source
-cost: free core (122 components and 22 blocks); Pro $249 lifetime or $149 per year; team $799 once
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [springy sliders and pickers, morphing inputs and text, animated charts, agent-friendly install via MCP]
-tried_on: null
-example: null
+use_it_for: "Free core of calm Motion-built parts: elastic and ruler sliders, morphing selects, text morph, slot text and animated charts"
+category: [Interface motion, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://uiarc.dev"
+price: "Free core (122 components and 22 blocks); Pro $249 lifetime or $149 per year; team $799 once"
 ---
 
 # Arc UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by kuratlielia as a React library for AI agents, with Markdown docs, llms.txt, an MCP server and an Agent Skill. The repo has 1417 stars and was last pushed 2026-11-01.
+
+Source: https://github.com/kuratlielia/arc-library · MIT (free core); Pro is commercial source
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Pro (not in the registry we read) adds things like a revenue globe, customer galaxy and AI chat; prices as listed on its pricing page.
 - MIT repo covers the open core.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uiarc`).
 

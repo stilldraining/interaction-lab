@@ -1,16 +1,12 @@
 ---
 name: Mizzle
-url: "https://mizzle.saddy.me"
-repo: null
-licence: free items MIT; paid items under a one-developer licence (any project, source editable, no resale or republishing)
-cost: free (about 56 items incl. demos and hooks); everything else $87 one-time per developer
-layers: [field, motion, material, sound]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [dither and halftone fields, print and pixel transitions, isometric illustration sets, rolling numbers and text reveals, interface sound board]
-tried_on: null
-example: null
+use_it_for: "Animated components for React, Svelte and Solid: shader fields, dither, halftone, riso, dissolve, number-roll. $87 once; a few are free"
+category: ["Dot, pixel and dither fields", Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://mizzle.saddy.me"
+price: "Free (about 56 items incl. demos and hooks); everything else $87 one-time per developer"
 ---
 
 # Mizzle
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by mizzle (site by saddy.me): animated components installed as source with the shadcn CLI. Registry lists 382 items (153 ui, 209 blocks and demos, 13 hooks, 7 libs); no source repo found. The status in the input was degraded.
+
+Source: no public repo · free items MIT; paid items under a one-developer licence (any project, source editable, no resale or republishing)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Dependencies: @base-ui/react (30), @tanstack/react-table (10), @inklu/audio for the sound board. Shader pieces use registry helpers @mizzle/use-shader and @mizzle/glsl.
 - Needs a licence key in components.json for paid items. Buying is $87 one-off, so ask before purchasing. Offers an MCP server and an agent skill.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@mizzle`).
 

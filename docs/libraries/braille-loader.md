@@ -1,16 +1,12 @@
 ---
 name: Braille Loader
-url: "https://shadcn-braille-loader.vercel.app"
-repo: "https://github.com/JOEMN96/Shadcn-braille-loader"
-licence: MIT
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [braille-character loaders, 25 animation patterns, inline loading text]
-tried_on: null
-example: null
+use_it_for: Unicode braille loaders in 25 patterns with zero dependencies; a cheap glyph-animation piece or texture
+category: [Dot-matrix displays and loaders, Glyph and ASCII fields]
+tags: []
+tried: no
+made_with: []
+link: "https://shadcn-braille-loader.vercel.app"
+price: Free
 ---
 
 # Braille Loader
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Joe (JOEMN96 on GitHub; the registry file points to a different repo path that was not found), inspired by Braille Animations by @gunnargray. Repo has 0 stars, last pushed 2026-06-10. The registry name is spelled "baraile-loader".
+
+Source: https://github.com/JOEMN96/Shadcn-braille-loader · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Accessible by default: role=status, aria-live and aria-label.
 - Install URL: `https://shadcn-braille-loader.vercel.app/r/braille-loader.json`. Free, MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@baraile-loader`).
 

@@ -1,16 +1,12 @@
 ---
 name: AwwwardWinning UI
-url: "https://awwwardedui.vercel.app"
-repo: "https://github.com/SimonAmable/awwwardedui"
-licence: none stated (GitHub reports no licence)
-cost: free
-layers: [field, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [WebGL smoke and caustics, cloud and weather sky shader, cursor-reactive backgrounds]
-tried_on: null
-example: null
+use_it_for: Four self-contained WebGL shader backgrounds with cursor effects and no dependencies; small but directly usable
+category: [Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://awwwardedui.vercel.app"
+price: Free
 ---
 
 # AwwwardWinning UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By SimonAmable. A curated registry of creative components and motion effects for React; the site states it is not affiliated with Awwwards. Repo has 0 stars, last pushed 2026-08-10.
+
+Source: https://github.com/SimonAmable/awwwardedui · none stated (GitHub reports no licence)
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - No npm dependencies listed; raw WebGL. Shader items install `shader-utils.ts` to an `@ui` target.
 - Free; no licence stated.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@awwwardedui`).
 

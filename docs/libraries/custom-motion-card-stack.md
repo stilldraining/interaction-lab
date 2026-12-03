@@ -1,16 +1,12 @@
 ---
 name: Card stack written with Motion (custom technique)
-url: null
-repo: null
-licence: our own code
-cost: free
-layers: [motion, behaviour]
-install: none (our own code on Motion)
-status: adopted
-verdict: adopt
-good_for: [toast and card stacks whose exit is a particular motion, depth piles that fan on hover, per-card tilt and blur, dimming by darkening]
-tried_on: 2026-12-03
-example: components/task-toast-stack/
+use_it_for: Card and toast stacks whose exit is particular to a reference; won the toast-stack comparison (the Skip fall)
+category: [Toasts and card stacks]
+tags: []
+tried: yes
+made_with: ["[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)"]
+link: null
+price: Free
 ---
 
 # Card stack written with Motion (custom technique)
@@ -20,6 +16,8 @@ example: components/task-toast-stack/
 Our own stack on [Motion](motion.md), not a stack kit: each card's place, scale, tilt and filter come from its depth in the pile, and every exit is written to match the reference. Making built it for a1x45h's task-toast stack (`components/task-toast-stack/`). It **won the [toast-stack comparison](comparisons/toast-stacks.md)** ("strong (won comparison)", 1st in the blind review at 9/10).
 
 **What the win covers:** the Skip fall only. The comparison didn't judge the stack at rest or on hover, and the user rejected round 2 for those (the cards behind should be a messy, slightly tilted stack that spreads more on hover). So the win is for the technique: Motion can be tuned to any rest, hover and exit, and the kits' fixed exits can't. Making is on round 3.
+
+Source: no public repo · our own code
 
 ## How to recognise it
 
@@ -37,7 +35,9 @@ Our own stack on [Motion](motion.md), not a stack kit: each card's place, scale,
 - **Can:** any pile shape, per-card tilt and filter, any exit (fall, fade, burst), different rest and hover states, and exact timings from a measured clip.
 - **Can't on its own:** it's code to write and tune, not a part to drop in; the winning build took several rounds of measuring. A fresh build on the same budget came second, short on the fall's length and blur, so the tuning is what wins.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `none (our own code on Motion)`; example `components/task-toast-stack/`.
 
 - **Task Toast Stack** (`components/task-toast-stack/`, `/task-toast-stack`): Skip and Done on a three-sheet pile, with a Paper-shader ring for Done. Round 3 (random tilts of 1.2–3.4° on each hover, uneven fan) is in progress.
 

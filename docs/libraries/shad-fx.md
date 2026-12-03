@@ -1,16 +1,12 @@
 ---
 name: shad-fx
-url: https://www.sekei.design/shad-fx
-repo: https://github.com/sekeidesign/shad-fx
-licence: MIT
-cost: free
-layers: [field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Bayer-dithered or ASCII canvas effects, sonar pulse rings, fire and fluid and beam and bolt and rain and snow]
-tried_on: null
-example: null
+use_it_for: Bayer-dithered or ASCII canvas effects; sonar pulse rings; fire and fluid and beam and bolt and rain and snow
+category: ["Dot, pixel and dither fields", Glyph and ASCII fields]
+tags: []
+tried: no
+made_with: []
+link: "https://www.sekei.design/shad-fx"
+price: Free
 ---
 
 # shad-fx
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Canvas effects for React by Piergiorgio Gonni (sekei.design): fire, rings, beam, bolt, fluid, rain and snow, each drawn as Bayer-dithered pixels or ASCII glyphs through a renderer you pair it with. 2 stars, pushed October 2026.
+
+Source: https://github.com/sekeidesign/shad-fx · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - also `shad-fx` (everything), `shad-fx-engine`, `use-prefers-reduced-motion`.
 - **No npm dependencies.** Items chain to each other with repo-style paths (`sekeidesign/shad-fx/shad-fx-engine`), which may need a check at install.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@sekei`), passed on by the main thread.
 

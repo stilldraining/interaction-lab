@@ -1,16 +1,12 @@
 ---
 name: tsParticles
-url: https://particles.js.org
-repo: https://github.com/tsparticles/tsparticles
-licence: MIT
-cost: free
-layers: [field]
-install: npm i -E @tsparticles/react@4.6.0 @tsparticles/slim@4.6.0 @tsparticles/confetti@4.6.0
-status: tried
-verdict: idea bank
-good_for: [one-call confetti bursts, ambient network and particle backgrounds behind DOM, quick presets with hover and click interactions]
-tried_on: 2026-12-02
-example: app/lab/tsparticles/
+use_it_for: One-call confetti and generic ambient backgrounds; v4 has option and plugin-registration traps
+category: [Particles]
+tags: []
+tried: yes
+made_with: []
+link: "https://particles.js.org"
+price: Free
 ---
 
 # tsParticles
@@ -18,6 +14,8 @@ example: app/lab/tsparticles/
 ## What it is
 
 A canvas 2D particle engine by Matteo Bruni and contributors. It's built from many small plugins (`@tsparticles/*` shapes, updaters and interactions) and bundles of them: basic, slim, full, plus presets such as confetti. There are wrappers for React, Vue, Svelte, Angular and others. Version 4.6.0 is from November 2026.
+
+Source: https://github.com/tsparticles/tsparticles · MIT
 
 ## How to recognise it
 
@@ -49,7 +47,9 @@ Tried on 2 December 2026 with 4.6.0 in Next 16.4 and React 19.3.
 
 **Can't:** do bespoke art. It's presets and options, not custom drawing. Our Vibe Select and Particle Toggle canvases needed exact control that this doesn't give.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E @tsparticles/react@4.6.0 @tsparticles/slim@4.6.0 @tsparticles/confetti@4.6.0`; example `app/lab/tsparticles/`.
 
 `app/lab/tsparticles/`, at http://localhost:3010/lab/tsparticles:
 - **Network background** (`_components/network-card.tsx`):

@@ -1,16 +1,12 @@
 ---
 name: Hyperblur
-url: "https://hyperblur.dev"
-repo: "https://github.com/Hyperblur/Hyperblur"
-licence: MIT for the free catalogue; paid tiers under a purchased licence
-cost: free catalogue (1,000 items); paid Standard $5/mo, Pro $9/mo, Ultimate $12/mo, billed yearly
-layers: [motion, field, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [canvas backgrounds and pointer fields, glitch and scramble text effects, cursor trails and fluid splashes, retro CRT and ASCII looks]
-tried_on: null
-example: null
+use_it_for: Large free set of dependency-free canvas backgrounds, text effects, cursor effects and buttons
+category: [Interface motion, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://hyperblur.dev"
+price: "Free catalogue (1,000 items); paid Standard $5/mo, Pro $9/mo, Ultimate $12/mo, billed yearly"
 ---
 
 # Hyperblur
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Hyperblur. It offers copy-paste React and Tailwind effects, components and page blocks, plus an MCP server and a Claude Code plugin. Repo has 2 stars and was last pushed 2026-11-28.
+
+Source: https://github.com/Hyperblur/Hyperblur · MIT for the free catalogue; paid tiers under a purchased licence
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - The site says free is every public effect, component and block, MIT, no account. Paid plans add heavy WebGL backgrounds, app screens, heroes and full page templates; a holiday sale of 40% off the first Pro payment was shown.
 - Paid items need an account or licence key; whether the free registry URL returns them was not tested.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@hyperblur`).
 

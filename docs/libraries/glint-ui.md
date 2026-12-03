@@ -1,16 +1,12 @@
 ---
 name: Glint UI
-url: "https://glint-ui-seven.vercel.app"
-repo: "https://github.com/gabbygab18/glint-ui"
-licence: MIT, except components marked with a credit, which keep their original licence
-cost: free
-layers: [motion, field, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [WebGL and canvas fields, text effects and cursors, fluid and physics toys, playful micro-interactions]
-tried_on: null
-example: null
+use_it_for: "369 free effects: fluids, dithered waves, text effects, cursors, physics and odd tactile controls"
+category: [Shaders and backgrounds, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://glint-ui-seven.vercel.app"
+price: Free
 ---
 
 # Glint UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By gabbygab18 (17 stars, last push 2026-12-02). Billed as 354 animated components you copy and own, built with Tailwind v4 and shadcn tokens; the registry lists 369 items.
+
+Source: https://github.com/gabbygab18/glint-ui · MIT, except components marked with a credit, which keep their original licence
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - All free. The GitHub licence is MIT, though the repo shows NOASSERTION; components with a credit keep their original licences.
 - Very large catalogue with uneven polish expected; the repo is young with few stars.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@glint-ui`).
 

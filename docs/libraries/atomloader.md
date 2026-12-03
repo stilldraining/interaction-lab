@@ -1,16 +1,12 @@
 ---
 name: AtomLoader
-url: "https://atomloader.roothq.tech"
-repo: "https://github.com/HimanshuTamoli24/loader"
-licence: MIT (site metadata and repo reference; GitHub API reports no licence file)
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: try
-good_for: [dot-matrix loaders, tiny pure CSS animations, pixel-pattern loading states, a playground to tune dot size and gap]
-tried_on: null
-example: null
+use_it_for: 590 tiny CSS dot-matrix loaders (spirals, orbits, radar, rain) with size, gap, delay and colour props
+category: [Dot-matrix displays and loaders]
+tags: []
+tried: no
+made_with: []
+link: "https://atomloader.roothq.tech"
+price: Free
 ---
 
 # AtomLoader
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by HimanshuTamoli24 (as credited in the repo link). Lightweight CSS-animated dot-matrix loaders for React, one component per pattern. Repo has 16 stars; last push 2026-08-23.
+
+Source: https://github.com/HimanshuTamoli24/loader · MIT (site metadata and repo reference; GitHub API reports no licence file)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - Installs to components/ui/<name>.tsx. Very small, but loaders only: no interaction, no canvas.
 - Items are tiny; installing hundreds would bloat a project, so pick a few.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@atomloader`).
 

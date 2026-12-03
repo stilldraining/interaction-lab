@@ -1,16 +1,12 @@
 ---
 name: Kino
-url: https://kinoui.com
-repo: https://github.com/LGLabGreg/kino
-licence: MIT (components); a Pro tier is planned
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [motion-first components on UI SDK, six motion roles and a global feel setting, odometer roll, throwable card deck, toast deck]
-tried_on: null
-example: null
+use_it_for: Motion-first components on UI SDK; six motion roles and a global feel setting; odometer roll
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://kinoui.com"
+price: Free
 ---
 
 # Kino
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Motion-first React components, charts and blocks by LGLab, built on Vercel's UI SDK. Each plays one of six motion roles, and a "feel" setting retimes every component. An agent bridge lets an in-app agent operate the controls. 3 stars, pushed 2 December 2026; the public repo is published from a private source.
+
+Source: https://github.com/LGLabGreg/kino · MIT (components); a Pro tier is planned
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Needs:** `@ui-sdk/react` and `@ui-sdk/core` (about 100 items, still beta), `lucide-react`, cva, and d3 for charts; needs Tailwind v4.
 - **Timing:** exposed as motion tokens; there's no study format like microinteractions.dev.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@kino`), passed on by the main thread.
 

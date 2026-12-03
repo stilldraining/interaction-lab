@@ -1,16 +1,12 @@
 ---
 name: Mekai UI
-url: "https://ui.mekaigames.com"
-repo: "https://github.com/mekai-ui/mekai-ui"
-licence: MIT (free components)
-cost: free for the 53 registry items; Pro (114 more components) EUR 31.20 once for one developer or EUR 159.20 for a team of up to 10
-layers: [motion, field, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [text effects like scramble and blur reveal, pointer-reactive backgrounds, game UI bars with spring fills, magnetic and tilt buttons and cards]
-tried_on: null
-example: null
+use_it_for: Free animated text effects, pointer-reactive backgrounds and game HUD pieces like XP and health bars
+category: [Kinetic type, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.mekaigames.com"
+price: Free for the 53 registry items; Pro (114 more components) EUR 31.20 once for one developer or EUR 159.20 for a team of up to 10
 ---
 
 # Mekai UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Mekai Games: 167 animated React components, of which the 53 free ones are in this registry. Repo has 3 stars, last push 2026-11-08.
+
+Source: https://github.com/mekai-ui/mekai-ui · MIT (free components)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - The backgrounds (plasma, orb, grainient) are listed as motion-only dependencies, so expect canvas or CSS rather than three or ogl; not verified in source.
 - Pro tier is paid and not in this registry; the rest of the 167 are not installable here.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@mekai-ui`).
 

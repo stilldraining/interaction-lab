@@ -1,16 +1,12 @@
 ---
 name: Prestige UI
-url: "https://prestigeui.com"
-repo: "https://github.com/vora-aryan/Prestige-UI"
-licence: MIT (repo); Pro blocks and templates sold under a licence key
-cost: free for about 52 of 233 items; All Access one-off $79 Black Friday offer, then $99
-layers: [behaviour, motion, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [press and hold and slide to confirm buttons, watercolor ink simulation background, text reveal and scramble effects, stacked and fanned card pieces]
-tried_on: null
-example: null
+use_it_for: Free hold-to-confirm, slide-to-confirm and ink background; the rest (shader heroes, backgrounds) needs a paid licence key
+category: [Hardware and instrument panels, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://prestigeui.com"
+price: "Free for about 52 of 233 items; All Access one-off $79 Black Friday offer, then $99"
 ---
 
 # Prestige UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by vora-aryan; animated React components and full-page blocks on Tailwind and Motion. Repo has 48 stars, last pushed 2026-11-14.
+
+Source: https://github.com/vora-aryan/Prestige-UI · MIT (repo); Pro blocks and templates sold under a licence key
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Dependencies: motion and lucide-react throughout; the paid shader pieces use a shaders package.
 - Pricing read from the homepage: Black Friday offer of $79 for every block and template, rising to $99.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@prestige`).
 

@@ -1,16 +1,12 @@
 ---
 name: SF Fleet HUD
-url: "https://sf-fleet-hud.vercel.app"
-repo: "https://github.com/m-nagasaka-singleorigin/sf-fleet-hud"
-licence: MIT
-cost: free
-layers: [material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [sci-fi HUD dashboards, radar and dot globe, gauges and telemetry bars, scanline and glow looks]
-tried_on: null
-example: null
+use_it_for: "Dark sci-fi HUD kit: radar sweep, interactive dot globe, ring gauges and telemetry bars in one themed look"
+category: [Charts and data, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://sf-fleet-hud.vercel.app"
+price: Free
 ---
 
 # SF Fleet HUD
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A dark sci-fi fleet-ops UI kit for shadcn/ui, published by m-nagasaka-singleorigin (credited on the GitHub repo that links to the demo site). 47 registry items; the repo has 0 stars and was last pushed 2026-07-19.
+
+Source: https://github.com/m-nagasaka-singleorigin/sf-fleet-hud · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Dark only. Fonts come from the theme item. `crew-card` ships no images.
 - Free and MIT. Tiny repo with no stars, so expect rough edges.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@sf-fleet-hud`).
 

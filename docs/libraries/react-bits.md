@@ -1,16 +1,12 @@
 ---
 name: React Bits
-url: https://reactbits.dev
-repo: https://github.com/DavidHDev/react-bits
-licence: MIT + Commons Clause (use in any product; don't sell or redistribute the components, tools or sounds)
-cost: free
-layers: [field, material, motion, 3D, sound]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [WebGL and canvas backgrounds, contour lines and pulse rings, dot grids, glass, shader fields like liquid chrome and ferrofluid, physics toys, cursor effects, odometer counter, sound effects]
-tried_on: null
-example: null
+use_it_for: WebGL and canvas backgrounds; contour lines and pulse rings; dot grids
+category: [Shaders and backgrounds, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://reactbits.dev"
+price: Free
 ---
 
 # React Bits
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A huge library of interactive components by David Haz (DavidHDev), the same author as [canvas-ui](canvas-ui.md): backgrounds, cursor effects, text, physics toys, micro-interactions and a sound library. About 53,000 stars, pushed 1 December 2026. Every setting is a prop; the style is loud and demo-heavy.
+
+Source: https://github.com/DavidHDev/react-bits · MIT + Commons Clause (use in any product; don't sell or redistribute the components, tools or sounds)
 
 ## How to recognise it
 
@@ -42,7 +40,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Also:** `SplitFlapText`, `FallingText` and `Ballpit` (physics), `SplashCursor`, `Antigravity`.
 - **No paid tier found.**
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@react-bits`), passed on by the main thread.
 

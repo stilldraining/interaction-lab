@@ -1,16 +1,12 @@
 ---
 name: Magic UI
-url: https://magicui.design
-repo: https://github.com/magicuidesign/magicui
-licence: MIT (free library); Magic UI Pro is paid, with no reselling of code
-cost: free; Pro $199 one-off (50+ sections, 9+ templates)
-layers: [motion, material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [landing-page polish, glyph-matrix dot display, dither, number-ticker, progressive-blur, light rays and beams]
-tried_on: null
-example: null
+use_it_for: Landing-page polish; glyph-matrix dot display; dither
+category: [Kits and sections, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://magicui.design"
+price: "Free; Pro $199 one-off (50+ sections, 9+ templates)"
 ---
 
 # Magic UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A Tailwind and Motion library of animated marketing effects (beams, patterns, text, buttons, device mocks) by Magic UI (@magicuidesign). The repo has about 23,800 stars and was pushed 1 December 2026.
+
+Source: https://github.com/magicuidesign/magicui · MIT (free library); Magic UI Pro is paid, with no reselling of code
 
 ## How to recognise it
 
@@ -39,7 +37,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Thin on:** shaders and physics.
 - **Pro:** $199 one-off for sections and templates (needs the user's OK).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@magicui`), passed on by the main thread.
 

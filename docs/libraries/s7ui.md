@@ -1,16 +1,12 @@
 ---
 name: s7ui
-url: "https://s7ui.nijland.cc"
-repo: "https://github.com/NiekNijland/s7ui"
-licence: MIT (the NOTICE says no Apple artwork, fonts or sounds are included)
-cost: free
-layers: [behaviour, material, sound]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [retro 1-bit desktop interactions, window zoom-rect animation, dithered images and pixel charts, screensaver and system error scenes]
-tried_on: null
-example: null
+use_it_for: "A System 7-style 1-bit desktop kit: windows, zoom rects, dither, screensaver, sounds"
+category: [Hardware and instrument panels, "Dot, pixel and dither fields"]
+tags: []
+tried: no
+made_with: []
+link: "https://s7ui.nijland.cc"
+price: Free
 ---
 
 # s7ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Niek Nijland (repo NiekNijland/s7ui), a System 7-style shadcn registry with original pixel art and bitmap fonts. The repo had 1 star and was last pushed 2026-12-02.
+
+Source: https://github.com/NiekNijland/s7ui · MIT (the NOTICE says no Apple artwork, fonts or sounds are included)
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Dependencies: mostly Radix; no animation library required. Works with Next, Vite and Inertia; supports reduced motion.
 - Narrow style: it is a pastiche of one operating system, so it only suits retro-desktop pieces. Free and MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@s7ui`).
 

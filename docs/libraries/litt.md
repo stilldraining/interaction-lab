@@ -1,16 +1,12 @@
 ---
 name: litt.md
-url: "https://littmd.vercel.app"
-repo: null
-licence: none stated
-cost: free (no pricing found)
-layers: [behaviour, motion, material]
-install: "registry JSON from littmd.vercel.app/r/<name>.json, vendored into components/lab-vendor/litt/ (needs motion, already in the project)"
-status: tried
-verdict: idea bank
-good_for: [a drum-machine step sequencer, a live spring editor for tuning motion, tall hardware faders and seven-segment readouts, tactile instrument panels]
-tried_on: 2026-12-03
-example: app/lab/litt/
+use_it_for: Hardware-style controls (knob, fader, VU meter, step sequencer, seven-segment) plus spring and curve editors, in several skins
+category: [Hardware and instrument panels, Controls and dials]
+tags: []
+tried: yes
+made_with: []
+link: "https://littmd.vercel.app"
+price: Free (no pricing found)
 ---
 
 # litt.md
@@ -18,6 +14,8 @@ example: app/lab/litt/
 ## What it is
 
 litt.md, credited on its site as a design system of controls, overlays, data and agent components on warm stone neutrals, with glass only on floating parts. No source repo found. 295 registry items.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -53,7 +51,9 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. It replaced PluginUI in th
 
 **From its index, not tried:** tape-progress, device-rack, clip-launcher, curve-editor, pad, rolling-number, magnetic-button, dither-card and the rest of its 295 items. Also a large agent UI set and a business set the lab would skip. No licence text or repo found.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `registry JSON from littmd.vercel.app/r/<name>.json, vendored into components/lab-vendor/litt/ (needs motion, already in the project)`; example `app/lab/litt/`.
 
 `app/lab/litt/`, at http://localhost:3010/lab/litt: a small rack. The knob sets the tempo, shown on the seven-segment display and used by the step sequencer. The fader scales a made-up signal on the VU meter. The spring editor sits below, and `?material=` switches the skin.
 

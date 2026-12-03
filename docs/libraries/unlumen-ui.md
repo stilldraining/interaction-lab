@@ -1,16 +1,12 @@
 ---
 name: unlumen UI
-url: "https://ui.unlumen.com"
-repo: "https://github.com/leovvx/unlumen-ui-docs"
-licence: MIT (public registry items); Pro components are in a private repo
-cost: free public set; Pro $119 one-off (was $149) or $69 per year; Studio 5 seats $430
-layers: [motion, field, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [pixel liquid and particle backgrounds, cursor image trails and magnetic effects, LED dot matrix display, rolling and morphing text]
-tried_on: null
-example: null
+use_it_for: "Motion primitives plus eye-catching pieces: pixel Navier-Stokes fluid, gravity stars, cursor image trail, LED matrix, dock and tilt cards"
+category: [Interface motion, Dot-matrix displays and loaders]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.unlumen.com"
+price: "Free public set; Pro $119 one-off (was $149) or $69 per year; Studio 5 seats $430"
 ---
 
 # unlumen UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Léo (leovvx), an independent designer and developer, forked from Animate UI. The docs and registry repo has 84 stars and was last pushed 2026-09-13.
+
+Source: https://github.com/leovvx/unlumen-ui-docs · MIT (public registry items); Pro components are in a private repo
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Pro ($119 one-off) adds premium components that are not in this public registry; the pricing page says 80 components in total.
 - Docs site is MIT; the Pro repo is private.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@unlumen-ui`).
 

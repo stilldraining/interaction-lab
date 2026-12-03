@@ -1,16 +1,12 @@
 ---
 name: audiocn
-url: "https://audiocn.dev"
-repo: "https://github.com/audiocn/ui"
-licence: MIT (GitHub shows no detected licence; license.md in the repo is MIT, 2026 OrcDev)
-cost: free
-layers: [sound, behaviour, material]
-install: "registry JSON from www.audiocn.dev/r/<name>.json, vendored into components/lab-vendor/audiocn/ (needs @base-ui/react and class-variance-authority, both already in the project)"
-status: tried
-verdict: idea bank
-good_for: [electric crackling waveform and bar visualizers, an LCD readout panel with dot-matrix type, knobs and level meters, sound-reactive pieces with no microphone via its demo signal]
-tried_on: 2026-12-03
-example: app/lab/audiocn/
+use_it_for: "Audio UI kit: meters, knobs, faders, visualizers and sound pads; use for sound-reactive pieces and tactile audio controls"
+category: [Sound and sound-reactive, Controls and dials]
+tags: []
+tried: yes
+made_with: []
+link: "https://audiocn.dev"
+price: Free
 ---
 
 # audiocn
@@ -18,6 +14,8 @@ example: app/lab/audiocn/
 ## What it is
 
 Audio components for React in the shadcn way, built by fortysevenfx and orcdev. The repo has 318 stars and was last pushed on 2 November 2026. The registry lists 53 items. MIT.
+
+Source: https://github.com/audiocn/ui · MIT (GitHub shows no detected licence; license.md in the repo is MIT, 2026 OrcDev)
 
 ## How to recognise it
 
@@ -51,7 +49,9 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. We fetched five items from
 
 **From its index, not tried:** fader, lcd-meter, spectrum, live-waveform, sound-pad, soundboard, mixer, channel-strip and music-player. One sample sound in the repo is Warcraft III audio; it isn't part of the registry.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `registry JSON from www.audiocn.dev/r/<name>.json, vendored into components/lab-vendor/audiocn/ (needs @base-ui/react and class-variance-authority, both already in the project)`; example `app/lab/audiocn/`.
 
 `app/lab/audiocn/`, at http://localhost:3010/lab/audiocn: one rack driven by the demo signal.
 - The electric waveform and mirrored electric bars on top.

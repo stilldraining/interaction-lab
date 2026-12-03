@@ -1,16 +1,12 @@
 ---
 name: Formetry
-url: "https://formetry.dev"
-repo: null
-licence: none stated (site and registry carry no licence text; no source repo found)
-cost: free tier (66 of 134 items free); Pro $149 one-off; Team $449 one-off for 5 seats
-layers: [behaviour, motion, sound]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [sound effects tied to controls, custom cursors and liquid glass, tactile and skeuomorphic buttons, scroll-driven reveals]
-tried_on: null
-example: null
+use_it_for: Hand-tuned interactions with sound, cursors and liquid glass; the sound and tactile controls are the draw
+category: [Sound and sound-reactive, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://formetry.dev"
+price: "Free tier (66 of 134 items free); Pro $149 one-off; Team $449 one-off for 5 seats"
 ---
 
 # Formetry
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Published at formetry.dev with no named author or source repo found. Its registry lists 134 items (100 components and 34 blocks, the blocks being page and template kits), described as hand-tuned React interactions. The site marks which are free and which are Pro.
+
+Source: no public repo · none stated (site and registry carry no licence text; no source repo found)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Registry index lists no dependencies and no repo or licence; the lab would need to check licence terms on the site.
 - Registry status was reported as degraded in the input.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@formetry`).
 

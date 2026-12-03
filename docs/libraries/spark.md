@@ -1,16 +1,12 @@
 ---
 name: Spark
-url: https://sparkjs.dev
-repo: https://github.com/sparkjsdev/spark
-licence: MIT
-cost: free
-layers: [3D, field]
-install: "npm i -E @sparkjsdev/spark@2.4.0 three@0.187.0 (in Next, with @react-three/fiber@9.8.2); or one ESM file from jsdelivr with an importmap for three and three/addons/"
-status: tried
-verdict: adopt
-good_for: [gaussian splat scenes, procedural splats, pixel-art splat dioramas, per-frame splat effects via dyno shaders]
-tried_on: 2026-12-01
-example: app/lab/spark/ (R3F in Next); showcase/last-signal-spike.html (plain three.js, Generative Art thread's worktree)
+use_it_for: Gaussian splat scenes, procedural splats, per-frame dyno effects; works in R3F + Next/Turbopack
+category: [3D and splats]
+tags: []
+tried: yes
+made_with: []
+link: "https://sparkjs.dev"
+price: Free
 ---
 
 # Spark
@@ -18,6 +14,8 @@ example: app/lab/spark/ (R3F in Next); showcase/last-signal-spike.html (plain th
 ## What it is
 
 A three.js renderer for Gaussian splats (WebGL2) by World Labs. It handles procedural splats (`PackedSplats.pushSplat`) and a JS shader graph called "dyno" for changing splats on the GPU. It's the renderer the research brief recommends (docs/research/alive-ui-toolkit.md).
+
+Source: https://github.com/sparkjsdev/spark · MIT
 
 ## How to recognise it
 
@@ -60,7 +58,9 @@ Proved by the Libraries thread on 2 December 2026: 2.4.0 with three 0.187.0 and 
 - **SparkRenderer has depth-of-field options:** `focalDistance`, `apertureAngle`, `blurAmount`. Not tried yet.
 - **Speed:** with the pane visible, the first splats appeared in under 4 s (including the dev-server compile), and the median frame was 8.3 ms at dpr 0.25 with a post pass. That's one reading, probably capped by the display's refresh rate. While the pane was hidden, frames were throttled (about 66 ms) and the first splats took 6–70 s. Run a chrome-devtools trace before relying on these numbers.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-01; install `npm i -E @sparkjsdev/spark@2.4.0 three@0.187.0 (in Next, with @react-three/fiber@9.8.2); or one ESM file from jsdelivr with an importmap for three and three/addons/`; example `app/lab/spark/ (R3F in Next); showcase/last-signal-spike.html (plain three.js, Generative Art thread's worktree)`.
 
 - **Splat island** (`app/lab/spark/`, Libraries thread). A floating island built from an SDF: a squashed body tapering to a root, a flat top and two boulders. Bounds after Inigo Quilez's distance functions.
   - **Sampling:** it's sampled into about 30k flat disc splats (normal from the SDF gradient, thin axis along it), with toon lighting and ambient occlusion baked into palette colours.

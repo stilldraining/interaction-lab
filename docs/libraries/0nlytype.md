@@ -1,16 +1,12 @@
 ---
 name: 0nlyType
-url: "https://thedirectors.agency/ui"
-repo: "https://github.com/luv-jeri/0nlyType"
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: try
-good_for: [typographic controls and ornaments, text that flows around the pointer, shapes filled with set words, words as sliders and dials]
-tried_on: null
-example: null
+use_it_for: "Controls and effects drawn entirely from set type: text wakes, calligrams, word dials and sliders"
+category: [Kinetic type, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://thedirectors.agency/ui"
+price: Free
 ---
 
 # 0nlyType
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A component library by The Directors agency (same GitHub owner luv-jeri as Cojeev), made of type and nothing else, with two typefaces and one accent. The repo has 9 stars and was last pushed 2026-10-27. The site counts 105 components; the registry lists 848 items (variants).
+
+Source: https://github.com/luv-jeri/0nlyType · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Free and MIT; no paid tier found.
 - Fonts install as separate items and are chosen through an html data-pair attribute, so a page needs a font pair set up.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@0nlytype`).
 

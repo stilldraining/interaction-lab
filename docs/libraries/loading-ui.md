@@ -1,16 +1,12 @@
 ---
 name: Loading UI
-url: "https://loading-ui.com"
-repo: "https://github.com/turbostarter/loading-ui"
-licence: MIT
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [SVG spinner and dot loaders, ASCII block-character loaders, shimmering Thinking text states, skeleton and terminal loaders]
-tried_on: null
-example: null
+use_it_for: 47 spinners and loading animations, from rings and dots to ASCII-block loaders and thinking text
+category: [Dot-matrix displays and loaders, Glyph and ASCII fields]
+tags: []
+tried: no
+made_with: []
+link: "https://loading-ui.com"
+price: Free
 ---
 
 # Loading UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by the TurboStarter team (the site links TurboStarter). Free and open-source spinners and loaders. Repo has 558 stars and was last pushed 2026-12-01.
+
+Source: https://github.com/turbostarter/loading-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Standouts: `comet-spinner`, `morphing-infinity`, `text-shimmer-wave`, `accordion-loader`, `symmetric-wave`, `square-snake`, `conveyor-loop`, `wandering-eyes`, `terminal`, `skeleton`, `analyzing-image`.
 - Free and open source, MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@loading-ui`).
 

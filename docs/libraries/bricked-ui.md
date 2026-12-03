@@ -1,16 +1,12 @@
 ---
 name: Bricked UI
-url: "https://bricked-ui.vercel.app"
-repo: null
-licence: none stated for code (the GitHub link in the registry returns 404); bundled icon set is CC BY 4.0, credit Streamline
-cost: free (no prices found)
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [chunky pixel-art controls, brick-cut buttons and inputs, pixel icons and loaders, small playful widgets]
-tried_on: null
-example: null
+use_it_for: Complete pixel-art control kit in orange and ink bricks, plus playful toys (dice, coin flip, wall builder)
+category: [Line art and illustration, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://bricked-ui.vercel.app"
+price: Free (no prices found)
 ---
 
 # Bricked UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Bricked UI, a pixel-art component registry for React and Svelte. Author not credited on the pages read; the repo named in the registry (bricked-ui/bricked-ui) was not found. Site status was reported as degraded.
+
+Source: no public repo · none stated for code (the GitHub link in the registry returns 404); bundled icon set is CC BY 4.0, credit Streamline
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Dependencies: class-variance-authority only; very light.
 - Odd install: `bricked-css` writes a full `bk-*` stylesheet to `app/bricked.css`, and `bricked-globals` targets `app/globals.css`, so it overwrites the global theme. Licence for the code not found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@bricked`).
 

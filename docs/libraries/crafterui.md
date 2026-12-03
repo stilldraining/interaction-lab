@@ -1,16 +1,12 @@
 ---
 name: Crafter UI
-url: "https://crafterui.com"
-repo: "https://github.com/SriSomanaath/crafterui"
-licence: MIT
-cost: free
-layers: [motion, field, 3d, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [gooey liquid mercury menus and dials, shader and dither 3D carousels, cursor hit-testing hover, letter reveals with a tick sound]
-tried_on: null
-example: null
+use_it_for: "Eighteen unusual interaction pieces: mercury metaball menus, dither helix, molten ring and glass lens carousels"
+category: [Interface motion, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://crafterui.com"
+price: Free
 ---
 
 # Crafter UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Crafter UI is a set of motion and interaction components for React and Tailwind, credited to SriSomanaath (5 stars, last push 2026-08-19). Installed with the CLI and owned as source.
+
+Source: https://github.com/SriSomanaath/crafterui · MIT
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Dependencies: motion in 8 items, plus @number-flow/react and radix tooltip; the shader items list none, so check each for raw WebGL.
 - Free and MIT; no paid tier found. Small repo, so expect rough edges.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@crafterui`).
 

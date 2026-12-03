@@ -1,16 +1,12 @@
 ---
 name: audio-ui
-url: https://www.audio-ui.dev
-repo: https://github.com/ouestlabs/audio-ui
-licence: MIT
-cost: free
-layers: [behaviour, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [accessible audio controls (knobs and faders and XY pads and meters and LEDs and LCDs), sequencers and piano rolls and spectrum analysers, a transport clock tied to steps]
-tried_on: null
-example: null
+use_it_for: Accessible audio controls (knobs and faders and XY pads and meters and LEDs and LCDs); sequencers and piano rolls and spectrum analysers; a transport clock tied to steps
+category: [Hardware and instrument panels, Sound and sound-reactive]
+tags: []
+tried: no
+made_with: []
+link: "https://www.audio-ui.dev"
+price: Free
 ---
 
 # audio-ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Accessible audio-control UI for React, Vue, Svelte and the web by Cécé Lucien Loua (copyright Ouest Labs): knobs, faders, XY pads, meters, waveforms, sequencers, piano rolls and synth panels on headless primitives. It's controls, not sound effects. 221 stars, pushed 1 December 2026.
+
+Source: https://github.com/ouestlabs/audio-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Agent access:** an MCP server and a search API (`/api/v1/search`).
 - **Needs:** React 19 and Tailwind v4; most items need no npm packages.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@audio-ui`), passed on by the main thread.
 

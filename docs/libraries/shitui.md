@@ -1,16 +1,12 @@
 ---
 name: ShitUI
-url: "https://shitui.in"
-repo: "https://github.com/Codewithswappy/ShitUI"
-licence: MIT + Commons Clause + attribution condition (credit ShitUI with a link to shitui.in)
-cost: free
-layers: [motion, material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [cursor-reactive text effects, liquid and gooey buttons, particle smoke text, audio-reactive type]
-tried_on: null
-example: null
+use_it_for: "22 playful Motion components: gooey liquid buttons, smoke text, magnetic scatter text, a three.js liquid wave"
+category: [Kinetic type, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://shitui.in"
+price: Free
 ---
 
 # ShitUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Swapnil Kalambe (Codewithswappy), rebranded from RareUI, with a Sponsor link on the site. 22 items; the repo has 55 stars and was last pushed 2026-11-30.
+
+Source: https://github.com/Codewithswappy/ShitUI · MIT + Commons Clause + attribution condition (credit ShitUI with a link to shitui.in)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Free. The licence is MIT with a Commons Clause and an attribution condition: you may not sell the software itself, and you must credit ShitUI with a link. Using it inside an app or video is allowed.
 - GitHub reports the licence as NOASSERTION because of the custom text.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@shitui`).
 

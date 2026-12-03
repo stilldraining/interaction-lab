@@ -1,16 +1,12 @@
 ---
 name: Liquefy UI
-url: https://liquefy-ui.com
-repo: https://github.com/liquefy-ui/liquefy-ui
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [the most complete glass control set (40 items), springy liquid slider and switch and segmented control, glass dock and toast, a bare glass material with refraction and frost props]
-tried_on: null
-example: null
+use_it_for: The most complete glass control set (40 items); springy liquid slider and switch and segmented control; glass dock and toast
+category: [Glass and refraction]
+tags: []
+tried: no
+made_with: []
+link: "https://liquefy-ui.com"
+price: Free
 ---
 
 # Liquefy UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 40 transparent glass React components on Base UI with a WebGL core and spring physics, by the liquefy-ui contributors (sponsored via yu5ag). 8 stars, pushed 29 November 2026; npm `@liquefy-ui/core` 1.2.1.
+
+Source: https://github.com/liquefy-ui/liquefy-ui · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Browsers:** refraction uses an SVG `feDisplacementMap` in `backdrop-filter`, so Chromium renders it fully (our pane and Brave); Safari and Firefox fall back to a blurred CSS material.
 - **Needs:** `@liquefy-ui/core` and `@base-ui/react`.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@liquefy-ui`), passed on by the main thread.
 

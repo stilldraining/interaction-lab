@@ -1,16 +1,12 @@
 ---
 name: affectUI
-url: https://www.affectui.com
-repo: https://github.com/flohoeller/affectui
-licence: MIT for the repo's free items; Pro items under a commercial licence
-cost: 75 items free; Pro one-off $249 (individual) or $699 (team)
-layers: [behaviour, motion]
-install: npx shadcn@latest add @affectui/notification-stack
-status: tried
-verdict: adopt
-good_for: [dismiss stack (Notification Stack), UI for AI agents such as tool calls and traces and approvals, self-contained parts that follow our .dark class, a model agent-ready registry]
-tried_on: 2026-12-02
-example: app/lab/affect-ui/
+use_it_for: "Dismiss stack (Notification Stack) and agent UI; one self-contained file each, follows our .dark class, themed via --aui-*; a model agent-ready registry"
+category: [Toasts and card stacks, Kits and sections]
+tags: []
+tried: yes
+made_with: []
+link: "https://www.affectui.com"
+price: "75 items free; Pro one-off $249 (individual) or $699 (team)"
 ---
 
 # affectUI
@@ -20,6 +16,8 @@ example: app/lab/affect-ui/
 React components for AI-agent products and the rest of an app: agent trees, tool calls, traces, handoffs, approvals, plus inputs, menus, charts and 11 motion effects. 165 components in all. The repo (flohoeller/affectui, about 1,100 stars, pushed 2 December 2026) is MIT.
 - **Each item is one `.tsx` file with its styles inside:** no Tailwind, no CSS setup, no animation library.
 - **It's agent-ready:** an MCP server (`https://www.affectui.com/api/mcp`), `llms.txt`, and copy-prompt bars on every page.
+
+Source: https://github.com/flohoeller/affectui · MIT for the repo's free items; Pro items under a commercial licence
 
 ## How to recognise it
 
@@ -57,7 +55,9 @@ Tried on 2 December 2026 with `@affectui/notification-stack` through shadcn 4.21
 
 **Not measured:** frame cost (it animates transform and opacity, so it should be cheap).
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @affectui/notification-stack`; example `app/lab/affect-ui/`.
 
 `app/lab/affect-ui/`, at http://localhost:3010/lab/affect-ui: four lab notices (deploy, review, usage, library) in the stack.
 - **Controls:** "Add notice", "Reset", and an "Our tokens / Stock" toggle.

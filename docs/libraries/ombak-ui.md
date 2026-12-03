@@ -1,16 +1,12 @@
 ---
 name: Ombak UI
-url: "https://ombakui.com"
-repo: "https://github.com/arishrdi/ombak-ui"
-licence: MIT
-cost: free
-layers: [motion, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [water-themed canvas backgrounds, GSAP text animations, scroll and cursor effects, split-flap and odometer counters]
-tried_on: null
-example: null
+use_it_for: "Water-themed motion parts on GSAP: wave and caustics backgrounds, text effects, tactile buttons, cursor and scroll effects"
+category: [Kinetic type, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://ombakui.com"
+price: Free
 ---
 
 # Ombak UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Ombak UI (ombak means wave): a free library of motion components, blocks and templates for React, made by the arishrdi repo owner. Repo has 0 stars, last pushed 2026-11-20.
+
+Source: https://github.com/arishrdi/ombak-ui · MIT
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Dependencies: gsap and @gsap/react (not motion). Installed via `npx shadcn@latest add https://ombakui.com/r/<name>.json`.
 - Brand-new and little used (0 stars), so expect rough edges.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@ombak`).
 

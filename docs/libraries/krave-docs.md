@@ -1,16 +1,12 @@
 ---
 name: Krave Docs (Vision Lab)
-url: "https://computer-vision-mediapipe.vercel.app"
-repo: null
-licence: none stated
-cost: free
-layers: [behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [webcam hand tracking overlays, face detection and landmark demos]
-tried_on: null
-example: null
+use_it_for: "Three MediaPipe webcam components: face detection, hand landmarks and face landmarks"
+category: [Tools and directories]
+tags: []
+tried: no
+made_with: []
+link: "https://computer-vision-mediapipe.vercel.app"
+price: Free
 ---
 
 # Krave Docs (Vision Lab)
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by an unnamed author under the name krave-docs. Real-time computer vision components powered by MediaPipe. The homepage currently shows a "Restricted Access" page, and no repo was found.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Docs site restricted, no licence, no repo found.
 - Thin: three items only. They would give hand-controlled interactions, but the lab outputs MP4s, so a webcam input is awkward.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@krave-docs`).
 

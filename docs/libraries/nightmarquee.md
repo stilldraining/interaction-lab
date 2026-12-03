@@ -1,16 +1,12 @@
 ---
 name: NightMarquee
-url: "https://nightmarquee.com"
-repo: "https://github.com/nightmarquee/nightmarquee-mcp"
-licence: custom NightMarquee licence for prompts, demo scenes and starters (build with them, do not resell); the linked MCP repo is MIT
-cost: some scenes free with no account (exports keep a Made with NightMarquee badge); paid plans from $19 a month billed yearly ($24 monthly) for the rest
-layers: [motion, 3d]
-install: null
-status: candidate
-verdict: watch
-good_for: [scroll-scrubbed film footage pages, cinematic hero and landing designs, 3D shop and portfolio scenes]
-tried_on: null
-example: null
+use_it_for: Whole cinematic landing pages with real footage; study them for scroll-scrubbed video, but most need a paid plan
+category: [Kits and sections, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://nightmarquee.com"
+price: "Some scenes free with no account (exports keep a Made with NightMarquee badge); paid plans from $19 a month billed yearly ($24 monthly) for the rest"
 ---
 
 # NightMarquee
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 NightMarquee is a commercial studio selling cinematic Next.js page designs with their own (partly AI-made) film footage. The registry holds 18 full-page blocks; the only repo found is its MCP server (1 star, pushed 2026-12-01).
+
+Source: https://github.com/nightmarquee/nightmarquee-mcp · custom NightMarquee licence for prompts, demo scenes and starters (build with them, do not resell); the linked MCP repo is MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Blocks bring many files (twist-stop has 32) plus footage and fontsource fonts, so they are page starters, not parts.
 - The licence forbids reselling the prompts, demo footage and starters. Which scenes are free was only shown on the homepage (Half Pour, Twist Stop and a few others marked Free); the exact free list is not found in the registry.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@nightmarquee`).
 

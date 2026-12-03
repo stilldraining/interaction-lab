@@ -1,16 +1,12 @@
 ---
 name: beUI
-url: "https://beui.dev"
-repo: "https://github.com/starc007/ui-components"
-licence: MIT (free library); beUI Pro has a separate paid licence
-cost: free; Pro $249 lifetime ($199.20 in a Black Friday sale that ended Dec 1)
-layers: [motion, behaviour, sound]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [spring-driven controls and sliders, morphing popovers and modals, text scramble and rolling digits, UI sound kit and confetti]
-tried_on: null
-example: null
+use_it_for: "Large Motion kit: morphing surfaces, six slider styles, rolling digits, text effects and a full UI sound set"
+category: [Interface motion, Sound and sound-reactive]
+tags: []
+tried: no
+made_with: []
+link: "https://beui.dev"
+price: "Free; Pro $249 lifetime ($199.20 in a Black Friday sale that ended Dec 1)"
 ---
 
 # beUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By starc007 (Saurabh in item metadata). Bespoke motion components for React, with a React Native sibling (beui-native). Repo has 2065 stars, last pushed 2026-12-02.
+
+Source: https://github.com/starc007/ui-components · MIT (free library); beUI Pro has a separate paid licence
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Also includes charts (order book, sankey, treemap), agent UI and casino-style toys.
 - Free library under MIT; Pro adds 366+ premium blocks, templates and React Native screens.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@beui`).
 

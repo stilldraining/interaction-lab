@@ -1,16 +1,12 @@
 ---
 name: Devsloka UI
-url: "https://ui.devsloka.in"
-repo: "https://github.com/devsloka/ui-devsloka"
-licence: MIT
-cost: free; Pro announced as coming soon ($149 launch price, $199 regular, one-time)
-layers: [motion, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [Showpiece widget cards on Motion, Scroll-driven laptop and stepper demos, CSS-only particle and blob backgrounds]
-tried_on: null
-example: null
+use_it_for: Mixed bag of Motion widgets and landing blocks; mine receipt-printer, fuzzy-mascot and dock-gallery, skip the rest
+category: [Interface motion, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.devsloka.in"
+price: "Free; Pro announced as coming soon ($149 launch price, $199 regular, one-time)"
 ---
 
 # Devsloka UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by devsloka (as credited). Animated React components, blocks, backgrounds and hooks on Tailwind and Motion. Repo has 6 stars, last pushed 2026-11-05.
+
+Source: https://github.com/devsloka/ui-devsloka · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Free and MIT. A Pro tier is only announced (page says Coming soon, $149 launch price against $199 regular, one-time).
 - Thin on descriptions and low on stars; no shader or physics pieces.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@devsloka`).
 

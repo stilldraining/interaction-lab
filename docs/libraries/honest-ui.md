@@ -1,16 +1,12 @@
 ---
 name: Honest UI
-url: "https://www.honestui.com"
-repo: "https://github.com/honestui/honestui"
-licence: MIT
-cost: free ($0, no account or API key)
-layers: [motion, field, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [shader fields and dither, reaction-diffusion and metaballs, text shimmer and scramble effects, gooey toasts and magnetic controls]
-tried_on: null
-example: null
+use_it_for: Editable-source shaders, dither, halftone and fluid effects plus animated controls; no account needed
+category: [Shaders and backgrounds, "Dot, pixel and dither fields"]
+tags: []
+tried: no
+made_with: []
+link: "https://www.honestui.com"
+price: "Free ($0, no account or API key)"
 ---
 
 # Honest UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By honestui (8 stars, last push 2026-12-02). React components, animated interactions, shaders and charts as editable source; the registry lists 216 items and also ships its own CLI (honestui).
+
+Source: https://github.com/honestui/honestui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free under MIT, no account or API key; also usable via its own CLI.
 - Many items are app UI (data grids, query-builder, permission-matrix) of little use to the lab.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@honestui`).
 

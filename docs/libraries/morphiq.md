@@ -1,16 +1,12 @@
 ---
 name: Morphiq
-url: https://morphiq.prathampatel.design
-repo: null
-licence: Morphiq Free Licence v1 (custom; use in any end product; no republishing as components or a kit or registry); Pro items paid
-cost: 22 items free; Pro $74 lifetime or $45 a year
-layers: [field, material, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [cursor-reactive ASCII field, CMYK halftone with a loupe, caustic surface, error-diffusion bitmap dither, CRT channel switch over live DOM, focus peaking and brushed metal]
-tried_on: null
-example: null
+use_it_for: Cursor-reactive ASCII field; CMYK halftone with a loupe; caustic surface
+category: ["Dot, pixel and dither fields", Glyph and ASCII fields]
+tags: []
+tried: no
+made_with: []
+link: "https://morphiq.prathampatel.design"
+price: "22 items free; Pro $74 lifetime or $45 a year"
 ---
 
 # Morphiq
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 29 interactive React components driven by physical models (optics, raster, type, mechanics) by Pratham Patel. There's no public repo; read the source through the registry.
+
+Source: no public repo · Morphiq Free Licence v1 (custom; use in any end product; no republishing as components or a kit or registry); Pro items paid
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - Pro (needs a key; the user's call): `prism-glass`, `weight-grid`, `smear-cursor`, `sonar-list`, `depth-of-field`, `shatter-reveal`, `liquid-transition`.
 - **Tech:** mixed. Some items use `gsap`, one uses R3F, one `framer-motion`; others are Canvas 2D or WebGL2 with no dependencies. Files are plain `.jsx` with `.css`.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@morphiq`), passed on by the main thread.
 

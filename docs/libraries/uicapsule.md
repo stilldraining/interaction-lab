@@ -1,16 +1,12 @@
 ---
 name: UICapsule
-url: "https://uicapsule.com"
-repo: "https://github.com/kyh/uicapsule"
-licence: MIT
-cost: free
-layers: [behaviour, motion, 3d, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [replicas of OS gestures, shader orbs and particle clouds, ASCII and pixel-art effects, skeuomorphic dials]
-tried_on: null
-example: null
+use_it_for: "60 curated interaction concepts: dynamic island, drum picker, shader orbs, ASCII renderer, jiggle mode and tactile volume controls"
+category: [Hardware and instrument panels, 3D and splats]
+tags: []
+tried: no
+made_with: []
+link: "https://uicapsule.com"
+price: Free
 ---
 
 # UICapsule
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Built and maintained by Kaiyu Hsu (kyh) as a curated gallery where every entry is a live working component. The repo has 32 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/kyh/uicapsule · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Some entries are whole design systems or page templates (`fjord`, `vellum`, `halogen`, `voxel-landing`), which bring a lot of files.
 - MIT and free; no paid tier found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uicapsule`).
 

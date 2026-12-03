@@ -1,16 +1,12 @@
 ---
 name: GetUrUI
-url: "https://geturui.com"
-repo: null
-licence: MIT (free tier); Pro is licensed separately; the repo geturui/geturui returned 404
-cost: free MIT tier; Pro $79 a year or $149 lifetime; Team Lifetime $399 for up to 10; templates $199
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [animated standard controls on Motion, AI chat and streaming UI, charts and stat cards, number ticker and text animation]
-tried_on: null
-example: null
+use_it_for: Motion-based animated components, blocks, charts and AI-chat UI; solid but mostly familiar app pieces
+category: [Controls and dials, Charts and data]
+tags: []
+tried: no
+made_with: []
+link: "https://geturui.com"
+price: "Free MIT tier; Pro $79 a year or $149 lifetime; Team Lifetime $399 for up to 10; templates $199"
 ---
 
 # GetUrUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Published at geturui.com; the author is not named in what was read and no public repo was found. The registry lists 120 items, built with Tailwind v4 and Motion, with an MCP server for agents.
+
+Source: no public repo · MIT (free tier); Pro is licensed separately; the repo geturui/geturui returned 404
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free tier is MIT; Pro (private registry) is $79 a year or $149 lifetime; Team Lifetime $399; Pro templates are pre-order at $199.
 - Mostly conventional UI with animation added, not experimental effects.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@geturui`).
 

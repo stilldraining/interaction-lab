@@ -1,16 +1,12 @@
 ---
 name: 1st-Pouf
-url: "https://1st-pouf.worksonmy.dev"
-repo: "https://github.com/moji2002/1st-pouf"
-licence: MIT
-cost: free
-layers: [material]
-install: null
-status: candidate
-verdict: watch
-good_for: [puffy claymorphism surfaces, pastel dashboards and app screens, chunky tactile buttons and toggles]
-tried_on: null
-example: null
+use_it_for: Puffy pastel claymorphism control set; a strong look but standard behaviour
+category: [Controls and dials, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://1st-pouf.worksonmy.dev"
+price: Free
 ---
 
 # 1st-Pouf
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A claymorphism UI kit by moji2002 built with Tailwind CSS v4 and Radix UI. The repo has 53 stars and was last pushed 2026-08-30. The registry lists 71 items.
+
+Source: https://github.com/moji2002/1st-pouf · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Uses framer-motion rather than motion, so the lab would need to swap imports.
 - Free and MIT. Every item needs the base style item first.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@1st-pouf`).
 

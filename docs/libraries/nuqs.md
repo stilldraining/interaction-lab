@@ -1,16 +1,12 @@
 ---
 name: nuqs
-url: https://nuqs.dev
-repo: https://github.com/47ng/nuqs
-licence: MIT
-cost: free
-layers: [behaviour]
-install: npm i nuqs (have 2.x)
-status: adopted
-verdict: adopt
-good_for: [URL state, variant switches on showcases]
-tried_on: 2026-10-11
-example: components/segmented-nav/
+use_it_for: URL state for variants and presets
+category: [Tools and directories]
+tags: []
+tried: yes
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)"]
+link: "https://nuqs.dev"
+price: Free
 ---
 
 # nuqs
@@ -18,6 +14,8 @@ example: components/segmented-nav/
 ## What it is
 
 Type-safe URL search-param state for React, by François Best.
+
+Source: https://github.com/47ng/nuqs · MIT
 
 ## How to recognise it
 
@@ -30,7 +28,9 @@ Type-safe URL search-param state for React, by François Best.
 - Keeps state such as `?motion=original|refined` in the URL, so variants are linkable.
 - Can't: anything visual.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-10-11; install `npm i nuqs (have 2.x)`; example `components/segmented-nav/`.
 
 Variant switches in Segmented Nav, Jelly Control, Action Split, Value Slider and Vibe Select.
 

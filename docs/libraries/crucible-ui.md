@@ -1,16 +1,12 @@
 ---
 name: Crucible UI
-url: https://crucibleui.com
-repo: null
-licence: MIT (free registry components); Pro is a single-seat personal licence
-cost: 118 items free; Pro $79 lifetime early-bird
-layers: [field, motion]
-install: npx shadcn@latest add @crucible/contour @crucible/sonar @crucible/stipple
-status: adopted
-verdict: adopt
-good_for: [marching-squares contours, sonar sweep with rings, Bayer dither stipple field, OGL shader backgrounds (plasma and warp and corona and eclipse and ember), progressive blur edge in CSS]
-tried_on: 2026-12-02
-example: app/lab/instrument-panel/
+use_it_for: Marching-squares contours; sonar sweep with rings; Bayer dither stipple field
+category: ["Globes, maps and contours", Shaders and backgrounds]
+tags: []
+tried: yes
+made_with: []
+link: "https://crucibleui.com"
+price: "118 items free; Pro $79 lifetime early-bird"
 ---
 
 # Crucible UI
@@ -18,6 +14,8 @@ example: app/lab/instrument-panel/
 ## What it is
 
 Animated React components for dark interfaces (original shaders, physical motion, reduced-motion fallbacks) by Crucible; no person is credited and there's no public repo.
+
+Source: no public repo · MIT (free registry components); Pro is a single-seat personal licence
 
 ## How to recognise it
 
@@ -48,7 +46,9 @@ Animated React components for dark interfaces (original shaders, physical motion
 - **Tech:** OGL items run through an `ogl-canvas` harness, with shared hooks that cap DPR, respect reduced motion and pause when hidden. Most items need nothing, or only `ogl` or `motion`.
 - **Pro:** 124 more components, $79 lifetime early-bird (the user's call).
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @crucible/contour @crucible/sonar @crucible/stipple`; example `app/lab/instrument-panel/`.
 
 `app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Contour is the panel's backdrop behind the odometer; Sonar and Stipple are two of its three tiles.
 

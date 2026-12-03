@@ -1,16 +1,12 @@
 ---
 name: Isometric
-url: https://isometric.buildlab.in
-repo: https://github.com/Abhishek-Mallick/Isometric
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [pointer-reactive isometric SVG figures (keys and rack and laptop and cube and reactor), isometric buttons and cards and switches and sliders, game-style meters and hotbars]
-tried_on: null
-example: null
+use_it_for: Pointer-reactive isometric SVG figures (keys and rack and laptop and cube and reactor); isometric buttons and cards and switches and sliders; game-style meters and hotbars
+category: [Line art and illustration]
+tags: []
+tried: no
+made_with: []
+link: "https://isometric.buildlab.in"
+price: Free
 ---
 
 # Isometric
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Isometric line figures and UI primitives by Abhishek Mallick (portions credited to Lucas Marques): SVG drawings that react to the pointer, plus buttons, cards and tabs with depth. 19 stars, pushed October 2026.
+
+Source: https://github.com/Abhishek-Mallick/Isometric · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - UI: `iso-button`, `iso-card`, `iso-switch`, `iso-tabs`, `iso-slider`;
   - game: `hearts-meter`, `xp-bar`, `hotbar`, `inventory`.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@isometric`), passed on by the main thread.
 

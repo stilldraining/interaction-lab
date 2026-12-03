@@ -1,16 +1,12 @@
 ---
 name: DiMaac UI
-url: "https://ui.dimaac.com"
-repo: null
-licence: "DiMaac terms: use in own and client projects including commercial, no resale or repackaging as a library or UI kit (no public repo or SPDX licence found)"
-cost: free components; Pro components $99 one-off, All-Access $249 one-off, templates plan $19/month, single Pro templates $49
-layers: [motion, behaviour, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [GSAP scroll and hover reveals, Cursor trails and magnetic effects, Physics letters and 3D garments, Preloaders and image galleries]
-tried_on: null
-example: null
+use_it_for: "Awwwards-style GSAP effects from the HankTheTank videos: reveals, trails, preloaders, 3D rails and physics letters"
+category: [Interface motion, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.dimaac.com"
+price: "Free components; Pro components $99 one-off, All-Access $249 one-off, templates plan $19/month, single Pro templates $49"
 ---
 
 # DiMaac UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by HankTheTank (DiMaac), who turns the effects from his videos into components. No registry source repo found; the GitHub account Hank-D-Tank holds the original demo repos, mostly unlicensed with 0 to 6 stars.
+
+Source: no public repo · DiMaac terms: use in own and client projects including commercial, no resale or repackaging as a library or UI kit (no public repo or SPDX licence found)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Pro: $99 once for every Pro component, $249 All-Access (components and templates), templates plan $19/month. Terms forbid resale or repackaging; free components follow the same rules.
 - Install is by namespace: `"@dimaac": "https://ui.dimaac.com/r/{name}.json"`. Site also offers llms.txt and Markdown pages per component.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@dimaac`).
 

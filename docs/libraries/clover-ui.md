@@ -1,16 +1,12 @@
 ---
 name: Clover UI
-url: "https://cloverui.xyz"
-repo: "https://github.com/purposewalks9/cloverui"
-licence: MIT
-cost: free
-layers: [material, motion, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [GPU gradient backgrounds, particle and physics text, glossy tactile buttons and sliders, cursor companions]
-tried_on: null
-example: null
+use_it_for: Glossy tactile controls plus ready-made gradient fields, physics tokens, particle text and petals
+category: [Shaders and backgrounds, Particles]
+tags: []
+tried: no
+made_with: []
+link: "https://cloverui.xyz"
+price: Free
 ---
 
 # Clover UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by purposewalks9 (credited as Purpose) as a Motion and Tailwind component set. The repo had 6 stars and was last pushed 2026-11-17, so it is small and young.
+
+Source: https://github.com/purposewalks9/cloverui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Dependencies: mostly `motion`; `token-fall` needs matter-js. Several (`thermal-flow`, `grain-cube`, `butterflies`, `petal-reveal`, `spectrum-bars`) list none, so they are self-contained canvas or WebGL.
 - Free and MIT. No paid tier found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@clover-ui`).
 

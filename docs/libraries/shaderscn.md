@@ -1,16 +1,12 @@
 ---
 name: shaderscn
-url: https://www.shaderscn.com
-repo: https://github.com/mnove/shaderscn
-licence: MIT
-cost: free
-layers: [material, field]
-install: null
-status: candidate
-verdict: skip
-good_for: [ready shadcn sections built on Paper shaders, dithering and halftone heroes, grain gradient cards, liquid metal button and lens distortion and fluted glass]
-tried_on: null
-example: null
+use_it_for: Ready shadcn sections built on Paper shaders; dithering and halftone heroes; grain gradient cards
+category: [Shaders and backgrounds, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://www.shaderscn.com"
+price: Free
 ---
 
 # shaderscn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 33 copy-paste shader sections and components for shadcn/ui by Marcello Novelli (mnove), built on [Paper shaders](paper-shaders.md), which we already use. 10 stars, pushed 16 November 2026.
+
+Source: https://github.com/mnove/shaderscn · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Paper shaders it wraps:** MeshGradient, GrainGradient, Dithering, ImageDithering, HalftoneDots, GodRays, Water, Heatmap, Warp, FlutedGlass, PulsingBorder, PaperTexture, SmokeRing, DotGrid, Waves, LiquidMetal, LensDistortion and more. Two globe heroes use `ShaderMount` with custom shaders.
 - **Needs:** only `@paper-design/shaders-react`, plus shadcn button, input and label.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@shaderscn`), passed on by the main thread.
 

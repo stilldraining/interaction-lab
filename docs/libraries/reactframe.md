@@ -1,16 +1,12 @@
 ---
 name: ReactFrame
-url: "https://reactframe.com"
-repo: "https://github.com/AhmetLoca/reactframe-public"
-licence: MIT for free components; premium components under paid terms (no resale or AI training use)
-cost: free MIT components; premium via All-Access, $49 one-off launch price (listed as $129)
-layers: [motion, field, 3d, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [pointer and canvas effects (fluid ink cursor and photo trails), plasma and aurora and warp tunnel backgrounds, 3D photo galleries (cylinder and dome and tunnel), liquid text and glare cards]
-tried_on: null
-example: null
+use_it_for: "584 free-to-fetch pieces: cursor effects, plasma and aurora fields, 3D photo galleries, liquid text, glare cards"
+category: ["Fluid, cursor and distortion", Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://reactframe.com"
+price: "Free MIT components; premium via All-Access, $49 one-off launch price (listed as $129)"
 ---
 
 # ReactFrame
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Ahmet Loca (the site credits the operator by name); animated React components, blocks and elements on Tailwind and Motion. Public repo has 1 star, last pushed 2026-11-06.
+
+Source: https://github.com/AhmetLoca/reactframe-public · MIT for free components; premium components under paid terms (no resale or AI training use)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Licence page: free components are MIT; premium components may not be resold, redistributed or used for AI training. Payments through Lemon Squeezy.
 - Many agent-UI items (swimlane-run-view, live-run-console) that are dashboard-style rather than playful.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@reactframe`).
 

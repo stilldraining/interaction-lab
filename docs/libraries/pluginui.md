@@ -1,16 +1,12 @@
 ---
 name: PluginUI
-url: "https://pluginui.com"
-repo: null
-licence: not found; items depend on the maruaudio npm package, whose licence reads SEE LICENSE IN LICENSE (the Maru repo has no LICENSE file at its root)
-cost: free to install; no prices found
-layers: [behaviour, material, sound]
-install: null
-status: candidate
-verdict: watch
-good_for: [tactile knobs and faders, oscilloscope and spectrogram visualizers, dot matrix and segment displays, Chladni plate and piano roll]
-tried_on: null
-example: null
+use_it_for: "Audio-instrument UI: dozens of styled knobs and faders, oscilloscope, spectrogram, Chladni plate, dot matrix displays, 12 themes"
+category: [Hardware and instrument panels, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://pluginui.com"
+price: Free to install; no prices found
 ---
 
 # PluginUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 PluginUI by Maru (Maru Audio): design systems, controls, themes and full instrument interfaces for web or native DAWs. No public source repo for the registry found.
+
+Source: no public repo · not found; items depend on the maruaudio npm package, whose licence reads SEE LICENSE IN LICENSE (the Maru repo has no LICENSE file at its root)
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Licence terms for the registry source are not found; check before shipping beyond lab MP4s.
 - **Too heavy to try in the shared project** (checked 3 December 2026). Five core items (core-knob, core-oscilloscope, core-chladni-plate, core-dot-matrix-display, core-xy-pad) pull in 15 registry items. Nearly every part imports from `maruaudio/ui/shared/*`: knob-core, theme, use-audio-source, webgpu-spectrogram and so on. `maruaudio` 0.0.11 is 62 MB unpacked, with 21 dependencies including vite, esbuild, typescript, svgo, @tailwindcss/node and @tailwindcss/oxide. That's a whole toolchain, and its own Tailwind engine could clash with ours. We tried [litt.md](litt.md) instead for hardware-style controls. Trying PluginUI needs its own sandbox project.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@pluginui`).
 

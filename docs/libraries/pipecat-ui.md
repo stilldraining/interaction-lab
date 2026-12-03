@@ -1,16 +1,12 @@
 ---
 name: Pipecat UI
-url: "https://ui.pipecat.ai"
-repo: "https://github.com/pipecat-ai/pipecat-ui"
-licence: BSD-2-Clause
-cost: free
-layers: [behaviour, sound]
-install: null
-status: candidate
-verdict: watch
-good_for: [audio visualizers bar radial and wave, node graph for voice pipelines, voice call controls and transcript]
-tried_on: null
-example: null
+use_it_for: "Voice-AI UI for Pipecat: bar, radial and wave audio visualizers, a pipeline graph, transcript and call controls"
+category: [Sound and sound-reactive, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.pipecat.ai"
+price: Free
 ---
 
 # Pipecat UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Pipecat UI from the Pipecat team (pipecat-ai): components, hooks, visualizers and blocks for building voice AI apps. Repo has 22 stars, last pushed 2026-11-28; the older voice-ui-kit repo has 420.
+
+Source: https://github.com/pipecat-ai/pipecat-ui · BSD-2-Clause
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Dependencies: @pipecat-ai/client-js and client-react (most items), motion, zustand, @xyflow/react, recharts, @base-ui/react, lucide-react.
 - Needs a Pipecat client connection for the live behaviour; the visualizers may run on any audio stream but that was not checked.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@pipecat`).
 

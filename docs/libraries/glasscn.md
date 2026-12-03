@@ -1,16 +1,12 @@
 ---
 name: glasscn
-url: "https://glasscn-components.vercel.app/"
-repo: "https://github.com/kostyniuk/glasscn-components"
-licence: MIT
-cost: free
-layers: [material, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [liquid glass surfaces, glass variants of base controls, shader-backed glass text and badges]
-tried_on: null
-example: null
+use_it_for: Apple-inspired glass versions of Base UI controls, with a few liquid-glass and shader pieces
+category: [Glass and refraction, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://glasscn-components.vercel.app/"
+price: Free
 ---
 
 # glasscn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By kostyniuk (91 stars, last push 2026-09-17). A shadcn-compatible registry of 65 glassmorphism components inspired by Apple.
+
+Source: https://github.com/kostyniuk/glasscn-components · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free under MIT.
 - Most items are plain glass restyles; the shader and liquid items are the interesting ones.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@glasscn`).
 

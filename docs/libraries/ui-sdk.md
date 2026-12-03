@@ -1,16 +1,12 @@
 ---
 name: UI SDK
-url: https://ui-sdk.dev
-repo: https://github.com/vercel-labs/ui
-licence: Apache-2.0
-cost: free
-layers: [behaviour]
-install: npm i -E @ui-sdk/core@0.1.0-beta.23 @ui-sdk/react@0.1.0-beta.23
-status: tried
-verdict: idea bank
-good_for: [controls whose state is driven by art or physics (controller with change reasons), letting an in-page agent read and operate controls, behaviours Radix lacks (2D pad, drag, hold-to-repeat, undo)]
-tried_on: 2026-12-02
-example: app/lab/ui-sdk/
+use_it_for: Controls driven by physics or an agent (controller + change reasons + agent bridge); behaviours Radix lacks. Lab routes only
+category: [Controls and dials, Kits and sections]
+tags: []
+tried: yes
+made_with: []
+link: "https://ui-sdk.dev"
+price: Free
 ---
 
 # UI SDK
@@ -18,6 +14,8 @@ example: app/lab/ui-sdk/
 ## What it is
 
 Vercel Labs' library of UI behaviours, with shadcn as its main author. It covers focus, keyboard, selection, dismissal, popups and drag, with the ARIA they need. About 50 unstyled components are built from those behaviours, with adapters for React, Vue, Svelte, Solid, Angular and web components. It has an agent bridge that lets an LLM read and operate the components directly. It's in beta, releasing almost daily. The research brief has the full background (see [alive-ui-toolkit.md](../research/alive-ui-toolkit.md#ui-sdk-in-depth)).
+
+Source: https://github.com/vercel-labs/ui · Apache-2.0
 
 ## How to recognise it
 
@@ -58,7 +56,9 @@ Tried on 2 December 2026 with `0.1.0-beta.23` in Next 16.4 and React 19.3.
 
 **Not verified:** screen-reader output, and the WebMCP `registerTools` path.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E @ui-sdk/core@0.1.0-beta.23 @ui-sdk/react@0.1.0-beta.23`; example `app/lab/ui-sdk/`.
 
 `app/lab/ui-sdk/`, at http://localhost:3010/lab/ui-sdk: **a cradle switch, built twice.** The idea comes from Chris Tate's Newton's cradle switch on [ui-feed.dev](ui-feed.md); the design and physics are our own.
 

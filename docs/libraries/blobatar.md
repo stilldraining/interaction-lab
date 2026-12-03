@@ -1,16 +1,12 @@
 ---
 name: blobatar
-url: "https://blobatar.dev"
-repo: "https://github.com/Alain00/blobatar"
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [generated geometric faces, presence and thinking states, a password field with a watching face]
-tried_on: null
-example: null
+use_it_for: Generated geometric faces from any string, with a few characterful examples such as a face that watches the caret
+category: [Line art and illustration, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://blobatar.dev"
+price: Free
 ---
 
 # blobatar
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Alain00. Deterministic geometric avatars from any string, about 3.7 KB with no dependencies per its site. Repo has 1690 stars, last pushed 2026-11-17.
+
+Source: https://github.com/Alain00/blobatar · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Each depends on `blobatar` and `@blobatar/react`.
 - Free, MIT. Small scope; the interactive faces are the interesting part.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@blobatar`).
 

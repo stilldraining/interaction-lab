@@ -1,16 +1,12 @@
 ---
 name: Liquid Glass Interface
-url: https://liquidglass.onemorethink.dev
-repo: https://github.com/bilalgursen/liquid-glass
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [a full glass control set drawn by one WebGL2 lens, slide to confirm, slider and switch whose thumbs open into lenses, tabs where the selection travels as a lens]
-tried_on: null
-example: null
+use_it_for: A full glass control set drawn by one WebGL2 lens; slide to confirm; slider and switch whose thumbs open into lenses
+category: [Glass and refraction]
+tags: []
+tried: no
+made_with: []
+link: "https://liquidglass.onemorethink.dev"
+price: Free
 ---
 
 # Liquid Glass Interface
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 18 glass UI items (button, tabs, slider, switch, select, slide to confirm and more) by bilalgursen, drawn by one WebGL2 lens with behaviour from Vercel's UI SDK. About 500 stars, pushed 2 December 2026. The registry's listed homepage (liquid-glass-interface.pages.dev) redirects to liquidglass.onemorethink.dev.
+
+Source: https://github.com/bilalgursen/liquid-glass · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Tech:** one WebGL2 context draws every glass surface; without WebGL2, or with reduced motion, each falls back to CSS. A WebGL lens needs no `backdrop-filter`, so it's likely cross-browser (untested).
 - **Needs:** `@ui-sdk/core` and `@ui-sdk/react` pinned at `0.1.0-beta.13` for most items; `three` for slider, switch and checkbox. `slide-to-confirm` lists no dependencies.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@liquid-glass`), passed on by the main thread.
 

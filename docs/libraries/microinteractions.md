@@ -1,16 +1,12 @@
 ---
 name: microinteractions.dev
-url: https://microinteractions.dev
-repo: https://github.com/juandinella/microinteractions.dev
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [interaction studies with demo and timing and easing and source, hold confirm, gooey radio group, tick rail]
-tried_on: null
-example: null
+use_it_for: Interaction studies with demo and timing and easing and source; hold confirm; gooey radio group
+category: [Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://microinteractions.dev"
+price: Free
 ---
 
 # microinteractions.dev
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Small UI behaviour studies by Juan Di Nella. Each has a live demo, timing notes (trigger, duration, easing, which properties animate), an inspector, a short article and its source; the React ports install through shadcn and theme from shadcn tokens. 57 stars, pushed 26 November 2026.
+
+Source: https://github.com/juandinella/microinteractions.dev · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Agent skill:** `npx skills@latest add https://microinteractions.dev`.
 - **Method:** the closest public match to our own studies (demo, timing, component). Compare its format with our reference analyses ([references](../references/README.md)).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@microinteractions`), passed on by the main thread.
 

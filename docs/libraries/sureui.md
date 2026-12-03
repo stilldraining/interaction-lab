@@ -1,16 +1,12 @@
 ---
 name: SureUI
-url: https://sureui.com
-repo: https://github.com/aidankmcalister/sureui
-licence: MIT
-cost: free
-layers: [behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [hold to confirm, type to confirm, undo toast, approvals and danger zones]
-tried_on: null
-example: null
+use_it_for: Hold to confirm; type to confirm; undo toast
+category: [Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://sureui.com"
+price: Free
 ---
 
 # SureUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Confirmation components for shadcn/ui on Base UI, by Aidan McAlister: undo, hold to confirm, type to confirm, approvals. 2 stars, pushed 30 November 2026.
+
+Source: https://github.com/aidankmcalister/sureui · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - blocks: `agent-approval-01`, `danger-zone-01`, `bulk-actions-01`, `settings-save-bar-01`.
 - **Needs:** `sonner` (undo toast), `@base-ui/react`, and our shadcn button, checkbox, input and label.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@sureui`), passed on by the main thread.
 

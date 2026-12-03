@@ -1,16 +1,12 @@
 ---
 name: useLayouts
-url: "https://uselayouts.com"
-repo: "https://github.com/iurvish/uselayouts"
-licence: MIT
-cost: free
-layers: [motion, behaviour, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [tactile switches and glass rockers, stacks of polaroids and folders, drag and tilt card decks, morphing menus and pickers]
-tried_on: null
-example: null
+use_it_for: "69 single-file Motion interactions: 3D book, polaroid pile, analog stick, folder sleeves, wheel pickers and gooey nav"
+category: [Hardware and instrument panels, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://uselayouts.com"
+price: Free
 ---
 
 # useLayouts
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by iurvish as free animated components on Motion and Tailwind, copied as a single file. The repo has 726 stars and was last pushed 2026-11-27.
+
+Source: https://github.com/iurvish/uselayouts · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Dependencies: motion (61 items), clsx, tailwind-merge, hugeicons or lucide; single items add lenis, dialkit, @number-flow/react, vaul and @ncdai/react-wheel-picker. One uses a WebGL shader.
 - Each component is a single file; free and MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uselayouts`).
 

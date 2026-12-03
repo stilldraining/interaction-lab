@@ -1,16 +1,12 @@
 ---
 name: Geist and Geist Mono
-url: https://vercel.com/font
-repo: https://github.com/vercel/geist-font
-licence: SIL Open Font License 1.1 (font); MIT (Fontsource packaging)
-cost: free
-layers: [material]
-install: npm i -E @fontsource-variable/geist@5.3.0 @fontsource-variable/geist-mono@5.3.0
-status: adopted
-verdict: adopt
-good_for: [matching references set in Geist, dark product UI and task cards, code chips and mono labels, exported pieces that carry their own font]
-tried_on: 2026-12-02
-example: components/task-toast-stack/
+use_it_for: Vercel's sans and mono (OFL) via Fontsource, so exported pieces carry the face; the task-toast stack
+category: [Fonts]
+tags: []
+tried: yes
+made_with: ["[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)", "[Sonar](https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m)", "[Tracked Pixel Butterfly](https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+link: "https://vercel.com/font"
+price: Free
 ---
 
 # Geist and Geist Mono
@@ -18,6 +14,8 @@ example: components/task-toast-stack/
 ## What it is
 
 Vercel's sans and mono typefaces, credited to The Geist Project Authors, under the SIL Open Font License 1.1. We load them from Fontsource's variable packages (`@fontsource-variable/geist` and `@fontsource-variable/geist-mono`, 5.3.0, pinned). Making added them in 45e358d for a1x45h's task-toast stack, whose reference is set in Geist.
+
+Source: https://github.com/vercel/geist-font · SIL Open Font License 1.1 (font); MIT (Fontsource packaging)
 
 ## How to recognise it
 
@@ -34,7 +32,9 @@ Used from 2 December 2026, with 5.3.0 in Next 16.4.
 - **How the piece loads it:** `components/task-toast-stack/toast-fonts.css` declares "Toast Sans" and "Toast Mono" from the Latin `wght` WOFF2 files, with Fontsource's Latin `unicode-range`. Only the piece imports it, so nothing reaches `globals.css`.
 - **Can't:** it has no pixel or display cuts. Use [Departure Mono](departure-mono.md) for pixel HUDs.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E @fontsource-variable/geist@5.3.0 @fontsource-variable/geist-mono@5.3.0`; example `components/task-toast-stack/`.
 
 - **Task Toast Stack** (Making, `components/task-toast-stack/`, from a1x45h's clip): every card's text in Geist, the code chips in Geist Mono.
 

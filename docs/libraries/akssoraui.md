@@ -1,16 +1,12 @@
 ---
 name: Akssora UI
-url: "https://ui.akssora.com"
-repo: null
-licence: none stated
-cost: free (no pricing found); the site offers custom orders
-layers: [motion, material, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [gooey liquid-fused inputs and cards, refractive liquid glass lens, scroll text effects with GSAP, three.js portal and particle text]
-tried_on: null
-example: null
+use_it_for: "Silk or edge, void or obsidian variants: gooey liquid controls, refractive glass lens, GSAP text, a three.js warp tunnel"
+category: [Glass and refraction, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.akssora.com"
+price: Free (no pricing found); the site offers custom orders
 ---
 
 # Akssora UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Akssora UI, an agent-native React library on shadcn, with the maker named only as Akssora on its pages. A GitHub repo Akash-Kumar-Sinha/Akssora was found but is unconfirmed as the same project (no licence set, 0 stars). The registry lists 591 items; the site says 114 components.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - GSAP plugins such as SplitText are used; the licence terms for GSAP were not checked.
 - Free as far as found; no licence text found for the registry. The site also has templates and custom orders.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@akssoraui`).
 

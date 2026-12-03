@@ -1,16 +1,12 @@
 ---
 name: UI Patterns
-url: "https://ui-patterns.stereobooster.com"
-repo: null
-licence: none stated
-cost: free; donations accepted
-layers: [behaviour, sound]
-install: null
-status: candidate
-verdict: watch
-good_for: [synthesized UI sounds with no audio files, shake and pop and burst feedback animations, haptic patterns and URL-held dialog state, small input detail helpers]
-tried_on: null
-example: null
+use_it_for: "28 small UX parts: Web Audio feedback sounds, Web Animations feedback motion, haptics, URL-state dialogs, smart inputs"
+category: [Sound and sound-reactive, Tools and directories]
+tags: []
+tried: no
+made_with: []
+link: "https://ui-patterns.stereobooster.com"
+price: Free; donations accepted
 ---
 
 # UI Patterns
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By stereobooster (as credited on the site). Components and hooks for small interaction details, each with a live demo, reasoning and sources. Source repo not found; the site has a Donate link.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Dependencies are few (`lucide-react` and one wasm barcode decoder). No motion, GSAP or three.
 - Free; no licence found on the site and the repo is not found, so check before copying into anything shared.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@ui-patterns`).
 

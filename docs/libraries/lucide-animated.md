@@ -1,16 +1,12 @@
 ---
 name: lucide-animated
-url: "https://lucide-animated.com"
-repo: "https://github.com/pqoqubbw/icons"
-licence: MIT
-cost: free; optional sponsorship
-layers: [motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [icons that animate on hover, small live details in a UI scene, swapping static icons for alive ones]
-tried_on: null
-example: null
+use_it_for: Drop-in Lucide icons that animate on hover, one file each, built on Motion
+category: [Line art and illustration, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://lucide-animated.com"
+price: Free; optional sponsorship
 ---
 
 # lucide-animated
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Open-source set of animated React icons based on Lucide, powered by Motion, from the pqoqubbw/icons repo (8,333 stars, last push 2026-11-15). The registry lists 469 items, one per icon; Svelte, Vue and Angular ports exist by other authors.
+
+Source: https://github.com/pqoqubbw/icons · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Animates on hover; all standard SVG props are forwarded. Has an MCP endpoint at /mcp with search_icons, list_icons and get_icon.
 - Free and MIT for personal and commercial use. Icons only: no layout, effects or fields.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@lucide-animated`).
 

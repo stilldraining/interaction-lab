@@ -1,16 +1,12 @@
 ---
 name: snapcn
-url: "https://snapcn.dev"
-repo: "https://github.com/shadcn-labs/snapcn"
-licence: MIT (free components); Pro components are paid and served only with a licence
-cost: free for 62 components; Pro $179/yr or $279 once
-layers: [motion, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [product demo videos, kinetic typography scenes, karaoke captions, device frame mockups]
-tried_on: null
-example: null
+use_it_for: "Remotion video components that render to MP4: kinetic text, captions, phone frames, terminal sessions, logo stings"
+category: [Kinetic type, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://snapcn.dev"
+price: "Free for 62 components; Pro $179/yr or $279 once"
 ---
 
 # snapcn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A Shadcn Labs project; the licence file credits Sri Nath (snap-cn). Remotion components for product demo videos. 148 registry items; the repo has 730 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/shadcn-labs/snapcn · MIT (free components); Pro components are paid and served only with a licence
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Needs a Remotion project (`npx create-video@latest`), a `components.json` and an `@/` alias set in both tsconfig and `remotion.config.ts`. Dependencies: `remotion`, `@remotion/google-fonts`, `culori`; one item uses `@paper-design/shaders-react`.
 - Output is video, which fits the lab's MP4 goal directly. It is not a live UI library, so it will not drop into a Next.js page.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@snapcn`).
 

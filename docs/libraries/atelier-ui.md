@@ -1,16 +1,12 @@
 ---
 name: Atelier UI
-url: https://www.atelier-ui.com
-repo: https://github.com/whatisjery/atelier-ui
-licence: MIT (free items); Pro terms not found
-cost: 37 items free; Pro $79.99 lifetime
-layers: [3D, field, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [many WebGL effects on one shared R3F canvas, fluid distortion, magnetic dot grid, lens and liquid and pixel media, pixelated and fluid text]
-tried_on: null
-example: null
+use_it_for: Many WebGL effects on one shared R3F canvas; fluid distortion; magnetic dot grid
+category: [Shaders and backgrounds, 3D and splats]
+tags: []
+tried: no
+made_with: []
+link: "https://www.atelier-ui.com"
+price: "37 items free; Pro $79.99 lifetime"
 ---
 
 # Atelier UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 WebGL and motion effects, page transitions and primitives on Motion and React Three Fiber by whatisjery, all drawn on one shared canvas. 46 stars, pushed October 2026. Its registry health was "degraded" on 2 December 2026.
+
+Source: https://github.com/whatisjery/atelier-ui · MIT (free items); Pro terms not found
 
 ## How to recognise it
 
@@ -39,7 +37,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - Elements align to their DOM hosts by `getBoundingClientRect`. The canvas runs `frameloop="never"` and is advanced from Motion's `frame.postRender`, the same tick as Lenis scrolling, so WebGL and scroll stay in step.
 - **Needs:** three, R3F, drei, Motion; postprocessing for some; Next.js 15.3+ for page transitions.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@atelier`), passed on by the main thread.
 

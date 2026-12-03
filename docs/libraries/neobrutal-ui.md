@@ -1,16 +1,12 @@
 ---
 name: neobrutal-ui
-url: "https://neobrutal-ui.andongmin.com"
-repo: "https://github.com/andongmin94/neobrutal-ui"
-licence: MIT (LICENSE file copyright line names Samuel Breznjak)
-cost: free
-layers: [behaviour, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [neobrutalist controls with staged press feedback, swapping a whole look with 18 colour themes, page templates for demos]
-tried_on: null
-example: null
+use_it_for: Neobrutalist shadcn-style controls with staged press, 18 colour themes and page templates, on Base UI. A look, not a lab part
+category: [Hardware and instrument panels, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://neobrutal-ui.andongmin.com"
+price: Free
 ---
 
 # neobrutal-ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Neobrutalist React UI by andongmin94, built on Base UI. Repo has 3 stars, last push 2026-11-30. The registry lists 81 items.
+
+Source: https://github.com/andongmin94/neobrutal-ui · MIT (LICENSE file copyright line names Samuel Breznjak)
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Install the neobrutal-ui base item first, then pieces.
 - No motion library; press feedback is CSS. Not a source of rich effects.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@neobrutal-ui`).
 

@@ -1,16 +1,12 @@
 ---
 name: GPUIxUI
-url: "https://gpuixui.sudokw.com"
-repo: "https://github.com/sudo-kw/GPUIXUI"
-licence: MIT
-cost: free
-layers: [behaviour, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [native desktop UI rendered on the GPU, fire and liquid metal shader layers, mac and Windows look-alike controls]
-tried_on: null
-example: null
+use_it_for: Native-desktop React components drawn by a GPU runtime (no DOM); its shader-layer effects are the only draw for the lab
+category: [Controls and dials, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://gpuixui.sudokw.com"
+price: Free
 ---
 
 # GPUIxUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By sudo-kw. A shadcn-style library of 175 items that renders through GPUix (GPUI via React) instead of the DOM or a webview, so one component looks like macOS, Windows or Linux. Repo has 1 star and was last pushed 2026-11-11.
+
+Source: https://github.com/sudo-kw/GPUIXUI · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Needs the `@gpuix/native` renderer (prebuilt for Apple Silicon, Linux x64 and Windows) and Node 24.18; the shader effects need a patched binary built from `packages/native`. DirectX is not implemented yet. Not usable as ordinary web DOM components.
 - Free, MIT. No paid tier found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@sudokw`).
 

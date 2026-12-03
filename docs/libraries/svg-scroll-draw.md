@@ -1,16 +1,12 @@
 ---
 name: svg-scroll-draw
-url: "https://svg-scroll-draw.vercel.app/blocks"
-repo: "https://github.com/DhruvilChauahan0210/ink-scroll"
-licence: MIT
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [self-drawing SVG signature on scroll, pinned feature tours, scroll-scrubbed video and text reveals]
-tried_on: null
-example: null
+use_it_for: "Nine scroll-animation blocks on a 10 KB dependency-free scroll library: self-drawing signature, pinned tours, text reveals"
+category: [Interface motion, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://svg-scroll-draw.vercel.app/blocks"
+price: Free
 ---
 
 # svg-scroll-draw
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By the svg-scroll-draw author (DhruvilChauahan0210 on GitHub, repo named ink-scroll). Nine React and Tailwind blocks built on the `svg-scroll-draw` package. Repo has 14 stars and was last pushed 2026-11-27.
+
+Source: https://github.com/DhruvilChauahan0210/ink-scroll · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Free; MIT. A GitHub sponsors link exists; no paid tier found.
 - Scroll-driven: it needs a scrolling page, so it only suits a recorded piece if the video scrolls the page.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@svg-scroll-draw`).
 

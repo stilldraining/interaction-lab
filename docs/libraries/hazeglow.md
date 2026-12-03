@@ -1,16 +1,12 @@
 ---
 name: Hazeglow
-url: https://hazeglow.dev
-repo: https://github.com/hazeglow/hazeglow
-licence: MIT (Lite component, core and generator); Pro not released
-cost: free; Pro $7 a month (coming soon)
-layers: [material, field]
-install: null
-status: candidate
-verdict: try
-good_for: [animated grainy and mesh gradients, dither and ASCII and halftone and pixel and glass looks on a gradient, theme-mapped gradient colours]
-tried_on: null
-example: null
+use_it_for: Animated grainy and mesh gradients; dither and ASCII and halftone and pixel and glass looks on a gradient; theme-mapped gradient colours
+category: [Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://hazeglow.dev"
+price: "Free; Pro $7 a month (coming soon)"
 ---
 
 # Hazeglow
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Animated grainy and mesh-gradient backgrounds for React by Hazeglow (Jakub Šalmík), shipped as the `hazeglow` npm package (0.6.1, WebGL2, zero dependencies, about 13 KB gzipped). 17 stars, pushed October 2026.
+
+Source: https://github.com/hazeglow/hazeglow · MIT (Lite component, core and generator); Pro not released
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Theming:** the items add `--hazeglow-1` to `--hazeglow-5` (light and dark) to map the gradient to the theme.
 - **Effects:** grain, dither, ASCII, halftone, pixel, glass. `onUnsupported` fires without WebGL2. A generator at hazeglow.dev/generator emits configs.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@hazeglow`), passed on by the main thread.
 

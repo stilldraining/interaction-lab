@@ -1,16 +1,12 @@
 ---
 name: tweenly
-url: "https://trytweenly.vercel.app"
-repo: "https://github.com/mirukullacode/tweenly"
-licence: MIT
-cost: free
-layers: [motion, behaviour, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [springy buttons and toggles with live tuning, ASCII image and hero canvas backgrounds, textured chart set with sweep-in, confetti and page transitions]
-tried_on: null
-example: null
+use_it_for: "74 Motion and GSAP components with a live prop playground: ascii-image, confetti, textured charts, elastic controls, hero canvases"
+category: [Interface motion, Tools and directories]
+tags: []
+tried: no
+made_with: []
+link: "https://trytweenly.vercel.app"
+price: Free
 ---
 
 # tweenly
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By the tweenly project (mirukullacode on GitHub). Animated React components for shadcn/ui with a playground where each prop can be tweaked live before copying code. Repo has 12 stars and was last pushed 2026-10-15.
+
+Source: https://github.com/mirukullacode/tweenly · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Dependencies: `motion` (58 items), `gsap` and `@gsap/react` (17 and 15), `lucide-react`, `lenis`.
 - Free; MIT. No paid tier found. The playground is the unusual part: it works as a tuning panel.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@tweenly`).
 

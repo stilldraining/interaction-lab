@@ -1,16 +1,12 @@
 ---
 name: PlayCanvas engine and SuperSplat
-url: https://superspl.at
-repo: https://github.com/playcanvas/supersplat
-licence: MIT
-cost: free
-layers: [3D]
-install: SuperSplat runs in the browser
-status: candidate
-verdict: skip
-good_for: [inspecting and cleaning .ply splats (SuperSplat editor)]
-tried_on: null
-example: null
+use_it_for: SuperSplat as a scan editor; not the engine
+category: [3D and splats]
+tags: []
+tried: no
+made_with: []
+link: "https://superspl.at"
+price: Free
 ---
 
 # PlayCanvas engine and SuperSplat
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A separate 3D engine; SuperSplat is its splat editor and scan host.
+
+Source: https://github.com/playcanvas/supersplat · MIT
 
 ## How to recognise it
 
@@ -28,7 +26,9 @@ A separate 3D engine; SuperSplat is its splat editor and scan host.
 
 Best procedural API, but it isn't three.js. The engine is skipped; SuperSplat stays useful as a tool, and its CC BY scans are the Last signal asset source.
 
-## What we made with it
+## What we tried
+
+*Install, from its docs (not run):* `SuperSplat runs in the browser`
 
 Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
 

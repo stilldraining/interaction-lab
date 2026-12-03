@@ -1,16 +1,12 @@
 ---
 name: vip/ui
-url: "https://vip-ui.dev"
-repo: "https://github.com/thevipinmishra/vip-ui"
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [accessible React Aria controls, TanStack charts, motion text effects, colour and theme swatches]
-tried_on: null
-example: null
+use_it_for: Accessible React Aria parts with a motion-effects set (text scramble and reveal, border beam, layout morph) and 73 chart blocks
+category: [Controls and dials, Charts and data]
+tags: []
+tried: no
+made_with: []
+link: "https://vip-ui.dev"
+price: Free
 ---
 
 # vip/ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by thevipinmishra: accessible React components on React Aria and Tailwind v4 with fluid motion, charts and themes. The repo has 2 stars and was last pushed 2026-11-25.
+
+Source: https://github.com/thevipinmishra/vip-ui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Installs themes, fonts and a base style as registry items, so it can change a project's look.
 - MIT and free.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@vip-ui`).
 

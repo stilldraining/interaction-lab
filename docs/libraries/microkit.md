@@ -1,16 +1,12 @@
 ---
 name: MicroKit UI
-url: "https://microkit.co"
-repo: "https://github.com/henriquegpb/microkit"
-licence: MIT (some interactions adapted from publicly shared designs)
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [button microinteractions like hold to delete, cursor-follow glow and fill buttons, count-up and rolling number steppers, sliding tab indicators]
-tried_on: null
-example: null
+use_it_for: "57 self-contained microinteractions: hold-to-delete, fuse-undo, glow and fill buttons, sliding tabs, count-up numbers"
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://microkit.co"
+price: Free
 ---
 
 # MicroKit UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Copy-paste React microinteractions by henriquegpb, each one a single TypeScript and Tailwind file. Repo has 123 stars, last push 2026-11-14.
+
+Source: https://github.com/henriquegpb/microkit · MIT (some interactions adapted from publicly shared designs)
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Standouts: hold-to-delete-button, fuse-undo-button, progress-ring-check, bounce-checkbox, count-up-number, rolling-number-stepper, scrub-number-field, glide-pill-tabs, magnetic-fill-button, staggered-letter-text-swap.
 - Free and MIT; the page says some interactions are adapted from publicly shared designs. Components are small and mostly buttons, so not for scenes or fields.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@microkit`).
 

@@ -1,16 +1,12 @@
 ---
 name: GaussianSplats3D (and luma-web, gsplat.js)
-url: https://github.com/mkkellogg/GaussianSplats3D
-repo: https://github.com/mkkellogg/GaussianSplats3D
-licence: MIT
-cost: free
-layers: [3D]
-install: not recommended
-status: rejected
-verdict: skip
-good_for: []
-tried_on: null
-example: null
+use_it_for: Nothing; use Spark
+category: [3D and splats]
+tags: []
+tried: yes
+made_with: []
+link: "https://github.com/mkkellogg/GaussianSplats3D"
+price: Free
 ---
 
 # GaussianSplats3D (and luma-web, gsplat.js)
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Older three.js splat renderers. GaussianSplats3D's own README recommends Spark.
+
+Source: https://github.com/mkkellogg/GaussianSplats3D · MIT
 
 ## How to recognise it
 
@@ -28,7 +26,9 @@ Older three.js splat renderers. GaussianSplats3D's own README recommends Spark.
 
 Unmaintained or stale.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* install `not recommended`.
 
 Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
 

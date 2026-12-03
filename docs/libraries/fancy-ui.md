@@ -1,16 +1,12 @@
 ---
 name: Fancy UI
-url: "https://fancy-ui.rama.app"
-repo: "https://github.com/RamaHerbin/fancy-ui"
-licence: MIT
-cost: free (GitHub sponsors link on the repo)
-layers: [motion, field, sound]
-install: null
-status: candidate
-verdict: try
-good_for: [Fluid and HDR cursor simulations, Datamosh page transition, Pixel scenes and dithered theme switch, Opt-in synthesised interface sounds]
-tried_on: null
-example: null
+use_it_for: "Strongest effects pick: fluid-cursor, datamosh-transition, pixel-scene, displacement-text, fireworks-hdr and a synthesised sound engine"
+category: ["Fluid, cursor and distortion", Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://fancy-ui.rama.app"
+price: Free (GitHub sponsors link on the repo)
 ---
 
 # Fancy UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by RamaHerbin (as credited). 155 animated components for Svelte 5, React and Vue 3 on Tailwind v4; the registry serves the React edition. Repo has 25 stars, last pushed 2026-12-02.
+
+Source: https://github.com/RamaHerbin/fancy-ui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Free and MIT; no paid tier found. React 18 and 19.
 - Items depend on `internals-*` and `utils` libs that install with them. Check HDR and WebGPU paths in the target browser.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@fancy-ui`).
 

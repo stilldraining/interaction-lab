@@ -1,16 +1,12 @@
 ---
 name: Theatre.js
-url: https://www.theatrejs.com
-repo: https://github.com/theatre-js/theatre
-licence: Apache-2.0 / AGPL
-cost: free
-layers: [motion]
-install: not recommended
-status: rejected
-verdict: skip
-good_for: []
-tried_on: null
-example: null
+use_it_for: Nothing; stale
+category: [3D and splats]
+tags: []
+tried: yes
+made_with: []
+link: "https://www.theatrejs.com"
+price: Free
 ---
 
 # Theatre.js
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A timeline editor for web animation.
+
+Source: https://github.com/theatre-js/theatre · Apache-2.0 / AGPL
 
 ## How to recognise it
 
@@ -28,7 +26,9 @@ A timeline editor for web animation.
 
 Last release May 2024; its R3F package needs R3F 8.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* install `not recommended`.
 
 Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
 

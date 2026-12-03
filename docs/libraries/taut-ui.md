@@ -1,16 +1,12 @@
 ---
 name: Taut UI
-url: "https://taut-ui.com"
-repo: "https://github.com/Williamlp-dev/taut-ui"
-licence: MIT
-cost: free
-layers: [behaviour, motion, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [corner-morphing buttons with spring press, tactile Base UI switches and sliders, anchored toasts with swipe dismissal]
-tried_on: null
-example: null
+use_it_for: "Base UI controls with CSS spring easing and shape morphing: buttons, switches, sliders, sheets, toasts that feel tactile"
+category: [Hardware and instrument panels, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://taut-ui.com"
+price: Free
 ---
 
 # Taut UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Williamlp-dev. A Base UI component set (not Radix) with tactile spring motion, written to be read by AI agents (it offers /llms.txt). Repo has 0 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/Williamlp-dev/taut-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Free; MIT. Nothing odd about install paths found.
 - Standard control set only; no field, particle or 3D layers.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@taut-ui`).
 

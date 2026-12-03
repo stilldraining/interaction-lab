@@ -1,16 +1,12 @@
 ---
 name: Pie Menu
-url: https://piemenu.jpmarqu.es
-repo: https://github.com/joaopmarques/pie-menu
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [radial pie menu (press and drag and release), keyboard and ARIA menu roles]
-tried_on: null
-example: null
+use_it_for: Radial pie menu (press and drag and release); keyboard and ARIA menu roles
+category: [Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://piemenu.jpmarqu.es"
+price: Free
 ---
 
 # Pie Menu
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A radial pie menu for React by João P. Marques (joaopmarques): press, drag towards an item, release. It has keyboard support and ARIA menu roles. 1 star, pushed November 2026.
+
+Source: https://github.com/joaopmarques/pie-menu · MIT
 
 ## How to recognise it
 
@@ -32,7 +30,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 1 item, `pie-menu` (6 files with aim and geometry logic; Root, Trigger and Content parts).
 - **Needs:** `radix-ui` and shadcn's `utils`. No animation library is declared.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@jpmarques`), passed on by the main thread.
 

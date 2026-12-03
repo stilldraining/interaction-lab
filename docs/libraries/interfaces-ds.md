@@ -1,16 +1,12 @@
 ---
 name: Interfaces DS
-url: https://interfacesds.com
-repo: null
-licence: null
-cost: null
-layers: [behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [a model for an agent-first design system with its own component registry]
-tried_on: null
-example: null
+use_it_for: Agent-first design system; waitlist only for now
+category: [Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://interfacesds.com"
+price: Unknown
 ---
 
 # Interfaces DS
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 An agent-first design system with a matching React component registry. As of 2 December 2026 the site says it's being rebuilt in private, and it offers only a waitlist. No maker is named.
+
+Source: no public repo · licence not stated
 
 ## How to recognise it
 
@@ -29,7 +27,7 @@ An agent-first design system with a matching React component registry. As of 2 D
 
 Nothing to read yet: no docs, registry format, MCP, skills, `llms.txt`, pricing or licence are published. We didn't join the waitlist (that's the user's call).
 
-## What we made with it
+## What we tried
 
 Nothing. Candidate from the user's Resources library, passed on by the main thread, as a model for kit step 4 (a shadcn registry plus an agent skill).
 

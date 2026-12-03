@@ -1,16 +1,12 @@
 ---
 name: stickies
-url: "https://stickies.live/docs"
-repo: "https://github.com/getmurmur/stickies"
-licence: MIT
-cost: free
-layers: [behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [draggable sticky note boards, pan and resize canvases, copy and paste notes between apps]
-tried_on: null
-example: null
+use_it_for: Sticky note board with drag, resize, pan and clipboard sharing; a single focused toy
+category: [Controls and dials, Physics]
+tags: []
+tried: no
+made_with: []
+link: "https://stickies.live/docs"
+price: Free
 ---
 
 # stickies
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 stickies.live, a shadcn registry made after Murmur's notes (repo under getmurmur). A composable note, a board and hooks. 11 registry items; the repo has 0 stars and was last pushed 2026-11-09.
+
+Source: https://github.com/getmurmur/stickies · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Dependencies are small: `lucide-react` and `tldraw` (for the optional adapter). No animation library.
 - Free and MIT. Narrow in scope and brand new.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@stickies`).
 

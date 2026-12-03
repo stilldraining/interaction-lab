@@ -1,16 +1,12 @@
 ---
 name: Terrae
-url: "https://www.terrae.dev"
-repo: "https://github.com/alamenai/terrae"
-licence: MIT
-cost: free
-layers: [field, motion]
-install: null
-status: candidate
-verdict: try
-good_for: [animated map arcs and routes, weather and disaster overlays on maps, radar sweeps and targeting reticles]
-tried_on: null
-example: null
+use_it_for: "40 animated map items on Mapbox GL or MapLibre: arcs, radar, rain, snow, fire, lightning, tsunami over real maps"
+category: ["Globes, maps and contours", Particles]
+tags: []
+tried: no
+made_with: []
+link: "https://www.terrae.dev"
+price: Free
 ---
 
 # Terrae
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By alamenai. Composable animated map components for React in shadcn style. Repo has 254 stars and was last pushed 2026-04-06.
+
+Source: https://github.com/alamenai/terrae · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Dependencies: `mapbox-gl`, `lucide-react`, `next-themes`; the description says MapLibre GL is also supported. Mapbox GL may need an access token (not checked here).
 - Free; MIT. Last push was April 2026, older than the rest of this batch.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@terrae`).
 

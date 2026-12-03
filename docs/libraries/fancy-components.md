@@ -1,16 +1,12 @@
 ---
 name: Fancy Components
-url: https://fancycomponents.dev
-repo: https://github.com/danielpetho/fancy
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: try
-good_for: [matter-js physics with draggable bodies, cursor-reactive variable-font text, pixel and image trails, scramble and 3D letter swaps, gooey and pixelate SVG filters]
-tried_on: null
-example: null
+use_it_for: Matter-js physics with draggable bodies; cursor-reactive variable-font text; pixel and image trails
+category: [Physics, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://fancycomponents.dev"
+price: Free
 ---
 
 # Fancy Components
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A playful, experimental library of text, cursor, physics and SVG-path micro-interactions by Daniel Petho (danielpetho), on Motion and matter-js. About 3,300 stars, pushed November 2026.
+
+Source: https://github.com/danielpetho/fancy · MIT
 
 ## How to recognise it
 
@@ -38,7 +36,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - numbers: `basic-number-ticker`.
 - **No** shaders, glass or dot matrix.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@fancy`), passed on by the main thread.
 

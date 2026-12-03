@@ -1,16 +1,12 @@
 ---
 name: KeyframeUI
-url: "https://keyframeui.com"
-repo: null
-licence: none stated
-cost: free (no pricing found)
-layers: [motion, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [scroll-driven hero and gallery sections, plucked-string and exploded-layer interactions, odometer counters and curtains, morphing search and spotlight tours]
-tried_on: null
-example: null
+use_it_for: Section-sized animated components with one signature move each, on Motion and GSAP. 300 items including demos
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://keyframeui.com"
+price: Free (no pricing found)
 ---
 
 # KeyframeUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by KeyframeUI. Animated React components for shadcn/ui built with Tailwind 4 and Motion; the registry description also mentions GSAP. No source repo found.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Respects `prefers-reduced-motion`.
 - No licence or pricing page found (those routes returned 404).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@keyframeui`).
 

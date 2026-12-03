@@ -1,16 +1,12 @@
 ---
 name: textmode.js
-url: https://code.textmode.art
-repo: https://github.com/humanbydefinition/textmode.js
-licence: MIT (published build; TypeScript source is in a private repo)
-cost: free
-layers: [field]
-install: npm i -E textmode.js@0.19.0
-status: tried
-verdict: adopt
-good_for: [large animated glyph and ASCII fields on WebGL2, per-cell GPU logic through material shaders, live-coding sketches in its web editor]
-tried_on: 2026-12-02
-example: app/lab/textmode/
+use_it_for: Animated glyph and ASCII fields on WebGL2; per-cell GPU logic with material shaders
+category: [Glyph and ASCII fields]
+tags: []
+tried: yes
+made_with: []
+link: "https://code.textmode.art"
+price: Free
 ---
 
 # textmode.js
@@ -23,6 +19,8 @@ A WebGL2 creative-coding library for real-time ASCII and textmode graphics, by h
 - custom GLSL "material shaders" that write each cell's glyph and colours.
 
 The bundled font is UrsaFont by UrsaFrank (CC0). There's a live editor at editor.textmode.art and four official add-ons (export, filters, figlet, synth). Docs are online only at code.textmode.art; they don't ship in the package.
+
+Source: https://github.com/humanbydefinition/textmode.js · MIT (published build; TypeScript source is in a private repo)
 
 ## How to recognise it
 
@@ -76,7 +74,9 @@ HUD tags and labels are DOM overlays. Convert a cell to pixels with `(gx + cols 
 
 **Not verified:** frame rate on a large or full-screen grid (the browser pane was throttled); the layers, filters and synth add-ons.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E textmode.js@0.19.0`; example `app/lab/textmode/`.
 
 `app/lab/textmode/`, at http://localhost:3010/lab/textmode: **a glyph field after dakshpixelup's "more ascii"**, with our own look.
 - **Noise bands:** drifting noise is cut into six bands. Odd bands fill with alternating `+` and `x`, and even bands are empty.

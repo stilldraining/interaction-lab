@@ -1,16 +1,12 @@
 ---
 name: Paper shaders
-url: https://shaders.paper.design
-repo: https://github.com/paper-design/shaders
-licence: Apache-2.0
-cost: free
-layers: [material, field]
-install: npm i -E @paper-design/shaders-react@0.0.83
-status: adopted
-verdict: adopt
-good_for: [animated backgrounds and fills, dither and halftone looks, glowing rings and borders, running our own GLSL with no WebGL boilerplate]
-tried_on: 2026-12-01
-example: app/lab/paper-shaders/
+use_it_for: 30 stock shaders (gradients, dither, rings, glow), and running our own GLSL with no WebGL setup
+category: [Shaders and backgrounds, "Dot, pixel and dither fields"]
+tags: []
+tried: yes
+made_with: ["[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)"]
+link: "https://shaders.paper.design"
+price: Free
 ---
 
 # Paper shaders
@@ -18,6 +14,8 @@ example: app/lab/paper-shaders/
 ## What it is
 
 A library of zero-dependency WebGL2 shaders from Paper ([paper.design](https://paper.design)), shipped as React components (`@paper-design/shaders-react`) on a vanilla core (`@paper-design/shaders`). Each shader is a `<div>` holding a canvas. Props become uniforms. Apache-2.0. Version 0.0.83 was published on 1 December 2026; the README asks you to pin the version, because it's pre-1.0.
+
+Source: https://github.com/paper-design/shaders · Apache-2.0
 
 ## How to recognise it
 
@@ -68,7 +66,9 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
 
 **Not measured:** frame time. The browser pane was hidden, so `requestAnimationFrame` was throttled. Run a chrome-devtools trace before putting several of these on one page in production.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-01; install `npm i -E @paper-design/shaders-react@0.0.83`; example `app/lab/paper-shaders/`.
 
 `app/lab/paper-shaders/`, at http://localhost:3010/lab/paper-shaders.
 

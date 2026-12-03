@@ -1,16 +1,12 @@
 ---
 name: Liquikit
-url: https://liquikit.dev
-repo: https://github.com/aggarwal-h/liquikit
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: try
-good_for: [physically based glass refraction (Snell's law displacement map), glass slider and switch and segmented control, claimed support in Chrome and Safari and Firefox]
-tried_on: null
-example: null
+use_it_for: Physically based glass refraction (Snell's law displacement map); glass slider and switch and segmented control; claimed support in Chrome and Safari and Firefox
+category: [Glass and refraction]
+tags: []
+tried: no
+made_with: []
+link: "https://liquikit.dev"
+price: Free
 ---
 
 # Liquikit
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 37 glass components on Base UI with physically based refraction by Himanshu Aggarwal (aggarwal-h). 11 stars, pushed October 2026.
+
+Source: https://github.com/aggarwal-h/liquikit · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Browsers:** the README claims Chrome, Safari 27 and Firefox 157 (untested by us).
 - **Needs:** `@base-ui/react`; `motion` for a few.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@liquikit`), passed on by the main thread.
 

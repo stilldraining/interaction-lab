@@ -1,16 +1,12 @@
 ---
 name: Mise UI
-url: "https://miseui.junsu4621.workers.dev"
-repo: null
-licence: none stated (the linked repo kimjusnu/miseui returned 404 to the GitHub API and raw file fetch)
-cost: free (no prices found)
-layers: [behaviour, motion, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [AI-state indicators like thinking-orb and voice-wave, no-WebGL glass and globe objects, whole app screens and blocks, View Transitions page wipes]
-tried_on: null
-example: null
+use_it_for: Whole screens, themes and AI-state effects (thinking-orb, voice-glow, globe, page-wipe), each with a note on when not to use it
+category: [Kits and sections, Glass and refraction]
+tags: []
+tried: no
+made_with: []
+link: "https://miseui.junsu4621.workers.dev"
+price: Free (no prices found)
 ---
 
 # Mise UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Hosted on a workers.dev address by junsu4621 (the llms.txt links the GitHub user kimjusnu). 188 registry items: 161 ui, 19 blocks, 5 themes. Source repo not reachable, so stars and last push are not found.
+
+Source: no public repo · none stated (the linked repo kimjusnu/miseui returned 404 to the GitHub API and raw file fetch)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Items mostly redo standard controls and layouts, so the lab-worthy share is small.
 - Licence and repo not found; check before relying on it.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@miseui`).
 

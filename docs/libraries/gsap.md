@@ -1,16 +1,12 @@
 ---
 name: GSAP
-url: https://gsap.com
-repo: https://github.com/greensock/GSAP
-licence: GSAP standard licence (free)
-cost: free
-layers: [motion]
-install: not recommended
-status: rejected
-verdict: skip
-good_for: []
-tried_on: null
-example: null
+use_it_for: Nothing; Motion covers it
+category: [Interface motion]
+tags: []
+tried: yes
+made_with: []
+link: "https://gsap.com"
+price: Free
 ---
 
 # GSAP
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 GreenSock's animation platform.
+
+Source: https://github.com/greensock/GSAP · GSAP standard licence (free)
 
 ## How to recognise it
 
@@ -28,7 +26,9 @@ GreenSock's animation platform.
 
 Overlaps Motion entirely.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* install `not recommended`.
 
 Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
 

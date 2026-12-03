@@ -1,16 +1,12 @@
 ---
 name: NumberFlow
-url: https://number-flow.barvian.me
-repo: https://github.com/barvian/number-flow
-licence: MIT
-cost: free
-layers: [motion]
-install: npm i -E @number-flow/react@0.6.2
-status: adopted
-verdict: adopt
-good_for: [numbers that roll digit by digit, Intl-formatted readouts (currency, percent, compact), headings and timers that wrap (per-digit max), counters that roll the direction of change (trend)]
-tried_on: 2026-12-02
-example: app/lab/motion-extras/
+use_it_for: Rolling-digit readouts with Intl formats, wrap (digits max) and direction (trend)
+category: [Numbers and split-flap]
+tags: []
+tried: yes
+made_with: []
+link: "https://number-flow.barvian.me"
+price: Free
 ---
 
 # NumberFlow
@@ -18,6 +14,8 @@ example: app/lab/motion-extras/
 ## What it is
 
 An animated number component by Maxwell Barvian. It formats a value with `Intl.NumberFormat`, then rolls each digit to its new value. It's a custom element (`<number-flow-react>`) with a shadow root, wrapped for React; the only other dependency is the `number-flow` core. Found through [Skecher UI](skecher-ui.md), whose add-to-cart, spring-slider and halftone-chart components use it.
+
+Source: https://github.com/barvian/number-flow · MIT
 
 ## How to recognise it
 
@@ -51,7 +49,9 @@ Tried on 2 December 2026 with 0.6.2 in Next 16.4 and React 19.3.
 - **The digits live in a shadow root.** The light-DOM `textContent` is a stale style string plus the first value, so read values from your own state, or name the control with ARIA, rather than scraping the element.
 - **It can't animate non-numeric text.** For words, use Motion (the blur text swap).
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E @number-flow/react@0.6.2`; example `app/lab/motion-extras/`.
 
 `app/lab/motion-extras/`, at http://localhost:3010/lab/motion-extras:
 - **Heading dial** (`_components/compass-readout.tsx`): a flickable compass's parts, without the motion blur.

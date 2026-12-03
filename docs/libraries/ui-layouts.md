@@ -1,16 +1,12 @@
 ---
 name: UI Layouts
-url: "https://ui-layouts.com/"
-repo: "https://github.com/ui-layouts/uilayouts"
-licence: MIT
-cost: free registry; Pro blocks from $139 a year or $198 one-off (sale prices read from pro.ui-layouts.com)
-layers: [motion, material, 3d, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [liquid glass and liquid gradient pieces, globe and R3F blob scenes, mouse trails and sparkles, Mac genie and linear modals]
-tried_on: null
-example: null
+use_it_for: "331 free items: liquid glass, mesh and shader gradients, cobe globe, R3F blob, image mouse trails, sparkles, Mac genie, Swapy drag"
+category: [Glass and refraction, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://ui-layouts.com/"
+price: "Free registry; Pro blocks from $139 a year or $198 one-off (sale prices read from pro.ui-layouts.com)"
 ---
 
 # UI Layouts
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By UI Layouts (ui-layouts on GitHub). Components, effects, design tools and blocks for React, Next.js and Tailwind. Repo has 3893 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/ui-layouts/uilayouts · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Dependencies: `motion` (183 items), `three` with `@react-three/fiber` and `@react-three/drei` (5), `cobe`, `swapy`, `@shadergradient/react`, `@number-flow/react`, `embla-carousel`, `html-to-image`, `shiki`.
 - Free registry, MIT. Paid UI-Layouts Pro (100+ blocks, templates) lives at pro.ui-layouts.com: Pro Creator $139 (was $169) a year, Forever Builder $198 (was $249) one-off, Team Forge $449 (was $549) one-off.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@ui-layouts`).
 

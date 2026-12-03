@@ -1,16 +1,12 @@
 ---
 name: Afterglow UI
-url: "https://afterglowui.vercel.app"
-repo: null
-licence: none stated
-cost: free
-layers: [material, motion, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [liquid-glass lens controls, chrome shader buttons and text, magnetic dock and glass toasts, flame field backgrounds]
-tried_on: null
-example: null
+use_it_for: Liquid-glass lens controls, WebGL chrome and a flame field, all on one warm glow and shared springs
+category: [Glass and refraction, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://afterglowui.vercel.app"
+price: Free
 ---
 
 # Afterglow UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Glossy, tactile React components with one shared glow, one set of springs and one material; the maker is not named on the pages read. The registry metadata links to Piyushrathoree/afterglow-ui on GitHub, but that repo returned 404, so stars, push date and licence were not found. The registry lists 35 items.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Free; no paid tier found. Licence not found.
 - The theme item (afterglow-theme) carries the palette; install it first for the intended look.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@afterglowui`).
 

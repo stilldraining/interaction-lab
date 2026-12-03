@@ -1,16 +1,12 @@
 ---
 name: OrganUI
-url: "https://organui.com"
-repo: "https://github.com/organui/organui"
-licence: MIT
-cost: free
-layers: [3d, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [rotatable 3D organ models, ECG trace and body map, molecule and DNA helix viewers, clinical charts]
-tried_on: null
-example: null
+use_it_for: "Healthcare components: 42 rotatable 3D organs, body map, ECG trace, molecule and DNA viewers. Niche, but the 3D parts are polished"
+category: [3D and splats, Charts and data]
+tags: []
+tried: no
+made_with: []
+link: "https://organui.com"
+price: Free
 ---
 
 # OrganUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 OrganUI: open-source 3D anatomy and clinical components for healthcare and life sciences, installed as source with the shadcn CLI. Repo has 264 stars, last pushed 2026-11-28.
+
+Source: https://github.com/organui/organui · MIT
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Each organ ships as its own repo (for example organui/brain-3d, skeleton-3d) with model assets; asset licences were not checked.
 - Narrow subject matter, so only the 3D viewer and the ECG trace transfer to other pieces.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@organui`).
 

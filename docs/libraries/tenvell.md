@@ -1,16 +1,12 @@
 ---
 name: tenvell
-url: "https://tenvell.space"
-repo: "https://github.com/raven-ai-esh/tenvell"
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [thin liquid-glass cards and menus, four swappable glass finishes, dark and light glass dashboards]
-tried_on: null
-example: null
+use_it_for: Thin liquid-glass React kit with four glass finishes; useful as a glass material reference, small and early (v0.2.1)
+category: [Glass and refraction, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://tenvell.space"
+price: Free
 ---
 
 # tenvell
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By the tenvell project (raven-ai-esh on GitHub). A React 19 UI kit for glassmorphism forms, cards and dashboards, with a Russian and English site. Repo has 2 stars and was last pushed 2026-11-17.
+
+Source: https://github.com/raven-ai-esh/tenvell · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Free; MIT. Uses a provider, scoped styles and CSS tokens.
 - Motion is described as quiet; no shader, particle or 3D layers.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@tenvell`).
 

@@ -1,16 +1,12 @@
 ---
 name: Whiskeyjack
-url: "https://whiskeyjack.net"
-repo: null
-licence: MIT (npm package @whiskeyjack-net/design-system); source repo not found
-cost: free
-layers: [behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [thumb-first mobile controls, tap-again confirm buttons, drag-to-reorder lists, pull-to-refresh and swipe hooks]
-tried_on: null
-example: null
+use_it_for: "Thumb-first Tauri parts: pivot nav, frosted bottom bar, confirm button, reorder list, pull-to-refresh hooks"
+category: [Controls and dials, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://whiskeyjack.net"
+price: Free
 ---
 
 # Whiskeyjack
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made under the whiskeyjack-net GitHub org (no named author on the pages). A Tauri-first design system with 62 registry items, extracted from nine shipping apps. A matching npm package is on 0.31.0 and a starter and website repo exist in the org; the main design-system repo was not found.
+
+Source: no public repo · MIT (npm package @whiskeyjack-net/design-system); source repo not found
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - Aimed at touch apps and Tauri; little here is decorative, so it offers few visual effects for MP4 pieces.
 - Source repo and a LICENSE file were not found; the MIT claim comes from npm.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@whiskeyjack`).
 

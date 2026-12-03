@@ -1,16 +1,12 @@
 ---
 name: Rhoe UI
-url: "https://rhoe.syadah.my.id"
-repo: "https://github.com/irsyadagungh/rhoe-ui"
-licence: MIT (free Starter); Pro items under a commercial licence
-cost: free Starter; Pro $9/mo (yearly about 19% off)
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Morphing surfaces from trigger to panel, Text and number transitions, Rolling wheel pickers, Hero and carousel showpieces]
-tried_on: null
-example: null
+use_it_for: Morph-from-trigger panels plus text scramble, morph and rolling digits, all on motion; good for UI transition pieces
+category: [Interface motion, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://rhoe.syadah.my.id"
+price: "Free Starter; Pro $9/mo (yearly about 19% off)"
 ---
 
 # Rhoe UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by irsyadagungh (Irsyad Agung Hidayatullah per the licence); a React and Tailwind library whose idea is spatial morphing, where a small element grows into the panel it opens. Repo has 11 stars, last pushed 2026-11-30.
+
+Source: https://github.com/irsyadagungh/rhoe-ui · MIT (free Starter); Pro items under a commercial licence
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Free vs paid: Starter is free with 45+ primitives under MIT. Pro ($9/mo) adds page blocks, a commercial licence and a personal registry token. Showpieces marked Pro on the gallery include Film Strip, Wave Slider, Square Tunnel, Letter Assembly, Smooth Cursor, Cursor Trail, Ink Transition, Split-Flap Board and Door Navigation; their code is not in the public index as far as seen.
 - Mostly ordinary forms, tables, calendars and charts; no shaders, canvas or 3D.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@rhoe`).
 

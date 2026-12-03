@@ -1,16 +1,12 @@
 ---
 name: UUI
-url: "https://uui.app"
-repo: null
-licence: none stated
-cost: free to start (account sign-in); paid tiers not found
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [inspiration from real products, shader card effect, text shimmer on hover, theme picker interaction]
-tried_on: null
-example: null
+use_it_for: Inspiration gallery of real product UIs; its registry holds only 6 items, such as a shader card effect and a theme picker
+category: [Tools and directories, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://uui.app"
+price: Free to start (account sign-in); paid tiers not found
 ---
 
 # UUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A UI inspiration site for saving and copying screens and component code, with no author credited on the pages read. No repo found.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - The site is mainly a screenshot gallery that needs an account to save; the listing tool marked the registry degraded.
 - No licence stated for the registry items.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uui`).
 

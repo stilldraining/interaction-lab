@@ -1,16 +1,12 @@
 ---
 name: Glassy UI
-url: "https://glassyui.com"
-repo: "https://github.com/alexburlis/glassyui"
-licence: MIT
-cost: free components; paid page templates ($199 once, as read from the site)
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [real refraction glass in WebGL, draggable glass lens, consistent glass design system, springy glass controls]
-tried_on: null
-example: null
+use_it_for: "A glass system with real refraction: a WebGL scene, a draggable lens and 37 glass controls"
+category: [Glass and refraction, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://glassyui.com"
+price: "Free components; paid page templates ($199 once, as read from the site)"
 ---
 
 # Glassy UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By alexburlis (213 stars, last push 2026-12-02). 37 glass components, a CSS glass theme and drop-in sets; the registry lists 44 items including three paid-looking templates.
+
+Source: https://github.com/alexburlis/glassyui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Templates (template-halcyon, template-fieldnotes, template-still) sit behind a $199 one-off price on the site; the components are MIT.
 - The site claims the same glass rendering in Chrome and Firefox.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@glassyui`).
 

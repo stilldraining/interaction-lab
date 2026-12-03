@@ -1,16 +1,12 @@
 ---
 name: flubber
-url: https://github.com/veltman/flubber
-repo: https://github.com/veltman/flubber
-licence: MIT
-cost: free
-layers: [motion]
-install: npm i -E flubber@0.4.2 && npm i -E -D @types/flubber@0.4.0
-status: adopted
-verdict: adopt
-good_for: [morphing between unrelated SVG shapes (any point count), splitting one shape into several and merging back (play to pause), icon and logo morphs driven by a Motion value]
-tried_on: 2026-12-02
-example: app/lab/motion-extras/_components/shape-morph.tsx
+use_it_for: Morphs between unrelated SVG shapes, split and merge; drive with a Motion value. Motion alone jumps or warps
+category: [Interface motion]
+tags: []
+tried: yes
+made_with: []
+link: "https://github.com/veltman/flubber"
+price: Free
 ---
 
 # flubber
@@ -18,6 +14,8 @@ example: app/lab/motion-extras/_components/shape-morph.tsx
 ## What it is
 
 Noah Veltman's shape interpolation library. It resamples two SVG shapes to matching points so they tween cleanly, whatever their commands or point counts. It was last published in 2022 (0.4.2); old, but small and stable. It brings `d3-array` 1.x, `d3-polygon`, `earcut`, `svgpath`, `svg-path-properties` and `topojson-client`.
+
+Source: https://github.com/veltman/flubber · MIT
 
 ## How to recognise it
 
@@ -49,7 +47,9 @@ Tried on 2 December 2026 with 0.4.2, alongside Motion 14.
 - Keep corners crisp: everything becomes polylines, so very sharp detail softens unless `maxSegmentLength` is small.
 - Morph strokes or gradients; it only does geometry.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E flubber@0.4.2 && npm i -E -D @types/flubber@0.4.0`; example `app/lab/motion-extras/_components/shape-morph.tsx`.
 
 `app/lab/motion-extras/_components/shape-morph.tsx`: five shapes, play → pause (two bars) → stop → star → circle, morphed twice side by side.
 - **Left:** flubber, picking `interpolate`, `separate` or `combine` for each pair. It's driven by a Motion value springing 0 to 1, and writes the path's `d` through a ref on each change, not React state.

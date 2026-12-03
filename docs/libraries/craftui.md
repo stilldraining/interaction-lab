@@ -1,16 +1,12 @@
 ---
 name: craftUI
-url: "https://www.craftui.space"
-repo: "https://github.com/craftUI012/craftUI-Pro"
-licence: proprietary (paid source licence; repo is private, LICENSE not readable)
-cost: free to preview; Yearly $39 per year; Lifetime $69 once
-layers: [motion, 3d, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [isometric animated illustrations, voice orb and membrane point fields, WebGL image sphere, animated loaders and icons]
-tried_on: null
-example: null
+use_it_for: Paid library of hand-tuned animated blocks and isometric art; strong but gated behind money
+category: [Line art and illustration, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://www.craftui.space"
+price: "Free to preview; Yearly $39 per year; Lifetime $69 once"
 ---
 
 # craftUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 craftUI is a library of shadcn/ui sections, blocks, illustrations and isometric art by Indranil (craftUI012 on GitHub). The code repo is private or not found; the registry reports degraded status.
+
+Source: https://github.com/craftUI012/craftUI-Pro · proprietary (paid source licence; repo is private, LICENSE not readable)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Paid: I tested bloom-menu, image-sphere, calendar and prompt-composer and got HTTP 401 (paid craftUI item); a few basic items (button, input, slider, switch, select) returned 404 on the registry URL. Previews are free on the site.
 - Licence terms not found (the site LICENSE page 404s and the repo is not public).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@craftui`).
 

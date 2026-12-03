@@ -1,16 +1,12 @@
 ---
 name: Skiper UI
-url: https://skiper-ui.com
-repo: null
-licence: registry meta says MIT; Premium items paid; terms page not read
-cost: free items; Premium $129 one-off; Exclusive $549
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [scroll-driven editorial effects, progressive blur, 3D perspective text, gooey filter and squircle]
-tried_on: null
-example: null
+use_it_for: Scroll-driven editorial effects; progressive blur; 3D perspective text
+category: [Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://skiper-ui.com"
+price: "Free items; Premium $129 one-off; Exclusive $549"
 ---
 
 # Skiper UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Scroll and carousel-heavy Next.js components by Gxuri, in an editorial agency-site style, on Framer Motion, Lenis, Swiper and some GSAP. The repo named in its registry is private or renamed, so stars and activity are unverified.
+
+Source: no public repo · registry meta says MIT; Premium items paid; terms page not read
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Premium:** $129 one-off (needs the user's OK).
 - **Weak on:** shaders, glass, physics and dot matrix.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@skiper-ui`), passed on by the main thread.
 

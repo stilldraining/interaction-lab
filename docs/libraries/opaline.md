@@ -1,16 +1,12 @@
 ---
 name: Opaline
-url: "https://opaline.buildlab.in"
-repo: "https://github.com/deepraj21/opaline"
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [liquid glass with real refraction, glass dock and control center, glass knob and stepper, iOS style widgets and sheets]
-tried_on: null
-example: null
+use_it_for: "Apple-style liquid glass with real backdrop refraction: dock, control center, sheets, knob, stepper, widgets"
+category: [Glass and refraction, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://opaline.buildlab.in"
+price: Free
 ---
 
 # Opaline
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Opaline by deepraj21 (buildlab): a liquid glass component library for React installable with the shadcn CLI. Repo has 19 stars, last pushed 2026-10-13.
+
+Source: https://github.com/deepraj21/opaline · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Dependencies: radix-ui, cmdk, class-variance-authority, @hugeicons/react with free core icons; extras like shiki, react-tweet and uqr for specific items.
 - Refraction by displacement map is a browser-specific technique (SVG filter style); how it renders in each browser was not checked.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@opaline`).
 

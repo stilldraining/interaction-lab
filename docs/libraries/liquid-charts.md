@@ -1,16 +1,12 @@
 ---
 name: Liquid Charts
-url: "https://liquid.ojieame.design"
-repo: null
-licence: "Liquid Charts Source-Available Licence 1.0 (free to use and change in anything you make, client work included, if the Liquid credit stays visible; not to be resold as a chart library, UI kit or registry); parts derived from Evil Charts are MIT"
-cost: free with credit; Pro EUR 79 a year
-layers: [material, field, sound]
-install: "registry JSON from liquid.ojieame.design/r/<name>.json, vendored into components/lab-vendor/liquid-charts/ (needs @visx/scale, already in the project)"
-status: tried
-verdict: watch
-good_for: [raymarched glass bars and donut rings and gauges, liquid areas that pour and ripple, polished dark dashboard charts, recording on Mac or with Chrome on Vulkan]
-tried_on: 2026-12-03
-example: app/lab/liquid-charts/
+use_it_for: Charts drawn as glass, liquid and light on a WebGL2 painter, with 17 chart families
+category: [Charts and data, Glass and refraction]
+tags: []
+tried: yes
+made_with: []
+link: "https://liquid.ojieame.design"
+price: Free with credit; Pro EUR 79 a year
 ---
 
 # Liquid Charts
@@ -18,6 +14,8 @@ example: app/lab/liquid-charts/
 ## What it is
 
 Made by ojieame (ojieame.design, NATEPAY LLC): React charts in glass, liquid and light, installed as source you own. It's adapted from Evil Charts by Gurbinder (MIT). No GitHub repo found.
+
+Source: no public repo · Liquid Charts Source-Available Licence 1.0 (free to use and change in anything you make, client work included, if the Liquid credit stays visible; not to be resold as a chart library, UI kit or registry); parts derived from Evil Charts are MIT
 
 ## How to recognise it
 
@@ -57,7 +55,9 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. We fetched four chart fami
 
 **From its index, not tried:** line charts drawn as light, the optical glass cursor, `liquid-senses` (sounds and haptics), hierarchy, sankey and request-spectrum charts, and drag-to-edit and zoom.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `registry JSON from liquid.ojieame.design/r/<name>.json, vendored into components/lab-vendor/liquid-charts/ (needs @visx/scale, already in the project)`; example `app/lab/liquid-charts/`.
 
 `app/lab/liquid-charts/`, at http://localhost:3010/lab/liquid-charts.
 - **By default:** BarChart, DonutChart and Gauge, flat, safe anywhere.

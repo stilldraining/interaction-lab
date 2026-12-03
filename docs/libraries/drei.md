@@ -1,16 +1,12 @@
 ---
 name: drei
-url: https://drei.docs.pmnd.rs
-repo: https://github.com/pmndrs/drei
-licence: MIT
-cost: free
-layers: [3D, material]
-install: npm i -E @react-three/drei@10.7.9
-status: adopted
-verdict: adopt
-good_for: [refractive glass (MeshTransmissionMaterial) that sees Spark splats, procedural environment lighting without HDR files, floating and idle motion (Float), R3F helpers before writing our own]
-tried_on: 2026-12-02
-example: app/lab/spark/_components/island-crystal.tsx
+use_it_for: R3F helpers; refractive glass that sees Spark splats, procedural environment lighting
+category: [3D and splats, Glass and refraction]
+tags: []
+tried: yes
+made_with: []
+link: "https://drei.docs.pmnd.rs"
+price: Free
 ---
 
 # drei
@@ -18,6 +14,8 @@ example: app/lab/spark/_components/island-crystal.tsx
 ## What it is
 
 pmndrs' helper library for React Three Fiber. It has hundreds of ready components: materials, controls, environment and lighting, text, loaders, staging. 10.7.9 needs R3F 9 and three 0.159 or newer; drei 11 was an alpha that conflicted with React 19.3.
+
+Source: https://github.com/pmndrs/drei · MIT
 
 ## How to recognise it
 
@@ -47,7 +45,9 @@ Tried on 2 December 2026 with 10.7.9, R3F 9.8.2, three 0.187.0 and Spark 2.4.0.
 
 **Not measured:** frame cost (the pane was hidden and throttled), and the other drei components.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E @react-three/drei@10.7.9`; example `app/lab/spark/_components/island-crystal.tsx`.
 
 `app/lab/spark/_components/island-crystal.tsx`: a glass crystal floating on the [Spark](spark.md) splat island, lit by three Lightformers (a white top strip, a green side panel, a pink ring). Toggle and tune it from the Leva panel; it works with every `?post=` mode.
 

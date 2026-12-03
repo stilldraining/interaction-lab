@@ -1,16 +1,12 @@
 ---
 name: Furin
-url: "https://furin.dev"
-repo: null
-licence: MIT (free tier); Pro has a commercial licence
-cost: free (92 items, MIT); Pro $150 one-off (136 more components); Lifetime $199
-layers: [motion, material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [living shader and canvas backgrounds, text effects like decipher and scramble, cursors and trails, tilt and foil cards]
-tried_on: null
-example: null
+use_it_for: "92 free dependency-free animated pieces: living backgrounds, text effects, cursors, foil and metal materials"
+category: [Kinetic type, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://furin.dev"
+price: "Free (92 items, MIT); Pro $150 one-off (136 more components); Lifetime $199"
 ---
 
 # Furin
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Published at furin.dev; no named author or source repo found. 92 free components under MIT plus 136 Pro components for a one-time payment (228 in total).
+
+Source: no public repo · MIT (free tier); Pro has a commercial licence
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Pro: $150 USD one-off for the 136 Pro components that exist today with a Claude Code kit and commercial licence; Lifetime $199 includes future Pro releases. 14-day refund.
 - Free tier needs no sign-up or account.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@furin`).
 

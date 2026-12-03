@@ -1,16 +1,12 @@
 ---
 name: Benday
-url: https://benday.kacemmathlouthi.dev
-repo: https://github.com/KacemMathlouthi/benday
-licence: MIT
-cost: free
-layers: [field]
-install: null
-status: candidate
-verdict: watch
-good_for: [turning a logo into an animated Ben-Day dot field, a branded thinking indicator]
-tried_on: null
-example: null
+use_it_for: Turning a logo into an animated Ben-Day dot field; a branded thinking indicator
+category: [Dot-matrix displays and loaders]
+tags: []
+tried: no
+made_with: []
+link: "https://benday.kacemmathlouthi.dev"
+price: Free
 ---
 
 # Benday
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Turns any logo into an animated Ben-Day dot field, as a thinking indicator for AI interfaces, by Kacem Mathlouthi. 46 stars, pushed August 2026.
+
+Source: https://github.com/KacemMathlouthi/benday · MIT
 
 ## How to recognise it
 
@@ -32,7 +30,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 1 item, `benday` (7 files), baked from your own mark, with presets including a glitch.
 - **No dependencies.**
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@benday`), passed on by the main thread.
 

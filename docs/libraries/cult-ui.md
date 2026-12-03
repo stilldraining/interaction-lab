@@ -1,16 +1,12 @@
 ---
 name: Cult UI
-url: https://www.cult-ui.com
-repo: https://github.com/nolly-studio/cult-ui
-licence: MIT (free components); paid AI SDK Agents blocks
-cost: free; paid block packs (prices not found)
-layers: [material, field, motion]
-install: npx shadcn@latest add @cult-ui/shader-lens-blur
-status: tried
-verdict: idea bank
-good_for: [lens blur and edge blur, distorted and fluted glass, Paper-shader heroes (dithering, liquid metal, heatmap), lightboard dot display, rolling number]
-tried_on: 2026-12-02
-example: app/lab/instrument-panel/
+use_it_for: Lens blur and edge blur; distorted and fluted glass; Paper-shader heroes (dithering, liquid metal, heatmap)
+category: [Glass and refraction, Shaders and backgrounds]
+tags: []
+tried: yes
+made_with: []
+link: "https://www.cult-ui.com"
+price: Free; paid block packs (prices not found)
 ---
 
 # Cult UI
@@ -18,6 +14,8 @@ example: app/lab/instrument-panel/
 ## What it is
 
 Polished UI pieces, shader heroes and glass by Nolly Studio (credited @nolansym), mostly on Motion, some on Base UI, in a Vercel-like style. About 7,800 stars, pushed October 2026.
+
+Source: https://github.com/nolly-studio/cult-ui · MIT (free components); paid AI SDK Agents blocks
 
 ## How to recognise it
 
@@ -44,7 +42,9 @@ Polished UI pieces, shader heroes and glass by Nolly Studio (credited @nolansym)
   - rolling digits: `rolling-number`.
 - **No** contours, pulse rings or physics.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @cult-ui/shader-lens-blur`; example `app/lab/instrument-panel/`.
 
 `app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. The lens shape is the third tile, in our violet and teal.
 

@@ -1,16 +1,12 @@
 ---
 name: Silicon UI
-url: "https://ui.teamofsilicons.com"
-repo: "https://github.com/teamofsilicons/silicon-ui"
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: try
-good_for: [elastic and detent sliders, text morph and slot-reel text, hold and confirm gestures, calm spring-based controls]
-tried_on: null
-example: null
+use_it_for: "Calm, physical-feeling Motion controls: elastic slider, text morph, slot text, hold-to-confirm, theme-switch wipes"
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.teamofsilicons.com"
+price: Free
 ---
 
 # Silicon UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Published by Team of Silicons. 139 registry items (115 components and about 20 blocks, plus a foundation item and shared motion tokens). The repo has 1 star and was last pushed 2026-11-30.
+
+Source: https://github.com/teamofsilicons/silicon-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Almost every item pulls `silicon-motion-tokens` from the registry; components ship CSS module files alongside the tsx, so installs write extra files.
 - Free and MIT. Docs include Markdown pages and llms.txt for AI tools. Mostly a general component kit, so only part of it is lab-worthy.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@silicon-ui`).
 

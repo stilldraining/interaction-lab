@@ -1,16 +1,12 @@
 ---
 name: Ericts UI
-url: "https://ui.ericts.com"
-repo: "https://github.com/EricTsai83/ericts-ui"
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Micro-interaction icon animations, Expandable buttons and toolbars, Scroll and scene transitions, Text decode and stroke-trace effects]
-tried_on: null
-example: null
+use_it_for: "Fluid micro-interactions on Motion: expandable controls, like-burst, ring-hud, text-morph, plus scene and deck transitions"
+category: [Interface motion, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.ericts.com"
+price: Free
 ---
 
 # Ericts UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by EricTsai83 (as credited). A shadcn-compatible registry of fluid animated components, hooks and blocks. Repo has 7 stars, last pushed 2026-12-02, so it is active.
+
+Source: https://github.com/EricTsai83/ericts-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Dependencies: `motion` on most; `@base-ui/react` on several; `mermaid` for one block.
 - Free and MIT; no paid tier found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@ericts`).
 

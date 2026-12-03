@@ -1,16 +1,12 @@
 ---
 name: Delta Components
-url: "https://deltacomponents.dev"
-repo: "https://github.com/pprunty/deltacomponents.dev"
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [bouncy switch ported from transitions.dev, markdown live-preview editor, waveform mp3 player, motion tokens with three duration tiers]
-tried_on: null
-example: null
+use_it_for: "Small refined set: double-bounce switch, waveform audio player, thinking-effort picker and motion tokens"
+category: [Kits and sections, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://deltacomponents.dev"
+price: Free
 ---
 
 # Delta Components
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Delta Components is a curated registry of refined UI parts by pprunty (12 stars, last push 2026-06-29). The registry description promises zoomable images, card decks and maps, but the index shows only 14 ui items.
+
+Source: https://github.com/pprunty/deltacomponents.dev · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Mostly @base-ui/react rather than radix; the editor pulls several CodeMirror packages.
 - Free and MIT; no paid tier found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@delta`).
 

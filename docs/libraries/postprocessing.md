@@ -1,16 +1,12 @@
 ---
 name: postprocessing
-url: https://github.com/pmndrs/postprocessing
-repo: https://github.com/pmndrs/postprocessing
-licence: Zlib
-cost: free
-layers: [3D, material]
-install: npm i -E postprocessing@6.39.6
-status: adopted
-verdict: adopt
-good_for: [palette quantising and dither for pixel art, custom full-screen effects in a few lines of GLSL, bloom, LUTs]
-tried_on: 2026-12-02
-example: app/lab/spark/_components/pixel-post.ts
+use_it_for: Full-screen effects on R3F scenes; our sRGB posterise and dither for pixel art. Needs an opaque canvas with splats
+category: [3D and splats, "Dot, pixel and dither fields"]
+tags: []
+tried: yes
+made_with: []
+link: "https://github.com/pmndrs/postprocessing"
+price: Free
 ---
 
 # postprocessing
@@ -18,6 +14,8 @@ example: app/lab/spark/_components/pixel-post.ts
 ## What it is
 
 pmndrs' effect composer for three.js WebGL. An `EffectComposer` runs passes; an `EffectPass` merges any number of `Effect`s into one shader. 6.39.6 supports three from 0.168 up to (not including) 0.188.
+
+Source: https://github.com/pmndrs/postprocessing · Zlib
 
 ## How to recognise it
 
@@ -51,7 +49,9 @@ Tried on 2 December 2026 with three 0.187.0, React Three Fiber 9.8.2 and [Spark]
 
 **Not tried:** `PixelationEffect` (a low dpr does that job for free), LUT palettes, bloom.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E postprocessing@6.39.6`; example `app/lab/spark/_components/pixel-post.ts`.
 
 `app/lab/spark/_components/pixel-post.ts`: the colour pass for the [Spark](spark.md) splat island. Pick it with `?post=` or the buttons under the island:
 - `off`: R3F renders directly.

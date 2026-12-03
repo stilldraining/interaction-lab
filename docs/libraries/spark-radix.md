@@ -1,16 +1,12 @@
 ---
 name: Spark Radix
-url: https://sparkjs.dev/radix/
-repo: null
-licence: MIT
-cost: free
-layers: [3D]
-install: experimental
-status: candidate
-verdict: watch
-good_for: [WebGPU compute-sort splats]
-tried_on: null
-example: null
+use_it_for: WebGPU splats, later
+category: [3D and splats]
+tags: []
+tried: no
+made_with: []
+link: "https://sparkjs.dev/radix/"
+price: Free
 ---
 
 # Spark Radix
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 World Labs' experimental WebGPU splat renderer (0.0.1).
+
+Source: no public repo · MIT
 
 ## How to recognise it
 
@@ -29,7 +27,9 @@ World Labs' experimental WebGPU splat renderer (0.0.1).
 
 One draw call. No LoD, no SDF edits, no procedural API.
 
-## What we made with it
+## What we tried
+
+*Install, from its docs (not run):* `experimental`
 
 Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
 

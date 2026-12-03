@@ -1,16 +1,12 @@
 ---
 name: UI Loft
-url: "https://uiloft.dev"
-repo: null
-licence: proprietary (UI Loft keeps copyright; free for personal and commercial projects but no resale, redistribution or scraping)
-cost: free items install without a key; paid items and templates need a UI Loft licence key (prices not found)
-layers: [motion, material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [quirky tactile buttons and toggles, liquid and ferrofluid effects, self-drawing animated icons, text effects on real objects]
-tried_on: null
-example: null
+use_it_for: "1087 items with live previews: object-like buttons and toggles, liquid effects, 493 self-drawing icons, themed text effects and sections"
+category: [Hardware and instrument panels, Line art and illustration]
+tags: []
+tried: no
+made_with: []
+link: "https://uiloft.dev"
+price: Free items install without a key; paid items and templates need a UI Loft licence key (prices not found)
 ---
 
 # UI Loft
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by UI Loft (no individual credited on the pages read); the site lists 1,464 items including templates, apps and wireframes. No public repo found.
+
+Source: no public repo · proprietary (UI Loft keeps copyright; free for personal and commercial projects but no resale, redistribution or scraping)
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Install by `npx shadcn@latest add https://uiloft.dev/r/<name>.json`; paid ones fail without a licence key. Which registry items are paid was not shown in the registry data.
 - Its licence forbids scraping with bots or AI agents and training AI models on it.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uiloft`).
 

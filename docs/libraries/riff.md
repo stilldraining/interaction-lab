@@ -1,16 +1,12 @@
 ---
 name: Riff UI
-url: "https://sarthakmishra.com/riff-ui"
-repo: "https://github.com/SarthakMishra/riff-ui"
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [magnifying dock with launch bounce, robot face that follows the pointer, cursor-trailing hover previews, dot rings that shrink away from the cursor]
-tried_on: null
-example: null
+use_it_for: "13 small microinteraction pieces: dock, robot-avatar, hover-preview, dot-rings, file-tree; some need beta UI SDK packages"
+category: ["Fluid, cursor and distortion", Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://sarthakmishra.com/riff-ui"
+price: Free
 ---
 
 # Riff UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by SarthakMishra; the components from his personal site, packaged as one React 19 file plus one native CSS file each. Repo has 0 stars, last pushed 2026-11-29.
+
+Source: https://github.com/SarthakMishra/riff-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Install writes a .tsx and a scoped .css file; needs React 19 and an existing components.json. Also installable straight from the GitHub repo.
 - Beta dependency risk; small set.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@riff`).
 

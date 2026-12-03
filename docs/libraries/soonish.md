@@ -1,16 +1,12 @@
 ---
 name: Soonish
-url: https://soonish.rushikeshmahajan.com
-repo: https://github.com/rushikeshmahajann/soonish
-licence: MIT
-cost: free
-layers: [field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [dot-grid loaders in plain CSS (thinking and searching and scanner and sonar and heartbeat), loaders in Server Components]
-tried_on: null
-example: null
+use_it_for: Dot-grid loaders in plain CSS (thinking and searching and scanner and sonar and heartbeat); loaders in Server Components
+category: [Dot-matrix displays and loaders]
+tags: []
+tried: no
+made_with: []
+link: "https://soonish.rushikeshmahajan.com"
+price: Free
 ---
 
 # Soonish
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 91 loading animations on a 5x5 dot grid by Rushikesh Mahajan, animated in plain CSS, so they work in Server Components. 5 stars, pushed October 2026.
+
+Source: https://github.com/rushikeshmahajann/soonish · MIT
 
 ## How to recognise it
 
@@ -32,7 +30,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 92 items: the `soonish` engine plus loaders such as `thinking`, `searching`, `reasoning`, `streaming`, `scanner`, `sonar`, `ripple`, `heartbeat`, `plasma`, `pong` and `life`.
 - **No npm dependencies;** each loader pulls the `soonish` engine item.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@soonish`), passed on by the main thread.
 

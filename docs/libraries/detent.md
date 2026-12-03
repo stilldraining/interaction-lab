@@ -1,16 +1,12 @@
 ---
 name: Detent
-url: "https://detentui.com"
-repo: "https://github.com/ds-spec/detent-ui"
-licence: MIT (free tier); Pro is a paid per-person licence
-cost: free tier (21 components and 5 blocks); Pro $99 one-off
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [pointer-led rich controls like popup select and sentence settings, undo-history scrub textarea, text reveal and glow gradient, AI assistant avatar with moods]
-tried_on: null
-example: null
+use_it_for: "Free MIT parts with unusual touch interactions: rewindable textarea, cursor popup select, sentence controls"
+category: [Controls and dials, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://detentui.com"
+price: "Free tier (21 components and 5 blocks); Pro $99 one-off"
 ---
 
 # Detent
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Detent is a registry of components and blocks for AI products that should feel expensive, from the ds-spec organisation (122 stars, last push 2026-11-30). A free MIT tier sits beside a paid Pro tier.
+
+Source: https://github.com/ds-spec/detent-ui · MIT (free tier); Pro is a paid per-person licence
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Pro, $99 once with lifetime updates and one licence per person, adds 2 templates, 14 whole screens and 21 more components (for example Ask your data, Revenue bridge); not needed for the free items.
 - Free tier MIT, confirmed in repo LICENSE.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@detent`).
 

@@ -1,16 +1,12 @@
 ---
 name: PixiJS
-url: https://pixijs.com
-repo: https://github.com/pixijs/pixijs
-licence: MIT
-cost: free
-layers: [field]
-install: npm i pixi.js
-status: candidate
-verdict: watch
-good_for: [fast 2D sprites and fields]
-tried_on: null
-example: null
+use_it_for: 2D fields too big for canvas 2D
+category: [Particles]
+tags: []
+tried: no
+made_with: []
+link: "https://pixijs.com"
+price: Free
 ---
 
 # PixiJS
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A 2D WebGL/WebGPU renderer (v8).
+
+Source: https://github.com/pixijs/pixijs · MIT
 
 ## How to recognise it
 
@@ -29,7 +27,9 @@ A 2D WebGL/WebGPU renderer (v8).
 
 Overlaps canvas 2D for our sizes and R3F for heavier work.
 
-## What we made with it
+## What we tried
+
+*Install, from its docs (not run):* `npm i pixi.js`
 
 Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
 

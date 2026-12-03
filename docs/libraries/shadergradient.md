@@ -1,16 +1,12 @@
 ---
 name: ShaderGradient
-url: https://shadergradient.co
-repo: https://github.com/ruucm/shadergradient
-licence: MIT
-cost: free
-layers: [material]
-install: npm i shadergradient
-status: candidate
-verdict: watch
-good_for: [animated gradient scenes]
-tried_on: null
-example: null
+use_it_for: Covered by Paper shaders
+category: [Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://shadergradient.co"
+price: Free
 ---
 
 # ShaderGradient
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Animated 3D gradient scenes. Last published December 2025.
+
+Source: https://github.com/ruucm/shadergradient · MIT
 
 ## How to recognise it
 
@@ -29,7 +27,9 @@ Animated 3D gradient scenes. Last published December 2025.
 
 Paper shaders' mesh gradient covers the same ground.
 
-## What we made with it
+## What we tried
+
+*Install, from its docs (not run):* `npm i shadergradient`
 
 Nothing yet. This entry is seeded from the [research brief](../research/alive-ui-toolkit.md) and hasn't been tried.
 

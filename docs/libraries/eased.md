@@ -1,16 +1,12 @@
 ---
 name: Eased
-url: "https://eased.dev"
-repo: "https://github.com/easedui/ui"
-licence: MIT (free part); Pro is a commercial licence
-cost: free (73 components); Pro $149 one-off early-bird, $199 regular
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: try
-good_for: [Tuned springs and gesture physics, Rolling number digits, Undo pill and morphing text swaps, Demo cursor and zoom-spotlight scene tools]
-tried_on: null
-example: null
+use_it_for: Reference-quality tuned springs, rolling digits, gesture and inertia hooks, plus demo-cursor tools for making product-demo videos
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://eased.dev"
+price: "Free (73 components); Pro $149 one-off early-bird, $199 regular"
 ---
 
 # Eased
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Eased (as credited on the site; the author writes in the first person). Motion-first React components for shadcn with an MCP server. Repo easedui/ui has 4 stars, last pushed 2026-10-21; it holds the free MIT part.
+
+Source: https://github.com/easedui/ui · MIT (free part); Pro is a commercial licence
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Dependencies: `motion` on most, `@base-ui/react` on 36, `shiki`, `d3-scale`, `@tanstack/react-table` on a few. React 19 and Tailwind v4 required.
 - Installs merge CSS variables into your global CSS. Pro installs need an account token; Pro $149 early-bird (regular $199), one developer, lifetime updates.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@eased`).
 

@@ -1,16 +1,12 @@
 ---
 name: three.quarks
-url: https://quarks.art
-repo: https://github.com/Alchemist0823/three.quarks
-licence: MIT
-cost: free
-layers: [field, 3D]
-install: npm i -E three.quarks@0.18.0 quarks.core@0.18.0
-status: adopted
-verdict: adopt
-good_for: [VFX bursts and ambient particles inside a three.js or R3F scene, sparks, embers, fireflies and trails, particles that sit with splats and post passes]
-tried_on: 2026-12-02
-example: app/lab/spark/_components/island-sparks.ts
+use_it_for: VFX bursts and ambient particles inside R3F scenes; works with Spark splats and post passes
+category: [Particles, 3D and splats]
+tags: []
+tried: yes
+made_with: []
+link: "https://quarks.art"
+price: Free
 ---
 
 # three.quarks
@@ -18,6 +14,8 @@ example: app/lab/spark/_components/island-sparks.ts
 ## What it is
 
 A VFX particle system for three.js by Alchemist0823 (Yinge Wang), with a visual editor at quarks.art. From 0.18 it's split into `quarks.core` (renderer-agnostic logic) and `three.quarks` (three.js rendering, which also re-exports everything from the core). There's a WebGPU build too (`three.quarks.webgpu.esm.js`). It needs three 0.182 or newer.
+
+Source: https://github.com/Alchemist0823/three.quarks · MIT
 
 ## How to recognise it
 
@@ -48,7 +46,9 @@ Tried on 2 December 2026 with 0.18.0, three 0.187.0, R3F 9.8.2, Spark 2.4.0 and 
 
 **Not tried:** the quarks.art editor and its JSON loader (`QuarksLoader`), trails, mesh particles, and the WebGPU build.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E three.quarks@0.18.0 quarks.core@0.18.0`; example `app/lab/spark/_components/island-sparks.ts`.
 
 `app/lab/spark/_components/island-sparks.ts`, on the [Spark](spark.md) splat island:
 - **Sparks:**

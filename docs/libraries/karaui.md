@@ -1,16 +1,12 @@
 ---
 name: karaUI
-url: "https://karaui.kamisama-v0.my.id"
-repo: "https://github.com/kamisama-v0/Karaui"
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [range sliders with wave and bubble variants, text scramble and shimmer, AI agent controls like context meter, morphing popovers and modals]
-tried_on: null
-example: null
+use_it_for: 213 Motion-based components and blocks, including odd slider variants, text effects and AI agent controls
+category: [Interface motion, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://karaui.kamisama-v0.my.id"
+price: Free
 ---
 
 # karaUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by kamisama-v0. Animated React components, AI agent interfaces and app blocks on Motion and Tailwind, with ten switchable design styles. Repo has 4 stars and was last pushed 2026-11-03.
+
+Source: https://github.com/kamisama-v0/Karaui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Dependencies: `clsx` and `tailwind-merge` almost everywhere, `motion` in 210, `lucide-react` in 123; a few use `shiki`, `@tanstack/react-virtual`, `lenis` and `@paper-design/shaders-react`.
 - Free, MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@karaui`).
 

@@ -1,16 +1,12 @@
 ---
 name: RawkitUI
-url: "https://rawkitui.zerodegree.tech"
-repo: "https://github.com/1k24bytes/rawkitui"
-licence: MIT
-cost: free
-layers: [behaviour, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [pop-brutalist styled controls, hard shadows and press physics, a full small control set in one look]
-tried_on: null
-example: null
+use_it_for: A complete pop-brutalist control set (hard shadows, press physics) when a piece needs that one look
+category: [Controls and dials, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://rawkitui.zerodegree.tech"
+price: Free
 ---
 
 # RawkitUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by 1k24bytes (zerodegree host); Pop-Brutalist primitives and design system for React 19, Tailwind and Motion. Repo has 3 stars, last pushed 2026-09-12.
+
+Source: https://github.com/1k24bytes/rawkitui · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Free and MIT. The homepage is a single-page app, so its content was not readable as text; details come from the registry index and README.
 - Thin on motion: the value is the look, not the behaviour.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@rawkitui`).
 

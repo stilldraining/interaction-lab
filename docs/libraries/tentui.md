@@ -1,16 +1,12 @@
 ---
 name: TentUI
-url: "https://tentui.com"
-repo: "https://github.com/sourabhs701/tentui.com"
-licence: custom Tent UI License (source-available, no SPDX; permits use in end products, bans reselling as a marketplace item)
-cost: free
-layers: [behaviour, motion, sound, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [rotary knobs and wheel pickers with haptic ticks, morphing dialogs and lightboxes, liquid glass menus and toggles, scratch cards and pull cords]
-tried_on: null
-example: null
+use_it_for: "Tactile motion components with click sounds and haptics: knobs, wheel pickers, scratch card, pull cord, liquid glass, morph dialog"
+category: [Controls and dials, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://tentui.com"
+price: Free
 ---
 
 # TentUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Credited to TentUI (srbcode on X; repo under sourabhs701). 49 animated components and 15 landing-page blocks for shadcn/ui. Repo has 2 stars and was last pushed 2026-12-01.
+
+Source: https://github.com/sourabhs701/tentui.com · custom Tent UI License (source-available, no SPDX; permits use in end products, bans reselling as a marketplace item)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Free. The licence is a custom Tent UI License (site says free and source-available); it grants use in commercial or personal products and restricts marketplace resale. Repo has no SPDX licence file.
 - Audio plays only in a browser with the sound libraries; haptics do nothing in a screen recording.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@tentui`).
 

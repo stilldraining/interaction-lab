@@ -1,16 +1,12 @@
 ---
 name: Canvas 2D dot field (custom technique)
-url: null
-repo: null
-licence: our own code
-cost: free
-layers: [field]
-install: none (our own code, about 350 lines in four files)
-status: adopted
-verdict: adopt
-good_for: [dot maps with several tones and sizes, noise land and water, twinkles, a flash that sweeps the land, LED and phosphor screens]
-tried_on: 2026-12-03
-example: components/green-dot-terrain/
+use_it_for: Dot maps with several tones and sizes, twinkles and sweeps; won the dot-field comparison
+category: ["Dot, pixel and dither fields"]
+tags: []
+tried: yes
+made_with: ["[Green Dot Terrain](https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj)"]
+link: null
+price: Free
 ---
 
 # Canvas 2D dot field (custom technique)
@@ -18,6 +14,8 @@ example: components/green-dot-terrain/
 ## What it is
 
 Our own code, no library: a fixed grid of round dots drawn with Canvas 2D, where each cell's colour and size come from noise that we compute. Making wrote it for dakshpixelup's green dot terrain (`components/green-dot-terrain/`). It **won the [dot-field comparison](comparisons/dot-fields.md)** ("strong (won comparison)"): it tied first with dotgrain by eye, and dotgrain needed about 12 layers to match it.
+
+Source: no public repo · our own code
 
 ## How to recognise it
 
@@ -37,7 +35,9 @@ Our own code, no library: a fixed grid of round dots drawn with Canvas 2D, where
 - **Can't, as written:** dithered or soft edges (add a blue-noise threshold), glow or bloom (needs a second pass or a shader), and very large grids at 60 fps (past tens of thousands of lit dots per frame, move to WebGL or [PixiJS](pixi.md)).
 - **One thing to check:** in the comparison, the shipped terrain's mint shoreline often read one dot wide where the clip's is two or three. Making has been told.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `none (our own code, about 350 lines in four files)`; example `components/green-dot-terrain/`.
 
 - **Green Dot Terrain** (`components/green-dot-terrain/`, `/green-dot-terrain`): an 80 × 100 grid on a 13.5 px pitch, five bands by quantile, twinkles at 10 Hz, a flash three times a 6 s loop. Grid, colours and timings are in `terrain-config.ts`.
 - The pixel canvas in Vibe Select is the same idea with fewer tones. Halogen Timer's LED display looks similar but is DOM dots (`rounded-full` cells), not a canvas.

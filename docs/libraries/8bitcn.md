@@ -1,16 +1,12 @@
 ---
 name: 8bitcn/ui
-url: "https://www.8bitcn.com"
-repo: "https://github.com/TheOrcDev/8bitcn-ui"
-licence: MIT
-cost: free; sponsor page on the site
-layers: [material]
-install: null
-status: candidate
-verdict: watch
-good_for: [pixel-bordered retro controls, game HUD bars and screens, title and chapter intros]
-tried_on: null
-example: null
+use_it_for: Retro 8-bit styled controls and game screens; the look is the value, the behaviour is standard
+category: [Controls and dials, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://www.8bitcn.com"
+price: Free; sponsor page on the site
 ---
 
 # 8bitcn/ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Built by OrcDev and contributors; a copy-paste retro UI library on shadcn. The repo has 2092 stars and was last pushed 2026-11-05. The registry lists 121 items.
+
+Source: https://github.com/TheOrcDev/8bitcn-ui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Dependencies are the usual Radix pieces plus dnd-kit, date-fns, sonner and tanstack-table in a few items. The index shows no heavy animation dependency, so the motion is probably simple.
 - Free and MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@8bitcn`).
 

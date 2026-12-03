@@ -1,16 +1,12 @@
 ---
 name: Jyotirmoy Das
-url: "https://jyotimoydas.in/components"
-repo: "https://github.com/JyotirmoyDas05/portfolio"
-licence: MIT (portfolio repo; item licences not stated in the registry)
-cost: free
-layers: [material, motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [iOS 26 liquid glass refraction on sliders, slide-to-unlock control, shimmering text and scroll fades, sound hook for UI feedback]
-tried_on: null
-example: null
+use_it_for: iOS 26-style liquid glass slider, searchbox and slide-to-unlock with SVG refraction, plus small motion pieces
+category: [Glass and refraction, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://jyotimoydas.in/components"
+price: Free
 ---
 
 # Jyotirmoy Das
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by jyotirmoydas, a solo developer; the registry lives on his portfolio site and its repo. Repo has 3 stars and was last pushed 2026-11-09.
+
+Source: https://github.com/JyotirmoyDas05/portfolio · MIT (portfolio repo; item licences not stated in the registry)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Dependencies seen: `motion` (10 items), `lucide-react`, `sonner`, `cmdk`, `next-themes`, `react-hotkeys-hook`.
 - Glass refraction uses SVG filters, which are Chromium-oriented; not tested here.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@jyotirmoydas`).
 

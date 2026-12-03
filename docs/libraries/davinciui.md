@@ -1,16 +1,12 @@
 ---
 name: DavinciUI
-url: "https://davinciui.com"
-repo: "https://github.com/sorkhademanthan/davinciui"
-licence: MIT
-cost: free
-layers: [motion, field, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [cursor effects and trails, WebGL fluid and shader backgrounds, particle text and galaxy, preloaders and sound kits]
-tried_on: null
-example: null
+use_it_for: "Many showpiece effects: cursors, shader fields, particle text, preloaders and UI sounds, mostly with few dependencies"
+category: ["Fluid, cursor and distortion", Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://davinciui.com"
+price: Free
 ---
 
 # DavinciUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By sorkhademanthan (repo owner). 140+ animated React and Tailwind components with motion, WebGL and cursor-driven effects. Repo has 1 star, last pushed 2026-12-02.
+
+Source: https://github.com/sorkhademanthan/davinciui · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Dependencies vary per item: gsap (`gsap-text`), three (`particle-galaxy`), `threejs-components` (`tubes-cursor`); several shader items such as `liquid-chrome` and `silk-aurora` list none.
 - Free, MIT. Installs into `components/ui`.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@davinciui`).
 

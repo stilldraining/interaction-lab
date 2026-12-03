@@ -1,16 +1,12 @@
 ---
 name: Doto UI
-url: https://doto-ui.ahmadraza.cv
-repo: https://github.com/MrRealORG/doto-ui
-licence: MIT
-cost: free
-layers: [material, field, behaviour]
-install: npx shadcn@latest add @doto-ui/dots @doto-ui/dotfont
-status: tried
-verdict: idea bank
-good_for: [Nothing OS-style dot-matrix primitives (dots and dot font and dot canvas), dot lens, hold to confirm, flip clock, swipe deck]
-tried_on: 2026-12-02
-example: app/lab/instrument-panel/
+use_it_for: Nothing OS-style dot-matrix primitives (dots and dot font and dot canvas); dot lens; hold to confirm
+category: [Dot-matrix displays and loaders]
+tags: []
+tried: yes
+made_with: []
+link: "https://doto-ui.ahmadraza.cv"
+price: Free
 ---
 
 # Doto UI
@@ -18,6 +14,8 @@ example: app/lab/instrument-panel/
 ## What it is
 
 Dot-matrix React components in the style of Nothing OS, by Ahmad Raza (MrReal). The repo is new (0 stars, pushed 29 November 2026).
+
+Source: https://github.com/MrRealORG/doto-ui · MIT
 
 ## How to recognise it
 
@@ -44,7 +42,9 @@ Dot-matrix React components in the style of Nothing OS, by Ahmad Raza (MrReal). 
   - other: `status-bar`, `morph-menu`, `volume-hud`, `swipe-deck`, `passcode-keypad`, and `sfx` (a sound lib).
 - **Needs:** mostly nothing from npm (`lucide-react` for a few). Most items pull its `doto-theme` and `tokens` items, so expect its own styling.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @doto-ui/dots @doto-ui/dotfont`; example `app/lab/instrument-panel/`.
 
 `app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. `DotText` (our SVG renderer over `textCells`) spells "EDGE · LONDON" at the top.
 

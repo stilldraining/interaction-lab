@@ -1,16 +1,12 @@
 ---
 name: Motiq
-url: "https://motiq.dev"
-repo: "https://github.com/RMahammad/motiq"
-licence: MIT
-cost: free
-layers: [field, motion, behaviour, material]
-install: "registry JSON from motiq.dev/r/<name>.json, vendored into components/lab-vendor/motiq/ (no npm packages)"
-status: tried
-verdict: idea bank
-good_for: [canvas backgrounds like loom-draft and luminous-topography, pointer effects such as cursor-comet and torch-reveal, a split-flap board with no dependencies, procedural scenes that need no assets]
-tried_on: 2026-12-03
-example: app/lab/motiq/
+use_it_for: "Free animated React components: canvas fields (loom, copperplate, riso), spring pointer effects, split-flap board, kinetic type"
+category: [Shaders and backgrounds, "Fluid, cursor and distortion"]
+tags: []
+tried: yes
+made_with: []
+link: "https://motiq.dev"
+price: Free
 ---
 
 # Motiq
@@ -18,6 +14,8 @@ example: app/lab/motiq/
 ## What it is
 
 Animated React and Next.js components by RMahammad, installed as editable source. The repo has 46 stars and was last pushed on 16 November 2026. The registry has 100 items. MIT.
+
+Source: https://github.com/RMahammad/motiq · MIT
 
 ## How to recognise it
 
@@ -51,7 +49,9 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. We fetched six items from 
 
 **From its index, not tried:** 94 more items, including copperplate-hatch, riso-registration, core-strata, lens-card, holo-card, liquid-fill-headline, proximity-type, filmstrip-scrub, magnetic-dock and gooey-actions. Most of the rest are app-pattern blocks (AI interface, deployments, collaboration), less useful for the lab.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `registry JSON from motiq.dev/r/<name>.json, vendored into components/lab-vendor/motiq/ (no npm packages)`; example `app/lab/motiq/`.
 
 `app/lab/motiq/`, at http://localhost:3010/lab/motiq: the six items in a two-column grid at their defaults, so the page shows the library's own look.
 

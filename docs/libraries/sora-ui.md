@@ -1,16 +1,12 @@
 ---
 name: Sora UI
-url: "https://ui.soralabs.studio"
-repo: "https://github.com/SoraLabsOSS/ui"
-licence: MIT for original code; portions derived from Animate UI remain MIT + Commons Clause
-cost: free
-layers: [motion, material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [WebGPU and WebGL shader backgrounds, liquid metal surfaces, text scramble and fog reveals, cursor trails and pixel loaders]
-tried_on: null
-example: null
+use_it_for: Motion-first primitives plus shader backgrounds (silk, flow lines, liquid metal) and many text-reveal effects
+category: [Shaders and backgrounds, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.soralabs.studio"
+price: Free
 ---
 
 # Sora UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by SoraLabs (Alexsandr Senaviev credited in the licence). Motion-first React primitives for shadcn/ui, with Base UI and Radix variants. 76 registry items; the repo has 16 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/SoraLabsOSS/ui · MIT for original code; portions derived from Animate UI remain MIT + Commons Clause
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - The pricing page says free forever with no Pro plan and a commercial licence for unlimited projects. The two WebGPU items need a browser with WebGPU.
 - Some parts derive from Animate UI and keep its MIT + Commons Clause terms. GitHub reports NOASSERTION.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@soralabs`).
 

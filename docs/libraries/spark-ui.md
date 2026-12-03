@@ -1,16 +1,12 @@
 ---
 name: Spark UI
-url: "https://spark-ui-olive.vercel.app"
-repo: "https://github.com/codeweb-dev/spark-ui"
-licence: MIT
-cost: free
-layers: [motion, material, field, 3d]
-install: null
-status: candidate
-verdict: watch
-good_for: [WebGL fluid and mist backgrounds, mouse image trails, mechanical keyboard and pet toys, dynamic island morphs]
-tried_on: null
-example: null
+use_it_for: "Small set of toys: WebGL ghost-ether and gradient fields, image trail, 3D keyboard, dynamic island, draggable pet"
+category: [Shaders and backgrounds, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://spark-ui-olive.vercel.app"
+price: Free
 ---
 
 # Spark UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Spark UI by codeweb-dev. Signature React components with expressive motion. 18 registry items; the repo has 142 stars and was last pushed 2026-07-20.
+
+Source: https://github.com/codeweb-dev/spark-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Free and MIT; code lands in `registry/spark-ui/` and image trail ships sample images.
 - Thin and uses the old `framer-motion` package; the homepage says 16 components while the registry lists 18.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@spark-ui`).
 

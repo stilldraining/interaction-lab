@@ -1,16 +1,12 @@
 ---
 name: Chamaac UI
-url: "https://chamaac.com"
-repo: "https://github.com/amarnathdhumal/chamaacui"
-licence: MIT
-cost: free
-layers: [field, motion, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [WebGL shader backgrounds, physics-driven text, animated icon set, interactive grid backgrounds]
-tried_on: null
-example: null
+use_it_for: Seven three.js shader backgrounds plus animated icons and text effects, all free
+category: [Shaders and backgrounds, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://chamaac.com"
+price: Free
 ---
 
 # Chamaac UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Chamaac UI is a copy-and-paste collection of animated React components credited to amarnathdhumal (49 stars, last push 2026-11-26). Built on Tailwind and Motion.
+
+Source: https://github.com/amarnathdhumal/chamaacui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Motion is in 74 items; three in 9.
 - Free and MIT; no paid tier found. Some items are thin (many near-identical arrow and chevron icons).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@chamaac`).
 

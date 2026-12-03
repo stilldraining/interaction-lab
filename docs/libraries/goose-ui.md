@@ -1,16 +1,12 @@
 ---
 name: Goose UI
-url: "https://gooseui.pro"
-repo: "https://github.com/goosen-x/gooseui"
-licence: MIT
-cost: free
-layers: [behaviour, motion, sound]
-install: null
-status: candidate
-verdict: watch
-good_for: [synthesised interface sounds, dither and mesh gradient backgrounds, rotary dial and gauge, morphing dialogs]
-tried_on: null
-example: null
+use_it_for: "Radix and Tailwind kit with a few gems: Web Audio UI sounds, a dither background, a rotary dial and a gauge"
+category: [Sound and sound-reactive, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://gooseui.pro"
+price: Free
 ---
 
 # Goose UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By goosen-x (33 stars, last push 2026-12-02). An open-source component library with animated components, effects and toast notifications; the registry lists 126 items.
+
+Source: https://github.com/goosen-x/gooseui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free under MIT; no paid tier found.
 - Much of the catalogue is ordinary forms and headers.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@gooseui`).
 

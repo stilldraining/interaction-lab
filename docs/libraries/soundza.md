@@ -1,16 +1,12 @@
 ---
 name: Soundza SoundKit
-url: https://soundza.com/soundkit
-repo: https://github.com/soundza/soundkit
-licence: MIT code; CC0 1.0 audio
-cost: free
-layers: [sound]
-install: npx shadcn@latest add @soundza/ui-feel-crisp @soundza/tick-1 @soundza/confirm-ui-chime
-status: adopted
-verdict: adopt
-good_for: [CC0 UI sounds with hit-point (syncMs) metadata, sound timed to motion, four swappable UI sound styles (soft and crisp and playful and retro), a Remotion component for video]
-tried_on: 2026-12-02
-example: app/lab/instrument-panel/
+use_it_for: CC0 UI sounds with hit-point (syncMs) metadata; sound timed to motion; four swappable UI sound styles (soft and crisp and playful and retro)
+category: [Video and MP4, Sound and sound-reactive]
+tags: []
+tried: yes
+made_with: []
+link: "https://soundza.com/soundkit"
+price: Free
 ---
 
 # Soundza SoundKit
@@ -18,6 +14,8 @@ example: app/lab/instrument-panel/
 ## What it is
 
 A shadcn registry of CC0 sound effects and music beds by Soundza. Each sound is a base64 MP3 in a TS module that records where its main hit lands. It also ships a Remotion component and four "UI feel" style packs. 21 stars, pushed 26 November 2026; the sounds are stated to be non-AI.
+
+Source: https://github.com/soundza/soundkit · MIT code; CC0 1.0 audio
 
 ## How to recognise it
 
@@ -43,7 +41,9 @@ A shadcn registry of CC0 sound effects and music beds by Soundza. Each sound is 
 - **Sizes:** `tick-1` about 2.9 KB, `glass-ding` about 14.6 KB; WAVs linked from `meta.download`.
 - **Versus [soundcn](soundcn.md):** the same embedded-MP3 idea, plus sync data, Remotion and style packs; soundcn has the better `useSound` hook.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @soundza/ui-feel-crisp @soundza/tick-1 @soundza/confirm-ui-chime`; example `app/lab/instrument-panel/`.
 
 `app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Each deploy step ticks with `tick1`, timed by its `syncMs`, and the chime confirms the end.
 

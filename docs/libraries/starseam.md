@@ -1,16 +1,12 @@
 ---
 name: Starseam
-url: https://starseam.astroicers.link
-repo: https://github.com/astroicers/starseam
-licence: MIT
-cost: free
-layers: [material]
-install: null
-status: candidate
-verdict: watch
-good_for: [riveted plates on lacquer, seams and lames and stat bands, CJK typography]
-tried_on: null
-example: null
+use_it_for: Riveted plates on lacquer; seams and lames and stat bands; CJK typography
+category: [Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://starseam.astroicers.link"
+price: Free
 ---
 
 # Starseam
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A theme and component set with a "star-riveted helmet" look by Chen Chi-Hsiu (astroicers): plates on a lacquer ground, rivets only on real seams, console and report modes, CJK typography. 0 stars, pushed August 2026.
+
+Source: https://github.com/astroicers/starseam · MIT
 
 ## How to recognise it
 
@@ -32,7 +30,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 56 items: `plate`, `seam`, `lames`, `stat-band`, `code-block`, `mode-switch`, `plate-dialog`, `plate-table`, `status-dot`, `ledger`, `rail`.
 - **Needs:** its theme (CSS variables plus `styles/starseam.css`), Radix per component, IBM Plex Mono and Noto Sans TC.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@starseam`), passed on by the main thread.
 

@@ -1,16 +1,12 @@
 ---
 name: 01orbital
-url: "https://01orbital.dev"
-repo: null
-licence: MIT (free tier); proprietary paid licence for the full library (Individual or Team, perpetual, source delivered)
-cost: free tier; Individual $149 one-off; Team $499 one-off (up to 15 people)
-layers: [material, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [painted orbs and grain textures, calm scene backgrounds, ring and arc loaders, scratch-off and parallax details]
-tried_on: null
-example: null
+use_it_for: Painted orbs, grain textures and scene backgrounds for calm hero art; much of the library is paid
+category: [Shaders and backgrounds, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://01orbital.dev"
+price: "Free tier; Individual $149 one-off; Team $499 one-off (up to 15 people)"
 ---
 
 # 01orbital
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Audrey Klammer, billed as a calm painted layer for shadcn/ui with components, blocks and original art. No public GitHub repo was found. The registry lists 794 items.
+
+Source: no public repo · MIT (free tier); proprietary paid licence for the full library (Individual or Team, perpetual, source delivered)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Pricing page: Free $0 (selected components and blocks, selected art, MIT, 1 person); Individual $149 once (full library, 1 person); Team $499 once (full library, up to 15 people). The paid licence is a separate proprietary agreement; animal-related nonprofits get full access free.
 - Not checked whether the paid items install without a purchase key even though they appear in the index.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@01orbital`).
 

@@ -1,16 +1,12 @@
 ---
 name: kavynUI
-url: "https://www.kavynui.com"
-repo: null
-licence: MIT (stated on site)
-cost: free; paid templates sold separately
-layers: [motion, material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [gooey and heat-shimmer buttons, dust and weight-wave text, dotted globe and shader backgrounds, hold-to-confirm ring]
-tried_on: null
-example: null
+use_it_for: Monochrome animated components and page sections, with gooey buttons, scroll scenes and shader backgrounds
+category: [Interface motion, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://www.kavynui.com"
+price: Free; paid templates sold separately
 ---
 
 # kavynUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by kavynUI; the templates page credits Enzo. Open-source library of animated React components and page sections. A repo under the name was not found (a search showed only a small unrelated fork).
+
+Source: no public repo · MIT (stated on site)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Component library is MIT and free. Full templates are sold separately.
 - Offers `llms.txt` and `llms-full.txt` for agents.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@kavynui`).
 

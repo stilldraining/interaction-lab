@@ -1,16 +1,12 @@
 ---
 name: crd-ui
-url: "https://crd-ui.juanda.co"
-repo: "https://github.com/JuandaGarcia/crd-ui"
-licence: MIT
-cost: free
-layers: [behaviour, 3d]
-install: null
-status: candidate
-verdict: watch
-good_for: [credit card preview, 3D flip to the CVC, brand detection]
-tried_on: null
-example: null
+use_it_for: One credit-card preview with a 3D flip; a neat single object, narrow in scope
+category: [Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://crd-ui.juanda.co"
+price: Free
 ---
 
 # crd-ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By JuandaGarcia. A credit and debit card preview for payment forms in React, Vue, Svelte or vanilla JS. Repo has 41 stars, last pushed 2026-11-19.
+
+Source: https://github.com/JuandaGarcia/crd-ui · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - 1 item: `credit-card`, depends on `crd-ui`.
 - Free, MIT. Single component; no wider kit.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@crd-ui`).
 

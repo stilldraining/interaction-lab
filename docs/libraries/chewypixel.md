@@ -1,16 +1,12 @@
 ---
 name: Chewypixel
-url: "https://chewypixel.io/components"
-repo: null
-licence: none stated
-cost: free components; paid templates $29 USD each
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [spring switches and checkboxes, sliding highlights, frosted popovers and dialogs, code input and copy button]
-tried_on: null
-example: null
+use_it_for: Squishy Motion-driven controls with frosted panels; one tidy set of tactile basics
+category: [Interface motion, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://chewypixel.io/components"
+price: "Free components; paid templates $29 USD each"
 ---
 
 # Chewypixel
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Chewypixel, which sells app templates built with Next.js, shadcn/ui and Motion and gives away components drawn from them. No public repo found.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Dependencies: motion ^14 (23 items), Radix primitives, `@untitledui/icons`, cmdk, frimousse, dayjs.
 - Components free; templates (Mochi, Fizz, Bubblegum) $29 USD each. Licence not found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@chewypixel`).
 

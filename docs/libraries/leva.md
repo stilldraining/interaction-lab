@@ -1,16 +1,12 @@
 ---
 name: Leva
-url: https://github.com/pmndrs/leva
-repo: https://github.com/pmndrs/leva
-licence: MIT
-cost: free
-layers: [behaviour]
-install: npm i -E leva@0.10.1
-status: adopted
-verdict: adopt
-good_for: [live tuning panels for shader, physics and scene settings in lab routes, sliders, toggles and colours with zero UI code]
-tried_on: 2026-12-02
-example: app/lab/spark/_components/island-scene.tsx
+use_it_for: Live tuning panels in lab experiments; remove from showcases
+category: [Tools and directories]
+tags: []
+tried: yes
+made_with: []
+link: "https://github.com/pmndrs/leva"
+price: Free
 ---
 
 # Leva
@@ -18,6 +14,8 @@ example: app/lab/spark/_components/island-scene.tsx
 ## What it is
 
 pmndrs' tweak panel for React. Call `useControls({...})` and a floating panel appears with sliders, checkboxes, colour pickers and folders; the hook returns the current values. 0.10.1 was last published in October 2025, so it's slow-moving, but it supports React 18 and 19. It pulls in Radix portal and tooltip, Stitches, zustand 3 and use-gesture.
+
+Source: https://github.com/pmndrs/leva · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,9 @@ Tried on 2 December 2026 with 0.10.1 in Next 16.4 and React 19.3, on the Spark i
 
 **Can't (by design):** be part of a finished UI. It's a developer panel with its own look. Hide it (`<Leva hidden />`) or remove it outside lab routes.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E leva@0.10.1`; example `app/lab/spark/_components/island-scene.tsx`.
 
 The Spark island's tuning panel (`app/lab/spark/_components/island-scene.tsx`):
 - **orbit speed**;

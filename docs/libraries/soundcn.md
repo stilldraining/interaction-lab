@@ -1,16 +1,12 @@
 ---
 name: soundcn
-url: https://www.soundcn.xyz
-repo: https://github.com/kapishdima/soundcn
-licence: MIT code; sounds mostly CC0 (Kenney); the World of Warcraft set is Blizzard's and not free to use
-cost: free
-layers: [sound]
-install: npx shadcn@latest add @soundcn/use-sound @soundcn/switch-on @soundcn/switch-off @soundcn/click-soft
-status: tried
-verdict: adopt
-good_for: [UI click and toggle and notification sounds installed as source, a small Web Audio useSound hook with volume and an enabled flag, opt-in sound on controls]
-tried_on: 2026-12-02
-example: app/lab/soundcn/
+use_it_for: "CC0 UI sounds (1–5 KB each) installed as source, with a Web Audio `useSound` hook; keep sound opt-in; avoid its Blizzard set"
+category: [Sound and sound-reactive]
+tags: []
+tried: yes
+made_with: []
+link: "https://www.soundcn.xyz"
+price: Free
 ---
 
 # soundcn
@@ -18,6 +14,8 @@ example: app/lab/soundcn/
 ## What it is
 
 816 short UI sound effects (clicks, switches, notifications, transitions, game sounds) installed as source through the shadcn CLI, by Kapish Dima. The repo is MIT, last pushed June 2026, with about 1,000 stars. **It's our first entry in the sound layer.**
+
+Source: https://github.com/kapishdima/soundcn · MIT code; sounds mostly CC0 (Kenney); the World of Warcraft set is Blizzard's and not free to use
 
 ## How to recognise it
 
@@ -53,7 +51,9 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4 and React 19.3.
 
 **Not measured:** decode time, and the latency from click to sound.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @soundcn/use-sound @soundcn/switch-on @soundcn/switch-off @soundcn/click-soft`; example `app/lab/soundcn/`.
 
 `app/lab/soundcn/`, at http://localhost:3010/lab/soundcn: a settings card.
 - **Master switch:** "UI sounds", off by default, and silent itself.

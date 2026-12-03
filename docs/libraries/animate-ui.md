@@ -1,16 +1,12 @@
 ---
 name: Animate UI
-url: https://animate-ui.com
-repo: https://github.com/imskyleen/animate-ui
-licence: MIT with the Commons Clause (use in any product; don't sell or redistribute the components)
-cost: free
-layers: [motion, behaviour]
-install: npx shadcn@latest add @animate-ui/components-radix-tabs @animate-ui/primitives-texts-sliding-number
-status: tried
-verdict: skip
-good_for: [shadcn controls that move (sliding tab highlight and contents that resize), animated Radix primitives with our shadcn classes, rolling digits when the roll speed doesn't matter]
-tried_on: 2026-12-02
-example: app/lab/animate-ui/
+use_it_for: Animated drop-in Radix primitives (sliding tabs) styled like shadcn; Sliding Number lands slowly, use NumberFlow. MIT + Commons Clause
+category: [Controls and dials, Interface motion]
+tags: []
+tried: yes
+made_with: []
+link: "https://animate-ui.com"
+price: Free
 ---
 
 # Animate UI
@@ -19,6 +15,8 @@ example: app/lab/animate-ui/
 
 Animated versions of the primitives under shadcn/ui, built with Motion by Skyleen (imskyleen on GitHub, about 5,200 stars, last pushed 30 November 2026). It covers Radix, Base UI and React Aria, and has a Vue version and an agent skill (`npx skills add imskyleen/animate-ui`).
 - **Licence:** MIT plus the Commons Clause. It allows use in any product but not reselling the components. We publish recordings, not code, so it doesn't limit us.
+
+Source: https://github.com/imskyleen/animate-ui · MIT with the Commons Clause (use in any product; don't sell or redistribute the components)
 
 ## How to recognise it
 
@@ -57,7 +55,9 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4, React 19.3 and Mot
 
 **Not measured:** frame cost.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @animate-ui/components-radix-tabs @animate-ui/primitives-texts-sliding-number`; example `app/lab/animate-ui/`.
 
 `app/lab/animate-ui/`, at http://localhost:3010/lab/animate-ui: Day / Week / Month spend tabs.
 - **Left:** Animate UI's Tabs with a Sliding Number figure.

@@ -1,16 +1,12 @@
 ---
 name: MetalForge
-url: https://metalforge.xyz
-repo: null
-licence: proprietary (ship the generated code in your own apps; don't publish, share or sell its source)
-cost: 367 of 486 effects free with sign-in and a credit; Pro €9.99/month or €120/year
-layers: [material, field, 3D]
-install: copy per effect after signing in; MCP in beta
-status: candidate
-verdict: watch
-good_for: [a gallery of tunable glass and liquid and holo and text effects to compare with Paper shaders]
-tried_on: null
-example: null
+use_it_for: Paid three.js effect gallery (account needed; full set is a subscription); compare with Paper shaders
+category: [Glass and refraction, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://metalforge.xyz"
+price: "367 of 486 effects free with sign-in and a credit; Pro €9.99/month or €120/year"
 ---
 
 # MetalForge
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A gallery and tuning tool for visual effects on SwiftUI, React Native and the web, by an individual developer (Youssef, @sucodeee). There are 486 effects: glass, liquid, holo stickers, loaders, buttons, text effects, carousels, 3D scenes and backgrounds. You adjust sliders, then copy the code. Web effects are three.js: the WebGL renderer for Liquid Glass and Ember Dragon 3D, WebGPU with TSL for Jelly.
+
+Source: no public repo · proprietary (ship the generated code in your own apps; don't publish, share or sell its source)
 
 ## How to recognise it
 
@@ -38,7 +36,9 @@ From its site, 2 December 2026. **Not tried:** downloading needs an account.
   - We publish recordings, not code, so this doesn't limit the lab.
 - **There's no npm package.** Code is copied per effect.
 
-## What we made with it
+## What we tried
+
+*Install, from its docs (not run):* `copy per effect after signing in; MCP in beta`
 
 Nothing. Candidate from the user's Resources library, passed on by the main thread. Not bought (the user's call).
 

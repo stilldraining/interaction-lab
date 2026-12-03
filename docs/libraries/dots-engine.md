@@ -1,16 +1,12 @@
 ---
 name: Dots Engine
-url: "https://dotsengine.dev"
-repo: null
-licence: MIT with the Commons Clause (you can use it in any app but not sell the items themselves)
-cost: free
-layers: [field, motion]
-install: null
-status: tried
-verdict: idea bank
-good_for: [generative dot-matrix patterns, Game of Life and flocking dot grids, dot loaders and progress marks, dot text and morphs]
-tried_on: 2026-12-03
-example: null
+use_it_for: "A free dot-matrix engine: 34 generative patterns across 7 layouts and 9 dot shapes"
+category: [Dot-matrix displays and loaders, Particles]
+tags: []
+tried: yes
+made_with: []
+link: "https://dotsengine.dev"
+price: Free
 ---
 
 # Dots Engine
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by the author linked on the site as dobroslav_dev. The homepage shows an Engine Playground, and no public GitHub repo was found.
+
+Source: no public repo · MIT with the Commons Clause (you can use it in any app but not sell the items themselves)
 
 ## How to recognise it
 
@@ -39,7 +37,9 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Export patterns as a preset JSON or React code from the Playground. React and shadcn only.
 - Free; Commons Clause forbids selling the items themselves.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03.
 
 A comparison build, 3 December 2026: `app/lab/compare/terrain/dots-engine/` (`dot-matrix` with a `ScenePattern` on an 80 × 100 lattice).
 

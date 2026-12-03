@@ -1,16 +1,12 @@
 ---
 name: UI TripleD
-url: "https://ui.tripled.work"
-repo: "https://github.com/moumen-soliman/uitripled"
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [framer-motion spring components, liquid cursor and spotlight effects, dynamic island style notch, full page and block templates]
-tried_on: null
-example: null
+use_it_for: 282 Framer Motion components, blocks and pages in shadcn and Base UI flavours; mostly standard, a few cursor and spring pieces
+category: [Interface motion, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.tripled.work"
+price: Free
 ---
 
 # UI TripleD
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Open-source set from the moumen-soliman repo, described as production-ready blocks and pages on shadcn/ui and Framer Motion, with a Landing Page Builder, Background Builder and Grid Generator. The repo has 1372 stars and was last pushed 2026-12-01.
+
+Source: https://github.com/moumen-soliman/uitripled · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Duplicates across flavours inflate the count; the unique set is far smaller than 282.
 - MIT and free.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uitripled`).
 

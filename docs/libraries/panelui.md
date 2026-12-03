@@ -1,16 +1,12 @@
 ---
 name: PanelUI
-url: "https://panelui.dev/docs/web"
-repo: "https://github.com/panel-ui/PanelUI"
-licence: MIT
-cost: free (the site also lists Sponsors and Studio pages; no paid tier was found for the components)
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [animated charts and KPI tiles, interactive globe, rolling number and XY pad, thinking orbs and soundwave]
-tried_on: null
-example: null
+use_it_for: "Animated, data-rich web components: charts, KPI tiles, rolling number, XY pad, globe, thinking orbs, lane board"
+category: [Charts and data, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://panelui.dev/docs/web"
+price: Free (the site also lists Sponsors and Studio pages; no paid tier was found for the components)
 ---
 
 # PanelUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 PanelUI is a design system for Expo and the web styled with Tailwind; the web collection is built on shadcn and Base UI. Repo has 1026 stars, last pushed 2026-11-30.
+
+Source: https://github.com/panel-ui/PanelUI · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Dependencies: tailwind-variants and @base-ui/react on almost every item. It also has a React Native track for Expo, which this registry does not cover.
 - Items marked Updated or Alpha (flow, plot) are still moving.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@panelui`).
 

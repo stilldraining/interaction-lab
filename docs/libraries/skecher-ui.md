@@ -1,16 +1,12 @@
 ---
 name: Skecher UI
-url: https://skecher-ui.com
-repo: https://github.com/CoDesign-Spa27/skecher-ui
-licence: none stated (README says "see the repository license" but the repo has no licence file)
-cost: free
-layers: [motion, behaviour, field, material]
-install: npx shadcn@latest add CoDesign-Spa27/skecher-ui/<component> --view (copy the file by hand; see below)
-status: tried
-verdict: idea bank
-good_for: [finished motion components to read or adapt, a deployment told as a deck almost exactly, a model for packaging our kit as a registry for our own agents]
-tried_on: 2026-12-02
-example: app/lab/skecher-ui/
+use_it_for: "34 polished motion components; `deployment-process` is a deployment told as a deck. No licence stated"
+category: [Toasts and card stacks, Interface motion]
+tags: []
+tried: yes
+made_with: []
+link: "https://skecher-ui.com"
+price: Free
 ---
 
 # Skecher UI
@@ -18,6 +14,8 @@ example: app/lab/skecher-ui/
 ## What it is
 
 A shadcn-CLI registry of 34 motion components (as of 1 December 2026), by CoDesign-Spa27. The repo's contributors also include shadcn and ctate (Chris Tate, who made ui-feed.dev). Each component is one `.tsx` file that the shadcn CLI copies into your project. Almost all of them need only `motion`. The repo was created in April 2026 and gets a new component every few days (`skecher34: deployment process` landed on 1 December). It has 54 stars and no open issues.
+
+Source: https://github.com/CoDesign-Spa27/skecher-ui · none stated (README says "see the repository license" but the repo has no licence file)
 
 ## How to recognise it
 
@@ -68,7 +66,9 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 
 **The rest of the registry:** cookie consent, Apple Mail tabs, AI chat box, animated book, dock, expandable mobile nav, glitch typewriter, image density grid, image glide, liquid-glass social, magazine scroller, morphing action dock, morph menu, scroll reveal text, sliding panel, snap text, streaming text, table of contents.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add CoDesign-Spa27/skecher-ui/<component> --view (copy the file by hand; see below)`; example `app/lab/skecher-ui/`.
 
 `app/lab/skecher-ui/`, at http://localhost:3010/lab/skecher-ui. Each copied file carries a credit header, and every change we made is marked `LAB`.
 

@@ -1,16 +1,12 @@
 ---
 name: bash/ui
-url: "https://bash-ui-registry.vercel.app"
-repo: null
-licence: none stated
-cost: free (no prices found)
-layers: [motion, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [themed micro-interactions, gooey and particle buttons, gauges and watercolour charts, swappable design-system themes]
-tried_on: null
-example: null
+use_it_for: Theme-swappable animated components on one token set; small inventive interactions like Thanos-snap delete and gooey input
+category: [Kits and sections, Charts and data]
+tags: []
+tried: no
+made_with: []
+link: "https://bash-ui-registry.vercel.app"
+price: Free (no prices found)
 ---
 
 # bash/ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Published as bash-ui; author not credited on the pages read and repo not found. A set of animated components, charts and six themes built on shared tokens.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Dependencies: motion (44 items), radix-ui, lucide-react, and `liquid-gooey` for the gooey pieces.
 - Licence and pricing not found; no repo link on the pages read.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@bash`).
 

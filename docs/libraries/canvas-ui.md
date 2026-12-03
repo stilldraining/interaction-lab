@@ -1,16 +1,12 @@
 ---
 name: canvas-ui
-url: https://canvasui.dev
-repo: https://github.com/DavidHDev/canvas-ui
-licence: MIT + Commons Clause (use in any app or product, including commercially; don't sell or redistribute the components themselves)
-cost: free
-layers: [material, field, 3D]
-install: npx shadcn@latest add @canvas-ui/<component>-react --view, then copy into components/canvasui/ (see below); append -webgpu for the WebGPU build
-status: tried
-verdict: idea bank
-good_for: [WebGL effects over live interactive DOM (liquid, glass, frost, fire, VHS, dither), HUD scanner lens, 3D object renderers (glass, chrome, ASCII, dithered, topographic)]
-tried_on: 2026-12-02
-example: app/lab/canvas-ui/
+use_it_for: WebGL effects over live, clickable DOM (work in current Chromium such as Brave; not in Claude's built-in browser); 3D object renderers like liquid chrome from an SVG
+category: [Glass and refraction, Shaders and backgrounds]
+tags: []
+tried: yes
+made_with: []
+link: "https://canvasui.dev"
+price: Free
 ---
 
 # canvas-ui
@@ -22,6 +18,8 @@ A library of 38 canvas effects by David Haz (5.8k stars, created July 2026, acti
 There are two kinds of effect:
 - **Live HTML** (24 effects) wraps your real page and draws it into a canvas through Chrome's new HTML-in-canvas API, so liquid, glass or fire distort the page while text stays selectable and links clickable. Examples: Liquid, Ripple, Cloth, Droplets, Blaze, Force Field, Glass, Frost, Magnify, Bend, Peel, VHS, Glitch, Retro Dither, Decrypt Reveal, Glyph Rain.
 - **Universal** (14 effects) draws its own scene on the GPU and works in every modern browser. Examples: Particle Reveal, Shatter, Hex Float, ASCII Sweep, Asciify, and the Glass, Chrome, Liquid, Particle, ASCII, Dithered, Ink, Wireframe and Topographic Object renderers. Its "Canvas" effect is built on [Paper shaders](paper-shaders.md).
+
+Source: https://github.com/DavidHDev/canvas-ui · MIT + Commons Clause (use in any app or product, including commercially; don't sell or redistribute the components themselves)
 
 ## How to recognise it
 
@@ -71,7 +69,9 @@ Dry-run on 2 December 2026, then Glass and Chrome Object installed and run in th
 - **Performance:** frames weren't throttled this time, but the page reported about 500 animation frames a second, which isn't a usable frame-rate reading.
 - The WebGPU builds and the MCP server.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @canvas-ui/<component>-react --view, then copy into components/canvasui/ (see below); append -webgpu for the WebGPU build`; example `app/lab/canvas-ui/`.
 
 `app/lab/canvas-ui/`, at http://localhost:3010/lab/canvas-ui. The library files live in `components/canvasui/`, where canvas-ui puts them, each with a credit header. The licence notice it requires is in `components/canvasui/LICENSE.md`.
 - **Glass (Live HTML)** in `_components/glass-demo.tsx` wraps a card of real content (heading, copy, a link, a counter button).

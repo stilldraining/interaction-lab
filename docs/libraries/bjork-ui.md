@@ -1,16 +1,12 @@
 ---
-name: Björk UI
-url: "https://ui.isaiahbjork.com"
-repo: "https://github.com/isaiahbjork/ui"
-licence: MIT
-cost: free
-layers: [motion, field, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [HUD and glitch panels, text effects such as glyph morph and liquid text, WebGL shader studies and orb, spring tuner and click wheel controls]
-tried_on: null
-example: null
+name: "Björk UI"
+use_it_for: Animated components, text effects and rare custom controls (click wheel, spring tuner, draggable rope) on framer-motion
+category: [Tools and directories, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.isaiahbjork.com"
+price: Free
 ---
 
 # Björk UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By isaiahbjork. An archive of interface pieces, shader studies and blocks, with a design skill file for coding agents. Repo has 1 star, last pushed 2026-11-12.
+
+Source: https://github.com/isaiahbjork/ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Dependencies: framer-motion (163 items), clsx, tailwind-merge, next-themes, web-haptics (15 items); one item each for ogl, gsap and recharts, two for three.
 - Free, MIT. Install URLs lack the `/r/` path (https://ui.isaiahbjork.com/{name}.json).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@bjork-ui`).
 

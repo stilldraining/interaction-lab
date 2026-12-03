@@ -1,16 +1,12 @@
 ---
 name: Doodle Icons
-url: https://doodle.oreoui.com
-repo: https://github.com/oreo-design/doodle-icons
-licence: MIT (free set); Pro icons under a paid licence (no reselling or redistributing the files)
-cost: 203 free; Pro $39 founding price then $69
-layers: [motion, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [hand-drawn icons that draw themselves in and wiggle]
-tried_on: null
-example: null
+use_it_for: Hand-drawn icons that draw themselves in and wiggle
+category: [Line art and illustration]
+tags: []
+tried: no
+made_with: []
+link: "https://doodle.oreoui.com"
+price: "203 free; Pro $39 founding price then $69"
 ---
 
 # Doodle Icons
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Hand-drawn React icons that draw themselves in and wiggle, by Oreo Design (copyright Nicole Tang). About 200 free and 1,900 in all with Pro. 160 stars, pushed 28 November 2026.
+
+Source: https://github.com/oreo-design/doodle-icons · MIT (free set); Pro icons under a paid licence (no reselling or redistributing the files)
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **No npm dependencies.**
 - **Pro:** $39 to $69 one-off (needs the user's OK).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@doodle-icons`), passed on by the main thread.
 

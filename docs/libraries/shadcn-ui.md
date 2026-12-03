@@ -1,16 +1,12 @@
 ---
 name: shadcn/ui
-url: https://ui.shadcn.com
-repo: https://github.com/shadcn-ui/ui
-licence: MIT
-cost: free
-layers: [behaviour, material]
-install: npx shadcn@latest add <component>
-status: adopted
-verdict: adopt
-good_for: [standard controls, tokens and theming, installing other registries]
-tried_on: 2026-10-11
-example: components/ui/
+use_it_for: Every standard control; the registry format other kits install through
+category: [Controls and dials]
+tags: []
+tried: yes
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+link: "https://ui.shadcn.com"
+price: Free
 ---
 
 # shadcn/ui
@@ -18,6 +14,8 @@ example: components/ui/
 ## What it is
 
 Copy-in React components on Radix (or Base UI) and Tailwind, by shadcn. Also a CLI and registry format that other libraries (Skecher UI, canvas-ui, illos) ship through.
+
+Source: https://github.com/shadcn-ui/ui · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,9 @@ Copy-in React components on Radix (or Base UI) and Tailwind, by shadcn. Also a C
 - **Sizing a Switch from outside fails silently** (found by Making, 2 December 2026). The Switch sets its size with `data-[size=default]:h-[18.4px] data-[size=default]:w-[32px]`. A plain `size-full` in `className` loses to them (class plus attribute outranks one class), and `cn` doesn't drop them because the variants differ. Stretching a Switch over the particle toggle as an invisible hit layer left a 32×18 target in the corner. Pass the override with the same variant: `data-[size=default]:size-full` (fixed in `components/particle-toggle/particle-toggle.tsx`, commit 1794648).
 - Can't: anything "alive". It's the base the motion, material and field layers sit on.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-10-11; install `npx shadcn@latest add <component>`; example `components/ui/`.
 
 Every replica uses its parts. 24 components are installed in `components/ui/`.
 

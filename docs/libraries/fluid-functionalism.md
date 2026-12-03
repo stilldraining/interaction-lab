@@ -1,16 +1,12 @@
 ---
 name: Fluid Functionalism
-url: https://www.fluidfunctionalism.com
-repo: https://github.com/mickadesign/fluid-functionalism
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [proximity hover, spring presets, font-weight transitions, queued stack that fans out and morphs into the sent message, deny or approve that morphs into the answer]
-tried_on: null
-example: null
+use_it_for: Proximity hover; spring presets; font-weight transitions
+category: [Interface motion, Toasts and card stacks]
+tags: []
+tried: no
+made_with: []
+link: "https://www.fluidfunctionalism.com"
+price: Free
 ---
 
 # Fluid Functionalism
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A design system of "fluid" components by Micka Touillaud (mickadesign): proximity hover, springs, font-weight transitions and animated focus rings, on Motion with Radix or Base UI. About 1,200 stars, pushed 2 December 2026.
+
+Source: https://github.com/mickadesign/fluid-functionalism · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
   - also `thinking-indicator` (a morphing SVG path), `springs`, `font-weight` tokens (assumes Inter), `fluid-provider`, `use-fluid-hover`, `slider`, `switch`, `tabs`, `ask-user-questions`.
 - **Needs:** `motion` (54 items), Radix or `@base-ui/react`, `lucide-react`, cva. Items pull a shared chain (springs, tokens, type scale and contexts), so one component brings several files.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@fluid`), passed on by the main thread.
 

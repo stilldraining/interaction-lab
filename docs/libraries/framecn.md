@@ -1,16 +1,12 @@
 ---
 name: framecn
-url: "https://framecn.vercel.app"
-repo: "https://github.com/shadcn-labs/framecn"
-licence: MIT
-cost: free to use; Pro $179 a year or $249 lifetime (early-bird $149 a year or $199 lifetime); Team plans too
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [animated video captions, kinetic text for rendered video, caption styles like karaoke and glitch]
-tried_on: null
-example: null
+use_it_for: Fifteen animated caption styles for video, built on Editframe; interesting for MP4 output but tied to that engine
+category: [Kinetic type, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://framecn.vercel.app"
+price: "Free to use; Pro $179 a year or $249 lifetime (early-bird $149 a year or $199 lifetime); Team plans too"
 ---
 
 # framecn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Aniket Pawar, built on Editframe and listed under the shadcn-labs GitHub org (167 stars, last push 2026-11-28). A small set of video components, all captions so far.
+
+Source: https://github.com/shadcn-labs/framecn · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free to use; Pro adds paid items (pricing page: $179 a year or $249 lifetime, early-bird $149 or $199; a team licence plus per-seat fee). Pricing page also mentions an API key; its exact role in the free tier is not confirmed.
 - Not a general UI set: only video captions, and it needs the Editframe runtime.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@framecn`).
 

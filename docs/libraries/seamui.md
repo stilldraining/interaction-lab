@@ -1,16 +1,12 @@
 ---
 name: seamui
-url: "https://seamui.dev"
-repo: "https://github.com/meiskv/seamui"
-licence: MIT
-cost: free
-layers: [behaviour, motion, sound]
-install: null
-status: candidate
-verdict: watch
-good_for: [pressed-surface touch feedback with haptics, spring and depth motion tokens, voice agent presence dots and halos, agent workbench pieces]
-tried_on: null
-example: null
+use_it_for: "Base UI controls with spring, depth and haptic feedback plus an agent tier: voice-visualizer, voice-avatar, agent-status, composer"
+category: [Interface motion, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://seamui.dev"
+price: Free
 ---
 
 # seamui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by meiskv; own-your-code components rebuilt on Base UI with a motion.dev feel layer and an agent-workbench tier. Repo has 2 stars, last pushed 2026-12-01.
+
+Source: https://github.com/meiskv/seamui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Dependencies: @base-ui/react on 37, motion on 42, lucide-react on 52; one item uses web-haptics, one shiki, one react-markdown.
 - Free and MIT. Status in the registry list read degraded. Has its own CLI (init and add) and also works with the shadcn CLI. Sound here means click-audio feedback only.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@seamui`).
 

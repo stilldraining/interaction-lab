@@ -1,16 +1,12 @@
 ---
 name: 000h by Cojeev
-url: "https://cojeev.com/ui"
-repo: "https://github.com/luv-jeri/cojeev-ui"
-licence: MIT
-cost: free
-layers: [motion, field, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [dithered and glyph 3D sculptures, particle text and cursor swarms, pointer-driven distortion fields, organic hand-feel components]
-tried_on: null
-example: null
+use_it_for: Quirky sculpture, particle and distortion pieces with an organic hand-made feel, plus a full component set
+category: ["Dot, pixel and dither fields", Particles]
+tags: []
+tried: no
+made_with: []
+link: "https://cojeev.com/ui"
+price: Free
 ---
 
 # 000h by Cojeev
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Cojeev (GitHub luv-jeri) as open-source React and Tailwind components with what the site calls a little character. The repo has 75 stars and was last pushed 2026-10-29. The registry lists 1876 items: 172 components and 1703 icon components.
+
+Source: https://github.com/luv-jeri/cojeev-ui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Free and MIT. The site also has a Work with me page; no paid tier found.
 - Installing the base item first is probably needed for tokens and fonts (not verified).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@000h-cojeev`).
 

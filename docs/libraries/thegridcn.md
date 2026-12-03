@@ -1,16 +1,12 @@
 ---
 name: The Gridcn
-url: "https://thegridcn.com"
-repo: "https://github.com/educlopez/thegridcn-ui"
-licence: MIT
-cost: free
-layers: [material, 3d, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Tron-style HUD and radar panels, CRT scanline and grid floor effects, sci-fi gauges and boot sequences, six colour schemes with glow levels]
-tried_on: null
-example: null
+use_it_for: Tron theme system for shadcn with glow levels, HUD frames, radar, gauges, CRT effect and Three.js grid floor and tunnel
+category: [Kits and sections, 3D and splats]
+tags: []
+tried: no
+made_with: []
+link: "https://thegridcn.com"
+price: Free
 ---
 
 # The Gridcn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By educlopez (repo thegridcn-ui). A Tron-inspired shadcn/ui theme system with Greek-god colour schemes, glow intensity levels and sci-fi components. Repo has 403 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/educlopez/thegridcn-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Dependencies: Radix primitives, `lucide-react`, `three` and `@react-three/fiber` for two items; no motion or GSAP found in the item list.
 - Free; MIT (README). The index mixes the standard shadcn primitives with the themed ones.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@thegridcn`).
 

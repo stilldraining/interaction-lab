@@ -1,16 +1,12 @@
 ---
 name: ElevenLabs UI
-url: "https://ui.elevenlabs.io"
-repo: "https://github.com/elevenlabs/ui"
-licence: MIT
-cost: free
-layers: [3d, sound, motion]
-install: null
-status: candidate
-verdict: try
-good_for: [audio-reactive visuals, a glowing 3D agent orb, dot-matrix displays with VU mode, live waveforms]
-tried_on: null
-example: null
+use_it_for: Audio-reactive orb, waveforms and a dot-matrix display for voice-style pieces
+category: [Sound and sound-reactive, 3D and splats]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.elevenlabs.io"
+price: Free
 ---
 
 # ElevenLabs UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by ElevenLabs (Eleven Labs Inc.) as a shadcn registry for audio and agent interfaces. The GitHub repo had about 2,500 stars and was last pushed 2026-11-16.
+
+Source: https://github.com/elevenlabs/ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Mostly agent plumbing: `conversation`, `message`, `response`, `conversation-bar`, `voice-picker`, `transcript-viewer`, `voice-chat-01` to `03` need @elevenlabs/react, elevenlabs-js or ai and an API key to work live. Not needed for the visual items.
 - Free and MIT. Install via shadcn or `@elevenlabs/cli`.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@elevenlabs-ui`).
 

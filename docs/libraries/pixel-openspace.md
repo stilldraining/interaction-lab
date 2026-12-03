@@ -1,16 +1,12 @@
 ---
 name: pixel-openspace
-url: "https://pixel-openspace.vercel.app"
-repo: "https://github.com/leduss/pixel-openspace"
-licence: MIT
-cost: free
-layers: [motion, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [animated pixel-art office scene, status dashboard as characters, weather and day-night scene states]
-tried_on: null
-example: null
+use_it_for: "A pixel-art office where jobs and agents are workers: they type, get coffee, or smoke when failed. One charming scene"
+category: [Line art and illustration, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://pixel-openspace.vercel.app"
+price: Free
 ---
 
 # pixel-openspace
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 pixel-openspace by leduss: a shadcn component that shows cron jobs, CI pipelines and AI agents as a pixel-art office. Repo has 11 stars, last pushed 2026-11-01.
+
+Source: https://github.com/leduss/pixel-openspace · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Free, MIT, English and French site. Page also has a Buy me a coffee link.
 - Single fixed scene, so it is a showpiece rather than a toolkit.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@pixel-openspace`).
 

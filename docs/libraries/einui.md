@@ -1,16 +1,12 @@
 ---
 name: Ein UI
-url: "https://ui.eindev.ir"
-repo: "https://github.com/ehsanghaffar/einui"
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Liquid glass cards and docks, Cursor-following glass orb with particle trails, Glass waveform and gauge widgets, Dashboard widgets in a glass style]
-tried_on: null
-example: null
+use_it_for: Frosted and liquid glass UI kit; glass-orb, glass-waveform, glass-dock and the widget set give ready glassy scenes
+category: [Glass and refraction, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.eindev.ir"
+price: Free
 ---
 
 # Ein UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by ehsanghaffar (as credited). A set of liquid glass components on Tailwind, shadcn and Radix. Repo has 162 stars, last pushed 2026-10-18.
+
+Source: https://github.com/ehsanghaffar/einui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Dependencies: Radix primitives; `framer-motion` on a handful of items. No three or shader dependency listed.
 - Free and MIT. Many descriptions are generic, so check the item before relying on it.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@einui`).
 

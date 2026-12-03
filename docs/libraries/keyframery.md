@@ -1,16 +1,12 @@
 ---
 name: Keyframery
-url: "https://keyframery.com"
-repo: "https://github.com/keyframery/keyframery"
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [CSS-only motion tokens and styles, digit-roll number inputs, agent pointer and reasoning views]
-tried_on: null
-example: null
+use_it_for: Motion layer for Vercel's UI SDK, with CSS-written motion and agent views. Needs beta SDK packages
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://keyframery.com"
+price: Free
 ---
 
 # Keyframery
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by keyframery (the site also links BriyanPatel). A free component library for Vercel's UI SDK, with the motion done in plain CSS. Repo has 32 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/keyframery/keyframery · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free and MIT. Now also for Vue and Nuxt, per the homepage.
 - Cannot be used in a plain shadcn project without adopting the beta SDK.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@keyframery`).
 

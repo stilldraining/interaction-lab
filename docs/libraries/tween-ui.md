@@ -1,16 +1,12 @@
 ---
 name: Tween UI
-url: "https://tween-ui.staticmania.com"
-repo: "https://github.com/StaticMania/tween-ui"
-licence: MIT
-cost: free
-layers: [motion, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [GSAP timeline buttons and hover effects, 3D rings and cube-roll sections, preloaders and shutter sliders, one file per piece]
-tried_on: null
-example: null
+use_it_for: "GSAP and CSS animated pieces, one file each: text-roll buttons, kinetic type ring, 3D testimonial ring, shutter slider, preloaders"
+category: [Interface motion, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://tween-ui.staticmania.com"
+price: Free
 ---
 
 # Tween UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By StaticMania (as shown on the site). 34 components and 37 blocks, each a single file with no shared runtime and reduced motion handled. Repo has 28 stars and was last pushed 2026-12-02. The listing marked this registry as degraded, but its registry.json returned HTTP 200 when fetched here.
+
+Source: https://github.com/StaticMania/tween-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Dependencies per item: `gsap` and `@gsap/react` for GSAP pieces (checked on `kinetic-type-ring`); the index itself lists no dependencies.
 - Free; MIT. No paid tier found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@tween-ui`).
 

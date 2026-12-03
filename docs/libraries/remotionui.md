@@ -1,16 +1,12 @@
 ---
 name: RemotionUI
-url: "https://remotionui.com"
-repo: "https://github.com/riaz37/remotion-ui"
-licence: MIT
-cost: free; a separate Memfind product at $4.99 is advertised on the site
-layers: [motion, field, material]
-install: null
-status: candidate
-verdict: try
-good_for: [generative backgrounds rendered to MP4, shader and displacement transitions, pen-plotter and IK rig motion, kinetic text and captions]
-tried_on: null
-example: null
+use_it_for: Frame-exact Remotion backgrounds, transitions and motion maths for making MP4 pieces
+category: [Video and MP4, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://remotionui.com"
+price: "Free; a separate Memfind product at $4.99 is advertised on the site"
 ---
 
 # RemotionUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by RemotionUI (repo owner riaz37) as copy-paste components for Remotion video projects. The repo had 94 stars and was last pushed 2026-12-02.
+
+Source: https://github.com/riaz37/remotion-ui · MIT
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Dependencies: `remotion` plus `@remotion/*` packages; it does not run in a plain Next page without Remotion. It has its own CLI (`remotion-ui`) as well as shadcn install. Remotion itself carries a separate company licence; licences do not gate the lab.
 - Free and MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@remotionui`).
 

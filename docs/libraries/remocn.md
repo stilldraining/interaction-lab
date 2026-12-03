@@ -1,16 +1,12 @@
 ---
 name: Remocn
-url: "https://www.remocn.dev/"
-repo: "https://github.com/Remocn/remocn"
-licence: MIT (components); Remotion itself has its own licence, free for individuals and up to 3 employees, company licence above that
-cost: free
-layers: [motion, field, behaviour]
-install: null
-status: candidate
-verdict: try
-good_for: [Remotion text animations and transitions, shader mesh and warp and swirl backgrounds, full scene compositions for MP4 output, agent-driven video making]
-tried_on: null
-example: null
+use_it_for: 929 Remotion components (text, shader backgrounds, transitions, whole scenes) for making MP4s directly, with a Claude Code plugin and MCP
+category: [Video and MP4, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://www.remocn.dev/"
+price: Free
 ---
 
 # Remocn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Remocn; production-ready animations, transitions, backgrounds and scenes for Remotion, also shipped as a Claude Code plugin, agent skill and MCP server. Repo has 2073 stars, last pushed 2026-11-30.
+
+Source: https://github.com/Remocn/remocn · MIT (components); Remotion itself has its own licence, free for individuals and up to 3 employees, company licence above that
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Needs a Remotion project (npx create-video). Remotion licence terms were read from the Remotion repo LICENSE.
 - **Free for us:** the user confirmed on 2 December 2026 that Remotion's company licence doesn't apply to them, so Remotion and remocn are free to use here. Clips are "later, not MVP", so it isn't queued to try yet.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@remocn`).
 

@@ -1,16 +1,12 @@
 ---
 name: Creative UI
-url: https://ui.krutikraut.com
-repo: https://github.com/krutikkkkkkkkk/creative-ui
-licence: MIT
-cost: free
-layers: [material, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [art-directed 3D carousels, tear and scratch reveals, halftone and duotone image effects and grain overlay, a model for shipping Claude skills next to a registry]
-tried_on: null
-example: null
+use_it_for: Art-directed 3D carousels; tear and scratch reveals; halftone and duotone image effects and grain overlay
+category: [Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.krutikraut.com"
+price: Free
 ---
 
 # Creative UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Art-directed image effects and carousels by Krutik Raut (Infinity Linkage), plus Claude skills shipped alongside. 35 stars, pushed 30 November 2026.
+
+Source: https://github.com/krutikkkkkkkkk/creative-ui · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 19 components: `dna-carousel`, `rotunda-carousel`, `billow-gallery`, `tear-reveal`, `scratch-card`, `halftone-image`, `duotone-image`, `marbled-paper`, `grain-overlay`. Most have no dependencies; two use the UI SDK beta.
 - **How it ships skills:** not through `shadcn add`. Skills live in `registry/skills/<name>/`, are listed in a registry-item-shaped `skills.json`, and install with `npx skills add krutikkkkkkkkk/creative-ui --skill <name>` into `.claude/skills/<name>/`.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@creative-ui`), passed on by the main thread.
 

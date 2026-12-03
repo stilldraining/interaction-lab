@@ -1,16 +1,12 @@
 ---
 name: SunUI
-url: "https://sunui.synvize.com"
-repo: "https://github.com/SunZhi-Will/sunui-design"
-licence: MIT (free blocks)
-cost: free blocks; Pro scenes $20/mo or $79 one-off founding price (until Jan 11)
-layers: [motion, behaviour, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [spring-driven press and hover pieces, WebGL cloth and point cloud blocks, scroll and scene transition libraries, anime-style smear controls]
-tried_on: null
-example: null
+use_it_for: "130 free framer-motion blocks: springs, pressed states, cloth and point cloud, text and cursor libraries, anime-style controls"
+category: [Interface motion, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://sunui.synvize.com"
+price: "Free blocks; Pro scenes $20/mo or $79 one-off founding price (until Jan 11)"
 ---
 
 # SunUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Sun (SunZhi-Will on GitHub). A registry of animated React and Tailwind blocks where everything has a pressed state and quiet layered shadows. Repo has 7 stars and was last pushed 2026-11-26.
+
+Source: https://github.com/SunZhi-Will/sunui-design · MIT (free blocks)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Standouts: `cloth-curtain` (WebGL Verlet cloth), `point-cloud`, `dot-globe`, `pixel-fx`, `raster-image` (halftone), `spring-rig`, `plush-portrait`, `brush-reveal`, `book-3d`, `orbit-gallery`, `dial-scrubber`, `infinite-canvas`, and the `anime-*` set.
 - Free blocks are MIT. About 120 Pro whole-page scenes are paid: $20 a month, or $79 once at the founding price until Jan 11 (read from the site; Pro scenes are not in the free index). Repo is small and young (added dates in Oct and Nov 2026).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@sunui`).
 

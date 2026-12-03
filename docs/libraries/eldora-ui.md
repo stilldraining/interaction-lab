@@ -1,16 +1,12 @@
 ---
 name: Eldora UI
-url: "https://eldoraui.site"
-repo: "https://github.com/karthikmudunuri/eldoraui"
-licence: MIT
-cost: free
-layers: [motion, field, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Text animation set on Motion, Globe and map effects with cobe, ogl and three backgrounds, Holographic tilt cards and device mockups]
-tried_on: null
-example: null
+use_it_for: Large free set of text effects, backgrounds, a cobe globe, holographic card and device frames; popular and long-running
+category: [Kinetic type, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://eldoraui.site"
+price: Free
 ---
 
 # Eldora UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by karthikmudunuri (as credited). Open-source React components and effects on Tailwind and Motion. Repo has 1,978 stars, last pushed 2026-09-26.
+
+Source: https://github.com/karthikmudunuri/eldoraui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Free and MIT; no paid tier found.
 - Descriptions are one-liners, so open the demo item to see options.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@eldoraui`).
 

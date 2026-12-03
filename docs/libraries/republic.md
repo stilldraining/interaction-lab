@@ -1,16 +1,12 @@
 ---
 name: Republic
-url: "https://www.republicmarketing.co.uk/ui/"
-repo: "https://github.com/rm-sjent/republic-ui"
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [draggable photo decks and fans, scroll-driven heroes with slat and torn reveals, dynamic island style morphing pill, odometer-rolling stats]
-tried_on: null
-example: null
+use_it_for: "13 free Motion pieces: photo-deck, fan-gallery, timeline-scrubber, morph-island, slat-shutter-hero, sector-wheel"
+category: [Interface motion, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://www.republicmarketing.co.uk/ui/"
+price: Free
 ---
 
 # Republic
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by the team at Republic Marketing (UK); free React components with motion and original photography, on Tailwind and Motion. Repo has 0 stars, last pushed 2026-11-18.
+
+Source: https://github.com/rm-sjent/republic-ui · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Dependencies: motion, clsx and tailwind-merge on all 13; lucide-react on 8. No three or WebGL.
 - Free and MIT, per the homepage and repo. The demos use the studio's own photography; the lab would need its own images.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@republic`).
 

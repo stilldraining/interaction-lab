@@ -1,16 +1,12 @@
 ---
 name: ReactHive
-url: "https://reacthive.dev/components"
-repo: null
-licence: MIT (each item ships a LICENSE.md)
-cost: free components; templates $49 each
-layers: [motion, material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [raw WebGL2 galleries and warped grids, scroll-driven fly-throughs and reels, pointer trails and sticker collages, playful typography pieces (split-flap and liquid mercury)]
-tried_on: null
-example: null
+use_it_for: "25 free, dependency-free WebGL and scroll pieces: arc gallery, warp grid, mercury clock, flap board, sticker trail, kaleido tunnel"
+category: [Interface motion, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://reacthive.dev/components"
+price: "Free components; templates $49 each"
 ---
 
 # ReactHive
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by ReactHive, a template studio; it credits other sites where they sparked an idea (for example warp-grid is "Inspired by Lusion"). No public repo found, so stars and last push are not found.
+
+Source: no public repo · MIT (each item ships a LICENSE.md)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Interaction tags on the site: follows the pointer (14), click (8), drag (10), scroll (12), plays on its own (8).
 - Install path is the standard /r/{name}.json.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@reacthive`).
 

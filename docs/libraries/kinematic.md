@@ -1,16 +1,12 @@
 ---
 name: Kinematic
-url: https://kinematic.design
-repo: https://github.com/Soumyadas15/kinematic
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [one live activity surface that morphs between uploads and agents and timers and calls, a toast that becomes an island]
-tried_on: null
-example: null
+use_it_for: One live activity surface that morphs between uploads and agents and timers and calls; a toast that becomes an island
+category: [Toasts and card stacks]
+tags: []
+tried: no
+made_with: []
+link: "https://kinematic.design"
+price: Free
 ---
 
 # Kinematic
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 One live "activity" surface by Saumya Das (Soumyadas15) that morphs between uploads, agent runs, music, calls and timers instead of stacking toasts. 6 stars, pushed 20 November 2026.
+
+Source: https://github.com/Soumyadas15/kinematic · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **How it works:** mount `<ActivityViewport layout="single" />` once at the root, then call `activity.track({...})` from anywhere, even outside React. A new activity morphs the existing surface. It sits small and opens when looked at, like an island.
 - **Needs:** `motion` and `lucide-react`.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@kinematic`), passed on by the main thread.
 

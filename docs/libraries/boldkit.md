@@ -1,16 +1,12 @@
 ---
 name: BoldKit
-url: "https://boldkit.dev"
-repo: "https://github.com/ANIBIT14/boldkit"
-licence: MIT
-cost: free
-layers: [behaviour, material]
-install: null
-status: candidate
-verdict: watch
-good_for: [neubrutalist look with thick borders and hard shadows, jelly spring slider, brutalist toast stacks, swappable colour theme presets]
-tried_on: null
-example: null
+use_it_for: A full neubrutalist control set; take the jelly slider and toasts for a loud flat-shadow look
+category: [Controls and dials, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://boldkit.dev"
+price: Free
 ---
 
 # BoldKit
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 BoldKit is a neubrutalism UI kit built on shadcn/ui, credited to ANIBIT14 on GitHub (137 stars, last push 2026-11-22). It also ships Vue and Nuxt versions.
+
+Source: https://github.com/ANIBIT14/boldkit · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Mostly radix-ui, lucide-react, class-variance-authority and recharts; the registry index lists no motion or three dependency, so most animation is CSS.
 - Free and MIT; no paid tier found. Mostly standard controls restyled, so little is new motion.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@boldkit`).
 

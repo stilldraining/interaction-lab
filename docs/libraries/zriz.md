@@ -1,16 +1,12 @@
 ---
 name: zriz
-url: "https://zriz.dev"
-repo: "https://github.com/pqoqubbw/zriz"
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [iOS Photos style crop tool, straighten dial with momentum, pinch and drag with rubber-band edges, avatar and cover image croppers]
-tried_on: null
-example: null
+use_it_for: "Headless image cropper with the iOS Photos feel: straighten dial, pinch zoom, rubber-band edges and animated rotate and flip"
+category: [Controls and dials, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://zriz.dev"
+price: Free
 ---
 
 # zriz
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by pqoqubbw: a headless image cropper for React, written in TypeScript, published on npm as @zriz/react and @zriz/core (0.3.0). The repo has 76 stars and was last pushed 2026-12-01.
+
+Source: https://github.com/pqoqubbw/zriz · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Works with Next.js and has an llms.txt and quick-start for agents.
 - MIT and free.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@zriz`).
 

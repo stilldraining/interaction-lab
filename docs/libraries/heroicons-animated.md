@@ -1,16 +1,12 @@
 ---
 name: Heroicons Animated
-url: "https://www.heroicons-animated.com/"
-repo: "https://github.com/Aniket-508/heroicons-animated"
-licence: MIT
-cost: free (sponsorship link)
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [animated icons on hover, micro-interaction icon swaps]
-tried_on: null
-example: null
+use_it_for: 316 Heroicons with Motion hover animations; handy for small icon motion, nothing more
+category: [Line art and illustration, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://www.heroicons-animated.com/"
+price: Free (sponsorship link)
 ---
 
 # Heroicons Animated
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Aniket-508 (211 stars, last push 2026-09-14). An open-source set of 316 animated Heroicons.
+
+Source: https://github.com/Aniket-508/heroicons-animated · MIT
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free under MIT; a GitHub sponsors link is present, no paid tier.
 - Icons only: no controls, fields or effects.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@heroicons-animated`).
 

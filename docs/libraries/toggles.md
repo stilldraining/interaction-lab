@@ -1,16 +1,12 @@
 ---
 name: Theme Toggles
-url: "https://toggles.dev"
-repo: "https://github.com/alfiejones/theme-toggles"
-licence: MIT (per repo README)
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [animated sun and moon switches, eclipse and light-switch themes, drop-in dark mode buttons]
-tried_on: null
-example: null
+use_it_for: "14 animated dark and light mode toggles: sun and moon, eclipse, lightbulb, wall switch, horizon"
+category: [Interface motion, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://toggles.dev"
+price: Free
 ---
 
 # Theme Toggles
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By alfiejones (repo theme-toggles; docs at toggles.dev). Animated theme toggles for React, Vue and Svelte, also shipped as `@theme-toggles/*` npm packages. Repo has 834 stars and was last pushed 2026-09-23.
+
+Source: https://github.com/alfiejones/theme-toggles · MIT (per repo README)
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Free. The repo's GitHub licence field is empty but the README says MIT.
 - One control only; no wider component set.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@toggles`).
 

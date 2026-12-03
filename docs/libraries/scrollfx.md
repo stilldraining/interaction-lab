@@ -1,16 +1,12 @@
 ---
 name: scrollfx
-url: "https://scrollfx-ui.vercel.app"
-repo: "https://github.com/DhruvilChauahan0210/scrollfx"
-licence: MIT
-cost: free
-layers: [motion, field]
-install: null
-status: candidate
-verdict: try
-good_for: [pen-plotter line art that draws itself on scroll, seeded flow fields and contours and globes, hatched charts and harmonographs, generative stamps seeded from names]
-tried_on: null
-example: null
+use_it_for: "Scroll sections whose line art draws itself: flow fields, contours, wireframe globes, harmonographs, hatched charts and ink strokes"
+category: [Interface motion, Charts and data]
+tags: []
+tried: no
+made_with: []
+link: "https://scrollfx-ui.vercel.app"
+price: Free
 ---
 
 # scrollfx
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by DhruvilChauahan0210; a folio of generative sections for React, Vue and Svelte, built on his own svg-scroll-draw package. Repo has 2 stars, last pushed 2026-11-19.
+
+Source: https://github.com/DhruvilChauahan0210/scrollfx · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Vue and Svelte versions exist too (shadcn-vue and shadcn-svelte CLIs); items are scroll-triggered, so a recording needs scripted scrolling.
 - Free and MIT; the text says nothing about attribution beyond the licence.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@scrollfx`).
 

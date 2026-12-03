@@ -1,16 +1,12 @@
 ---
 name: ns-ui
-url: "https://design.helpmarq.com"
-repo: "https://github.com/nikolas-sapa/ns-ui"
-licence: MIT
-cost: free
-layers: [motion, material, field, 3d]
-install: "registry JSON from design.helpmarq.com/r/<name>.json, vendored into components/lab-vendor/ns-ui/ (needs three, @react-three/fiber and motion, all already in the project)"
-status: tried
-verdict: idea bank
-good_for: [ASCII and dither and halftone fields, a halftone bar chart whose ink density is the value, dot-matrix meters and ASCII loaders, a three.js particle hero]
-tried_on: 2026-12-03
-example: app/lab/ns-ui/
+use_it_for: "A personal registry of 542 odd animated components: ASCII fields, dither and halftone charts, particle heroes, mechanical-metaphor controls"
+category: [Glyph and ASCII fields, "Dot, pixel and dither fields"]
+tags: []
+tried: yes
+made_with: []
+link: "https://design.helpmarq.com"
+price: Free
 ---
 
 # ns-ui
@@ -18,6 +14,8 @@ example: app/lab/ns-ui/
 ## What it is
 
 A personal registry by nikolas-sapa (the repo owner): 542 React components for Tailwind v4, with a CLI and an MCP server. The repo has 46 stars and was last pushed on 23 November 2026. MIT.
+
+Source: https://github.com/nikolas-sapa/ns-ui · MIT
 
 ## How to recognise it
 
@@ -56,7 +54,9 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. We fetched seven items fro
 
 **From its index, not tried:** the other 535 items, including background-ascii-flow variants, scroll-particle-tunnel, gallery-coverflow-caustic, chart-bar-dither, chart-ridgeline-terrain, loader-spirograph-trace, empty-state-mezzotint, divider-teletext-mosaic and the mechanical controls (ratchets, escapements, drums). It's a single-author registry, so quality across 542 items is unchecked.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03; install `registry JSON from design.helpmarq.com/r/<name>.json, vendored into components/lab-vendor/ns-ui/ (needs three, @react-three/fiber and motion, all already in the project)`; example `app/lab/ns-ui/`.
 
 `app/lab/ns-ui/`, at http://localhost:3010/lab/ns-ui: the seven items in a grid at their defaults, with seven days of sample data in the chart and the hero full width below.
 

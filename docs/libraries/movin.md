@@ -1,16 +1,12 @@
 ---
 name: movin.design
-url: "https://movin.design/components/"
-repo: null
-licence: "proprietary (movin.design components licence: use in personal, client, commercial and open-source projects; no passing on, reselling or putting into a kit or registry; copies from before the licence stay MIT-0)"
-cost: "free tier: 5 unlocks then 3 a month; Builder $179 a year ($14.92 a month): 100 unlocks a month. Installing needs an account token."
-layers: [material, behaviour, motion]
-install: null
-status: candidate
-verdict: skip
-good_for: [skeuomorphic toggles with real mechanisms, themed loaders as small scenes, unusual buttons cards and sliders, plain HTML and CSS versions with no dependencies]
-tried_on: null
-example: null
+use_it_for: Huge set of heavily themed animated controls and loaders (toggle-bat, loader-fountain, button-keycap); install needs an account token
+category: [Hardware and instrument panels, Dot-matrix displays and loaders]
+tags: []
+tried: no
+made_with: []
+link: "https://movin.design/components/"
+price: "Free tier: 5 unlocks then 3 a month; Builder $179 a year ($14.92 a month): 100 unlocks a month. Installing needs an account token."
 ---
 
 # movin.design
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by movin.design, which also runs a curated gallery of motion clips, shader, gradient and text-effect editors. The registry lists 1,906 items (the site says 288 components, each in several formats); no source repo found.
+
+Source: no public repo · proprietary (movin.design components licence: use in personal, client, commercial and open-source projects; no passing on, reselling or putting into a kit or registry; copies from before the licence stay MIT-0)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Each component has a plain HTML, CSS and JS version as well as React plus Tailwind. Also offers shaders, gradients, text effects and characters outside the registry, an MCP server (OAuth) and an easing editor.
 - Creating the account and any payment need the user, so ask first. The registry status in the input was degraded.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@movin`).
 

@@ -1,16 +1,12 @@
 ---
 name: MotionKit
-url: "https://reactmotionkit.com"
-repo: null
-licence: MIT for the free components (per its description); Pro under a paid licence
-cost: free tier (34 components, 5 sections, 1 template); Components $99, All-Access $169, Signature $449, one-off launch prices
-layers: [motion, material, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [Pointer-driven photo effects on ogl, Tactile press and hold buttons, Springy ball and pill motion, Weather and fibre fields]
-tried_on: null
-example: null
+use_it_for: Pointer-reactive photo and field effects (velvet nap, snowfall, folded planet, steamed glass) plus physical press buttons
+category: [Shaders and backgrounds, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://reactmotionkit.com"
+price: "Free tier (34 components, 5 sections, 1 template); Components $99, All-Access $169, Signature $449, one-off launch prices"
 ---
 
 # MotionKit
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Sold as React MotionKit, animated components for product UI that read your shadcn theme; the maker is not named on the pages read. Source repo not found; no stars to report.
+
+Source: no public repo · MIT for the free components (per its description); Pro under a paid licence
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Free vs paid: Free forever (34 components, 5 sections, Oblo template); Components $99 (launch price, then $119); All-Access $169; Signature $449. Pro adds a private registry and MCP. The site and the input description disagree on the free count (34 vs 39).
 - Several items are sections (hero-style blocks) that expect photos and content, not drop-in controls.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@motionkit`).
 

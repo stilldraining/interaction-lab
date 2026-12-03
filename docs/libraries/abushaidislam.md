@@ -1,16 +1,12 @@
 ---
 name: Abu Shaid (Syed) UI
-url: "https://syed.flinkeo.online"
-repo: "https://github.com/abushaidislam/abushaidislam"
-licence: MIT per the site; the GitHub repo shows no licence
-cost: free; a Sponsors page exists
-layers: [behaviour, motion, material, sound]
-install: null
-status: tried
-verdict: idea bank
-good_for: [tactile hardware-style widgets, cursor-reactive liquid and ASCII effects, spring sliders and wheel inputs, isometric card stacks]
-tried_on: 2026-12-03
-example: null
+use_it_for: Tactile spring widgets, cursor-reactive ASCII and liquid effects, retro hardware widgets with click sounds
+category: [Hardware and instrument panels, Glyph and ASCII fields]
+tags: []
+tried: yes
+made_with: []
+link: "https://syed.flinkeo.online"
+price: Free; a Sponsors page exists
 ---
 
 # Abu Shaid (Syed) UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Syed (Abu Shaid), a developer in Dhaka, as a personal portfolio plus component registry. The site shows 73 components and 14 blocks and cites 21st.dev views; the GitHub repo for the portfolio had 1 star and was pushed 2026-12-02.
+
+Source: https://github.com/abushaidislam/abushaidislam · MIT per the site; the GitHub repo shows no licence
 
 ## How to recognise it
 
@@ -39,7 +37,9 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 - Licence: the site states MIT but the portfolio repo has no licence file; licences do not gate the lab.
 - Quality is uneven and many items are plain marketing sections. Free.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-03.
 
 A comparison build, 3 December 2026: `app/lab/compare/toast/abushaidislam/` (`task-notification-stack`, verbatim).
 

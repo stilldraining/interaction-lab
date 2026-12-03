@@ -1,16 +1,12 @@
 ---
 name: text-ui
-url: "https://joelachance.github.io/text-ui/docs"
-repo: "https://github.com/joelachance/text-ui"
-licence: none stated
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [pointer-following layered stroke text, echo trail headlines]
-tried_on: null
-example: null
+use_it_for: "One item, EchoText: layered stroke text that shifts with the pointer to leave an echo trail"
+category: [Kinetic type, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://joelachance.github.io/text-ui/docs"
+price: Free
 ---
 
 # text-ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By joelachance (as shown on GitHub). A single-item shadcn registry holding EchoText. Repo has 8 stars and was last pushed 2026-05-14.
+
+Source: https://github.com/joelachance/text-ui · none stated
 
 ## How to recognise it
 
@@ -34,7 +32,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - Repo has a demo gif and mp4. No licence file found in the README or listing.
 - One effect only.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@text-ui`).
 

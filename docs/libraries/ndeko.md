@@ -1,16 +1,12 @@
 ---
 name: ndekoui
-url: "https://ui.ndekocode.dev"
-repo: "https://github.com/NdekoCode/ndekoui"
-licence: MIT
-cost: free
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [state-change animation across many control variants, agent run and chat blocks, shared motion presets with reduced-motion fallbacks, ready-made blocks and templates]
-tried_on: null
-example: null
+use_it_for: 1,216 items built on Base UI and motion where every state change animates; mostly app blocks. Check motion-presets and the agent-run pieces
+category: [Controls and dials, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.ndekocode.dev"
+price: Free
 ---
 
 # ndekoui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 React components by NdekoCode, built on Base UI, motion and Tailwind CSS 4, with an MCP server. Repo has 10 stars, last push 2026-11-26; the repo description counts 685 components, 66 blocks and 10 templates, while the site says 842 variants, 150 blocks and 21 templates.
+
+Source: https://github.com/NdekoCode/ndekoui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Items such as button-58 (hold two seconds to fill and confirm) and card-07 (rolling weekly figures) show the detail level; most variants are conventional UI.
 - Large and mostly standard, so searching it with the MCP server beats browsing.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@ndeko`).
 

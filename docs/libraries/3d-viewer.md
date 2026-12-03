@@ -1,16 +1,12 @@
 ---
 name: shadcn-3d-viewer
-url: "https://shadcn-3d-viewer.vercel.app"
-repo: "https://github.com/michidk/shadcn-3d-viewer"
-licence: MIT
-cost: free
-layers: [3d]
-install: null
-status: candidate
-verdict: watch
-good_for: [inspecting glTF models, camera switching and screenshots, scene inspector panel]
-tried_on: null
-example: null
+use_it_for: Composable React Three Fiber model viewer with cameras, animation controls, inspector and screenshots
+category: [3D and splats, Tools and directories]
+tags: []
+tried: no
+made_with: []
+link: "https://shadcn-3d-viewer.vercel.app"
+price: Free
 ---
 
 # shadcn-3d-viewer
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A source-owned 3D model viewer for shadcn/ui by michidk, built on React Three Fiber. The repo has 2 stars and was last pushed 2026-12-02. The registry lists 4 items.
+
+Source: https://github.com/michidk/shadcn-3d-viewer · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 1–100. **Not tried yet.**
 - Very new and tiny (2 stars). The site is a single-page app with little text, so demo details were not readable.
 - Free and MIT.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@3d-viewer`).
 

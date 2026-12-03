@@ -1,16 +1,12 @@
 ---
 name: Siteplane UI
-url: "https://ui.siteplane.io"
-repo: "https://github.com/LukasvanUden/siteplane-ui"
-licence: custom Siteplane UI License (MIT-style grant, but you may not sell a UI kit or component library built on it)
-cost: free
-layers: [behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [finished SaaS interface parts, agent chat and trace rows, animated icon buttons, dashboard shells]
-tried_on: null
-example: null
+use_it_for: Large polished SaaS kit on Base UI and React Aria; few showpiece effects, but useful agent-chat parts
+category: [Controls and dials, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.siteplane.io"
+price: Free
 ---
 
 # Siteplane UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Lukas van Uden. A SaaS UI kit built on Base UI and React Aria with a skill for coding agents. 783 registry items including many example items; the repo has 12 stars and was last pushed 2026-11-15.
+
+Source: https://github.com/LukasvanUden/siteplane-ui · custom Siteplane UI License (MIT-style grant, but you may not sell a UI kit or component library built on it)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Free with full source. The licence is a custom MIT-style text with a clause that bars selling a UI kit or component library built from it (rewrites by AI count too).
 - GitHub reports NOASSERTION. Not a source of generative or shader material.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@siteplane`).
 

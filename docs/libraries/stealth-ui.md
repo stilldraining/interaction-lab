@@ -1,16 +1,12 @@
 ---
 name: Stealth UI
-url: "https://www.stealth.pm/ui"
-repo: null
-licence: not found
-cost: free (all 326 items served openly; no pricing found)
-layers: [behaviour, motion, sound]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [rotary dials and detent sliders, springy tactile controls, morphing dialogs and popovers, dynamic island pills]
-tried_on: null
-example: null
+use_it_for: "326 micro-interaction components with springs on everything: dial, detent-slider, speed-dial, morph-dialog"
+category: [Interface motion, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://www.stealth.pm/ui"
+price: Free (all 326 items served openly; no pricing found)
 ---
 
 # Stealth UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Stealth UI, the component library on stealth.pm, a hand-kept index of interface craft (no maker name credited on the pages I read). 326 registry items; no source repo found; the nearest GitHub repo is paragonhq/stealth-skills (MIT, 0 stars) for agent skills.
+
+Source: no public repo · not found
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Install `tokens` first (colours, shadows, easing, keyframes in `styles/stealth.css`, imported after Tailwind); components land in `components/ui/`.
 - Licence not found on the pages or an owning repo, so check before relying on it.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@stealth`).
 

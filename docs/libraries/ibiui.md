@@ -1,16 +1,12 @@
 ---
 name: ibiUI
-url: "https://ui.ibidi.dev"
-repo: null
-licence: none stated; free items open, Pro items gated
-cost: 20 free items; Pro $19/mo (yearly option 35% off)
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [spring dock and magnetic button, AI chat and tool-approval widgets, toast stacks and drag-to-confirm]
-tried_on: null
-example: null
+use_it_for: Spring-physics React components with AI-interface pieces; about half are Pro-only
+category: [Interface motion, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://ui.ibidi.dev"
+price: "20 free items; Pro $19/mo (yearly option 35% off)"
 ---
 
 # ibiUI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by ibidi (site is ui.ibidi.dev, titled ibiUI). Motion-first React, Tailwind and Motion components with MCP connectors. No source repo found. The directory marks its status as degraded.
+
+Source: no public repo · none stated; free items open, Pro items gated
 
 ## How to recognise it
 
@@ -37,7 +35,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - The directory flags status as degraded; item downloads for free items worked when tested (one free file returned 200).
 - No licence text found for the free items.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@ibiui`).
 

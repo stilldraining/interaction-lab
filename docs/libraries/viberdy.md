@@ -1,16 +1,12 @@
 ---
 name: viberdy.dev
-url: "https://viberdy.dev"
-repo: "https://github.com/viberdy-dev/ui"
-licence: MIT with Commons Clause (no selling the components themselves)
-cost: free for 187 components; Pro $27/month or $179 lifetime for all 468 assets; Agency $499; Team $15/seat/month
-layers: [motion, material, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [glass and refraction effects, dither and ASCII transitions, tactile press and drag controls, kinetic type headings]
-tried_on: null
-example: null
+use_it_for: Dense set of crafted React components in many named styles (glass, dither, aurora, squish); free items are very imaginative
+category: [Hardware and instrument panels, Glass and refraction]
+tags: []
+tried: no
+made_with: []
+link: "https://viberdy.dev"
+price: "Free for 187 components; Pro $27/month or $179 lifetime for all 468 assets; Agency $499; Team $15/seat/month"
 ---
 
 # viberdy.dev
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by viberdy.dev. Animated React and Tailwind components grouped in design styles, each shipped with an AI prompt; 187 are free and 468 assets exist including Pro. Repo viberdy-dev/ui has 4 stars, last pushed 2026-10-24.
+
+Source: https://github.com/viberdy-dev/ui · MIT with Commons Clause (no selling the components themselves)
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - Licence is MIT plus Commons Clause: free to use in products, not to sell or redistribute the components themselves. Pro is a subscription or lifetime purchase; the lab should stay on the free items unless the user pays.
 - Quality is uneven across the 187; very new repo with few stars.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@viberdy`).
 

@@ -1,16 +1,12 @@
 ---
 name: Corsair UI
-url: "https://corsairui.vercel.app"
-repo: "https://github.com/KevinGirelli/corsair-ui"
-licence: MIT
-cost: free
-layers: [behaviour, motion, field]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [animated text effects, pointer effects like magnetic and spotlight, WebGL gradient and contour fields, scroll scenes and split-flap boards]
-tried_on: null
-example: null
+use_it_for: "148 copy-in parts: scramble, split-flap and dissolve text, magnetic, spotlight, WebGL warp-gradient, topography, scroll-scene"
+category: [Kinetic type, "Fluid, cursor and distortion"]
+tags: []
+tried: no
+made_with: []
+link: "https://corsairui.vercel.app"
+price: Free
 ---
 
 # Corsair UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By KevinGirelli, as credited in the repo. Copy-and-own React components for Tailwind CSS 3 and 4 with a nautical chart theme on its site. Repo has 5 stars; last push 2026-11-30. Also installable from the shadcn registry directory as @corsair-ui.
+
+Source: https://github.com/KevinGirelli/corsair-ui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - Install through the shadcn registry directory: pnpm dlx shadcn@latest add @corsair-ui/<name>. The registry JSON is served from kevingirelli.github.io/corsair-ui/r.
 - Free, MIT; a Sponsor link is on the site but no paid tier was found.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@corsair-ui`).
 

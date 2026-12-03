@@ -1,16 +1,12 @@
 ---
 name: Dot
-url: "https://bydot.co"
-repo: null
-licence: none stated
-cost: free tier (8 of 20 items); Pro $12/month or $79/year
-layers: [material, 3d, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [Particle logo and liquid metal logo, Dot-matrix clock, Preloader sequences on Framer Motion]
-tried_on: null
-example: null
+use_it_for: Small catalogue of showpiece components; only the free eight install without a token (liquid-metal, particle-logo, dot-clock)
+category: [Dot-matrix displays and loaders, Particles]
+tags: []
+tried: no
+made_with: []
+link: "https://bydot.co"
+price: "Free tier (8 of 20 items); Pro $12/month or $79/year"
 ---
 
 # Dot
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Dot (building in public as @Dha__runX per the site footer). Motion-first React and Framer components with an MCP server. No source repo found. Registry status read as degraded.
+
+Source: no public repo · none stated
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Cost: free forever for free items; Pro $12/month or $79/year, one developer licence.
 - Provides an MCP server at bydot.co/api/mcp and one-click Framer export. No licence stated for the free source.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@dot`).
 

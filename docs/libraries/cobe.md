@@ -1,16 +1,12 @@
 ---
 name: cobe
-url: https://cobe.vercel.app
-repo: https://github.com/shuding/cobe
-licence: MIT
-cost: free
-layers: [field]
-install: npm i -E cobe@2.1.0
-status: adopted
-verdict: adopt
-good_for: [dot-matrix globe with markers, animated arcs between places, globe-to-flat-map morph, a tiny no-dependency hero visual]
-tried_on: 2026-12-02
-example: app/lab/globe/
+use_it_for: Dot-matrix globe with markers, animated arcs and a flatten-to-map morph; 0.1 ms/frame
+category: ["Globes, maps and contours", Dot-matrix displays and loaders]
+tags: []
+tried: yes
+made_with: []
+link: "https://cobe.vercel.app"
+price: Free
 ---
 
 # cobe
@@ -18,6 +14,8 @@ example: app/lab/globe/
 ## What it is
 
 Shu Ding's small WebGL globe drawn as a dot matrix, with no dependencies. Version 2.1.0 was published on 2 December 2026, the day we tried it.
+
+Source: https://github.com/shuding/cobe · MIT
 
 ## How to recognise it
 
@@ -55,7 +53,9 @@ Tried on 2 December 2026 with 2.1.0 in Next 16.4 and React 19.3.
 - Draw anything except the land dot map: no country borders, no custom shapes.
 - Handle input: drag and inertia are yours to build.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E cobe@2.1.0`; example `app/lab/globe/`.
 
 `app/lab/globe/_components/edge-globe.tsx`, at http://localhost:3010/lab/globe:
 - **The scene:** a London hub (gold) and nine edge locations (teal), with violet arcs that draw out from the hub, hold, then let their tail chase the head away, staggered across the locations.

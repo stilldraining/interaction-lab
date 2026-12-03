@@ -1,16 +1,12 @@
 ---
 name: usva
-url: "https://usva.build"
-repo: "https://github.com/matt-pasek/usva"
-licence: "MIT + Commons Clause (components may be used in apps and products but not sold, sublicensed or redistributed as components; npm package lists 'SEE LICENSE IN LICENSE.md')"
-cost: free
-layers: [field, motion, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [WebGL atmosphere backgrounds, dark moody control panels, ogl shader rooms behind UI, a themed token system]
-tried_on: null
-example: null
+use_it_for: Eight ogl WebGL atmospheres (hehku, loimu, utu and more) to put a living room behind controls and cards
+category: [Shaders and backgrounds, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://usva.build"
+price: Free
 ---
 
 # usva
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Built by Matt Pasek (matt-pasek). A React design language in three themes (kajo dark and atmospheric, sisu dense and quick, savi light) on one token vocabulary, with 79 components and 8 WebGL atmospheres. Repo has 4 stars; last push 2026-11-18; npm @usva-ui/react is at 1.0.4.
+
+Source: https://github.com/matt-pasek/usva · MIT + Commons Clause (components may be used in apps and products but not sold, sublicensed or redistributed as components; npm package lists 'SEE LICENSE IN LICENSE.md')
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - Licence is MIT + Commons Clause: fine to use in made work, not to resell or re-publish the components. GitHub API shows NOASSERTION.
 - Items use https://usva.build/r/{name}.json URLs for their registry dependencies; installing one pulls in the core files with it.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@usva`).
 

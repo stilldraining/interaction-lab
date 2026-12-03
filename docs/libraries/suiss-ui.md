@@ -1,16 +1,12 @@
 ---
 name: suiss/ui
-url: "https://suiss.app/ui"
-repo: "https://github.com/e-suiss/ui"
-licence: MIT
-cost: free
-layers: [behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [iOS-style pickers and swipe actions, Dynamic island and preview context menu, Pull-to-refresh and section index, Full chart and block set]
-tried_on: null
-example: null
+use_it_for: Big cross-platform kit with a minimal look; mine island, wheel-picker, swipe-actions and preview-menu for iOS-style interactions
+category: [Controls and dials, Charts and data]
+tags: []
+tried: no
+made_with: []
+link: "https://suiss.app/ui"
+price: Free
 ---
 
 # suiss/ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by e-suiss (as credited). Copy-paste components, patterns, interactions, charts and blocks for React, React Native, SwiftUI and Jetpack Compose. Repo has 24 stars, last pushed 2026-11-27.
+
+Source: https://github.com/e-suiss/ui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 - Free and MIT. Install is via the `{style}` registry URL or its own CLI (`npx @esuiss/ui init`); the web registry covers React only, mobile versions come from its CLI.
 - Mostly standard app UI, so few generative or visual pieces.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@esuiss`).
 

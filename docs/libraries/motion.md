@@ -1,16 +1,12 @@
 ---
 name: Motion
-url: https://motion.dev
-repo: https://github.com/motiondivision/motion
-licence: MIT
-cost: free
-layers: [motion]
-install: npm i motion (have 14.x)
-status: adopted
-verdict: adopt
-good_for: [springs, layout animation, drag, gesture]
-tried_on: 2026-10-11
-example: components/
+use_it_for: "All DOM and SVG motion: springs, layout, drag"
+category: [Interface motion]
+tags: []
+tried: yes
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)", "[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)", "[Sonar](https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+link: "https://motion.dev"
+price: Free
 ---
 
 # Motion
@@ -18,6 +14,8 @@ example: components/
 ## What it is
 
 The React animation library by Matt Perry (formerly Framer Motion). Import from `motion/react`. The Motion MCP and skill are connected.
+
+Source: https://github.com/motiondivision/motion · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,9 @@ The React animation library by Matt Perry (formerly Framer Motion). Import from 
 - **Filter keyframes:** list the same functions in the same order in every keyframe (`brightness() blur()` throughout), or they don't blend.
 - **Inertia snap:** `animate(value, value.get(), { type: "inertia", velocity, modifyTarget })` left a slow release unsnapped (272° with a 5° snap) in the compass dial. Projecting the throw (`value + velocity × 0.35`), snapping it and springing there with `velocity` was dependable. See `app/lab/motion-extras/_components/compass-readout.tsx`.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-10-11; install `npm i motion (have 14.x)`; example `components/`.
 
 Every replica: Pill Nav, Segmented Nav, Jelly Control, Action Split, Reveal to Copy, Value Slider, Halogen Timer, Vibe Select and the rest under `components/`. Looks these pieces already do with Motion alone:
 - **Width morph to fit content:** Collapsing Sidebar, Email Invite, Pill Nav.

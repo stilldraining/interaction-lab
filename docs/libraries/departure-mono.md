@@ -1,16 +1,12 @@
 ---
 name: Departure Mono
-url: https://departuremono.com
-repo: https://github.com/rektdeckard/departure-mono
-licence: SIL Open Font License 1.1 (font); MIT (site code)
-cost: free
-layers: [material]
-install: public/lab/fonts/departure-mono/DepartureMono-Regular.woff2 (from the repo's public/assets) with next/font/local
-status: tried
-verdict: adopt
-good_for: [pixel HUD tags and readouts, ASCII and block-character art, lo-fi monospace numbers, textmode.js glyph fields]
-tried_on: 2026-12-02
-example: app/lab/departure-mono/
+use_it_for: "Pixel monospace font (OFL) for HUD, ASCII and block-character pieces; crisp at multiples of 11px; no ● ○"
+category: [Fonts]
+tags: []
+tried: yes
+made_with: []
+link: "https://departuremono.com"
+price: Free
 ---
 
 # Departure Mono
@@ -21,6 +17,8 @@ A monospaced pixel font with a lo-fi, techy look, by Helena Zhang. The site and 
 - **Licence:** the font is under the SIL Open Font License 1.1; the site's code is MIT.
 - **Release:** v1.500 (May 2025), with OTF, WOFF and WOFF2.
 - **It isn't on npm.**
+
+Source: https://github.com/rektdeckard/departure-mono · SIL Open Font License 1.1 (font); MIT (site code)
 
 ## How to recognise it
 
@@ -45,7 +43,9 @@ Tried on 2 December 2026 with v1.500 in Next 16.4.
   - **Missing:** ● and ○ (they fall back to another font).
 - **No console errors.**
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `public/lab/fonts/departure-mono/DepartureMono-Regular.woff2 (from the repo's public/assets) with next/font/local`; example `app/lab/departure-mono/`.
 
 `app/lab/departure-mono/`, at http://localhost:3010/lab/departure-mono.
 - **A HUD panel:** "NODE-07 · 99.9%", a ticking uptime readout, "EDGE · LONDON" at 33 px, req/s, p99 and error stats at 22 px, and a block-character progress bar.

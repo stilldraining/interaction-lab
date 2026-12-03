@@ -1,16 +1,12 @@
 ---
 name: lygia
-url: https://lygia.xyz
-repo: https://github.com/patriciogonzalezvivo/lygia
-licence: Prosperity Public License 3.0.0 (non-commercial; 30-day commercial trial) or paid Patron licence
-cost: free for non-commercial use; commercial use needs a Patron licence
-layers: [material, field]
-install: npm i -E lygia@1.4.1
-status: tried
-verdict: idea bank
-good_for: [noise and fbm and voronoi for lab shader prototypes, SDFs and palettes and dither as GLSL building blocks, generative shader fields on Paper's ShaderMount]
-tried_on: 2026-12-02
-example: app/lab/lygia/
+use_it_for: GLSL building blocks (fbm, voronoi, palettes, dither) for lab shader fields; inline its includes on the server
+category: [Shaders and backgrounds]
+tags: []
+tried: yes
+made_with: []
+link: "https://lygia.xyz"
+price: Free for non-commercial use; commercial use needs a Patron licence
 ---
 
 # lygia
@@ -32,6 +28,8 @@ Each function is its own file that `#include`s what it needs, with include guard
 - Commercial use after the trial needs the paid Patron licence.
 
 We publish recordings, not code, so the licence doesn't limit the lab; it stays here as a fact.
+
+Source: https://github.com/patriciogonzalezvivo/lygia · Prosperity Public License 3.0.0 (non-commercial; 30-day commercial trial) or paid Patron licence
 
 ## How to recognise it
 
@@ -65,7 +63,9 @@ The program linked first time; no edits to lygia were needed.
 
 **Not measured:** GPU cost per frame (Paper's render call returned at once, so a timer query would be needed).
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E lygia@1.4.1`; example `app/lab/lygia/`.
 
 `app/lab/lygia/`, at http://localhost:3010/lab/lygia: a "signal field" card (`_components/signal-field.tsx`, shader in `signal-field-shader.ts`).
 - **The field:** violet domain-warped fbm, with a drifting voronoi lattice of teal nodes that ride the warp.

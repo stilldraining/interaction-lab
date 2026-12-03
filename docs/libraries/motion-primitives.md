@@ -1,16 +1,12 @@
 ---
 name: Motion Primitives
-url: https://www.motion-primitives.com
-repo: https://github.com/ibelick/motion-primitives
-licence: MIT
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [small clean Motion building blocks, sliding and animated numbers, text roll and morph and scramble, magnetic and tilt and spotlight]
-tried_on: null
-example: null
+use_it_for: Small clean Motion building blocks; sliding and animated numbers; text roll and morph and scramble
+category: [Interface motion, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://www.motion-primitives.com"
+price: Free
 ---
 
 # Motion Primitives
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A small, clean set of Motion and Tailwind primitives by ibelick, in an understated product-UI style. About 7,100 stars, pushed September 2026; its README says beta. The site refused our fetch (403).
+
+Source: https://github.com/ibelick/motion-primitives · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Items:** `sliding-number`, `animated-number`, `text-roll`, `text-morph`, `text-scramble`, `text-shimmer`, `cursor`, `magnetic`, `glow-effect`, `progressive-blur`, `tilt`, `spotlight`.
 - **No** shaders, physics, dot matrix or glass.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@motion-primitives`), passed on by the main thread.
 

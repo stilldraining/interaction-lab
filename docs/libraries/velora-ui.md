@@ -1,16 +1,12 @@
 ---
 name: Velora UI
-url: "https://velora.colorlib.com"
-repo: "https://github.com/ColorlibHQ/velora-ui"
-licence: MIT
-cost: free; Pro application blocks $149 one-off (listed as coming soon, waitlist)
-layers: [motion, field]
-install: null
-status: candidate
-verdict: watch
-good_for: [landing page sections, background fields and beams, text effects and tickers, scroll effects]
-tried_on: null
-example: null
+use_it_for: Free animated components and section blocks for marketing pages; mostly familiar patterns, light on novelty
+category: [Kits and sections, Kinetic type]
+tags: []
+tried: no
+made_with: []
+link: "https://velora.colorlib.com"
+price: "Free; Pro application blocks $149 one-off (listed as coming soon, waitlist)"
 ---
 
 # Velora UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Colorlib. A free MIT library of 101 animated React components and 31 marketing section blocks for Tailwind CSS 4 and shadcn/ui, with a SaaS landing template. Repo has 70 stars, last pushed 2026-11-02.
+
+Source: https://github.com/ColorlibHQ/velora-ui · MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - Free tier is all MIT. A paid Pro tier (114 application blocks, chart kit, $149 personal one-off) is shown as coming soon. Few items are visually novel; nothing here beats the lab's existing libraries on interactions.
 - Not found: any 3D, shader or sound items.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@velora`).
 

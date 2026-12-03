@@ -1,16 +1,12 @@
 ---
 name: Kokonut UI
-url: https://kokonutui.com
-repo: https://github.com/kokonut-labs/kokonutui
-licence: MIT (free items); Kokonut UI Pro is paid
-cost: 126 free items; Pro adds premium components, blocks and templates
-layers: [behaviour, motion, material]
-install: npx shadcn@latest add @kokonutui/wheel-picker @kokonutui/detent-dial @kokonutui/split-flap-text @kokonutui/liquid-glass-card
-status: tried
-verdict: adopt
-good_for: [lens roller (wheel picker with inertia and snap), tactile dials with detents, split-flap boards, physical controls (pull cord and tear button and slide to confirm), glass cards]
-tried_on: 2026-12-02
-example: app/lab/kokonut/
+use_it_for: "Physical-feeling controls (MIT): wheel picker (lens roller), detent dial, split-flap board, pull cord, slide to confirm"
+category: [Controls and dials, Hardware and instrument panels]
+tags: []
+tried: yes
+made_with: []
+link: "https://kokonutui.com"
+price: 126 free items; Pro adds premium components, blocks and templates
 ---
 
 # Kokonut UI
@@ -20,6 +16,8 @@ example: app/lab/kokonut/
 A shadcn registry of 126 free components by Kokonut Labs (files credit @dorianbaffier). The repo has about 2,500 stars and was pushed 2 December 2026. Many items are physical-feeling controls: detent dial, wheel picker, pull cord, tear button, hold button, slide to confirm, liquid slider, split-flap and glitch text, receipt printer. It's built with Tailwind, Motion and shadcn.
 - **Agent-ready:** its own MCP server (`https://kokonutui.com/mcp`, which adds a skill), `llms.txt`, and the shadcn MCP.
 - **Licence:** free items are MIT, credited in each file's header (`@license: MIT`). Kokonut UI Pro is a paid add-on.
+
+Source: https://github.com/kokonut-labs/kokonutui · MIT (free items); Kokonut UI Pro is paid
 
 ## How to recognise it
 
@@ -60,7 +58,9 @@ Tried on 2 December 2026 with four items through shadcn 4.21.4, in Next 16.4, Re
 - **Lint:** four files trip our React Compiler rules (mostly `react-hooks/refs`). Each carries a one-line, rule-specific disable; their code is unchanged.
 - **The dial's drag must start on the knob itself.** Our test drag began just outside it and did nothing.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @kokonutui/wheel-picker @kokonutui/detent-dial @kokonutui/split-flap-text @kokonutui/liquid-glass-card`; example `app/lab/kokonut/`.
 
 `app/lab/kokonut/`, at http://localhost:3010/lab/kokonut: a **departures board**.
 - **The dial** picks a city (nine stops), with a soundcn tick per detent that rises in pitch.

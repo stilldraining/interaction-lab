@@ -1,16 +1,12 @@
 ---
 name: mewo
-url: "https://www.mewo-ui.com"
-repo: "https://github.com/xmustafa5/mewo-ui"
-licence: MIT
-cost: free
-layers: [field, motion, 3d]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [raw WebGL 2 picture fields and galleries, living text effects like venom, pointer-reactive dot and gradient fields, scroll-driven stages with GSAP]
-tried_on: null
-example: null
+use_it_for: "Free WebGL 2 effects and scroll stages: venom text, picture clouds, spring dot grid, concave carousels. Reduced-motion safe"
+category: [Shaders and backgrounds, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://www.mewo-ui.com"
+price: Free
 ---
 
 # mewo
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Animated React components and page sections for shadcn/ui, powered by Motion and GSAP, by xmustafa5 (repo 15 stars, last push 2026-11-02). 42 items; each installs only the dependency it needs.
+
+Source: https://github.com/xmustafa5/mewo-ui · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Every item respects prefers-reduced-motion per the registry description.
 - Written for Tailwind CSS v4. Mostly picture-driven, so you supply the images.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@mewo`).
 

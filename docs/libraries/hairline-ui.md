@@ -1,16 +1,12 @@
 ---
 name: Hairline UI
-url: https://hairlineui.com/ui
-repo: null
-licence: MIT (265 free components and blocks, including everything in the public registry); templates, Pro blocks and mascots under a paid licence
-cost: free registry; templates $39 each; All-Access $159; Mascots $49
-layers: [motion, behaviour, material]
-install: null
-status: candidate
-verdict: try
-good_for: [every state change morphs in one dependency-free file, odometer number roll, lens bars, aperture camera key, wheel picker, card deck, status button and delete with undo and shatter away]
-tried_on: null
-example: null
+use_it_for: Every state change morphs in one dependency-free file; odometer number roll; lens bars
+category: [Interface motion, Numbers and split-flap]
+tags: []
+tried: no
+made_with: []
+link: "https://hairlineui.com/ui"
+price: "Free registry; templates $39 each; All-Access $159; Mascots $49"
 ---
 
 # Hairline UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Interaction-first React components where every state change morphs, one file each, with no animation library and hairline borders, by Hairline UI. There's no public component repo; read the source through the registry.
+
+Source: no public repo · MIT (265 free components and blocks, including everything in the public registry); templates, Pro blocks and mascots under a paid licence
 
 ## How to recognise it
 
@@ -38,7 +36,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Needs:** only `lucide-react`; many items share `ui-interaction-motion.ts`.
 - **Paid:** templates, Pro blocks (a token) and WebGL2 mascots, which need the user's OK.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@hairline`), passed on by the main thread.
 

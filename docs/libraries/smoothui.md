@@ -1,16 +1,12 @@
 ---
 name: SmoothUI
-url: https://smoothui.dev
-repo: https://github.com/educlopez/smoothui
-licence: MIT
-cost: free
-layers: [motion, behaviour, material, field]
-install: npx shadcn@latest add @smoothui/time-machine-stack @smoothui/card-swipe-deck @smoothui/animated-stepper @smoothui/holographic-foil @smoothui/shader-reveal-transition
-status: tried
-verdict: adopt
-good_for: [depth stack with focus pull (Time Machine), swipe to accept or dismiss deck, steppers driven by real state, holographic foil cards, WebGL shader transitions between views]
-tried_on: 2026-12-02
-example: app/lab/smoothui/
+use_it_for: "278 MIT parts: Time Machine depth stack with focus pull, swipe deck, stepper, holographic foil, WebGL shader transitions"
+category: [Toasts and card stacks, Interface motion]
+tags: []
+tried: yes
+made_with: []
+link: "https://smoothui.dev"
+price: Free
 ---
 
 # SmoothUI
@@ -24,6 +20,8 @@ A shadcn registry of 278 items by Edu Calvo (educlopez on GitHub). The repo is M
 - page sections and AI chat parts.
 
 It's built with React, Tailwind, shadcn and Motion, and has its own CLI and MCP support.
+
+Source: https://github.com/educlopez/smoothui · MIT
 
 ## How to recognise it
 
@@ -72,7 +70,9 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
 - **Lint:** four files trip our React Compiler rules (`refs`, `set-state-in-effect`, `preserve-manual-memoization`). Each carries a one-line, rule-specific disable; their code is unchanged.
 - **The tokens are worth knowing about** before installing a token-using item into a shared theme.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @smoothui/time-machine-stack @smoothui/card-swipe-deck @smoothui/animated-stepper @smoothui/holographic-foil @smoothui/shader-reveal-transition`; example `app/lab/smoothui/`.
 
 `app/lab/smoothui/`, at http://localhost:3010/lab/smoothui: five parts filled with lab content.
 - **A swipe deck** of catalogue candidates: right to try, left to skip.

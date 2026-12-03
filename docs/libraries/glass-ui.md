@@ -1,16 +1,12 @@
 ---
 name: Glass UI
-url: "https://glass-ui.crenspire.com"
-repo: "https://github.com/crenspire/glass-ui"
-licence: none stated (GitHub reports no licence; 105 stars)
-cost: free
-layers: [material]
-install: null
-status: candidate
-verdict: watch
-good_for: [glassmorphic standard controls, glow and shimmer effects, Apple-style frosted surfaces]
-tried_on: null
-example: null
+use_it_for: A broad set of frosted glass shadcn-style controls; useful as a look, thin on interaction
+category: [Glass and refraction, Controls and dials]
+tags: []
+tried: no
+made_with: []
+link: "https://glass-ui.crenspire.com"
+price: Free
 ---
 
 # Glass UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By Crenspire (repo crenspire/glass-ui, 105 stars, last push 2026-10-14). Describes itself as 40+ glassmorphic React components with Apple-inspired design; the registry lists 50 items.
+
+Source: https://github.com/crenspire/glass-ui · none stated (GitHub reports no licence; 105 stars)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Free; no licence file was found on the repo, so the terms are unclear.
 - Looks only; no new interaction ideas beyond hover glow, shimmer and ripple.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@glass-ui`).
 

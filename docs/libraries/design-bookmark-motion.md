@@ -1,16 +1,12 @@
 ---
 name: DesignBookmark Motion
-url: https://designbookmark.com/motion
-repo: null
-licence: none stated for the listed code; each linked source has its own
-cost: free to browse
-layers: [motion, behaviour, material]
-install: copy and paste per item
-status: candidate
-verdict: watch
-good_for: [finding parts to study (wheel picker and fan cards and notification stack and glass lens), pointing to Kokonut UI and SmoothUI items]
-tried_on: null
-example: null
+use_it_for: A directory to find parts (wheel picker, fan cards, stacks); go to each item's source for the licence
+category: [Tools and directories]
+tags: []
+tried: no
+made_with: []
+link: "https://designbookmark.com/motion"
+price: Free to browse
 ---
 
 # DesignBookmark Motion
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 The "Motion" section of DesignBookmark, a directory of design tools and sites. About 84 animated components, each with "Copy code" and copy-for-agent buttons. About 55 are DesignBookmark's own listings; the rest link out to Kokonut UI and SmoothUI.
+
+Source: no public repo · none stated for the listed code; each linked source has its own
 
 ## How to recognise it
 
@@ -41,7 +39,9 @@ From the site, 2 December 2026. **It's a directory, not one library.**
 - **Code:** per item, with varying dependencies. The Glass lens we read is plain HTML, CSS and JS.
 - **Licence:** the directory's terms state no licence for the listed code. For Kokonut and SmoothUI items, the licence is on those sites. We publish recordings, not code, so we can copy and adapt any item for the lab; credit its author.
 
-## What we made with it
+## What we tried
+
+*Install, from its docs (not run):* `copy and paste per item`
 
 Nothing yet. Candidate from the user's Resources library, passed on by the main thread.
 

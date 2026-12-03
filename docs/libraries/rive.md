@@ -1,16 +1,12 @@
 ---
 name: Rive
-url: https://rive.app
-repo: https://github.com/rive-app/rive-react
-licence: MIT runtime; editor is commercial
-cost: runtime free; the editor needs a paid plan to export files
-layers: [motion, behaviour]
-install: npm i -E @rive-app/react-canvas@4.41.0
-status: tried
-verdict: idea bank
-good_for: [designer-made animated widgets driven from React by data binding, state-machine gauges and dashboards, two-way data where React sets values and the file fires triggers back]
-tried_on: 2026-12-02
-example: app/lab/rive/
+use_it_for: "Designer-made `.riv` widgets driven from React by two-way data binding; needs the paid editor to make files. Serve its wasm locally"
+category: [Interface motion]
+tags: []
+tried: yes
+made_with: []
+link: "https://rive.app"
+price: Runtime free; the editor needs a paid plan to export files
 ---
 
 # Rive
@@ -18,6 +14,8 @@ example: app/lab/rive/
 ## What it is
 
 A design tool and runtime for interactive animation, by Rive Inc. A designer builds an artboard in the Rive editor with a state machine and a **view model** (typed properties: numbers, strings, enums, colours, triggers, lists). They export it as a `.riv` file, and the runtime plays it on a canvas. `@rive-app/react-canvas` 4.41.0 wraps `@rive-app/canvas` 2.54.0 (Canvas 2D renderer, wasm core). There's also `@rive-app/react-webgl2`.
+
+Source: https://github.com/rive-app/rive-react · MIT runtime; editor is commercial
 
 ## How to recognise it
 
@@ -57,7 +55,9 @@ Tried on 2 December 2026 with 4.41.0 in Next 16.4 and React 19.3.
 
 **Not measured:** frame cost and load time. The pane was in dev mode; there the wasm took about 1.5 s, but dev timings say little. The JS chunk was about 180 KB over the wire, plus the wasm.
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npm i -E @rive-app/react-canvas@4.41.0`; example `app/lab/rive/`.
 
 `app/lab/rive/`, at http://localhost:3010/lab/rive.
 - **The file:** Rive's own `stocks.riv` from the [rive-react examples](https://github.com/rive-app/rive-react/tree/main/examples/public) (MIT, © 2021 Rive). It's fetched at runtime from GitHub and isn't in our repo.

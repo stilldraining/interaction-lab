@@ -1,16 +1,12 @@
 ---
 name: React95 UI
-url: "https://react95-ui.hjjam100.workers.dev/"
-repo: null
-licence: MIT (as shown on the site); original React95 is MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [Windows 95 bevelled controls and windows, 59 retro themes, nostalgic OS-style scenes]
-tried_on: null
-example: null
+use_it_for: A Windows 95 look for the whole shadcn set, with bevel utilities and 59 themes, for a retro desktop-style piece
+category: [Hardware and instrument panels, Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://react95-ui.hjjam100.workers.dev/"
+price: Free
 ---
 
 # React95 UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A port of React95 plus the rest of shadcn/ui in the Windows 95 look, from the hjjam100 workers host; author name not found. The original arturbien/React95 repo has 7304 stars, last pushed 2024-01-14; the port's own repo was not found.
+
+Source: no public repo · MIT (as shown on the site); original React95 is MIT
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 401–500. **Not tried yet.**
 - Dependencies: radix-ui on 33 items, plus recharts, cmdk, vaul, embla and others for restyled parts.
 - No motion beyond the look; the pull is purely the retro skin.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@react95-ui`).
 

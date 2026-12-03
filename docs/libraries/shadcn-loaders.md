@@ -1,16 +1,12 @@
 ---
 name: Shadcn Loaders
-url: "https://shadcn-loaders.vercel.app"
-repo: "https://github.com/Sammed-Chougule/Shadcn-Loaders"
-licence: MIT
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [pure CSS loading spinners, quick loader variants, dark mode ready loaders]
-tried_on: null
-example: null
+use_it_for: One loader component with 50 pure-CSS animated variants and no dependencies; handy for loading states
+category: [Dot-matrix displays and loaders]
+tags: []
+tried: no
+made_with: []
+link: "https://shadcn-loaders.vercel.app"
+price: Free
 ---
 
 # Shadcn Loaders
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A public registry that ships a single Loader component with 50 built-in variants. Repo Sammed-Chougule/Shadcn-Loaders has 19 stars, last pushed 2026-11-24; the author is not named on the registry page.
+
+Source: https://github.com/Sammed-Chougule/Shadcn-Loaders · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - Registry homepage field points to shadcnloaders.com; the vercel.app site hosts the demos.
 - Small ornamental pieces only; no interaction beyond a spinning state.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@shadcnloaders`).
 

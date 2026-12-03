@@ -1,16 +1,12 @@
 ---
 name: Ephemera
-url: https://ephemera.kerrshift.com
-repo: https://github.com/kerrshift/ephemera
-licence: MIT
-cost: free
-layers: [material, motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [paper and stationery material, receipts and tickets and boarding passes and polaroids, rubber stamps and wax seals and envelopes, print and tear-away keyframes]
-tried_on: null
-example: null
+use_it_for: Paper and stationery material; receipts and tickets and boarding passes and polaroids; rubber stamps and wax seals and envelopes
+category: [Kits and sections]
+tags: []
+tried: no
+made_with: []
+link: "https://ephemera.kerrshift.com"
+price: Free
 ---
 
 # Ephemera
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 A paper-and-stationery design system by Sahil Gangurde (lostmartian), published by KerrShift: shadcn-compatible components styled as typewriter buttons, ruled inputs and receipts, with six paper themes and five fonts. 4 stars, pushed 30 November 2026.
+
+Source: https://github.com/kerrshift/ephemera · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Papers:** set by `data-paper` (cream, kraft, ledger, blueprint, newsprint, carbon), with keyframes such as `paper-print`, `paper-tear-away` and `paper-tick`.
 - **Needs:** `radix-ui` and five fonts (Fraunces, IBM Plex Mono, Courier Prime, Caveat, Anton).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@ephemera`), passed on by the main thread.
 

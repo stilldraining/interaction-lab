@@ -1,16 +1,12 @@
 ---
 name: knot-ui
-url: "https://knot-ui.trupal.me"
-repo: null
-licence: none stated (repo not found)
-cost: free
-layers: [motion, material]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [cinematic hover buttons, 3D folder reveals with floating cards, a dithered view-transition theme toggle, a collapsing pill navbar]
-tried_on: null
-example: null
+use_it_for: "15 hover-driven showpieces: snowflake button, 3D flip button, fan and open folders, dithered theme toggle"
+category: [Interface motion, Hardware and instrument panels]
+tags: []
+tried: no
+made_with: []
+link: "https://knot-ui.trupal.me"
+price: Free
 ---
 
 # knot-ui
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 By the site trupal.me (no named author on its pages). A registry of animated React components for shadcn on Tailwind CSS v4 and Motion. 15 items; no public repo was found.
+
+Source: no public repo · none stated (repo not found)
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 601–631. **Not tried yet.**
 - No licence or source repo found; the description says Tailwind CSS v4 and Motion.
 - Mostly hover-driven; items are small showpieces rather than systems.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@knot-ui`).
 

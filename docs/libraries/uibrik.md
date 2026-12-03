@@ -1,16 +1,12 @@
 ---
 name: uibrik
-url: "https://uibrik.com"
-repo: "https://github.com/Malay146/uibrik"
-licence: MIT (free components only); Pro under a separate commercial licence
-cost: free; Pro is a one-off lifetime payment (price not found)
-layers: [motion, field, behaviour]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [text effects and scramble transitions, shader and grain backgrounds, tactile toggles and sliders, animated charts]
-tried_on: null
-example: null
+use_it_for: "154 free animated parts: text scrambles and reveals, shader backgrounds (halftone, grain, silk), squishy toggles and elastic sliders"
+category: [Kinetic type, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://uibrik.com"
+price: Free; Pro is a one-off lifetime payment (price not found)
 ---
 
 # uibrik
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by Malay146 as an MCP-installable kit for AI agents; the site says 378 components free and Pro together. The repo has 17 stars and was last pushed 2026-12-01.
+
+Source: https://github.com/Malay146/uibrik · MIT (free components only); Pro under a separate commercial licence
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 501–600. **Not tried yet.**
 - The registry carries only free items; Pro (225 pieces per its site) needs a licence key and a separate licence. The Pro lifetime price was not shown on the pages read.
 - Has an MCP server at uibrik.com/mcp and llms.txt.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@uibrik`).
 

@@ -1,16 +1,12 @@
 ---
 name: photocn
-url: "https://photocn.dev"
-repo: "https://github.com/rbbydotdev/photocn"
-licence: MIT
-cost: free
-layers: [material, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [WebGL image adjustments and curves, before and after image slider, filter picker with live looks, avatar cropper]
-tried_on: null
-example: null
+use_it_for: "A full WebGL photo editor as components: curves, filters, crop, histogram, before and after. Useful as a tool, not a motion kit"
+category: [Tools and directories, Shaders and backgrounds]
+tags: []
+tried: no
+made_with: []
+link: "https://photocn.dev"
+price: Free
 ---
 
 # photocn
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 photocn by rbbydotdev: a photo editor for shadcn/ui as typed React components on a WebGL engine, based in part on mini-photo-editor. Repo has 6 stars, last pushed 2026-10-07.
+
+Source: https://github.com/rbbydotdev/photocn · MIT
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Free, MIT. Sponsorship link on the site, no paid tier found.
 - Small and young (6 stars). It is an editing tool, so it suits a demo of image processing rather than a UI motion piece.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@photocn`).
 

@@ -1,16 +1,12 @@
 ---
 name: Hugeicons Animated
-url: "https://hugeicons-animated.com"
-repo: "https://github.com/enesgules/hugeicons-animated"
-licence: MIT (repo); icon shapes come from Hugeicons
-cost: free
-layers: [motion]
-install: null
-status: candidate
-verdict: idea bank
-good_for: [hover-animated icons in buttons and menus, small icon micro-interactions, a ready set of 227 animated glyphs]
-tried_on: null
-example: null
+use_it_for: "Animated Hugeicons for React: icons that move on hover, each installed as one source file"
+category: [Line art and illustration, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://hugeicons-animated.com"
+price: Free
 ---
 
 # Hugeicons Animated
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Made by enesgules (the repo owner; the page credits Hugeicons for the icon set and says the icons are animated by hand). A shadcn registry of animated React icons. Repo has 113 stars and was last pushed 2026-12-01.
+
+Source: https://github.com/enesgules/hugeicons-animated · MIT (repo); icon shapes come from Hugeicons
 
 ## How to recognise it
 
@@ -36,7 +34,7 @@ From its site, repo and registry index, Registries 201–300. **Not tried yet.**
 - Stand-outs by name: `notification-03` (the homepage example), `cloud-rain`, `cloud-lightning`, `battery-charging-01`, `credit-card`, `alarm-clock`.
 - Icons only: no controls, backgrounds or scene pieces.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Found in the shadcn registry directory pass (`@hugeicons-animated`).
 

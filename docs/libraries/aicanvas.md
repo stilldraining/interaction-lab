@@ -1,16 +1,12 @@
 ---
 name: AI Canvas
-url: https://aicanvas.me
-repo: https://github.com/aicanvas-me/aicanvas
-licence: MIT (about 98 free components); icons and Premium under the AI Canvas licences
-cost: free with an account; Premium $8.99 a month or $125 lifetime
-layers: [behaviour, motion]
-install: null
-status: candidate
-verdict: watch
-good_for: [per-component remix prompts for AI builders, a read-only MCP with install and props and audit tools, blind-pull and glass toggles, peel-corner reveal and radial toolbar and polaroid stack]
-tried_on: null
-example: null
+use_it_for: Per-component remix prompts for AI builders; a read-only MCP with install and props and audit tools; blind-pull and glass toggles
+category: [Kits and sections, Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://aicanvas.me"
+price: "Free with an account; Premium $8.99 a month or $125 lifetime"
 ---
 
 # AI Canvas
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Design systems (Andromeda) and standalone animated React components by AI Canvas, each with an AI "remix" prompt, plus an MCP server, icons and agent skills. 76 stars, pushed 1 December 2026.
+
+Source: https://github.com/aicanvas-me/aicanvas · MIT (about 98 free components); icons and Premium under the AI Canvas licences
 
 ## How to recognise it
 
@@ -35,7 +33,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Remix prompts:** each free component's page links a full prompt for recreating a variation.
 - **MCP:** `npx -y @aicanvas/mcp` (read-only), with tools such as `search_components`, `get_component_props`, `get_install_command`, `validate_usage` and `get_audit_checklist`. It returns metadata, not source; the same data is a plain GET (`/r/registry.json`, `/r/aicanvas-props.json`, `/components/<slug>.md`).
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@aicanvas`), passed on by the main thread.
 

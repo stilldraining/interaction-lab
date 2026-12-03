@@ -1,16 +1,12 @@
 ---
 name: EaseOut UI
-url: https://www.easeoutstudio.com
-repo: https://github.com/Darshh09/easeout-ui
-licence: MIT
-cost: free
-layers: [motion, behaviour]
-install: null
-status: candidate
-verdict: watch
-good_for: [curved image wall, magnetic dock, spring slider, flip and send buttons]
-tried_on: null
-example: null
+use_it_for: Curved image wall; magnetic dock; spring slider
+category: [Interface motion]
+tags: []
+tried: no
+made_with: []
+link: "https://www.easeoutstudio.com"
+price: Free
 ---
 
 # EaseOut UI
@@ -18,6 +14,8 @@ example: null
 ## What it is
 
 Seven hand-tuned interaction components from EaseOut Studio, Darshit Shukla's landing-page studio. 0 stars, pushed November 2026.
+
+Source: https://github.com/Darshh09/easeout-ui · MIT
 
 ## How to recognise it
 
@@ -33,7 +31,7 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 - **Registry:** 7 items: `curved-wall`, `pixel-select`, `otp-input`, `magnetic-dock`, `flip-button`, `spring-slider`, `send-button`.
 - **Needs:** `motion` for most.
 
-## What we made with it
+## What we tried
 
 Nothing yet. Candidate from the shadcn registry index (`@easeout`), passed on by the main thread.
 

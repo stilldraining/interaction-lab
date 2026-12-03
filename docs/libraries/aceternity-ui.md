@@ -1,16 +1,12 @@
 ---
 name: Aceternity UI
-url: https://ui.aceternity.com
-repo: null
-licence: Aceternity License for free and paid items (unlimited end products and client work; no redistributing or reselling items, even modified)
-cost: 100+ components free; Pro one-off from $169 (1 year of updates) or $199 lifetime; Team $1,590
-layers: [motion, material]
-install: npx shadcn@latest add @aceternity/card-stack @aceternity/multi-step-loader
-status: tried
-verdict: watch
-good_for: [marketing showpieces and effect components, looks to rebuild properly, a full-screen staged loader for demos]
-tried_on: 2026-12-02
-example: app/lab/aceternity/
+use_it_for: Effect showpieces to borrow looks from; Card Stack and Multi Step Loader are timer demos, not parts
+category: [Kits and sections, "Fluid, cursor and distortion"]
+tags: []
+tried: yes
+made_with: []
+link: "https://ui.aceternity.com"
+price: "100+ components free; Pro one-off from $169 (1 year of updates) or $199 lifetime; Team $1,590"
 ---
 
 # Aceternity UI
@@ -21,6 +17,8 @@ A React, Next.js, Tailwind and Motion component library by Aceternity Labs LLC.
 - **Free:** 100+ copy-paste components.
 - **Paid:** 200+ blocks, templates, landing pages and "interactions".
 - **Needs:** React 19, Tailwind v4 and `motion`.
+
+Source: no public repo · Aceternity License for free and paid items (unlimited end products and client work; no redistributing or reselling items, even modified)
 
 ## How to recognise it
 
@@ -55,7 +53,9 @@ Tried on 2 December 2026 with the free Card Stack and Multi Step Loader, through
 
 **Licence:** one Aceternity License covers free and paid items alike. Unlimited end products for us or clients are allowed. Redistributing an item or its source (even modified) isn't, and nor is selling items, themes or templates. (A plain fact: we publish recordings, not code, so it doesn't limit us.)
 
-## What we made with it
+## What we tried
+
+*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @aceternity/card-stack @aceternity/multi-step-loader`; example `app/lab/aceternity/`.
 
 `app/lab/aceternity/`, at http://localhost:3010/lab/aceternity.
 - **The stack:** four lab notices (deploy, review, usage, library).
