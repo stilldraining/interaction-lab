@@ -1,7 +1,7 @@
 ---
 name: text-ui
 use_it_for: "One item, EchoText: layered stroke text that shifts with the pointer to leave an echo trail"
-category: [Kinetic type, "Fluid, cursor and distortion"]
+category: [Kinetic type, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

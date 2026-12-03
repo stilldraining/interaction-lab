@@ -1,7 +1,7 @@
 ---
 name: s7ui
 use_it_for: "A System 7-style 1-bit desktop kit: windows, zoom rects, dither, screensaver, sounds"
-category: [Hardware and instrument panels, "Dot, pixel and dither fields"]
+category: [Hardware and instrument panels, Dot and dither fields]
 tags: []
 tried: no
 made_with: []

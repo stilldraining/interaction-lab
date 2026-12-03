@@ -1,7 +1,7 @@
 ---
 name: ns-ui
 use_it_for: "A personal registry of 542 odd animated components: ASCII fields, dither and halftone charts, particle heroes, mechanical-metaphor controls"
-category: [Glyph and ASCII fields, "Dot, pixel and dither fields"]
+category: [Glyph and ASCII fields, Dot and dither fields]
 tags: []
 tried: yes
 made_with: []

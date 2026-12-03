@@ -1,7 +1,7 @@
 ---
 name: DiMaac UI
 use_it_for: "Awwwards-style GSAP effects from the HankTheTank videos: reveals, trails, preloaders, 3D rails and physics letters"
-category: [Interface motion, "Fluid, cursor and distortion"]
+category: [Interface motion, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

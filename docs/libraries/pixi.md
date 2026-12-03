@@ -1,7 +1,7 @@
 ---
 name: PixiJS
 use_it_for: 2D fields too big for canvas 2D
-category: [Particles]
+category: [Particle effects]
 tags: []
 tried: no
 made_with: []

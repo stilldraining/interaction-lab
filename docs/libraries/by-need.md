@@ -71,7 +71,7 @@ Finished pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 | Shader background or fill | [Paper shaders](paper-shaders.md) (stock, or our own GLSL on `ShaderMount`) | proven in a piece: [Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY) (its ring) | [Crucible UI](crucible-ui.md) OGL backgrounds; [lygia](lygia.md) as GLSL building blocks | [ShaderGradient](shadergradient.md) (covered by Paper); [Unicorn Studio](unicorn-studio.md) (authored outside code) | **#8** [Hazeglow](hazeglow.md) |
 | Ring, sweep or reveal | [Paper shaders](paper-shaders.md) `ShaderMount` with our own GLSL, driven by one Motion value | proven in a piece: [Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY) | [Crucible UI](crucible-ui.md) sonar sweep | Paper's stock `SmokeRing` when the ring must sit on a DOM edge | — |
 
-## Dot, pixel and dither fields
+## Dot and dither fields
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
@@ -91,11 +91,11 @@ Finished pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 | Glyph field of geometric marks (squares, brackets, hatching) | [Canvas 2D glyph field](custom-canvas-glyph-field.md) (our own) | won comparison: [glyph fields](comparisons/glyph-fields.md) | [textmode.js](textmode-js.md), with a font whose glyphs are exactly those shapes | [Yi UI](yiui.md) glyph-field (random scatter); [dotgrain](dotgrain.md) for per-cell flicker; [ns-ui](ns-ui.md) for anything but its ASCII ramp | [Morphiq](morphiq.md) (needs GSAP; ruled out at screening) |
 | Field of real characters (ASCII, code rain) | [textmode.js](textmode-js.md) | trial ([textmode.js](textmode-js.md#what-we-tried)); 2nd in the [glyph-field comparison](comparisons/glyph-fields.md) on geometric marks | — | textmode's bundled font for non-ASCII glyphs; CFF `.otf` fonts in textmode (convert to TTF) | — |
 
-## Retro, paper and ink styles
+## Retro and print styles
 
 No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Frame12](frame12.md) (ink, screentone, 12 fps stepped motion), [Ephemera](ephemera.md) (paper and stationery), [s7ui](s7ui.md), [UI95](ui95.md) and [Nostalgia UI](nostalgia-ui.md) (old desktops).
 
-## Particles
+## Particle effects
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
@@ -107,7 +107,7 @@ No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Fr
 |---|---|---|---|---|---|
 | Controls driven by physics | [UI SDK](ui-sdk.md) controller (we wrote the physics) | trial ([UI SDK](ui-sdk.md#what-we-tried)) | — | [p5.js](p5.md) (rejected) | **#4** [Fancy Components](fancy-components.md) gravity; [React Bits](react-bits.md) |
 
-## Fluid, cursor and distortion
+## Fluid and cursor effects
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
@@ -120,7 +120,7 @@ No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Fr
 | 3D scene | [React Three Fiber](react-three-fiber.md) with [drei](drei.md) | trial ([React Three Fiber](react-three-fiber.md#what-we-tried)) | [three.js](three.md) directly | [Theatre.js](theatre-js.md) (rejected); [troika-three-text](troika-three-text.md) next to splats | — |
 | Gaussian splats | [Spark](spark.md) | trial ([Spark](spark.md#what-we-tried)) | — | [GaussianSplats3D, luma-web, gsplat.js](gaussian-splats-3d.md) | [Spark Radix](spark-radix.md) (WebGPU) |
 
-## Globes, maps and contours
+## Globes and maps
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|

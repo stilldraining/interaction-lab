@@ -1,7 +1,7 @@
 ---
 name: Corsair UI
 use_it_for: "148 copy-in parts: scramble, split-flap and dissolve text, magnetic, spotlight, WebGL warp-gradient, topography, scroll-scene"
-category: [Kinetic type, "Fluid, cursor and distortion"]
+category: [Kinetic type, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

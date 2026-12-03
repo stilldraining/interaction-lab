@@ -1,7 +1,7 @@
 ---
 name: Clover UI
 use_it_for: Glossy tactile controls plus ready-made gradient fields, physics tokens, particle text and petals
-category: [Shaders and backgrounds, Particles]
+category: [Shaders and backgrounds, Particle effects]
 tags: []
 tried: no
 made_with: []

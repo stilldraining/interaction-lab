@@ -1,7 +1,7 @@
 ---
 name: Terrae
 use_it_for: "40 animated map items on Mapbox GL or MapLibre: arcs, radar, rain, snow, fire, lightning, tsunami over real maps"
-category: ["Globes, maps and contours", Particles]
+category: [Globes and maps, Particle effects]
 tags: []
 tried: no
 made_with: []

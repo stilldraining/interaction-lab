@@ -1,7 +1,7 @@
 ---
 name: React Bits
 use_it_for: WebGL and canvas backgrounds; contour lines and pulse rings; dot grids
-category: [Shaders and backgrounds, "Fluid, cursor and distortion"]
+category: [Shaders and backgrounds, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

@@ -1,7 +1,7 @@
 ---
 name: Dots Engine
 use_it_for: "A free dot-matrix engine: 34 generative patterns across 7 layouts and 9 dot shapes"
-category: [Dot-matrix displays and loaders, Particles]
+category: [Dot-matrix displays and loaders, Particle effects]
 tags: []
 tried: yes
 made_with: []

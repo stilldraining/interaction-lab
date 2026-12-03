@@ -1,7 +1,7 @@
 ---
 name: Dots UI (dots-swarm)
 use_it_for: Only when a reference uses it; its particle handoff is fixed
-category: [Dot-matrix displays and loaders, Particles]
+category: [Dot-matrix displays and loaders, Particle effects]
 tags: []
 tried: yes
 made_with: []

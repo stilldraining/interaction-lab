@@ -1,7 +1,7 @@
 ---
 name: Formetry
 use_it_for: Hand-tuned interactions with sound, cursors and liquid glass; the sound and tactile controls are the draw
-category: [Sound and sound-reactive, "Fluid, cursor and distortion"]
+category: [Sound and sound-reactive, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

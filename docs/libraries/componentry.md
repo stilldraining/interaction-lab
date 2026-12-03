@@ -1,7 +1,7 @@
 ---
 name: Componentry
 use_it_for: Dither gradients, ASCII art, WebGL liquid and cursor-driven image trails in one free registry
-category: ["Dot, pixel and dither fields", Glyph and ASCII fields]
+category: [Dot and dither fields, Glyph and ASCII fields]
 tags: []
 tried: yes
 made_with: []

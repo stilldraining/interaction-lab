@@ -1,7 +1,7 @@
 ---
 name: Motiq
 use_it_for: "Free animated React components: canvas fields (loom, copperplate, riso), spring pointer effects, split-flap board, kinetic type"
-category: [Shaders and backgrounds, "Fluid, cursor and distortion"]
+category: [Shaders and backgrounds, Fluid and cursor effects]
 tags: []
 tried: yes
 made_with: []

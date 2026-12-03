@@ -1,7 +1,7 @@
 ---
 name: tsParticles
 use_it_for: One-call confetti and generic ambient backgrounds; v4 has option and plugin-registration traps
-category: [Particles]
+category: [Particle effects]
 tags: []
 tried: yes
 made_with: []

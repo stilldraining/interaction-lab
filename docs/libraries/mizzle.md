@@ -1,7 +1,7 @@
 ---
 name: Mizzle
 use_it_for: "Animated components for React, Svelte and Solid: shader fields, dither, halftone, riso, dissolve, number-roll. $87 once; a few are free"
-category: ["Dot, pixel and dither fields", Shaders and backgrounds]
+category: [Dot and dither fields, Shaders and backgrounds]
 tags: []
 tried: no
 made_with: []

@@ -1,7 +1,7 @@
 ---
 name: ReactFrame
 use_it_for: "584 free-to-fetch pieces: cursor effects, plasma and aurora fields, 3D photo galleries, liquid text, glare cards"
-category: ["Fluid, cursor and distortion", Shaders and backgrounds]
+category: [Fluid and cursor effects, Shaders and backgrounds]
 tags: []
 tried: no
 made_with: []

@@ -1,7 +1,7 @@
 ---
 name: Spark UI
 use_it_for: "Small set of toys: WebGL ghost-ether and gradient fields, image trail, 3D keyboard, dynamic island, draggable pet"
-category: [Shaders and backgrounds, "Fluid, cursor and distortion"]
+category: [Shaders and backgrounds, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

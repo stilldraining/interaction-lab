@@ -1,7 +1,7 @@
 ---
 name: UI Layouts
 use_it_for: "331 free items: liquid glass, mesh and shader gradients, cobe globe, R3F blob, image mouse trails, sparkles, Mac genie, Swapy drag"
-category: [Glass and refraction, "Fluid, cursor and distortion"]
+category: [Glass and refraction, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

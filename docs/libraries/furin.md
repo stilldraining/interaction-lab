@@ -1,7 +1,7 @@
 ---
 name: Furin
 use_it_for: "92 free dependency-free animated pieces: living backgrounds, text effects, cursors, foil and metal materials"
-category: [Kinetic type, "Fluid, cursor and distortion"]
+category: [Kinetic type, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

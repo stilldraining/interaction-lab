@@ -1,7 +1,7 @@
 ---
 name: shad-fx
 use_it_for: Bayer-dithered or ASCII canvas effects; sonar pulse rings; fire and fluid and beam and bolt and rain and snow
-category: ["Dot, pixel and dither fields", Glyph and ASCII fields]
+category: [Dot and dither fields, Glyph and ASCII fields]
 tags: []
 tried: no
 made_with: []

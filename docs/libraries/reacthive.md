@@ -1,7 +1,7 @@
 ---
 name: ReactHive
 use_it_for: "25 free, dependency-free WebGL and scroll pieces: arc gallery, warp grid, mercury clock, flap board, sticker trail, kaleido tunnel"
-category: [Interface motion, "Fluid, cursor and distortion"]
+category: [Interface motion, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

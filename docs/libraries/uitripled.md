@@ -1,7 +1,7 @@
 ---
 name: UI TripleD
 use_it_for: 282 Framer Motion components, blocks and pages in shadcn and Base UI flavours; mostly standard, a few cursor and spring pieces
-category: [Interface motion, "Fluid, cursor and distortion"]
+category: [Interface motion, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

@@ -1,7 +1,7 @@
 ---
 name: Fancy UI
 use_it_for: "Strongest effects pick: fluid-cursor, datamosh-transition, pixel-scene, displacement-text, fireworks-hdr and a synthesised sound engine"
-category: ["Fluid, cursor and distortion", Shaders and backgrounds]
+category: [Fluid and cursor effects, Shaders and backgrounds]
 tags: []
 tried: no
 made_with: []

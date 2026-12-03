@@ -1,7 +1,7 @@
 ---
 name: PaceUI GSAP
 use_it_for: "Free GSAP timeline components: text squash and bounce, spring buttons, liquid cursor, liquid glass overlay, scroll staggers"
-category: [Kinetic type, "Fluid, cursor and distortion"]
+category: [Kinetic type, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

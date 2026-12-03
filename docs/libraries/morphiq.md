@@ -1,7 +1,7 @@
 ---
 name: Morphiq
 use_it_for: Cursor-reactive ASCII field; CMYK halftone with a loupe; caustic surface
-category: ["Dot, pixel and dither fields", Glyph and ASCII fields]
+category: [Dot and dither fields, Glyph and ASCII fields]
 tags: []
 tried: no
 made_with: []

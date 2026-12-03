@@ -1,7 +1,7 @@
 ---
 name: ShitUI
 use_it_for: "22 playful Motion components: gooey liquid buttons, smoke text, magnetic scatter text, a three.js liquid wave"
-category: [Kinetic type, "Fluid, cursor and distortion"]
+category: [Kinetic type, Fluid and cursor effects]
 tags: []
 tried: no
 made_with: []

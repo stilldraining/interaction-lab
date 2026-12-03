@@ -1,7 +1,7 @@
 ---
 name: Crucible UI
 use_it_for: Marching-squares contours; sonar sweep with rings; Bayer dither stipple field
-category: ["Globes, maps and contours", Shaders and backgrounds]
+category: [Globes and maps, Shaders and backgrounds]
 tags: []
 tried: yes
 made_with: []

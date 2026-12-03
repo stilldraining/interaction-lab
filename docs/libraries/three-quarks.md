@@ -1,7 +1,7 @@
 ---
 name: three.quarks
 use_it_for: VFX bursts and ambient particles inside R3F scenes; works with Spark splats and post passes
-category: [Particles, 3D and splats]
+category: [Particle effects, 3D and splats]
 tags: []
 tried: yes
 made_with: []

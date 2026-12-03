@@ -1,7 +1,7 @@
 ---
 name: Honest UI
 use_it_for: Editable-source shaders, dither, halftone and fluid effects plus animated controls; no account needed
-category: [Shaders and backgrounds, "Dot, pixel and dither fields"]
+category: [Shaders and backgrounds, Dot and dither fields]
 tags: []
 tried: no
 made_with: []

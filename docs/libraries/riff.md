@@ -1,7 +1,7 @@
 ---
 name: Riff UI
 use_it_for: "13 small microinteraction pieces: dock, robot-avatar, hover-preview, dot-rings, file-tree; some need beta UI SDK packages"
-category: ["Fluid, cursor and distortion", Interface motion]
+category: [Fluid and cursor effects, Interface motion]
 tags: []
 tried: no
 made_with: []

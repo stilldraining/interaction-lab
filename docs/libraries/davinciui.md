@@ -1,7 +1,7 @@
 ---
 name: DavinciUI
 use_it_for: "Many showpiece effects: cursors, shader fields, particle text, preloaders and UI sounds, mostly with few dependencies"
-category: ["Fluid, cursor and distortion", Shaders and backgrounds]
+category: [Fluid and cursor effects, Shaders and backgrounds]
 tags: []
 tried: no
 made_with: []

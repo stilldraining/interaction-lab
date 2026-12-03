@@ -1,7 +1,7 @@
 ---
 name: Dot
 use_it_for: Small catalogue of showpiece components; only the free eight install without a token (liquid-metal, particle-logo, dot-clock)
-category: [Dot-matrix displays and loaders, Particles]
+category: [Dot-matrix displays and loaders, Particle effects]
 tags: []
 tried: no
 made_with: []

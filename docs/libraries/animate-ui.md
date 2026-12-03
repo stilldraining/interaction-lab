@@ -1,8 +1,8 @@
 ---
 name: Animate UI
-use_it_for: Animated drop-in Radix primitives (sliding tabs) styled like shadcn; Sliding Number lands slowly, use NumberFlow. MIT + Commons Clause
-category: [Controls and dials, Interface motion]
-tags: []
+use_it_for: Standard shadcn controls that move, such as tabs with a sliding highlight and panels that resize
+category: [Controls and dials, Morphs and transitions]
+tags: [plain ui, springy, morph, rolling digits, css]
 tried: yes
 made_with: []
 link: "https://animate-ui.com"
@@ -20,52 +20,43 @@ Source: https://github.com/imskyleen/animate-ui · MIT with the Commons Clause (
 
 ## How to recognise it
 
-- **On screen:** ordinary shadcn controls that move: a tab highlight that slides between tabs, panels that slide and resize, digits on separate wheels.
-- **Gives it away:** it looks exactly like shadcn until it moves; the Sliding Number counts up slowly through every value.
-- **Our frames:** `/lab/animate-ui`.
+- **On screen** (seen): ordinary shadcn controls that move: a tab highlight that slides between tabs, panels that slide and resize, digits on separate wheels.
+- **Gives it away** (seen): it looks exactly like shadcn until it moves; the Sliding Number counts up slowly through every value.
+- **Our frames** (seen): `/lab/animate-ui`.
 
 ## What it can do, and what it can't
 
-Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4, React 19.3 and Motion 12.
-
-**Install:**
-- `@animate-ui` is in shadcn's registry directory. The CLI adds it to `components.json` by itself.
-- **Tabs (`components-radix-tabs`) wrote eight files:**
-  - two Tabs layers (`components/animate-ui/components/radix/` for shadcn-styled, `…/primitives/radix/` underneath);
-  - a highlight effect, an auto-height effect and a Slot;
-  - three hooks or helpers (`hooks/use-auto-height`, `hooks/use-controlled-state`, `lib/get-strict-context`).
-- **Sliding Number** wrote two files and added `react-use-measure` (pinned at 2.1.7).
-- **No overwrites:** nothing touched `components/ui`.
-- **Where it lives now:** we moved all ten files, hooks and helpers included, to `components/lab-vendor/animate-ui/` (see the index), and rewrote their `@/` imports.
-- **Avoid `npx @animate-ui/cli animate all`:** it rewrites every shadcn component's imports across the project.
-
-**What worked:**
+**What worked** (seen):
 - **Tabs:** the highlight slides between triggers with a spring, and the contents slide and resize to the new panel. It takes the same `value` / `onValueChange` as shadcn's Tabs, so one state drove both versions side by side.
 - **Sliding Number:** each digit rolls on its own wheel, with `decimalPlaces` and `thousandSeparator`. £4,812.40 landed exactly.
+- **Theming:** it uses shadcn class names (`bg-muted`, `text-foreground`, `dark:` variants), so it took our theme with no work.
 - **No console errors.**
 
 **Watch out:**
-- **Sliding Number is slow to land.**
+- (seen) **Sliding Number is slow to land.**
   - It counts through a fixed, heavily damped spring (stiffness 90, damping 50) that its props don't change. `transition` only affects each digit's roll.
   - A jump from 0 to 4,812.40 took 3–7 s to settle.
   - With `fromNumber` it also counts from that number on every mount, so a tab panel that remounts counts up again.
   - For readouts that should land fast, [NumberFlow](number-flow.md) is better.
-- **It trips our React Compiler lint rules** (`set-state-in-effect`, `refs`, `static-components`) in five installed files. They carry one-line, rule-specific disables; their code is unchanged.
-- **Theming:** it uses shadcn class names (`bg-muted`, `text-foreground`, `dark:` variants), so it took our theme with no work.
+- (seen) **It trips our React Compiler lint rules** (`set-state-in-effect`, `refs`, `static-components`) in five installed files. They carry one-line, rule-specific disables; their code is unchanged.
+- (read) **Avoid `npx @animate-ui/cli animate all`:** it rewrites every shadcn component's imports across the project. Install the single item through the registry, not the CLI.
 
-**Not measured:** frame cost.
+**Choosing** (seen): Motion and NumberFlow cover its parts. For our own parts use [Motion](motion.md) directly; for rolling numbers use [NumberFlow](number-flow.md). It suits a standard shadcn control that should move.
 
 ## What we tried
 
-*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @animate-ui/components-radix-tabs @animate-ui/primitives-texts-sliding-number`; example `app/lab/animate-ui/`.
+### 2026-12-02: Sliding tabs and Sliding Number in the lab
 
-`app/lab/animate-ui/`, at http://localhost:3010/lab/animate-ui: Day / Week / Month spend tabs.
-- **Left:** Animate UI's Tabs with a Sliding Number figure.
-- **Right:** our stock shadcn Tabs, sharing the same state, for comparison.
-
-## When to reach for it
-
-- **A standard shadcn control that should move:** tabs with a sliding highlight, or panels that resize. Install the single item through the registry, not the CLI.
-- **Our own parts:** use [Motion](motion.md) directly.
-- **Rolling numbers:** [NumberFlow](number-flow.md).
-- **Verdict "skip"** (3 December 2026): Motion and NumberFlow cover its parts, and its Sliding Number lands slowly.
+- **Version:** through shadcn 4.21.4, in Next 16.4, React 19.3 and Motion 12.
+- **Install:** `npx shadcn@latest add @animate-ui/components-radix-tabs @animate-ui/primitives-texts-sliding-number`.
+  - `@animate-ui` is in shadcn's registry directory. The CLI adds it to `components.json` by itself.
+  - **Tabs (`components-radix-tabs`) wrote eight files:** two Tabs layers (`components/animate-ui/components/radix/` for shadcn-styled, `…/primitives/radix/` underneath); a highlight effect, an auto-height effect and a Slot; three hooks or helpers (`hooks/use-auto-height`, `hooks/use-controlled-state`, `lib/get-strict-context`).
+  - **Sliding Number** wrote two files and added `react-use-measure` (pinned at 2.1.7).
+  - **No overwrites:** nothing touched `components/ui`.
+  - **Where it lives now:** we moved all ten files, hooks and helpers included, to `components/lab-vendor/animate-ui/` (see the index), and rewrote their `@/` imports.
+- **Route:** `app/lab/animate-ui/`, at http://localhost:3010/lab/animate-ui: Day / Week / Month spend tabs.
+  - **Left:** Animate UI's Tabs with a Sliding Number figure.
+  - **Right:** our stock shadcn Tabs, sharing the same state, for comparison.
+- **What we saw:** the spring highlight and resizing panels; digits rolling on their own wheels and landing exactly.
+- **What bit us:** Sliding Number took 3–7 s to settle and recounts on every remount; five files needed lint disables.
+- **Not measured:** frame cost.

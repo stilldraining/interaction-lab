@@ -1,7 +1,7 @@
 ---
 name: Canvas 2D dot field (custom technique)
 use_it_for: Dot maps with several tones and sizes, twinkles and sweeps; won the dot-field comparison
-category: ["Dot, pixel and dither fields"]
+category: [Dot and dither fields]
 tags: []
 tried: yes
 made_with: ["[Green Dot Terrain](https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj)"]

@@ -1,7 +1,7 @@
 ---
 name: postprocessing
 use_it_for: Full-screen effects on R3F scenes; our sRGB posterise and dither for pixel art. Needs an opaque canvas with splats
-category: [3D and splats, "Dot, pixel and dither fields"]
+category: [3D and splats, Dot and dither fields]
 tags: []
 tried: yes
 made_with: []
