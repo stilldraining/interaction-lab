@@ -40,6 +40,8 @@ Claude doesn't remember between sessions; only what's written here carries over.
 6. **Dark details need boosted copies.** Detail 1–7 grey levels above the background is invisible on a plain side-by-side, to you and to the reviewer. Give the gate contrast-boosted sheets of dark areas too. *(The toast stack, 2026-12-03. Missed by: the reviewer.)*
 7. **By-eye speeds are wrong.** The butterfly's wave looked like ~13 px a frame; measured, it's ~6.8. Measure motion with a script before writing a number into a table. *(The butterfly, 2026-12-03. Missed by: the observation table.)*
 8. **Reviewers contradict each other.** Over nine gates the toast reviewers flipped on crisp versus soft, content fade versus whole-card fade. Settle each claim on the clip's frames, not on the latest review. *(The toast stack, 2026-12-03. Missed by: the fix pass.)*
+9. **Compare colours like the clip was encoded.** X clips are H.264 with 4:2:0 chroma, which greys small coloured dots. Encode your own frames the same way before comparing colour, or you'll chase a difference that isn't there. *(Green terrain, 2026-12-03.)*
+10. **Put canvases on whole pixels.** A centred canvas at a half-pixel position (a 900 px viewport put the terrain at top 112.5) shifts element screenshots by 2 px. Pick a capture viewport that lands it on whole pixels. *(Green terrain, 2026-12-03.)*
 
 ## The method, step by step
 
