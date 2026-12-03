@@ -451,3 +451,56 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - The same rules had been copied into five or six documents, so every change left stale copies: "It just seems the most illogical thing I've ever heard." Root cause, in your words: "we haven't really nailed this down, which is why the rules are changing so much... we had a poor planning process, essentially."
 - Agreed approach (going to the evaluator first): finish the step-by-step walkthrough of the whole process; record decisions only here while we do; then write the documents once, one home per rule; then one independent check.
 - You've paused all running threads. "I'm willing to just completely strip out everything and start again. But I do think there are a lot of valuable things we have in our system already, so that's why I haven't done that just yet."
+
+---
+
+# The process, step by step
+
+*The one page we agree the process on (started 2026-12-03). Each step holds its **current answer**, rewritten in place when it changes; the dated words that led to it sit underneath. Nothing else (briefs, DEFINITION, CLAUDE.md, memory) changes until every step here is agreed; then one writer rewrites them all from this page, and a fresh agent reads them back to check.*
+
+*For every step we settle five things: **who** does it, what it **starts from**, what it **produces**, where it's **recorded**, and **who is told, in what words**. You decide what happens and what you see; Claude decides the technical mechanics.*
+
+## 1. You paste a reference — agreed
+- **Who:** you, in the main thread. A link, or a video or image from your computer.
+- **Starts from:** the link or file, and anything you say with it.
+- **Produces:** one question from Main: **document, replicate or remix?** (skipped if you already said).
+- **Recorded:** nothing yet.
+- **Told:** just the question.
+- *Your words:* "Would it not make sense for you to ask me that question? Because if I only want to reference it, what's the point in creating the thread?" Several links at once: "an edge case… not right now". Videos and images from your computer: "we should ensure that it works for those two."
+
+## 2. Document — agreed
+- **Who:** a background helper Main starts (no new thread).
+- **Starts from:** the link or file.
+- **Produces:** all the media downloaded (light: no frame-by-frame folders); the post's page (link, author, text); one short record per piece (what it is + tags: kind, drawn with, material, motion feel, looks, author); a Notion row per piece with the tags and the **media folder's path** (no media uploaded). No still, no measuring, no recipe.
+- **Recorded:** the project (`docs/references/…` records; media in `reference/…`, kept out of git) and Notion 🎞️ References.
+- **Told:** one line: "Documented: <name>, <Notion link>" (or "Already saved…" / "Couldn't save it…").
+- *Your words:* "If I haven't decided to replicate or remix it, then what do you think the reason is why I want to document it?" → keep it for later. "documentation should fully download whatever the assets are". "We don't need a … still". "Let's do the linking for now."
+
+## 3. Replicate or remix: starting the piece's thread — partly agreed
+- **Who:** Main, then you (one click).
+- **Starts from:** the link or file, your words, and the task.
+- **Produces:** Main downloads the media (or reuses a folder already there), then puts up a card naming the media folder and the task; you click it; the piece's thread starts, nested under Main.
+- **Recorded:** *to settle.*
+- **Told:** the card. *To settle: anything else?*
+- *Your words:* "if we have the video grabber code... why not just provide the thread with the media". Threads nested under Main are fine; cards are fine ("It's not a deal breaker").
+
+## 4. A post with several pieces — agreed in principle
+- The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
+- *Your words:* "the thread that gets spawned asks if we want to create all the pieces that are within it or just some of them." *Details to settle in the walkthrough.*
+
+## 5. Analyse — to discuss next
+## 6. Recipe (how we'll make it, which libraries) — to discuss
+## 7. Waiting on Libraries (learning or comparing a library) — to discuss
+## 8. Study the reference (measuring) — to discuss *(open question: measure once or twice?)*
+## 9. Build — to discuss
+## 10. Self-check against the reference — to discuss
+## 11. Review gate (the independent reviewer) — to discuss
+## 12. Export and publish the artifact — to discuss
+## 13. Ready for your review — partly agreed
+- **Told:** only "The replication is ready for human review" (or "The remix…"), the artifact link, and the original reference link (or the file's location).
+## 14. Your verdict: approved — to discuss
+## 15. Your verdict: not good enough — to discuss
+## 16. A documented reference made later ("make that one") — to discuss
+## 17. A thread lost or closed — to discuss
+## 18. The five paused pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) — to discuss
+## 19. Lessons, tools and shared files between pieces — to discuss
