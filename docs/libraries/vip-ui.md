@@ -2,7 +2,7 @@
 name: vip/ui
 use_it_for: Accessible standard controls and TanStack charts, with a small set of text and layout motion effects
 category: [Kits and sections, Charts and data]
-tags: [plain ui, smooth, text scramble, text reveal, morph, rolling digits, marquee, carousel]
+tags: [plain ui, smooth, text scramble, text reveal, morph, rolling digits, marquee, carousel, chart]
 tried: no
 made_with: []
 link: "https://vip-ui.dev"

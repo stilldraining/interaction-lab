@@ -2,7 +2,7 @@
 name: visx
 use_it_for: "Charts styled entirely our way: areas, lines, axes, crosshairs as React SVG"
 category: [Charts and data]
-tags: [vector, gradient, flat, still, svg]
+tags: [vector, gradient, flat, still, svg, chart]
 tried: yes
 made_with: []
 link: "https://airbnb.io/visx"

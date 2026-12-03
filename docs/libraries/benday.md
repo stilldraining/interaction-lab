@@ -2,7 +2,7 @@
 name: Benday
 use_it_for: Turning a logo into an animated Ben-Day dot field; a branded thinking indicator
 category: [Dot-matrix displays and loaders, Dot and dither fields]
-tags: [dots, halftone, loader, comic, flat]
+tags: [dots, halftone, loader, comic, flat, glitch]
 tried: no
 made_with: []
 link: "https://benday.kacemmathlouthi.dev"

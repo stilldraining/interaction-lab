@@ -2,7 +2,7 @@
 name: DavinciUI
 use_it_for: "Many showpiece effects: cursors, shader fields, particle text, preloaders and UI sounds, mostly with few dependencies"
 category: [Kits and sections, Fluid and cursor effects]
-tags: [trail, gooey, liquid, chrome, gradient, shader, particles, text reveal, loader, carousel, ui sound]
+tags: [trail, gooey, liquid, chrome, gradient, shader, particles, text reveal, loader, carousel, ui sound, glitch]
 tried: no
 made_with: []
 link: "https://davinciui.com"

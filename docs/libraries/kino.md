@@ -2,7 +2,7 @@
 name: Kino
 use_it_for: Rolling digits, a throwable card deck and a spreading toast stack, all retimed by one feel setting, on UI SDK
 category: [Kits and sections, Numbers and split-flap]
-tags: [plain ui, rolling digits, swipe deck, toast stack, drag, dynamic island]
+tags: [plain ui, rolling digits, swipe deck, toast stack, drag, dynamic island, chart]
 tried: no
 made_with: []
 link: "https://kinoui.com"

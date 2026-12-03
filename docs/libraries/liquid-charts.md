@@ -2,7 +2,7 @@
 name: Liquid Charts
 use_it_for: Glass and liquid charts for a recorded piece, rendered on Vulkan or a Mac
 category: [Charts and data, Glass and refraction]
-tags: [glass, liquid, refraction, glow, gauge, webgl2]
+tags: [glass, liquid, refraction, glow, gauge, webgl2, chart]
 tried: yes
 made_with: []
 link: "https://liquid.ojieame.design"

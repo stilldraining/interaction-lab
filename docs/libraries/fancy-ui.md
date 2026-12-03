@@ -2,7 +2,7 @@
 name: Fancy UI
 use_it_for: A cursor-driven fluid field, a datamosh page transition or interface sounds for a showy piece
 category: [Fluid and cursor effects, Shaders and backgrounds]
-tags: [liquid, simulated, shader, pixels, dither, glass, confetti, trail, magnetic, ui sound, webgl2]
+tags: [liquid, simulated, shader, pixels, dither, glass, confetti, trail, magnetic, ui sound, webgl2, glitch]
 tried: no
 made_with: []
 link: "https://fancy-ui.rama.app"

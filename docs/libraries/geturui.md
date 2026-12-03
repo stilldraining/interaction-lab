@@ -2,7 +2,7 @@
 name: GetUrUI
 use_it_for: Polished animated app UI and AI chat screens on Motion, with charts and stat cards
 category: [Kits and sections, Charts and data]
-tags: [plain ui, smooth, rolling digits, morph, popover, dock, tilt, text reveal, css]
+tags: [plain ui, smooth, rolling digits, morph, popover, dock, tilt, text reveal, css, chart]
 tried: no
 made_with: []
 link: "https://geturui.com"

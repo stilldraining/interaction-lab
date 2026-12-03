@@ -2,7 +2,7 @@
 name: OrganUI
 use_it_for: Rotatable 3D anatomy viewers, body maps and a live ECG trace for a medical or science piece
 category: [3D and splats, Charts and data]
-tags: [3d mesh, plain ui, vector, three.js, svg]
+tags: [3d mesh, plain ui, vector, three.js, svg, chart]
 tried: no
 made_with: []
 link: "https://organui.com"

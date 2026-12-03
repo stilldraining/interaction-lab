@@ -2,7 +2,7 @@
 name: UI Layouts
 use_it_for: Liquid-glass widgets, gradient and globe backgrounds and pointer image trails, from a deep free pool
 category: [Kits and sections, Glass and refraction]
-tags: [glass, gradient, shader, globe, trail, image, liquid, drag, blur, three.js]
+tags: [glass, gradient, shader, globe, trail, image, liquid, drag, blur, three.js, chart]
 tried: no
 made_with: []
 link: "https://ui-layouts.com/"

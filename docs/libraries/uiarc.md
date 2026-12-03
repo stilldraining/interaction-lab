@@ -2,7 +2,7 @@
 name: Arc UI
 use_it_for: Calm, spring-driven sliders, pickers and text morphs for a quiet light interface
 category: [Controls and dials, Morphs and transitions]
-tags: [plain ui, springy, slider, popover, morph, rolling digits, hold to confirm, toast stack, css]
+tags: [plain ui, springy, slider, popover, morph, rolling digits, hold to confirm, toast stack, css, chart]
 tried: no
 made_with: []
 link: "https://uiarc.dev"

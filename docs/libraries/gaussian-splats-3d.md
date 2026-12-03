@@ -26,6 +26,6 @@ Source: https://github.com/mkkellogg/GaussianSplats3D · MIT
 
 - (read) Unmaintained or stale.
 - (read) Don't reach for it: use [Spark](spark.md).
-- (read) Ruled out on paper in the [research brief](../research/alive-ui-toolkit.md) on 1 December 2026; never installed or run. Use [Spark](spark.md).
+- (read) Ruled out on paper in the [research brief](../research/alive-ui-toolkit.md) on 1 December 2026; never installed or run.
 
 ## What we tried

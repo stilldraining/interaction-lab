@@ -8,7 +8,7 @@ Tags are what agents search when they match a part of a reference to a library. 
 - Lower case, written exactly as below. Look for an existing tag before adding one: "glass", not "glassy" or "frosted". The "Also called" column says which words map to which tag.
 - A new tag needs one library that uses it and a one-line meaning, added here in the same commit.
 - Never repeat a category name as a tag (the 25 categories are in [by-need.md](by-need.md)).
-- **Notion holds at most 100 options on one property** (tested 3 December 2026: a list of 130 is refused). There are 97 tags below. Past 100, merge two before adding one.
+- **Notion holds at most 100 options on one property** (tested 3 December 2026: a list of 130 is refused). There are 99 tags below. Past 100, merge two before adding one.
 - The first three groups use the reference library's own words ([references/README.md](../references/README.md), "Tags"), lower-cased, so a reference's `drawn_with`, `material` and `motion_feel` match library tags directly.
 
 ## Drawn with (10)
@@ -73,7 +73,7 @@ A fixed list. Agents need it: heavy WebGL can hang the Claude app, and the parts
 | web audio | Makes or plays sound with the Web Audio API |
 | remotion | Renders video frames with Remotion |
 
-## What you'd see (63)
+## What you'd see (65)
 
 | Tag | Means | Also called |
 |---|---|---|
@@ -130,6 +130,8 @@ A fixed list. Agents need it: heavy WebGL can hang the Claude app, and the parts
 | morph | One shape or layout turning into another | shape morph, layout morph, shared element |
 | dock | A row of icons that magnify or spring under the pointer | magnifying dock, app dock |
 | sequencer | A grid of steps that play in time | step sequencer, step grid, piano roll |
+| chart | Data drawn as bars, lines, areas or arcs with axes | graph, data viz, sparkline |
+| glitch | Deliberate digital breakup: offset slices, colour splits, jitter | datamosh, RGB split, corruption |
 | hud | Sci-fi heads-up display panels | telemetry, sci-fi UI, game HUD |
 | crt | An old screen: scanlines, phosphor glow | scanlines, phosphor, retro monitor |
 | retro desktop | An old operating system's look | Mac OS 9, System 7, Windows 95 |

@@ -2,7 +2,7 @@
 name: tweenly
 use_it_for: Springy controls, ASCII images and textured charts, tuned live in a prop playground before copying
 category: [Kits and sections, Controls and dials]
-tags: [plain ui, springy, switch, hold to confirm, ascii, halftone, confetti, dock, carousel, scroll, gsap]
+tags: [plain ui, springy, switch, hold to confirm, ascii, halftone, confetti, dock, carousel, scroll, gsap, chart]
 tried: no
 made_with: []
 link: "https://trytweenly.vercel.app"

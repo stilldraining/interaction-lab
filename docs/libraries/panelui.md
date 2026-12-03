@@ -2,7 +2,7 @@
 name: PanelUI
 use_it_for: Dashboard-style pieces with live charts, rolling numbers and a few showpiece parts like a globe and an XY pad
 category: [Charts and data, Kits and sections]
-tags: [plain ui, vector, rolling digits, globe, waveform, meter, tilt, dock]
+tags: [plain ui, vector, rolling digits, globe, waveform, meter, tilt, dock, chart]
 tried: no
 made_with: []
 link: "https://panelui.dev/docs/web"
