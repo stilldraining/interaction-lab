@@ -1,8 +1,8 @@
 ---
 name: Formetry
-use_it_for: Hand-tuned interactions with sound, cursors and liquid glass; the sound and tactile controls are the draw
-category: [Sound and sound-reactive, Fluid and cursor effects]
-tags: []
+use_it_for: Controls that click, chime and feel tactile, or liquid-glass tabs and switches
+category: [Sound and sound-reactive, Controls and dials]
+tags: [ui sound, skeuomorphic, glass, refraction, dock, tilt, trail, hold to confirm, slider, globe]
 tried: no
 made_with: []
 link: "https://formetry.dev"
@@ -13,31 +13,28 @@ price: "Free tier (66 of 134 items free); Pro $149 one-off; Team $449 one-off fo
 
 ## What it is
 
-Published at formetry.dev with no named author or source repo found. Its registry lists 134 items (100 components and 34 blocks, the blocks being page and template kits), described as hand-tuned React interactions. The site marks which are free and which are Pro.
+Published at formetry.dev with no named author or source repo found. Its registry lists 134 items (100 components and 34 blocks, the blocks being page and template kits), described as hand-tuned React interactions. The site marks which are free and which are Pro. Found in the shadcn registry directory pass (`@formetry`).
 
 Source: no public repo · none stated (site and registry carry no licence text; no source repo found)
 
 ## How to recognise it
 
-- **On screen:** dark, polished marketing site with small self-contained interactions: glass lens tabs that magnify labels as the selection slides, a mechanical keyboard, keycap and tactile click buttons, dock magnify, tilt and flip cards, and dotted globes and starfields.
-- **Gives it away:** items that make noise (a copy chime, a sound switch, a textarea that clicks as you type with three switch profiles), the liquid glass family, and cursors such as a blob, a snapping cursor and a label cursor.
-- **Not visible in a clip:** item names (copy-chime-button, sound-switch, typing-sound-textarea, liquid-glass-*, blob-cursor, snap-cursor, label-cursor); the registry items list no npm dependencies.
+All read from its pages; none of it seen running.
+
+- **On screen** (read): dark, polished marketing site with small self-contained interactions: glass lens tabs that magnify labels as the selection slides, a mechanical keyboard, keycap and tactile click buttons, dock magnify, tilt and flip cards, and dotted globes and starfields.
+- **Gives it away** (read): items that make noise (a copy chime, a sound switch, a textarea that clicks as you type with three switch profiles), the liquid glass family, and cursors such as a blob, a snapping cursor and a label cursor.
+- **Not visible in a clip** (read): item names (copy-chime-button, sound-switch, typing-sound-textarea, liquid-glass-*, blob-cursor, snap-cursor, label-cursor); the registry items list no npm dependencies.
 - **From its own demos** (read from its pages, not seen running): https://formetry.dev
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, Registries 201–300. **Not tried yet.**
+From its site, repo and registry index, Registries 201–300. All points are read.
 
 - 134 items: 100 components and 34 blocks (page templates such as saas-starter, waitlist-page, insights-dashboard).
 - Standouts: mechanical-keyboard, tactile-click-button, keycap-button, liquid-glass-tabs, liquid-glass-switch, liquid-glass-player, typing-sound-textarea, copy-chime-button, sound-switch, pixel-trail, dot-matrix-wave, warp-grid, dotted-globe, rotating-cube, orbit-rings-3d, hold-to-confirm, ruler-slider, tick-slider.
+- Worth trying first: typing-sound-textarea or liquid-glass-tabs, after checking they are in the free tier.
 - Free tier is 66 items; Pro is $149 once for lifetime access; Team is $449 for 5 seats. Which items are free is shown on the site, not in the registry index.
 - Registry index lists no dependencies and no repo or licence; the lab would need to check licence terms on the site.
 - Registry status was reported as degraded in the input.
 
 ## What we tried
-
-Nothing yet. Found in the shadcn registry directory pass (`@formetry`).
-
-## When to reach for it
-
-Reach for it when a piece needs sound or tactile feel on controls, or liquid-glass tabs and switches. Try typing-sound-textarea or liquid-glass-tabs first, after checking they are in the free tier.

@@ -2,7 +2,7 @@
 name: drei
 use_it_for: R3F helpers; refractive glass that sees Spark splats, procedural environment lighting
 category: [3D and splats, Glass and refraction]
-tags: []
+tags: [3d mesh, glass, refraction, smooth, three.js]
 tried: yes
 made_with: []
 link: "https://drei.docs.pmnd.rs"
@@ -19,17 +19,17 @@ Source: https://github.com/pmndrs/drei · MIT
 
 ## How to recognise it
 
-- **On screen:** in a 3D scene, refractive glass objects with chromatic fringes, studio-like reflections without an HDR photo, and objects bobbing gently on their own.
-- **Gives it away:** `MeshTransmissionMaterial` glass that bends whatever sits behind it (even splats), and softbox-shaped highlights from `Lightformer` panels.
-- **Our frames:** `/lab/spark`: the floating glass crystal over the splat island.
+- **On screen** (seen): in a 3D scene, refractive glass objects with chromatic fringes, studio-like reflections without an HDR photo, and objects bobbing gently on their own.
+- **Gives it away** (seen): `MeshTransmissionMaterial` glass that bends whatever sits behind it (even splats), and softbox-shaped highlights from `Lightformer` panels.
+- **Our frames** (seen): `/lab/spark`: the floating glass crystal over the splat island.
 
 ## What it can do, and what it can't
 
-Tried on 2 December 2026 with 10.7.9, R3F 9.8.2, three 0.187.0 and Spark 2.4.0.
+Seen on 2 December 2026 with 10.7.9, R3F 9.8.2, three 0.187.0 and Spark 2.4.0, unless marked read.
 
-**Install weight:** it added about 65 packages, including camera-controls, three-stdlib, three-mesh-bvh, troika-three-text, meshline, maath, hls.js and mediapipe. Bundlers only include what you import. One dependency, `stats-gl`, brings its own nested three 0.170; it only loads if you import `stats-gl` (drei's perf helpers).
+**Install weight** (seen): it added about 65 packages, including camera-controls, three-stdlib, three-mesh-bvh, troika-three-text, meshline, maath, hls.js and mediapipe. Bundlers only include what you import. One dependency, `stats-gl`, brings its own nested three 0.170; it only loads if you import `stats-gl` (drei's perf helpers).
 
-**What worked:**
+**What worked** (seen):
 - **`MeshTransmissionMaterial`** on a floating octahedron gave real refraction (`samples={6}`, `resolution={256}`, `backside`).
   - **It sees Spark's splats.** Its own render of the scene into a buffer includes the SparkRenderer, so the grass splats show through the glass, refracted.
   - It also works under our postprocessing sRGB posterise pass: the glass gets quantised with the rest of the frame.
@@ -37,7 +37,7 @@ Tried on 2 December 2026 with 10.7.9, R3F 9.8.2, three 0.187.0 and Spark 2.4.0.
 - **`<Float>`** bobs and turns a group with no code (`speed`, `rotationIntensity`, `floatIntensity`, `floatingRange`).
 - **Props pass straight through,** so the crystal's `ior`, `thickness`, `chromaticAberration`, `roughness` and `distortion` came from a [Leva](leva.md) panel without any glue.
 
-**Watch out:**
+**Watch out** (seen):
 - **`<Html>`:** in the Spark island scene, its wrapper div appeared next to the canvas but its content never rendered (React 19.3). We project a DOM label ourselves instead.
 - **`<Text>` (troika):** it stopped Spark's splats rendering (see [troika-three-text](troika-three-text.md)).
 - **Glass over a dark background looks black.** Transmission shows what's behind it; place it in front of something.
@@ -45,14 +45,18 @@ Tried on 2 December 2026 with 10.7.9, R3F 9.8.2, three 0.187.0 and Spark 2.4.0.
 
 **Not measured:** frame cost (the pane was hidden and throttled), and the other drei components.
 
+**When to use it:**
+- (read) With R3F, check drei before writing a helper.
+- (seen) One hero glass object (`MeshTransmissionMaterial`), and studio-like reflections without HDRs (`Environment` with `Lightformer`).
+- (read) Lighter options: for glass over DOM, use [canvas-ui](canvas-ui.md); for 2D glass looks, [Paper shaders](paper-shaders.md).
+
 ## What we tried
 
-*Before the reshape:* tried on 2026-12-02; install `npm i -E @react-three/drei@10.7.9`; example `app/lab/spark/_components/island-crystal.tsx`.
+### 2026-12-02: Glass crystal on the Spark island
 
-`app/lab/spark/_components/island-crystal.tsx`: a glass crystal floating on the [Spark](spark.md) splat island, lit by three Lightformers (a white top strip, a green side panel, a pink ring). Toggle and tune it from the Leva panel; it works with every `?post=` mode.
-
-## When to reach for it
-
-- **With R3F, before writing a helper:** check drei first.
-- **One hero glass object** (`MeshTransmissionMaterial`), and studio-like reflections without HDRs (`Environment` with `Lightformer`).
-- **Lighter options:** for glass over DOM, use [canvas-ui](canvas-ui.md); for 2D glass looks, [Paper shaders](paper-shaders.md).
+- **Version:** 10.7.9, with R3F 9.8.2, three 0.187.0 and Spark 2.4.0.
+- **Install:** `npm i -E @react-three/drei@10.7.9`.
+- **Path:** `app/lab/spark/_components/island-crystal.tsx`, in `/lab/spark`.
+- **The scene:** a glass crystal floating on the [Spark](spark.md) splat island, lit by three Lightformers (a white top strip, a green side panel, a pink ring). Toggle and tune it from the Leva panel; it works with every `?post=` mode.
+- **What we saw:** real refraction that includes Spark's splats, and procedural reflections with no HDR download.
+- **What bit us:** without an environment the glass rendered solid black. `<Html>` content never rendered (React 19.3), and troika `<Text>` stopped the splats rendering. Frame cost wasn't measured, as the pane was hidden and throttled.

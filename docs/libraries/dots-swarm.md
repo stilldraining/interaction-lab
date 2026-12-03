@@ -1,8 +1,8 @@
 ---
 name: Dots UI (dots-swarm)
 use_it_for: Only when a reference uses it; its particle handoff is fixed
-category: [Dot-matrix displays and loaders, Particle effects]
-tags: []
+category: [Particle effects, Morphs and transitions]
+tags: [plain ui, dots, particles, morph, canvas 2d]
 tried: yes
 made_with: []
 link: "https://www.npmjs.com/package/dots-swarm"
@@ -19,21 +19,22 @@ Source: no public repo · check before reuse
 
 ## How to recognise it
 
-- **On screen:** a selector whose options are made of a swarm of small dots that fly apart and regroup into the next shape when you change selection.
-- **Gives it away:** the particles' hand-off is fixed: they always travel the same way between shapes, so a custom particle look needs our own canvas on top.
-- **Our frames:** Vibe Select (`showcase/vibe-select.html`), which pairs Dots UI parts with our own pixel canvas.
+- **On screen** (seen): a selector whose options are made of a swarm of small dots that fly apart and regroup into the next shape when you change selection.
+- **Gives it away** (seen): the particles' hand-off is fixed: they always travel the same way between shapes, so a custom particle look needs our own canvas on top.
+- **Our frames** (seen): Vibe Select (`showcase/vibe-select.html`), which pairs Dots UI parts with our own pixel canvas.
 
 ## What it can do, and what it can't
 
-- SwarmSelect parts work.
-- Can't: change the handoff's size, shape or density. Its canvas is hard-coded and looked far fainter than the reference.
+- (seen) SwarmSelect parts work.
+- (seen) Can't: change the handoff's size, shape or density. Its canvas is hard-coded and looked far fainter than the reference.
+- (seen) Otherwise build the field part ourselves; reach for it only if a reference uses Dots UI.
 
 ## What we tried
 
-*Before the reshape:* tried on 2026-10-12; install `npm i -E dots-swarm@0.1.0-alpha.4`; example `components/vibe-select/`.
+### 2026-10-12: Vibe Select
 
-Vibe Select (`components/vibe-select/`) keeps its SwarmSelect parts but uses our own canvas swarm (`vibe-swarm.ts`) for the handoff.
-
-## When to reach for it
-
-Only if a reference uses Dots UI. Otherwise build the field part ourselves.
+- **Version:** 0.1.0-alpha.4.
+- **Install:** `npm i -E dots-swarm@0.1.0-alpha.4`.
+- **Path:** `components/vibe-select/`, shown as Vibe Select (`showcase/vibe-select.html`).
+- **What we saw:** its SwarmSelect parts work.
+- **What bit us:** the handoff's size, shape and density can't be changed, and its hard-coded canvas looked far fainter than the reference. Vibe Select keeps the SwarmSelect parts but uses our own canvas swarm (`vibe-swarm.ts`) for the handoff.
