@@ -26,6 +26,8 @@ The lab's tools: getting a reference, measuring it, checking a piece against it,
 | `serve-export.mjs` | `node scripts/serve-export.mjs` | Serves `showcase/export/` on http://localhost:3021/<piece>/ | checking exports |
 | `probe-gl.cjs` | `npm run probe:gl -- <url or file> [--angle d3d11\|vulkan\|gl] [--secs 45]` | The WebGL safety probe (below) | export step, review gates, anyone opening new WebGL |
 | `record.mjs` | `npm run record -- <piece> [--url …]` | An MP4 of the piece for X (H.264, yuv420p), from a frozen-clock capture at 60 fps | the lab's output |
+| `libraries/check.cjs` | `node scripts/libraries/check.cjs [file.md …]` | Checks library entries against "How an entry is written" in `docs/libraries/README.md`: the 8 fields, categories (read from `by-need.md`), tags from `TAGS.md`, sections, seen/read marks. Prints `N/M pass` | Libraries thread |
+| `libraries/to-notion.cjs` (+ `notion-pages.json`, `SYNC.md`) | `node scripts/libraries/to-notion.cjs <out folder> [file.md … | --since <git ref>]` | One JSON file per library entry, ready to send to its row in Notion 📚 Libraries. `notion-pages.json` maps each entry to its row; `SYNC.md` has the steps and an agent brief | Libraries thread |
 
 ## Frames and sheets (2026-12-03)
 The agreed method (docs/NOTES.md, "Get the media ready" and "Looking at the frames"): tools read every frame; the thread looks at sheets made from them.
