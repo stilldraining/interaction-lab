@@ -491,6 +491,18 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   That's it for this step.
 - *Your words:* "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon." / "if I choose to replicate or remix, you send a new thread with the media that you download. That's it." / "you don't hand it over until I click a button."
 
+## What the piece's thread has to do (the outline, 2026-12-03; each item to walk through)
+1. Get the media ready: add the frame-by-frame folders to what was handed over.
+2. If the post has several pieces, ask you which to make.
+3. Understand the reference: what it is, what happens and when, how it moves, what it's made of.
+4. Decide how to make it, including which libraries or our own code (may mean waiting for Libraries).
+5. Build it.
+6. Check it against the reference.
+7. Get an independent reviewer to agree it's good enough.
+8. Publish it as an artifact.
+9. Tell you it's ready for review.
+10. Act on your verdict: finish if approved, go again if not good enough.
+
 ## 4. A post with several pieces — agreed in principle
 - The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
 - *Your words:* "the thread that gets spawned asks if we want to create all the pieces that are within it or just some of them." *Details to settle in the walkthrough.*
