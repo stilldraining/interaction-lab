@@ -406,3 +406,10 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   - analyses corrected in place.
 
   You're never asked for specifics.
+
+## The libraries, after the evaluator (2026-12-03)
+- **The evaluator's verdict on the Libraries work:** partly on the money. The libraries we've tried are well documented, and every piece so far was built from them. None of the 155 entries from the shadcn sweep has been used yet. Most can't be recognised from a clip, a few relevant kits were missed, and solo trials weren't picked from what the references need.
+- **Your answer** (2026-12-03): "Yes, I think this is a great idea and actually, what it could do is within the notion library, it could create views for categories and i will go through and study the libraries myself also." So:
+  - Libraries does Claude's four: finish the trial in hand, then compare look-alikes side by side for what the references keep needing; a "by need" table; recognition notes limited to what's visible; add the missed kits.
+  - The Notion database gets a view per category, so you can browse it.
+  - **You'll study the libraries too.** That answers the open question "Who should understand the libraries?": both of us.
