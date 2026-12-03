@@ -11,7 +11,7 @@ Until 2026-12-03 this was the Lab Inbox's brief. Now **each reference gets its o
 5. [docs/libraries/by-need.md](../libraries/by-need.md), [docs/libraries/TAGS.md](../libraries/TAGS.md) and the entries they point at: what you match the reference against.
 
 ## The analysis
-The user pasted a reference: an X post, a video or an image. A video or image from their computer arrives as a file path: copy it into the main folder at `reference/local-<short-name>/source/` first and grab from there (`npm run reference -- <file>` takes a file too). Then:
+The user pasted a reference: an X post, a video or an image. A video, GIF or image from their computer arrives as a file path: grab it the same way, from the main folder, with a name: `npm run reference -- "<file path>" --name local-<short-name>`. It copies the file into `reference/local-<short-name>/source/` and makes the frames as usual. The "original reference" in your review message is then that file path. Then:
 1. **Grab it.** `npm run reference -- <link or file>` saves the media, frames and timings in `reference/`.
 2. **Split it into concepts** (the rule is in the references README) and write the post's README.md.
 3. **Analyse each concept** with the template.
