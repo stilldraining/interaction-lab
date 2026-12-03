@@ -30,8 +30,7 @@ That's all. Nothing else needs you right now.
 4. **Toggle with drag** (kaolti). A variant beside your approved particle toggle, never replacing it. Queued.
 
 ### Libraries
-1. Cut the 142 "try" libraries down to a ranked shortlist of about 15.
-2. Give our own winning hand-written techniques their own catalogue entries.
+- Waiting on your yes to reorganise the Notion 📚 Libraries database: one "What it makes" filter, three views (All, Tried by us, Try next).
 
 ### Lab Inbox
 - Idle. Ready for your next paste.
@@ -47,6 +46,8 @@ That's all. Nothing else needs you right now.
   - the kits we'd missed added;
   - Notion browsable by category, with stills for the 53 we've tried.
 - **A way to choose libraries for 1:1 replicas.** Shortlist per part, compare only where the look is the whole point, judge blind. It's in the plan.
+- **A ranked "Try next" list** of 15 libraries to trial next. 127 others became "idea bank" (used when a reference matches).
+- **Our own winning techniques** (the dot field, the glyph field, the card stack) now have their own catalogue entries.
 - **The crash fix.** A WebGL shader froze the whole Claude app. Every export is now checked first, so a piece that would freeze it can't be published.
 - **Approved by you:** the particle toggle, and its exported copy.
 
