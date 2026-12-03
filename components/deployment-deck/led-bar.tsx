@@ -2,27 +2,33 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react"
 
-import { hash } from "@/components/green-dot-terrain/noise"
-import { bar, deck } from "@/components/deployment-deck/deck-config"
+import { hash } from "@/components/deployment-deck/hash"
+import { card, deck, failColour, led } from "@/components/deployment-deck/deck-config"
 
-const bayer4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16)
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
+const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t)
+
+// Share of the bar the fill edge has reached, u = share of the stage elapsed. The
+// clip's bar eases out and never fills: it ends each stage at ~0.72.
+export const fillAt = (u: number) => led.fill.a * (1 - Math.exp(-led.fill.k * Math.min(1, Math.max(0, u))))
 
 type Props = {
   colour: string
-  // When the stage started (performance.now ms) and how long it runs, s; the fill
-  // stops at `stopAt` (a share of the bar) when the stage fails.
+  edge: string
+  // performance.now ms the stage's bar started, and how long the stage runs, s.
   start: number
   seconds: number
-  failed: boolean
-  stopAt?: number
+  pending?: boolean // no cells yet (the clip's opening frames)
+  failedAt?: number // performance.now ms the stage failed: red static from then
 }
 
-// The LED track: a grid of tiny cells. Behind the fill edge cells light in the
-// stage colour through a dither whose density rides on chevrons running left to
-// right, packing solid towards a bright edge column; ahead of it a fading glow of
-// the colour, then dim grey cells with the odd twinkle. On failure the lit cells
-// turn to red static and the fill stops.
+// The LED track: 16 rows of tiny cells on a 2.96 px pitch. Behind the fill edge,
+// cells are lit in the stage colour through a 4 × 4 Bayer dither whose density
+// follows X-shaped chevrons drifting right (so cells toggle in place rather than
+// slide), packing denser and brighter just behind a solid edge column. Ahead, the
+// colour glows out over grey cells, a few of which twinkle; a spark column sweeps
+// the whole bar as each stage starts. On failure the lit cells turn to red static
+// and the rest go dark red.
 export function LedBar(props: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
   const latest = useRef(props)
@@ -35,12 +41,15 @@ export function LedBar(props: Props) {
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const w = deck.width - bar.inset * 2
-    const h = bar.height
-    const cols = Math.floor((w - bar.pad * 2) / bar.pitch)
-    const rows = Math.floor((h - bar.pad * 2) / bar.pitch)
+    const w = deck.width - card.padX * 2
+    const h = card.bar.height
+    const cols = Math.floor((w - led.padX * 2 - led.cell) / led.pitch) + 1
+    const rows = led.rows
     const mid = (rows - 1) / 2
-    const born = performance.now()
+    const grey = rgb(led.unlitCell)
+    const warm = rgb(led.unlitFilled)
+    const dark = [24, 24, 24]
+    const red = rgb(failColour)
     let raf = 0
 
     const draw = (now: number) => {
@@ -51,59 +60,78 @@ export function LedBar(props: Props) {
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
-      const { colour, start, seconds, failed, stopAt } = latest.current
-      const progress = failed ? (stopAt ?? 1) : Math.min(1, (now - start) / 1000 / seconds)
-      const [R, G, B] = rgb(colour)
-      const t = (now - born) / 1000
-      const edge = Math.min(cols, Math.round(progress * cols))
-      const frame = Math.floor(t * 30)
-      const tw = Math.floor(t * 6)
+      const { colour, edge: edgeHex, start, seconds, pending, failedAt } = latest.current
+      raf = requestAnimationFrame(draw)
+      if (pending) return
+      const failed = failedAt !== undefined && now >= failedAt
+      // The clip blanks the bar for two frames as it fails.
+      if (failed && now - failedAt < 33) return
+      const t = Math.max(0, (now - start) / 1000)
+      const tFill = failed ? (failedAt - start) / 1000 : t
+      const p = fillAt(tFill / seconds)
+      const C = rgb(colour)
+      const E = rgb(edgeHex)
+      const edge = p * cols
+      const edgeCol = Math.floor(edge)
+      const drift = reduced ? 0 : t * led.chevron.speed
+      const tw = Math.floor(t / led.twinkle.every)
+      const roll = Math.floor(t / led.staticEvery)
+      const half = Math.floor(t / led.staticEvery + 0.5)
+      const sparkCol = (t * led.spark.speed - led.padX) / led.pitch
+
       for (let r = 0; r < rows; r++)
         for (let c = 0; c < cols; c++) {
-          const x = bar.pad + c * bar.pitch
-          const y = bar.pad + r * bar.pitch
-          const th = bayer4[(r % 4) * 4 + (c % 4)]
-          let a = 0
-          let col: number[] = [R, G, B]
-          if (c < edge) {
+          const x = led.padX + c * led.pitch
+          const y = led.padY + r * led.pitch
+          let col = grey
+          let a = 1
+          if (c <= edgeCol) {
             if (failed) {
-              a = hash(c, r, frame) < 0.42 ? 0.55 + 0.45 * hash(c, r, frame + 7) : 0.12
+              // Re-rolled every 6 frames, with about a third of the cells re-rolled
+              // half-way between (the clip's static steps both ways).
+              const n = hash(c, r, hash(c, r, 5) < 0.35 ? half + 1000 : roll)
+              if (n < 0.4) {
+                col = n < 0.05 ? mix(red, [255, 225, 232], 0.6) : red
+                a = 0.5 + 0.5 * hash(c, r, roll + 3)
+              } else col = mix(warm, red, 0.18)
             } else {
               const back = edge - c
-              // Chevrons: diagonals mirrored about the middle row, moving right.
-              const phase = (c + Math.abs(r - mid) * 1.1 - (reduced ? 0 : t * 26)) / 22
-              const tri = Math.abs((((phase % 1) + 1) % 1) - 0.5) * 2
-              const density = back < 3 ? 1 : Math.min(1, 0.32 + 0.38 * tri + Math.max(0, 1 - back / 26) * 0.6)
-              const lit = th < density
-              const lift = Math.max(0, 1 - back / 30)
-              a = lit ? 0.62 + 0.38 * lift : 0.16 + 0.12 * lift
-              if (back < 2) a = 1
+              if (back < 1) {
+                col = mix(E, [255, 255, 255], 0.22) // the solid edge column
+              } else {
+                // Chevrons (>>>) mirrored about the middle row, drifting right.
+                // Each cell has its own fixed threshold, so as the field drifts
+                // cells toggle in place, as the clip's do (~5 % a frame).
+                const phase = (c - drift + Math.abs(r - mid) * led.chevron.slant) / led.chevron.period
+                const tri = Math.abs((((phase % 1) + 1) % 1) - 0.5) * 2
+                const band = Math.min(1, Math.max(0, (tri - 0.35) / 0.4))
+                const near = Math.max(0, 1 - back / led.ramp)
+                const density = Math.min(1, 0.32 + 0.58 * band * band * (3 - 2 * band) + near * 0.8)
+                const lit = hash(c, r, 17) < density
+                if (lit) {
+                  col = mix(C, E, near * 0.75)
+                  a = 0.72 + 0.28 * hash(c, r, 11)
+                } else col = mix(dark, C, 0.18 + near * 0.3)
+              }
             }
           } else {
-            // Ahead of the fill: a glow of the colour fading out, then grey cells.
             const ahead = c - edge
-            const glow = failed ? 0 : Math.exp(-ahead / 14)
-            col = [R * glow + 62 * (1 - glow), G * glow + 62 * (1 - glow), B * glow + 62 * (1 - glow)]
-            a = 0.55 + 0.1 * glow
-            if (failed && hash(c, r, frame) < 0.06) {
-              col = rgb(colour)
-              a = 0.35
-            }
-            // Twinkles: a few cells flash pale.
-            if (!reduced && hash(c, r, tw) < 0.006) {
-              col = [190, 190, 190]
-              a = 0.9
-            }
-            // The spark: early in a stage, a bright column flashes out ahead.
-            if (!failed && !reduced && t < 0.35 && c === edge + 9 + Math.floor(hash(born, 1) * 20)) {
-              col = [R, G, B]
-              a = 1 - t / 0.35
+            if (failed) {
+              col = mix(grey, red, 0.22)
+              a = 0.8
+              if (hash(c, r, roll) < 0.03) col = mix(grey, red, 0.6)
+            } else {
+              const glow = Math.max(0, 1 - ahead / led.glow)
+              col = mix(grey, E, glow * glow * 0.62)
+              // Twinkles: a few cells flash pale, re-rolled every ~8 frames.
+              if (!reduced && hash(c, r, tw) < led.twinkle.share) col = [140, 140, 140]
+              // The spark: a column sweeping the bar as the stage starts.
+              if (!reduced && Math.abs(c - sparkCol) < led.spark.width / 2 && sparkCol < cols + 2) col = E
             }
           }
           ctx.fillStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a.toFixed(3)})`
-          ctx.fillRect(x, y, bar.cell, bar.cell)
+          ctx.fillRect(x, y, led.cell, led.cell)
         }
-      raf = requestAnimationFrame(draw)
     }
     raf = requestAnimationFrame(draw)
     return () => cancelAnimationFrame(raf)

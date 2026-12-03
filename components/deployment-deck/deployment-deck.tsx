@@ -1,6 +1,5 @@
 "use client"
 
-import { X } from "lucide-react"
 import { AnimatePresence, motion, MotionConfig } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
@@ -8,26 +7,26 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import {
-  bar,
-  chipStagger,
+  card,
+  clipStamps,
   clockStart,
   deck,
-  doneIcon as DoneIcon,
   failAt,
   failColour,
-  fold,
-  logSwap,
+  motion as m,
   stages,
-  wash,
+  timing,
   type Stage,
 } from "@/components/deployment-deck/deck-config"
+import { CheckDisc } from "@/components/deployment-deck/deck-icons"
 import { LedBar } from "@/components/deployment-deck/led-bar"
 
 import "./deck-fonts.css"
 
-type Phase = "running" | "done" | "failed"
+type Phase = "pending" | "running" | "done" | "failed"
 const mono = "font-['Deck_Mono',ui-monospace,monospace]"
 const total = stages.reduce((s, st) => s + st.seconds, 0)
+const DONE = stages.length // the Deployed card's index
 
 const two = (n: number, w = 2) => String(Math.floor(n)).padStart(w, "0")
 function clock(ms: number) {
@@ -35,17 +34,28 @@ function clock(ms: number) {
   return `${two((s / 3600) % 24)}:${two((s / 60) % 60)}:${two(s % 60)}.${two(ms % 1000, 3)}`
 }
 
-// A blur swap for a line of text: the old one blurs out as the new one blurs in.
+// Where a card sits for a level: 0 the front, 1–3 rows above (each a scaled card
+// whose header shows), −1…−3 cards still to come peeking below. CSS px in the
+// deck's fixed box; scale about the card's top centre.
+function place(level: number, rows: number) {
+  const frontTop = deck.anchor + rows * (deck.row / 2)
+  if (level >= 0) return { y: frontTop - level * deck.row, scale: 1 - (level * deck.rowInset * 2) / deck.width }
+  const j = -level
+  const scale = 1 - (deck.peekInsets[j - 1] * 2) / deck.width
+  return { y: frontTop + deck.front + j * deck.peekGap - deck.front * scale, scale }
+}
+
+// A blur swap for a line of text.
 function Swap({ id, children, className }: { id: string; children: React.ReactNode; className?: string }) {
   return (
     <AnimatePresence mode="popLayout" initial={false}>
       <motion.span
         key={id}
-        className={className}
-        initial={{ opacity: 0, filter: "blur(4px)" }}
-        animate={{ opacity: 1, filter: "blur(0px)" }}
-        exit={{ opacity: 0, filter: "blur(4px)" }}
-        transition={{ duration: logSwap }}
+        className={`block truncate ${className ?? ""}`}
+        initial={{ opacity: 0, filter: "blur(4px)", y: 4 }}
+        animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+        exit={{ opacity: 0, filter: "blur(4px)", y: -6, transition: { duration: 0.05 } }}
+        transition={{ duration: m.logSwap }}
       >
         {children}
       </motion.span>
@@ -53,274 +63,446 @@ function Swap({ id, children, className }: { id: string; children: React.ReactNo
   )
 }
 
+// A quarter arc of the stage colour on a faint track, one clockwise turn a second.
+// Driven by rAF so frozen-clock captures see it turn.
 function Spinner({ colour }: { colour: string }) {
+  const ref = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    let raf = 0
+    const spin = (now: number) => {
+      if (ref.current) ref.current.style.transform = `rotate(${((now / 1000) % 1) * 360}deg)`
+      raf = requestAnimationFrame(spin)
+    }
+    raf = requestAnimationFrame(spin)
+    return () => cancelAnimationFrame(raf)
+  }, [])
   return (
-    <svg viewBox="0 0 16 16" className="size-[14px] animate-spin" aria-hidden>
-      <circle cx="8" cy="8" r="6" fill="none" stroke={colour} strokeOpacity={0.25} strokeWidth={2} />
-      <circle cx="8" cy="8" r="6" fill="none" stroke={colour} strokeWidth={2} strokeDasharray="26 38" strokeLinecap="round" />
+    <svg ref={ref} viewBox="0 0 12 12" className="size-[11.8px]" aria-hidden>
+      <circle cx="6" cy="6" r="5.15" fill="none" stroke={colour} strokeOpacity={0.28} strokeWidth={1.5} />
+      <circle cx="6" cy="6" r="5.15" fill="none" stroke={colour} strokeWidth={1.5} strokeDasharray="8.1 24.3" strokeLinecap="round" />
     </svg>
   )
 }
 
-// stoicdesignn's deployment deck: a build told as a deck of stage cards. The front
-// card fills an LED track in its stage's colour, then folds into a slim row on top,
-// and the next stage rises in. It ends on a "Deployed" summary, or, with "Fail the
-// build next time" ticked, on a red failure at Building.
+function Cross() {
+  return (
+    <svg viewBox="0 0 12 12" className="size-[11px]" aria-hidden>
+      <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" />
+    </svg>
+  )
+}
+
+// stoicdesignn's deployment deck: a build told as a deck of stage cards. As a
+// stage finishes, the next card slides up over it from the deck, leaving its header
+// as a row on top (the old card lifts a little and settles back), and the row is
+// washed in the stage's colour. The front card's LED bar eases towards full in the
+// stage colour. It ends on a "Deployed" summary, or, with "Fail the build next
+// time" ticked, on red static at Building.
 export function DeploymentDeck() {
   const [run, setRun] = useState(0)
-  const [active, setActive] = useState(0)
-  const [phase, setPhase] = useState<Phase>("running")
+  const [phase, setPhase] = useState<Phase>("pending")
+  // The front stage, and the one before the last fold (null after a reset), so a
+  // fold can pick each card's path.
+  const [step, setStep] = useState<{ active: number; prev: number | null }>({ active: 0, prev: null })
+  const setActive = (i: number) => setStep((s) => ({ active: i, prev: s.active }))
+  const active = step.active
   const [failNext, setFailNext] = useState(false)
   const [logIndex, setLogIndex] = useState(0)
+  const [starts, setStarts] = useState<number[]>([])
+  const [failedAt, setFailedAt] = useState<number>()
   const [now, setNow] = useState(0)
-  const [stageStart, setStageStart] = useState(0)
-  const [stageClock, setStageClock] = useState<number[]>([])
-  const firstStart = useRef<number | null>(null)
+  const [clockZero, setClockZero] = useState<number | null>(null)
 
-  // Run the stages on timers; each change of stage is one fold.
+  // One run: every change is a timer from the run's start.
   useEffect(() => {
-    firstStart.current ??= performance.now()
-    const first = firstStart.current
+    const first = run === 0
     const willFail = failNext
     const timers: ReturnType<typeof setTimeout>[] = []
+    if (first) timers.push(setTimeout(() => setPhase("running"), timing.pending * 1000))
     let at = 0
     stages.forEach((st, i) => {
+      const seconds = st.seconds + (first && i === 0 ? timing.lead : 0)
       const startAt = at
       timers.push(
-        setTimeout(() => {
-          setActive(i)
-          setLogIndex(0)
-          const t = performance.now()
-          setStageStart(t)
-          setNow(t)
-          setStageClock((c) => Object.assign([...c], { [i]: clockStart + (t - first) }))
-          // Log lines swap through the stage.
-          st.logs.slice(1).forEach((_, k) => timers.push(setTimeout(() => setLogIndex(k + 1), ((k + 1) / st.logs.length) * st.seconds * 1000)))
-          if (willFail && i === failAt.stage) timers.push(setTimeout(() => setPhase("failed"), failAt.after * 1000))
-        }, startAt * 1000),
+        setTimeout(
+          () => {
+            const t = performance.now()
+            setClockZero((z) => z ?? t + (first ? timing.lead * 1000 : 0))
+            setActive(i)
+            setLogIndex(0)
+            setStarts((s) => Object.assign([...s], { [i]: t }))
+            st.logs.slice(1).forEach((_, k) => {
+              const when = (k + 1) * timing.logBeat
+              if (when < seconds) timers.push(setTimeout(() => setLogIndex(k + 1), when * 1000))
+            })
+            if (willFail && i === failAt.stage)
+              timers.push(
+                setTimeout(() => {
+                  setFailedAt(performance.now())
+                  setPhase("failed")
+                }, failAt.after * 1000),
+              )
+          },
+          (first ? timing.pending : 0) * 1000 + startAt * 1000,
+        ),
       )
-      at += st.seconds
+      at += seconds
       if (willFail && i === failAt.stage) at = Infinity
     })
-    if (Number.isFinite(at)) timers.push(setTimeout(() => setPhase("done"), at * 1000))
-    const second = setInterval(() => setNow(performance.now()), 250)
+    if (Number.isFinite(at))
+      timers.push(
+        setTimeout(() => {
+          setActive(DONE)
+          setPhase("done")
+        }, ((first ? timing.pending : 0) + at) * 1000),
+      )
+    const tick = setInterval(() => setNow(performance.now()), 100)
     return () => {
       timers.forEach(clearTimeout)
-      clearInterval(second)
+      clearInterval(tick)
     }
     // A new run starts only from Redeploy.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run])
 
-  const finished = phase === "done" ? stages.length : active
-  const rowsShown = Math.min(deck.rows, finished)
-  const frontTop = rowsShown * deck.row
-  const pending = phase === "running" ? stages.length - 1 - active : phase === "failed" ? stages.length - 1 - active : 0
-  const elapsed = Math.max(0, (now - stageStart) / 1000)
-  const failed = phase === "failed"
-
   const redeploy = () => {
     setPhase("running")
-    setActive(0)
+    setStep({ active: 0, prev: null })
     setLogIndex(0)
+    setStarts([])
+    setFailedAt(undefined)
     setRun((n) => n + 1)
   }
 
-  const front = (st: Stage, i: number) => {
-    const colour = failed ? failColour : st.colour
-    const Icon = st.icon
-    const message = failed ? `${st.label} failed after ${failAt.after}s` : st.logs[logIndex] ?? st.logs[0]
-    return (
-      <>
-        <div className="absolute inset-x-[14px] top-0 flex h-[32px] items-center gap-[9px]">
-          <Icon className="size-[15px]" style={{ color: failed ? failColour : "#d4d4d4" }} strokeWidth={2.2} />
-          <span className="text-[14.5px] font-[480]" style={{ color: failed ? failColour : "#f2f2f2" }}>{st.label}</span>
-          <span className={`ml-auto flex items-center gap-[8px] text-[15px] ${mono}`} style={{ color: failed ? failColour : "#f2f2f2" }}>
-            {Math.floor(failed ? failAt.after : elapsed)}s
-            {failed ? <X className="size-[16px]" strokeWidth={2} /> : <Spinner colour={colour} />}
-          </span>
-        </div>
-        <div
-          className="absolute overflow-hidden rounded-[8px] border border-white/[0.05] bg-[#1e1e1e]"
-          style={{ top: bar.top, left: bar.inset, right: bar.inset, height: bar.height }}
-        >
-          <LedBar
-            key={`${run}-${i}`}
-            colour={colour}
-            failed={failed}
-            start={stageStart}
-            seconds={st.seconds}
-            stopAt={failAt.after / st.seconds}
-          />
-        </div>
-        <p className={`absolute inset-x-[14px] top-[100px] overflow-hidden text-[13px] whitespace-nowrap ${mono}`}>
-          <span className="text-[#f2f2f2]">{clock(stageClock[i] ?? clockStart)}</span>
-          <span className="ml-[11px]">
-            <Swap id={`${run}-${i}-${message}`} className={failed ? "text-[#eb5271]" : "text-[#9a9a9a]"}>
-              {message}
-            </Swap>
-          </span>
-        </p>
-      </>
-    )
-  }
+  const failed = phase === "failed"
+  const rows = Math.min(deck.maxRows, active)
+  const remaining = phase === "done" ? 0 : stages.length - 1 - active
+  const frontTop = place(0, rows).y
 
-  const row = (st: Stage) => {
-    const Icon = st.icon
+
+  const header = (st: Stage | null, level: number, i: number, enteringAt: boolean) => {
+    const isFront = level === 0
+    const red = isFront && failed
+    const Icon = st?.icon
+    const lead = run === 0 && i === 0 ? timing.lead : 0
+    const elapsed = starts[i] !== undefined ? Math.max(0, (now - starts[i]) / 1000 - lead) : 0
     return (
-      <div className="absolute inset-x-[14px] top-0 flex h-[30px] items-center gap-[9px] text-[#a3a3a3]">
-        <Icon className="size-[13px]" strokeWidth={2.2} />
-        <span className="text-[14px]">{st.label}</span>
+      <div className="absolute top-0 flex items-center" style={{ left: card.padX - 1.5, right: 15.5, height: card.header }}>
+        {Icon && (
+          <motion.span
+            className="flex size-[16px] items-center justify-center"
+            animate={{ color: red ? failColour : isFront ? "#f2f2f2" : "#8f8f8f" }}
+            transition={{ duration: 0.2 }}
+          >
+            <Icon className="size-[14px]" />
+          </motion.span>
+        )}
         <motion.span
-          className={`ml-auto text-[12.5px] ${mono}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.2 }}
+          className={`ml-[9.5px] tracking-[-0.005em] ${isFront ? "text-[14.3px]" : "text-[13.7px]"}`}
+          initial={enteringAt ? { opacity: 0.7, color: "#969696" } : false}
+          animate={{ opacity: 1, color: red ? failColour : isFront ? "#fbfbfb" : "#969696" }}
+          
+          transition={{ duration: enteringAt ? 0.08 : 0.18, delay: enteringAt ? 0.1 : 0 }}
         >
-          {st.seconds.toFixed(1)}s
+          {st?.label}
         </motion.span>
+        <span className={`ml-auto flex items-center gap-[9.7px] text-[13px] ${mono}`}>
+          {isFront && phase !== "pending" && (
+            <motion.span
+              className="flex items-center gap-[9.7px]"
+              initial={enteringAt ? { opacity: 0 } : false}
+              animate={{ opacity: 1 }}
+              transition={{ delay: enteringAt ? 0.17 : 0, duration: 0.1 }}
+              style={{ color: red ? failColour : "#f5f5f5" }}
+            >
+              {Math.floor(red ? failAt.after : elapsed)}s
+              {red ? <Cross /> : <Spinner colour={st?.edge ?? "#fff"} />}
+            </motion.span>
+          )}
+          {!isFront && st && (
+            <motion.span
+              className="text-[#737373]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: level === 1 ? 0.3 : 0, duration: 0.15 }}
+            >
+              {st.seconds.toFixed(1)}s
+            </motion.span>
+          )}
+        </span>
       </div>
     )
   }
 
+  const body = (st: Stage, i: number, entering: boolean) => {
+    const message = failed ? `${st.label} failed after ${failAt.label}s` : st.logs[logIndex] ?? st.logs[0]
+    const stamp =
+      phase === "pending" || starts[i] === undefined || clockZero === null
+        ? null
+        : (clipStamps[run]?.[i] ?? clockStart + Math.max(0, starts[i] - clockZero))
+    const seconds = st.seconds + (run === 0 && i === 0 ? timing.lead : 0)
+    return (
+      <motion.div
+        className="absolute inset-0"
+        initial={entering ? { opacity: 0, filter: "blur(6px)" } : false}
+        animate={{ opacity: 1, filter: "blur(0px)" }}
+        transition={{ delay: entering ? m.bodyHold : 0, duration: m.bodyIn }}
+      >
+        <div
+          className="absolute overflow-hidden border border-[#272727] bg-[#181818]"
+          style={{ top: card.bar.top, left: card.padX, right: card.padX, height: card.bar.height, borderRadius: card.bar.radius }}
+        >
+          <LedBar
+            key={`${run}-${i}`}
+            colour={st.colour}
+            edge={st.edge}
+            start={starts[i] ?? 0}
+            seconds={seconds}
+            pending={phase === "pending"}
+            failedAt={failed ? failedAt : undefined}
+          />
+        </div>
+        <p className={`absolute flex overflow-hidden text-[11.7px] whitespace-nowrap ${mono}`} style={{ top: card.logTop, left: card.padX, right: card.padX }}>
+          <span className="shrink-0 text-[#f9f9f9]">{stamp === null ? "--:--:--.---" : clock(stamp)}</span>
+          <span className="ml-[13px] min-w-0 flex-1">
+            <Swap id={`${run}-${i}-${message}`} className={failed ? "text-[#eb5271]" : "text-[#9d9d9d]"}>
+              {message}
+            </Swap>
+          </span>
+        </p>
+      </motion.div>
+    )
+  }
+
+  const doneBody = () => (
+    <motion.div
+      className="absolute inset-0"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: m.bodyHold, duration: m.bodyIn }}
+    >
+      <div className="absolute flex gap-[6px]" style={{ top: card.chipsTop, left: card.padX }}>
+        {stages.map((st, k) => (
+          <motion.span
+            key={st.id}
+            className="flex h-[25px] items-center rounded-[8px] border border-[#2a2a2a] px-[8px] text-[13px] whitespace-nowrap text-[#8f8f8f]"
+            initial={{ opacity: 0, filter: "blur(5px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            transition={{ delay: m.chipsAt - m.bodyHold + k * m.chipStagger, duration: m.chipIn }}
+          >
+            {st.label}
+            <span className={`ml-[6px] ${mono} text-[12px]`}>{st.seconds.toFixed(1)}s</span>
+          </motion.span>
+        ))}
+      </div>
+      <p className={`absolute text-[11.7px] whitespace-nowrap ${mono}`} style={{ top: card.logTop, left: card.padX }}>
+        <span className="text-[#f9f9f9]">{clock(clockStart)}</span>
+        <span className="ml-[13px] text-[#e6e6e6]">Ready in {Math.round(total)}s</span>
+      </p>
+    </motion.div>
+  )
+
+  const doneHeader = () => (
+    <div className="absolute top-0 flex items-center" style={{ left: card.padX + 0.5, right: 16.5, height: card.header }}>
+      <DoneCheck />
+      <motion.span
+        className="ml-[8.5px] text-[15px] font-[500] text-[#fbfbfb]"
+        initial={{ opacity: 0, filter: "blur(5px)" }}
+        animate={{ opacity: 1, filter: "blur(0px)" }}
+        transition={{ delay: m.titleAt, duration: m.chipIn }}
+      >
+        Deployed
+      </motion.span>
+      <span className={`ml-auto text-[13px] text-[#a3a3a3] ${mono}`}>{Math.round(total)}s</span>
+    </div>
+  )
+
+  const cards = [...stages.map((st, i) => ({ id: st.id, st, i })), { id: "done", st: null, i: DONE }]
+
   return (
     <MotionConfig reducedMotion="user">
-      <main className="flex min-h-svh flex-col items-center justify-center gap-[60px] bg-deck-page p-4 font-['Deck_Sans',ui-sans-serif,system-ui,sans-serif] antialiased">
+      <main className="flex min-h-svh items-center justify-center bg-deck-page p-4 font-['Deck_Sans',ui-sans-serif,system-ui,sans-serif] antialiased">
         <p className="sr-only" aria-live="polite">
-          {phase === "done" ? `Deployed in ${Math.round(total)} seconds` : failed ? "Building failed" : `${stages[active].label}`}
+          {phase === "done" ? `Deployed in ${Math.round(total)} seconds` : failed ? "Building failed" : `${stages[Math.min(active, stages.length - 1)].label}`}
         </p>
-        <motion.div
-          className="relative"
-          style={{ width: deck.width }}
-          initial={false}
-          animate={{ height: frontTop + deck.front }}
-          transition={fold}
-        >
-          {/* Cards still to come peek out below the front one */}
-          {deck.peek.slice(0, pending).map((down, k) => (
-            <motion.div
-              key={`peek${k}`}
-              className="absolute rounded-[12px] border border-white/[0.06]"
-              style={{ backgroundColor: k === 0 ? "#121212" : "#0d0d0d", zIndex: 1 - k }}
-              initial={false}
-              animate={{ top: frontTop + down, left: deck.peekInset * (k + 1), right: deck.peekInset * (k + 1), height: deck.front }}
-              transition={fold}
-            />
-          ))}
-
-          <AnimatePresence initial={false}>
-            {stages.map((st, i) => {
-              if (i > active && phase !== "done") return null
-              const level = phase === "done" ? stages.length - i : active - i
-              if (level > deck.rows) return null
+        <div className="relative" style={{ width: deck.width, height: deck.stageHeight, translate: `${deck.offsetX}px 0` }}>
+          <ol className="contents">
+            {cards.map(({ id, st, i }) => {
+              const level = active - i
+              // Cards still to come show only while they're real stages; Deployed
+              // arrives from the first peek slot without showing there first.
+              const peekShown = level < 0 && -level <= Math.min(3, remaining) && st !== null
+              if (level > deck.maxRows + 1 || (level < 0 && !peekShown)) return null
+              const key = `${run}-${id}`
+              const prev = step.prev === null ? undefined : { level: step.prev - i, rows: Math.min(deck.maxRows, step.prev) }
+              const target = place(Math.min(level, deck.maxRows), rows)
+              const evicted = level > deck.maxRows
+              const recentred = prev ? prev.rows !== rows : false
+              const folded = prev !== undefined && prev.level !== level
+              let transition: object = { duration: m.rowMove, ease: "easeOut" }
+              let y: number | (number | null)[] = target.y
+              const scale = target.scale
+              let opacity: number | number[] = 1
+              let rotateX: number | number[] = 0
+              if (folded && prev.level === 0 && level === 1) {
+                // The old front card tips back in 3D, lifts past its row slot and settles back.
+                y = [null, target.y - m.lift, target.y]
+                rotateX = [0, m.tilt, m.tilt, 0]
+                transition = {
+                  y: { duration: m.settle, times: [0, m.liftPeak / m.settle, 1], ease: [[0.15, 0.85, 0.35, 1], "easeInOut"] },
+                  scale: { duration: 0.27, ease: "easeInOut" },
+                  rotateX: { duration: m.tiltFor, times: [0, 0.3, 0.6, 1], ease: "easeInOut" },
+                }
+              } else if (folded && level === 0) {
+                // The next card appears just under the old one"s header, grows to full
+                // width and lifts with it a little past its place.
+                // While the deck re-centres it starts 7 px low and rises 6 px past its
+                // place; with the deck full it eases up 22 px into place.
+                y = recentred ? [target.y + m.enterFrom[0], target.y - m.enterRise, target.y] : [target.y + m.enterFrom[1], target.y]
+                opacity = [0.6, 1]
+                transition = {
+                  y: recentred
+                    ? { duration: m.enterIn, times: [0, 0.35, 1], ease: ["easeOut", "easeInOut"] }
+                    : { duration: m.enterIn, ease: "easeOut" },
+                  scale: { duration: 0.1, ease: "easeOut" },
+                  opacity: { duration: 0.08 },
+                }
+              } else if (evicted) {
+                y = place(deck.maxRows, rows).y
+                opacity = 0
+                transition = { opacity: { delay: m.evictFade.at, duration: m.evictFade.duration } }
+              } else if (folded && level > 1) {
+                transition = { duration: m.rowMove, ease: recentred ? "easeOut" : "easeInOut", delay: recentred ? 0 : m.rowDelay }
+              } else if (folded && level < 0) {
+                // Cards still to come lift with the front ones, then drop to their new slot.
+                y = [null, place(prev.level, prev.rows).y - m.lift, target.y]
+                transition = {
+                  y: { duration: m.settle, times: [0, 0.4, 1], ease: ["easeOut", "easeInOut"] },
+                  scale: { duration: m.rowMove, ease: "easeOut" },
+                }
+              }
               const isFront = level === 0
+              const entering = folded && isFront
+              const z = level >= 0 ? 20 - level : 10 + level
+              const red = isFront && failed
               return (
-                <motion.div
-                  key={`${run}-${st.id}`}
-                  className="absolute overflow-hidden rounded-[12px] border bg-deck-card"
-                  style={{ zIndex: 20 - level, borderColor: isFront && failed ? "rgba(235,82,113,0.55)" : "rgba(255,255,255,0.07)" }}
-                  initial={{ top: frontTop + deck.peek[0], left: deck.peekInset, right: deck.peekInset, height: deck.front, opacity: 0.6 }}
-                  animate={{
-                    top: frontTop - level * deck.row,
-                    left: level * deck.rowInset,
-                    right: level * deck.rowInset,
-                    height: isFront ? deck.front : deck.row + 20,
-                    opacity: 1,
+                <motion.li
+                  key={key}
+                  className="absolute top-0 left-0 list-none overflow-hidden border bg-deck-card"
+                  style={{
+                    width: deck.width,
+                    height: deck.front,
+                    borderRadius: deck.radius,
+                    originY: 0,
+                    transformPerspective: m.perspective,
+                    zIndex: z,
                   }}
-                  exit={{ opacity: 0, top: frontTop - (level + 1) * deck.row - 8, transition: { duration: 0.2 } }}
-                  transition={fold}
+                  initial={prev === undefined ? { y: target.y, scale: target.scale } : st === null ? { ...place(-1, prev.rows), opacity: 0.6 } : false}
+                  animate={{ y, scale, opacity, rotateX, borderColor: red ? "rgba(235,82,113,0.6)" : "#2b2b2b" }}
+                  transition={{ ...transition, borderColor: { duration: 0.28 } }}
                 >
-                  <AnimatePresence initial={false}>
-                    <motion.div
-                      key={isFront ? "front" : "row"}
-                      className="absolute inset-0"
-                      initial={{ opacity: 0, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, filter: "blur(6px)", transition: { duration: 0.12 } }}
-                      transition={{ duration: 0.22 }}
-                    >
-                      {isFront ? front(st, i) : row(st)}
-                    </motion.div>
+                  {st ? header(st, level, i, entering) : doneHeader()}
+                  <AnimatePresence initial={false} custom={phase === "done"}>
+                    {isFront && st && (
+                      <motion.div key="body" variants={bodyExit} exit="exit">
+                        {body(st, i, entering)}
+                      </motion.div>
+                    )}
                   </AnimatePresence>
-                  {/* A finished stage's row glows in its colour for a moment */}
-                  {level === 1 && (
-                    <motion.div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0"
-                      style={{ background: `linear-gradient(90deg, ${st.colour}55, ${st.colour}22 70%, transparent)` }}
-                      initial={{ opacity: 1 }}
-                      animate={{ opacity: 0 }}
-                      transition={{ duration: wash, ease: "easeOut" }}
-                    />
-                  )}
-                </motion.div>
+                  {isFront && !st && doneBody()}
+                  {/* The row is washed in its stage's colour, sweeping left to right. */}
+                  {folded && prev.level === 0 && level === 1 && st && <Wash colour={st.edge} />}
+                </motion.li>
               )
             })}
+          </ol>
 
-            {phase === "done" && (
-              <motion.div
-                key={`${run}-done`}
-                className="absolute overflow-hidden rounded-[12px] border border-white/[0.07] bg-deck-card"
-                style={{ zIndex: 20 }}
-                initial={{ top: frontTop + deck.peek[0], left: deck.peekInset, right: deck.peekInset, height: deck.front, opacity: 0.6 }}
-                animate={{ top: frontTop, left: 0, right: 0, height: deck.front, opacity: 1 }}
-                transition={fold}
-              >
-                <div className="absolute inset-x-[14px] top-0 flex h-[32px] items-center gap-[9px]">
-                  <motion.span
-                    className="flex size-[17px] items-center justify-center rounded-full border border-white/40"
-                    initial={{ backgroundColor: "rgba(255,255,255,0)", scale: 1 }}
-                    animate={{ backgroundColor: "rgba(255,255,255,1)", scale: [1, 1.2, 1] }}
-                    transition={{ delay: 0.45, duration: 0.18 }}
-                  >
-                    <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.1 }}>
-                      <DoneIcon className="size-[11px] text-deck-card" strokeWidth={3.5} />
-                    </motion.span>
-                  </motion.span>
-                  <motion.span className="text-[14.5px] font-[480] text-[#f2f2f2]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.2 }}>
-                    Deployed
-                  </motion.span>
-                  <span className={`ml-auto text-[15px] text-[#f2f2f2] ${mono}`}>{Math.round(total)}s</span>
-                </div>
-                <div className="absolute inset-x-[14px] top-[39px] flex gap-[6px]">
-                  {stages.map((st, k) => (
-                    <motion.span
-                      key={st.id}
-                      className="rounded-[6px] border border-white/[0.08] bg-[#1b1b1b] px-[7px] py-[3px] text-[12.5px] whitespace-nowrap text-[#a3a3a3]"
-                      initial={{ opacity: 0, filter: "blur(4px)" }}
-                      animate={{ opacity: 1, filter: "blur(0px)" }}
-                      transition={{ delay: 0.15 + k * chipStagger, duration: 0.2 }}
-                    >
-                      {st.label} <span className={mono}>{st.seconds.toFixed(1)}s</span>
-                    </motion.span>
-                  ))}
-                </div>
-                <p className={`absolute inset-x-[14px] top-[100px] text-[13px] ${mono}`}>
-                  <span className="text-[#f2f2f2]">{clock(stageClock[0] ?? clockStart)}</span>
-                  <span className="ml-[11px] text-[#d4d4d4]">Ready in {Math.round(total)}s</span>
-                </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-
-        <div className="flex items-center gap-[12px]">
-          <Button
-            variant="outline"
-            onClick={redeploy}
-            disabled={phase === "running"}
-            className="h-[32px] rounded-[8px] border-white/[0.08] bg-deck-card px-[14px] text-[14px] text-[#f2f2f2] hover:bg-[#1e1e1e] hover:text-white disabled:text-[#8a8a8a] disabled:opacity-100"
-          >
-            Redeploy
-          </Button>
-          <div className="flex items-center gap-[8px]">
-            <Checkbox id="fail-next" checked={failNext} onCheckedChange={(v) => setFailNext(v === true)} className="border-white/30 bg-[#222]" />
-            <Label htmlFor="fail-next" className="text-[14px] font-normal text-[#a3a3a3]">
-              Fail the build next time
-            </Label>
+          <div className="absolute inset-x-0 flex items-center justify-center gap-[12px]" style={{ top: frontTop + deck.front + deck.controlsGap }}>
+            <Button
+              variant="outline"
+              onClick={redeploy}
+              disabled={phase === "running" || phase === "pending"}
+              className="h-[32px] rounded-[8px] border-[#2d2d2d] bg-[#161616] px-[14px] text-[13.5px] font-[500] text-[#fbfbfb] transition-[background-color] duration-[150ms] hover:bg-[#252525] hover:text-[#fbfbfb] active:scale-[0.96] disabled:bg-[#0c0c0c] disabled:text-[#828282] disabled:opacity-100 dark:bg-[#161616] dark:hover:bg-[#252525]"
+            >
+              Redeploy
+            </Button>
+            <div className="flex items-center gap-[8px]">
+              <Checkbox
+                id="fail-next"
+                checked={failNext}
+                onCheckedChange={(v) => setFailNext(v === true)}
+                className="size-[13px] rounded-[3px] border-[#858585]/60 bg-[#3a3a3a] data-[state=checked]:border-white data-[state=checked]:bg-white data-[state=checked]:text-[#161616] dark:bg-[#3a3a3a] dark:data-[state=checked]:bg-white"
+              />
+              <Label htmlFor="fail-next" className="text-[13.7px] font-normal text-[#a0a0a0]">
+                Fail the build next time
+              </Label>
+            </div>
           </div>
         </div>
       </main>
     </MotionConfig>
+  )
+}
+
+function DoneCheck() {
+  const [fill, setFill] = useState(0)
+  const [check, setCheck] = useState(0)
+  useEffect(() => {
+    const a = setTimeout(() => setFill(1), m.checkAt * 1000)
+    const b = setTimeout(() => setCheck(1), (m.checkAt + m.checkFill) * 1000)
+    return () => {
+      clearTimeout(a)
+      clearTimeout(b)
+    }
+  }, [])
+  return (
+    <motion.span className="flex size-[18px] text-white" initial={false}>
+      <motion.span className="contents">
+        <DiscFill fill={fill} check={check} />
+      </motion.span>
+    </motion.span>
+  )
+}
+
+function DiscFill({ fill, check }: { fill: number; check: number }) {
+  const [f, setF] = useState(0)
+  useEffect(() => {
+    if (!fill) return
+    const start = performance.now()
+    let raf = 0
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / 1000 / m.checkFill)
+      setF(k)
+      if (k < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  }, [fill])
+  return <CheckDisc fill={f} check={check} />
+}
+
+// The front card's body leaves in a frame as the next card covers it; as the
+// Deployed card arrives it blurs out instead.
+const bodyExit = {
+  exit: (done: boolean) =>
+    done ? { opacity: 0, filter: "blur(6px)", transition: { duration: 0.12 } } : { opacity: 0, transition: { duration: 0.02 } },
+}
+
+function Wash({ colour }: { colour: string }) {
+  // A wash of the stage colour, brightest at its leading edge, sweeps left to right
+  // across the new row and fades as it reaches the end.
+  const { start, sweep, end } = m.wash
+  return (
+    <motion.div
+      aria-hidden
+      className="pointer-events-none absolute inset-0"
+      style={{ background: `linear-gradient(90deg, transparent, ${colour}40 55%, ${colour}88 88%, transparent)` }}
+      initial={{ x: "-100%", opacity: 0 }}
+      animate={{ x: ["-100%", "-100%", "100%"], opacity: [0, 0, 1, 1, 0] }}
+      transition={{
+        x: { duration: start + sweep, times: [0, start / (start + sweep), 1], ease: "linear" },
+        opacity: { duration: end, times: [0, start / end, (start + 0.05) / end, (start + sweep * 0.75) / end, 1], ease: "linear" },
+      }}
+    />
   )
 }
