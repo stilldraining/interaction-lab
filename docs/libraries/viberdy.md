@@ -7,7 +7,7 @@ cost: free for 187 components; Pro $27/month or $179 lifetime for all 468 assets
 layers: [motion, material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [glass and refraction effects, dither and ASCII transitions, tactile press and drag controls, kinetic type headings]
 tried_on: null
 example: null

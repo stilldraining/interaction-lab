@@ -7,7 +7,7 @@ cost: free; Pro $249 lifetime ($199.20 in a Black Friday sale that ended Dec 1)
 layers: [motion, behaviour, sound]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [spring-driven controls and sliders, morphing popovers and modals, text scramble and rolling digits, UI sound kit and confetti]
 tried_on: null
 example: null

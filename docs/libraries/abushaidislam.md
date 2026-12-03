@@ -7,7 +7,7 @@ cost: free; a Sponsors page exists
 layers: [behaviour, motion, material, sound]
 install: null
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [tactile hardware-style widgets, cursor-reactive liquid and ASCII effects, spring sliders and wheel inputs, isometric card stacks]
 tried_on: 2026-12-03
 example: null

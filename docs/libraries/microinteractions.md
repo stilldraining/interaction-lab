@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [interaction studies with demo and timing and easing and source, hold confirm, gooey radio group, tick rail]
 tried_on: null
 example: null

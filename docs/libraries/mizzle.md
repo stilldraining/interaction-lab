@@ -7,7 +7,7 @@ cost: free (about 56 items incl. demos and hooks); everything else $87 one-time 
 layers: [field, motion, material, sound]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [dither and halftone fields, print and pixel transitions, isometric illustration sets, rolling numbers and text reveals, interface sound board]
 tried_on: null
 example: null

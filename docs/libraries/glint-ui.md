@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [WebGL and canvas fields, text effects and cursors, fluid and physics toys, playful micro-interactions]
 tried_on: null
 example: null

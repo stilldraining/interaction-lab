@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [toaster that collapses to a pill and morphs into an Island, onboarding spotlight that morphs between targets, swatch that morphs into a colour picker]
 tried_on: null
 example: null

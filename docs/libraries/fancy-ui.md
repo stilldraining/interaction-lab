@@ -43,3 +43,5 @@ Nothing yet. Found in the shadcn registry directory pass (`@fancy-ui`).
 ## When to reach for it
 
 When a piece needs a cursor-driven fluid field, a transition effect or interface sounds. Try `fluid-cursor` and `datamosh-transition` first.
+
+**Shortlist #2** (3 December 2026), for "Fluid, cursor and distortion effects" in the [By need](README.md#by-need) table. The trial should answer: Do `fluid-cursor` and `datamosh-transition` look as good running as in its demos? Probe them headless first (`npm run probe:gl`).

@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, material, sound]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Mac OS 9 platinum bevel controls, desktop and window shell with boot screen, Finder and installer style blocks, retro AI chat UI]
 tried_on: null
 example: null

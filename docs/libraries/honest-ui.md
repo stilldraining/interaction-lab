@@ -7,7 +7,7 @@ cost: free ($0, no account or API key)
 layers: [motion, field, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [shader fields and dither, reaction-diffusion and metaballs, text shimmer and scramble effects, gooey toasts and magnetic controls]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free GSAP set (29 items); the wider PaceUI Pro is a $179 one-off, Team $49
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [GSAP text effects like squash and scramble, spring buttons and swap, liquid cursor and glass overlay, stagger on scroll]
 tried_on: null
 example: null

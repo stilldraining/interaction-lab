@@ -7,7 +7,7 @@ cost: free (no pricing found)
 layers: [behaviour, motion, material]
 install: "registry JSON from littmd.vercel.app/r/<name>.json, vendored into components/lab-vendor/litt/ (needs motion, already in the project)"
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [a drum-machine step sequencer, a live spring editor for tuning motion, tall hardware faders and seven-segment readouts, tactile instrument panels]
 tried_on: 2026-12-03
 example: app/lab/litt/

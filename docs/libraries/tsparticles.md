@@ -7,7 +7,7 @@ cost: free
 layers: [field]
 install: npm i -E @tsparticles/react@4.6.0 @tsparticles/slim@4.6.0 @tsparticles/confetti@4.6.0
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [one-call confetti bursts, ambient network and particle backgrounds behind DOM, quick presets with hover and click interactions]
 tried_on: 2026-12-02
 example: app/lab/tsparticles/
@@ -63,4 +63,4 @@ Tried on 2 December 2026 with 4.6.0 in Next 16.4 and React 19.3.
 - **Confetti and celebration bursts:** `@tsparticles/confetti` is one call and well behaved over the page.
 - **A generic ambient background** (network, snow, bubbles) where an off-the-shelf look is fine.
 - **Not for designed particle art:** use our canvas 2D parts, [textmode.js](textmode-js.md) for glyph fields, or [three.quarks](three-quarks.md) inside 3D scenes.
-- **Verdict "try", not "adopt":** the v4 options change, the silent ignoring of old keys and the one-engine registration rule make it fiddlier than its "presets" pitch suggests.
+- **Verdict "idea bank", not "adopt":** the v4 options change, the silent ignoring of old keys and the one-engine registration rule make it fiddlier than its "presets" pitch suggests.

@@ -7,7 +7,7 @@ cost: free for 62 components; Pro $179/yr or $279 once
 layers: [motion, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [product demo videos, kinetic typography scenes, karaoke captions, device frame mockups]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [material, field, 3D]
 install: npx shadcn@latest add @canvas-ui/<component>-react --view, then copy into components/canvasui/ (see below); append -webgpu for the WebGPU build
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [WebGL effects over live interactive DOM (liquid, glass, frost, fire, VHS, dither), HUD scanner lens, 3D object renderers (glass, chrome, ASCII, dithered, topographic)]
 tried_on: 2026-12-02
 example: app/lab/canvas-ui/

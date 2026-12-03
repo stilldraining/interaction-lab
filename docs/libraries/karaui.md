@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [range sliders with wave and bubble variants, text scramble and shimmer, AI agent controls like context meter, morphing popovers and modals]
 tried_on: null
 example: null

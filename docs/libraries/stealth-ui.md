@@ -7,7 +7,7 @@ cost: free (all 326 items served openly; no pricing found)
 layers: [behaviour, motion, sound]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [rotary dials and detent sliders, springy tactile controls, morphing dialogs and popovers, dynamic island pills]
 tried_on: null
 example: null

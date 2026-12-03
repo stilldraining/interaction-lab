@@ -7,7 +7,7 @@ cost: free
 layers: [motion, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [GSAP timeline buttons and hover effects, 3D rings and cube-roll sections, preloaders and shutter sliders, one file per piece]
 tried_on: null
 example: null

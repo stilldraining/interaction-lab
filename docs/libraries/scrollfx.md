@@ -43,3 +43,5 @@ Nothing yet. Found in the shadcn registry directory pass (`@scrollfx`).
 ## When to reach for it
 
 Reach for it when a generative piece should look like pen-plotter art drawing itself. Try hero-flow-field first, then the plotter lib directly.
+
+**Shortlist #5** (3 December 2026), for "Self-drawing line art" in the [By need](README.md#by-need) table. The trial should answer: Do its plotter-style drawings (flow fields, harmonographs, contours) make a generative piece on their own?

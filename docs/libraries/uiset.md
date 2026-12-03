@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, sound, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [styled UI SDK components in plain CSS, five skins each with its own look and sound and feel, number ticker that rolls or counts or steps, LED level meter and knob and fader and step sequencer]
 tried_on: null
 example: null

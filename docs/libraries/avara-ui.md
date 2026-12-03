@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [GSAP and Motion section blocks, scroll stacks and 3D carousels, tactile folders and wallet cards, split-flap and particle canvas]
 tried_on: null
 example: null

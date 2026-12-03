@@ -7,7 +7,7 @@ cost: 37 items free; Pro $79.99 lifetime
 layers: [3D, field, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [many WebGL effects on one shared R3F canvas, fluid distortion, magnetic dot grid, lens and liquid and pixel media, pixelated and fluid text]
 tried_on: null
 example: null

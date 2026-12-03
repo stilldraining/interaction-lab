@@ -7,7 +7,7 @@ cost: free
 layers: [field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Bayer-dithered or ASCII canvas effects, sonar pulse rings, fire and fluid and beam and bolt and rain and snow]
 tried_on: null
 example: null

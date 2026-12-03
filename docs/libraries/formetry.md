@@ -7,7 +7,7 @@ cost: free tier (66 of 134 items free); Pro $149 one-off; Team $449 one-off for 
 layers: [behaviour, motion, sound]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [sound effects tied to controls, custom cursors and liquid glass, tactile and skeuomorphic buttons, scroll-driven reveals]
 tried_on: null
 example: null

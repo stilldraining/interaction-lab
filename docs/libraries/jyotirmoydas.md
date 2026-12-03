@@ -7,7 +7,7 @@ cost: free
 layers: [material, motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [iOS 26 liquid glass refraction on sliders, slide-to-unlock control, shimmering text and scroll fades, sound hook for UI feedback]
 tried_on: null
 example: null

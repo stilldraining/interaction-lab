@@ -7,7 +7,7 @@ cost: free
 layers: [motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [braille-character loaders, 25 animation patterns, inline loading text]
 tried_on: null
 example: null

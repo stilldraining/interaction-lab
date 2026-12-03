@@ -7,7 +7,7 @@ cost: free; paid templates sold separately
 layers: [motion, material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [gooey and heat-shimmer buttons, dust and weight-wave text, dotted globe and shader backgrounds, hold-to-confirm ring]
 tried_on: null
 example: null

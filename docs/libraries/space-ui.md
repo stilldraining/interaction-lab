@@ -7,7 +7,7 @@ cost: free for 1,077 items; Pro $129 once (individual) or $499 once (10 seats)
 layers: [motion, material, field, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [shader and WebGPU surfaces, gooey and liquid controls, 3D orb loaders, morphing text and dither carousels]
 tried_on: null
 example: null

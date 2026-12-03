@@ -7,7 +7,7 @@ cost: free (a Pro registry is planned)
 layers: [field, material]
 install: null
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [dither and ASCII rendering that keeps real DOM text, dithered backgrounds under live content, live dither or ASCII images and video, a full shadcn control set rendered as dither]
 tried_on: 2026-12-03
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [sound, behaviour, material]
 install: "registry JSON from www.audiocn.dev/r/<name>.json, vendored into components/lab-vendor/audiocn/ (needs @base-ui/react and class-variance-authority, both already in the project)"
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [electric crackling waveform and bar visualizers, an LCD readout panel with dot-matrix type, knobs and level meters, sound-reactive pieces with no microphone via its demo signal]
 tried_on: 2026-12-03
 example: app/lab/audiocn/

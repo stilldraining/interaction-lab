@@ -7,7 +7,7 @@ cost: free (the site also lists Sponsors and Studio pages; no paid tier was foun
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [animated charts and KPI tiles, interactive globe, rolling number and XY pad, thinking orbs and soundwave]
 tried_on: null
 example: null

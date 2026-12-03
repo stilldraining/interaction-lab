@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [tactile physical micro-moments (dials and rocker switches), animated text and rolling numbers, pointer-reactive dot and star fields, Base UI primitives with reduced-motion fallbacks]
 tried_on: null
 example: null

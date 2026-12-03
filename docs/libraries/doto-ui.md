@@ -7,7 +7,7 @@ cost: free
 layers: [material, field, behaviour]
 install: npx shadcn@latest add @doto-ui/dots @doto-ui/dotfont
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [Nothing OS-style dot-matrix primitives (dots and dot font and dot canvas), dot lens, hold to confirm, flip clock, swipe deck]
 tried_on: 2026-12-02
 example: app/lab/instrument-panel/

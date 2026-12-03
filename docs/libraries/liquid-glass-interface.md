@@ -7,7 +7,7 @@ cost: free
 layers: [material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [a full glass control set drawn by one WebGL2 lens, slide to confirm, slider and switch whose thumbs open into lenses, tabs where the selection travels as a lens]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free (no pricing found); the site offers custom orders
 layers: [motion, material, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [gooey liquid-fused inputs and cards, refractive liquid glass lens, scroll text effects with GSAP, three.js portal and particle text]
 tried_on: null
 example: null

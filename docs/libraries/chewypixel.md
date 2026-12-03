@@ -7,7 +7,7 @@ cost: free components; paid templates $29 USD each
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [spring switches and checkboxes, sliding highlights, frosted popovers and dialogs, code input and copy button]
 tried_on: null
 example: null

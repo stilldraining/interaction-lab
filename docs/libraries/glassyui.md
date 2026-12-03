@@ -7,7 +7,7 @@ cost: free components; paid page templates ($199 once, as read from the site)
 layers: [material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [real refraction glass in WebGL, draggable glass lens, consistent glass design system, springy glass controls]
 tried_on: null
 example: null

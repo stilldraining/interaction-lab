@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Figma-style drag-to-scrub number field, digit roll through Calligraph]
 tried_on: null
 example: null

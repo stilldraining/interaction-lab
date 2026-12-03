@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour]
 install: npm i -E @ui-sdk/core@0.1.0-beta.23 @ui-sdk/react@0.1.0-beta.23
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [controls whose state is driven by art or physics (controller with change reasons), letting an in-page agent read and operate controls, behaviours Radix lacks (2D pad, drag, hold-to-repeat, undo)]
 tried_on: 2026-12-02
 example: app/lab/ui-sdk/

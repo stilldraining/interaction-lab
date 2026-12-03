@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: npx shadcn@latest add @animate-ui/components-radix-tabs @animate-ui/primitives-texts-sliding-number
 status: tried
-verdict: try
+verdict: skip
 good_for: [shadcn controls that move (sliding tab highlight and contents that resize), animated Radix primitives with our shadcn classes, rolling digits when the roll speed doesn't matter]
 tried_on: 2026-12-02
 example: app/lab/animate-ui/
@@ -68,4 +68,4 @@ Tried on 2 December 2026 through shadcn 4.21.4, in Next 16.4, React 19.3 and Mot
 - **A standard shadcn control that should move:** tabs with a sliding highlight, or panels that resize. Install the single item through the registry, not the CLI.
 - **Our own parts:** use [Motion](motion.md) directly.
 - **Rolling numbers:** [NumberFlow](number-flow.md).
-- **Verdict "try":** good parts for standard controls; they need lint disables, and Sliding Number is slow.
+- **Verdict "skip"** (3 December 2026): Motion and NumberFlow cover its parts, and its Sliding Number lands slowly.

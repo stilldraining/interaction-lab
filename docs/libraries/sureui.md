@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [hold to confirm, type to confirm, undo toast, approvals and danger zones]
 tried_on: null
 example: null

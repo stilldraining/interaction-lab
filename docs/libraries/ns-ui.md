@@ -7,7 +7,7 @@ cost: free
 layers: [motion, material, field, 3d]
 install: "registry JSON from design.helpmarq.com/r/<name>.json, vendored into components/lab-vendor/ns-ui/ (needs three, @react-three/fiber and motion, all already in the project)"
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [ASCII and dither and halftone fields, a halftone bar chart whose ink density is the value, dot-matrix meters and ASCII loaders, a three.js particle hero]
 tried_on: 2026-12-03
 example: app/lab/ns-ui/

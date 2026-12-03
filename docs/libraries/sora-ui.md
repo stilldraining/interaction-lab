@@ -7,7 +7,7 @@ cost: free
 layers: [motion, material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [WebGPU and WebGL shader backgrounds, liquid metal surfaces, text scramble and fog reveals, cursor trails and pixel loaders]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, 3d, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [gooey liquid mercury menus and dials, shader and dither 3D carousels, cursor hit-testing hover, letter reveals with a tick sound]
 tried_on: null
 example: null

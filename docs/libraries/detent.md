@@ -7,7 +7,7 @@ cost: free tier (21 components and 5 blocks); Pro $99 one-off
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [pointer-led rich controls like popup select and sentence settings, undo-history scrub textarea, text reveal and glow gradient, AI assistant avatar with moods]
 tried_on: null
 example: null

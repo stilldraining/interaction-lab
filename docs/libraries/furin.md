@@ -7,7 +7,7 @@ cost: free (92 items, MIT); Pro $150 one-off (136 more components); Lifetime $19
 layers: [motion, material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [living shader and canvas backgrounds, text effects like decipher and scramble, cursors and trails, tilt and foil cards]
 tried_on: null
 example: null

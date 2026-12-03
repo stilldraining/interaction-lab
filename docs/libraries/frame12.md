@@ -7,7 +7,7 @@ cost: free
 layers: [material, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [12fps on-twos stepped motion hooks, ink-framed comic panels, screentone charts, ink reveal and cut morph]
 tried_on: null
 example: null

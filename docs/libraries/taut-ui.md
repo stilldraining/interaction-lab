@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [corner-morphing buttons with spring press, tactile Base UI switches and sliders, anchored toasts with swipe dismissal]
 tried_on: null
 example: null

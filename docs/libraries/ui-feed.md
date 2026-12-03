@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion, material]
 install: "none: each demo's \"Copy prompt\" is a text file with the full source"
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [ready-made specs for skeuomorphic controls, examples of UI SDK controllers driven by physics]
 tried_on: 2026-12-02
 example: app/lab/ui-sdk/

@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [interactive keyboard hero that lights up as you type, pointer-repelling and click-rippling grids, WebGL fluid and bloom sphere shaders, decrypting and blur-in text reveals]
 tried_on: null
 example: null

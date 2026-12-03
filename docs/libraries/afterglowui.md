@@ -7,7 +7,7 @@ cost: free
 layers: [material, motion, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [liquid-glass lens controls, chrome shader buttons and text, magnetic dock and glass toasts, flame field backgrounds]
 tried_on: null
 example: null

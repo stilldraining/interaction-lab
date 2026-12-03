@@ -7,7 +7,7 @@ cost: free tier (34 components, 5 sections, 1 template); Components $99, All-Acc
 layers: [motion, material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Pointer-driven photo effects on ogl, Tactile press and hold buttons, Springy ball and pill motion, Weather and fibre fields]
 tried_on: null
 example: null

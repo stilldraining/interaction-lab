@@ -7,7 +7,7 @@ cost: free
 layers: [material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Liquid glass cards and docks, Cursor-following glass orb with particle trails, Glass waveform and gauge widgets, Dashboard widgets in a glass style]
 tried_on: null
 example: null

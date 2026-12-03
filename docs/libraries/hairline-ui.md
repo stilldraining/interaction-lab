@@ -45,3 +45,5 @@ Nothing yet. Candidate from the shadcn registry index (`@hairline`), passed on b
 ## When to reach for it
 
 Small, single-file, dependency-light parts: the closest fit to the lab's nested-parts idea. Try `number-roll`, `status-button` and `camera-key`.
+
+**Shortlist #13** (3 December 2026), for "Morphing surface" in the [By need](README.md#by-need) table. The trial should answer: Do its single-file morphs hold up against Motion layout animations we'd write?

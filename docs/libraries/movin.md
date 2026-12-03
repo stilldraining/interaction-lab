@@ -7,7 +7,7 @@ cost: "free tier: 5 unlocks then 3 a month; Builder $179 a year ($14.92 a month)
 layers: [material, behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: skip
 good_for: [skeuomorphic toggles with real mechanisms, themed loaders as small scenes, unusual buttons cards and sliders, plain HTML and CSS versions with no dependencies]
 tried_on: null
 example: null
@@ -42,3 +42,5 @@ Nothing yet. Found in the shadcn registry directory pass (`@movin`).
 ## When to reach for it
 
 Reach for it when a piece needs a controls or loader with a strong physical idea. Browse toggles and loaders on the site first; try `toggle-breaker` or `loader-cryptex` once an account exists.
+
+**Verdict "skip"** (3 December 2026): Its install needs an account token, and AtomLoader covers themed loaders.

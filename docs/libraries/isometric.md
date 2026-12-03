@@ -7,7 +7,7 @@ cost: free
 layers: [material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [pointer-reactive isometric SVG figures (keys and rack and laptop and cube and reactor), isometric buttons and cards and switches and sliders, game-style meters and hotbars]
 tried_on: null
 example: null

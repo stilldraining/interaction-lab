@@ -42,3 +42,5 @@ Nothing yet. Found in the shadcn registry directory pass (`@terrae`).
 ## When to reach for it
 
 For globe-style or route pieces with weather or blast effects over real geography. Try `arc-animated` and `camera-follow` first.
+
+**Shortlist #11** (3 December 2026), for "Dot globe or map" in the [By need](README.md#by-need) table. The trial should answer: Do its arc and weather effects over MapLibre (no token) work for a map piece next to cobe?

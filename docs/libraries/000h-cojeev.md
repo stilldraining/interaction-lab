@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [dithered and glyph 3D sculptures, particle text and cursor swarms, pointer-driven distortion fields, organic hand-feel components]
 tried_on: null
 example: null

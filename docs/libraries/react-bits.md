@@ -7,7 +7,7 @@ cost: free
 layers: [field, material, motion, 3D, sound]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [WebGL and canvas backgrounds, contour lines and pulse rings, dot grids, glass, shader fields like liquid chrome and ferrofluid, physics toys, cursor effects, odometer counter, sound effects]
 tried_on: null
 example: null

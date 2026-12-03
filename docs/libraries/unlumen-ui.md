@@ -7,7 +7,7 @@ cost: free public set; Pro $119 one-off (was $149) or $69 per year; Studio 5 sea
 layers: [motion, field, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [pixel liquid and particle backgrounds, cursor image trails and magnetic effects, LED dot matrix display, rolling and morphing text]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: 203 free; Pro $39 founding price then $69
 layers: [motion, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [hand-drawn icons that draw themselves in and wiggle]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [animated icons on hover, icon swaps and state feedback, editable motion path animation]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [material, motion, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [GPU gradient backgrounds, particle and physics text, glossy tactile buttons and sliders, cursor companions]
 tried_on: null
 example: null

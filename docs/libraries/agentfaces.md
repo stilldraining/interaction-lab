@@ -7,7 +7,7 @@ cost: free
 layers: [motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [animated agent status faces, thinking and listening and speaking states, voice lip sync]
 tried_on: null
 example: null

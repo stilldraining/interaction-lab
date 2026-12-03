@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Text animation set on Motion, Globe and map effects with cobe, ogl and three backgrounds, Holographic tilt cards and device mockups]
 tried_on: null
 example: null

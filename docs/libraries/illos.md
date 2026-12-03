@@ -7,7 +7,7 @@ cost: 79 free with no account; Pro $49 one-off; Team $299
 layers: [material, motion, field]
 install: npx shadcn@latest add https://illos.dev/r/<theme>/<subject>.json --view, then copy into components/illos/ (see below)
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [animated spot illustrations for empty states and sections, HUD-style system diagrams, shader-rendered illustration looks, themeable through CSS variables]
 tried_on: 2026-12-02
 example: app/lab/illos/

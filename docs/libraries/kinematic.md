@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [one live activity surface that morphs between uploads and agents and timers and calls, a toast that becomes an island]
 tried_on: null
 example: null

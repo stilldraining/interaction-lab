@@ -7,7 +7,7 @@ cost: free components; templates $49 each
 layers: [motion, material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [raw WebGL2 galleries and warped grids, scroll-driven fly-throughs and reels, pointer trails and sticker collages, playful typography pieces (split-flap and liquid mercury)]
 tried_on: null
 example: null

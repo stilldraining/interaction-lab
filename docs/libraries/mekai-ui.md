@@ -7,7 +7,7 @@ cost: free for the 53 registry items; Pro (114 more components) EUR 31.20 once f
 layers: [motion, field, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [text effects like scramble and blur reveal, pointer-reactive backgrounds, game UI bars with spring fills, magnetic and tilt buttons and cards]
 tried_on: null
 example: null

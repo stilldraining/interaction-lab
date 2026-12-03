@@ -7,7 +7,7 @@ cost: free
 layers: [field, motion, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [raw WebGL 2 picture fields and galleries, living text effects like venom, pointer-reactive dot and gradient fields, scroll-driven stages with GSAP]
 tried_on: null
 example: null

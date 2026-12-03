@@ -44,3 +44,5 @@ Nothing yet. Found in the shadcn registry directory pass (`@remotionui`).
 ## When to reach for it
 
 Reach for it when a piece should be a deterministic rendered video rather than a live page. Try `dither-field-bg`, `effector-field` and `ik-rig` with `pen-plot` first.
+
+**Shortlist #14** (3 December 2026), for "Video (MP4 compositions)" in the [By need](README.md#by-need) table. The trial should answer: Run with remocn's trial: are its frame-exact backgrounds and motion maths worth adding on top?

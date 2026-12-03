@@ -7,7 +7,7 @@ cost: free (no prices found)
 layers: [material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [chunky pixel-art controls, brick-cut buttons and inputs, pixel icons and loaders, small playful widgets]
 tried_on: null
 example: null

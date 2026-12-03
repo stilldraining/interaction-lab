@@ -7,7 +7,7 @@ cost: free
 layers: [material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [sci-fi HUD dashboards, radar and dot globe, gauges and telemetry bars, scanline and glow looks]
 tried_on: null
 example: null

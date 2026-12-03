@@ -7,7 +7,7 @@ cost: free
 layers: [field, motion, behaviour, material]
 install: "registry JSON from motiq.dev/r/<name>.json, vendored into components/lab-vendor/motiq/ (no npm packages)"
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [canvas backgrounds like loom-draft and luminous-topography, pointer effects such as cursor-comet and torch-reveal, a split-flap board with no dependencies, procedural scenes that need no assets]
 tried_on: 2026-12-03
 example: app/lab/motiq/

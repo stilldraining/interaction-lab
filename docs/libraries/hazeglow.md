@@ -40,3 +40,5 @@ Nothing yet. Candidate from the shadcn registry index (`@hazeglow`), passed on b
 ## When to reach for it
 
 Grainy gradient backgrounds. Try `gradient-hero` and the generator.
+
+**Shortlist #8** (3 December 2026), for "Shader background or fill" in the [By need](README.md#by-need) table. The trial should answer: Do its grain and dither-on-gradient looks give anything Paper shaders don't?

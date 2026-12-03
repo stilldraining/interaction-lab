@@ -7,7 +7,7 @@ cost: free catalogue (1,000 items); paid Standard $5/mo, Pro $9/mo, Ultimate $12
 layers: [motion, field, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [canvas backgrounds and pointer fields, glitch and scramble text effects, cursor trails and fluid splashes, retro CRT and ASCII looks]
 tried_on: null
 example: null

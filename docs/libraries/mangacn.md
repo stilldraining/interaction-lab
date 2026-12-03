@@ -7,7 +7,7 @@ cost: free
 layers: [material, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [the shadcn set redrawn in ink and screentone, speech bubbles and panels and speed lines and SFX lettering, 12fps stepped motion]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free components; Pro components $99 one-off, All-Access $249 one-off, temp
 layers: [motion, behaviour, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [GSAP scroll and hover reveals, Cursor trails and magnetic effects, Physics letters and 3D garments, Preloaders and image galleries]
 tried_on: null
 example: null

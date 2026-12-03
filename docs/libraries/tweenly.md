@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [springy buttons and toggles with live tuning, ASCII image and hero canvas backgrounds, textured chart set with sweep-in, confetti and page transitions]
 tried_on: null
 example: null

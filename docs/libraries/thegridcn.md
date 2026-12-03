@@ -7,7 +7,7 @@ cost: free
 layers: [material, 3d, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Tron-style HUD and radar panels, CRT scanline and grid floor effects, sci-fi gauges and boot sequences, six colour schemes with glow levels]
 tried_on: null
 example: null

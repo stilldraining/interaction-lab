@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [one spring-physics toast that morphs in place instead of stacking]
 tried_on: null
 example: null

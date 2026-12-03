@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [draggable physics pill cloud, dotted world map and activity map, beveled press button and glyph hover, snake game on a dot lattice]
 tried_on: null
 example: null

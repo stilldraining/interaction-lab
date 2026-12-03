@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [proximity hover, spring presets, font-weight transitions, queued stack that fans out and morphs into the sent message, deny or approve that morphs into the answer]
 tried_on: null
 example: null

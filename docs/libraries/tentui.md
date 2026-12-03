@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion, sound, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [rotary knobs and wheel pickers with haptic ticks, morphing dialogs and lightboxes, liquid glass menus and toggles, scratch cards and pull cords]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free; Pro is a one-off lifetime payment (price not found)
 layers: [motion, field, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [text effects and scramble transitions, shader and grain backgrounds, tactile toggles and sliders, animated charts]
 tried_on: null
 example: null

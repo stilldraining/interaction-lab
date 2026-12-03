@@ -7,7 +7,7 @@ cost: free
 layers: [material, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [paper and stationery material, receipts and tickets and boarding passes and polaroids, rubber stamps and wax seals and envelopes, print and tear-away keyframes]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free MIT components; premium via All-Access, $49 one-off launch price (lis
 layers: [motion, field, 3d, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [pointer and canvas effects (fluid ink cursor and photo trails), plasma and aurora and warp tunnel backgrounds, 3D photo galleries (cylinder and dome and tunnel), liquid text and glare cards]
 tried_on: null
 example: null

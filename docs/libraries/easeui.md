@@ -7,7 +7,7 @@ cost: free (54 components); Pro $99/year or $159 lifetime; Studio from $750
 layers: [behaviour, motion]
 install: null
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [Dynamic island and morphing search layout animations, Hold-to-confirm and pull-to-refresh gestures, Notification stacks and expandable tabs, AI streaming and loading states]
 tried_on: 2026-12-03
 example: null

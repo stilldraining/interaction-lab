@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [iOS-style wheel picker on scroll-snap, FLIP drag-to-reorder lists, morphing multi-step cards, odometer number tickers]
 tried_on: null
 example: null

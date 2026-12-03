@@ -7,7 +7,7 @@ cost: Personal $399 one-off (one developer, lifetime updates); teams on a yearly
 layers: [motion]
 install: buy, link GitHub for the private repo, then npx motion-ai --plus for the Motion+ MCP (sign in via /mcp)
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [premium Motion UI components such as Ticker and Carousel and ScrambleText, Motion FX, 50 animated sections, 570+ example sources, Motion Studio apply to code]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free blocks; Pro scenes $20/mo or $79 one-off founding price (until Jan 11
 layers: [motion, behaviour, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [spring-driven press and hover pieces, WebGL cloth and point cloud blocks, scroll and scene transition libraries, anime-style smear controls]
 tried_on: null
 example: null

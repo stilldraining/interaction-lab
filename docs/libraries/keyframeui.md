@@ -7,7 +7,7 @@ cost: free (no pricing found)
 layers: [motion, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [scroll-driven hero and gallery sections, plucked-string and exploded-layer interactions, odometer counters and curtains, morphing search and spotlight tours]
 tried_on: null
 example: null

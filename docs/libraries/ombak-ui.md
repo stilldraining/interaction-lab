@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [water-themed canvas backgrounds, GSAP text animations, scroll and cursor effects, split-flap and odometer counters]
 tried_on: null
 example: null

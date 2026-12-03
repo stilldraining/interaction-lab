@@ -7,7 +7,7 @@ cost: free Starter; Pro $9/mo (yearly about 19% off)
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Morphing surfaces from trigger to panel, Text and number transitions, Rolling wheel pickers, Hero and carousel showpieces]
 tried_on: null
 example: null

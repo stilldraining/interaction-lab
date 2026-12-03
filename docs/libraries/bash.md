@@ -7,7 +7,7 @@ cost: free (no prices found)
 layers: [motion, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [themed micro-interactions, gooey and particle buttons, gauges and watercolour charts, swappable design-system themes]
 tried_on: null
 example: null

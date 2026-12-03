@@ -7,7 +7,7 @@ cost: free
 layers: [field, motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [WebGL atmosphere backgrounds, dark moody control panels, ogl shader rooms behind UI, a themed token system]
 tried_on: null
 example: null

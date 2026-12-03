@@ -7,7 +7,7 @@ cost: free; optional sponsorship
 layers: [motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [icons that animate on hover, small live details in a UI scene, swapping static icons for alive ones]
 tried_on: null
 example: null

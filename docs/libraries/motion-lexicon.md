@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour, 3d, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [named motion primitives like spring and hold-to-confirm, scroll-driven hero and story blocks, image trail and distortion effects, 3D product viewer and globe]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, material]
 install: null
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [dither and ASCII image effects, WebGL liquid and glass backgrounds, cursor trails and magnetic fields, scroll choreography and text morphs]
 tried_on: 2026-12-03
 example: null

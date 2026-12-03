@@ -7,7 +7,7 @@ cost: free
 layers: [motion, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [cinematic hover buttons, 3D folder reveals with floating cards, a dithered view-transition theme toggle, a collapsing pill navbar]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [field, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [WebGL smoke and caustics, cloud and weather sky shader, cursor-reactive backgrounds]
 tried_on: null
 example: null

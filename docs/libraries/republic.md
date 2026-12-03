@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [draggable photo decks and fans, scroll-driven heroes with slat and torn reveals, dynamic island style morphing pill, odometer-rolling stats]
 tried_on: null
 example: null

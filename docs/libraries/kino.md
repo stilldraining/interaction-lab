@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [motion-first components on UI SDK, six motion roles and a global feel setting, odometer roll, throwable card deck, toast deck]
 tried_on: null
 example: null

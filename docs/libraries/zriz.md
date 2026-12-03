@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [iOS Photos style crop tool, straighten dial with momentum, pinch and drag with rubber-band edges, avatar and cover image croppers]
 tried_on: null
 example: null

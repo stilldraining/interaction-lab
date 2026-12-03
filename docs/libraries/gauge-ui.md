@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [composable SVG gauges with arcs and zones and ticks and needles, spring-driven needles, nested and linear gauges]
 tried_on: null
 example: null

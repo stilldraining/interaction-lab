@@ -7,7 +7,7 @@ cost: runtime free; the editor needs a paid plan to export files
 layers: [motion, behaviour]
 install: npm i -E @rive-app/react-canvas@4.41.0
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [designer-made animated widgets driven from React by data binding, state-machine gauges and dashboards, two-way data where React sets values and the file fires triggers back]
 tried_on: 2026-12-02
 example: app/lab/rive/
@@ -67,4 +67,4 @@ Tried on 2 December 2026 with 4.41.0 in Next 16.4 and React 19.3.
 
 - **A designer hands over a `.riv`,** or the work is a character or gauge with many states that would be heavy to hand-code. React drives it through data binding.
 - **For motion we author ourselves in code,** use [Motion](motion.md), and [Paper shaders](paper-shaders.md) for shader looks. Rive only pays off when someone works in its editor.
-- **Verdict "try":** the runtime is solid, but every use needs editor work we can't do in code.
+- **Verdict "idea bank":** the runtime is solid, but every use needs editor work we can't do in code.

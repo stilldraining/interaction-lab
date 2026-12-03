@@ -7,7 +7,7 @@ cost: free for non-commercial use; commercial use needs a Patron licence
 layers: [material, field]
 install: npm i -E lygia@1.4.1
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [noise and fbm and voronoi for lab shader prototypes, SDFs and palettes and dither as GLSL building blocks, generative shader fields on Paper's ShaderMount]
 tried_on: 2026-12-02
 example: app/lab/lygia/

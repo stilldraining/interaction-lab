@@ -7,7 +7,7 @@ cost: free
 layers: [material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [the most complete glass control set (40 items), springy liquid slider and switch and segmented control, glass dock and toast, a bare glass material with refraction and frost props]
 tried_on: null
 example: null

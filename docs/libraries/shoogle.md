@@ -7,7 +7,7 @@ cost: free (ad-supported)
 layers: []
 install: null
 status: candidate
-verdict: try
+verdict: skip
 good_for: [searching items across registries from the shadcn CLI, ready install arguments in results, an MCP server for agents]
 tried_on: null
 example: null
@@ -40,3 +40,5 @@ Nothing yet. Candidate from the shadcn registry index (`@shoogle`), passed on by
 ## When to reach for it
 
 Quick ad-hoc item searches. It complements filtering `registries.json` rather than replacing it.
+
+**Verdict "skip"** (3 December 2026): The registry directory pass and Registry Directory's item search cover it.

@@ -7,7 +7,7 @@ cost: free
 layers: [motion, material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [cursor-reactive text effects, liquid and gooey buttons, particle smoke text, audio-reactive type]
 tried_on: null
 example: null

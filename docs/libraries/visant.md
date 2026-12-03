@@ -7,7 +7,7 @@ cost: free (one skill needs a Visant Labs account)
 layers: [sound, behaviour, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [synthesised analog click sounds with zero audio files, a built-in sound mute toggle, vintage rig controls (button and knob and meter and soundboard pad)]
 tried_on: null
 example: null

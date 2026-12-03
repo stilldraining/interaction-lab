@@ -7,7 +7,7 @@ cost: free items install without a key; paid items and templates need a UI Loft 
 layers: [motion, material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [quirky tactile buttons and toggles, liquid and ferrofluid effects, self-drawing animated icons, text effects on real objects]
 tried_on: null
 example: null

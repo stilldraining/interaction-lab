@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [HUD and glitch panels, text effects such as glyph morph and liquid text, WebGL shader studies and orb, spring tuner and click wheel controls]
 tried_on: null
 example: null

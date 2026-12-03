@@ -7,7 +7,7 @@ cost: free; paid block packs (prices not found)
 layers: [material, field, motion]
 install: npx shadcn@latest add @cult-ui/shader-lens-blur
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [lens blur and edge blur, distorted and fluted glass, Paper-shader heroes (dithering, liquid metal, heatmap), lightboard dot display, rolling number]
 tried_on: 2026-12-02
 example: app/lab/instrument-panel/

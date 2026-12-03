@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour, material]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [tactile switches and glass rockers, stacks of polaroids and folders, drag and tilt card decks, morphing menus and pickers]
 tried_on: null
 example: null

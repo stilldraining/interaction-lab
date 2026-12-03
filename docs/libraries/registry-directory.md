@@ -7,7 +7,7 @@ cost: free
 layers: []
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [item-level keyword search across 142 registries from one static file, a markdown view of any item]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free core (122 components and 22 blocks); Pro $249 lifetime or $149 per ye
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [springy sliders and pickers, morphing inputs and text, animated charts, agent-friendly install via MCP]
 tried_on: null
 example: null

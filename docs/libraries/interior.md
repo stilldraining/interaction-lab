@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [micro-interactions as a headless hook plus a styled example in one file, hold to confirm, live activity, number stepper and value flash, quota rings and segment meters and slider detents, swipe deck]
 tried_on: null
 example: null

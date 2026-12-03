@@ -7,7 +7,7 @@ cost: free
 layers: [motion, field, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [cursor effects and trails, WebGL fluid and shader backgrounds, particle text and galaxy, preloaders and sound kits]
 tried_on: null
 example: null

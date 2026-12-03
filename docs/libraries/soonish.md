@@ -7,7 +7,7 @@ cost: free
 layers: [field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [dot-grid loaders in plain CSS (thinking and searching and scanner and sonar and heartbeat), loaders in Server Components]
 tried_on: null
 example: null

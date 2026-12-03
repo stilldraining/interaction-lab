@@ -7,7 +7,7 @@ cost: free
 layers: [field, motion]
 install: null
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [generative dot-matrix patterns, Game of Life and flocking dot grids, dot loaders and progress marks, dot text and morphs]
 tried_on: 2026-12-03
 example: null

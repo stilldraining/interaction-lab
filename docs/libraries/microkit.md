@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [button microinteractions like hold to delete, cursor-follow glow and fill buttons, count-up and rolling number steppers, sliding tab indicators]
 tried_on: null
 example: null

@@ -43,3 +43,5 @@ Nothing yet. Found in the shadcn registry directory pass (`@eased`).
 ## When to reach for it
 
 When a piece needs believable spring feel, rolling numbers or scripted demo cursors. Try `number-roll` first, then `demo-cursor`.
+
+**Shortlist #15** (3 December 2026), for "Video (MP4 compositions)" in the [By need](README.md#by-need) table. The trial should answer: Does `demo-cursor` script a believable pointer for recorded pieces?

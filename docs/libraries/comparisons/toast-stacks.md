@@ -47,6 +47,8 @@ Bottom edge of the front card in video px. Rest is frames 1–9, the fall is fra
 
 A kit is worth it only when the reference's motion is the kit's own.
 
+**What this win covers:** the Skip fall only. The frames didn't judge the stack at rest or on hover, and the user rejected Making's round 2 for exactly those: the cards behind should be a messy, slightly tilted stack that spreads more on hover. So the win is for the library, not the round-2 build. Motion can be tuned to any rest and hover state; the kits' fixed exits can't.
+
 **Against what Making shipped:** the comparison agrees. Making built its own because it was closer than SmoothUI's Time Machine, and this confirms it. A fresh Motion build on the same budget came second, short on the fall's length and the blur, so Making's extra tuning is what earned the lead.
 
 **Not this:**

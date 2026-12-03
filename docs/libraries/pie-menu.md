@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [radial pie menu (press and drag and release), keyboard and ARIA menu roles]
 tried_on: null
 example: null

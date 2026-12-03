@@ -7,7 +7,7 @@ cost: free
 layers: [motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [hover-animated icons in buttons and menus, small icon micro-interactions, a ready set of 227 animated glyphs]
 tried_on: null
 example: null

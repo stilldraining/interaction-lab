@@ -7,7 +7,7 @@ cost: free
 layers: [material, field]
 install: null
 status: candidate
-verdict: try
+verdict: skip
 good_for: [ready shadcn sections built on Paper shaders, dithering and halftone heroes, grain gradient cards, liquid metal button and lens distortion and fluted glass]
 tried_on: null
 example: null
@@ -40,3 +40,5 @@ Nothing yet. Candidate from the shadcn registry index (`@shaderscn`), passed on 
 ## When to reach for it
 
 A finished section using a Paper shader, as a starting point. Try `grain-gradient-card` and `dithering-hero`; its two globe heroes show custom `ShaderMount` use.
+
+**Verdict "skip"** (3 December 2026): Ready sections built on Paper shaders, which we use directly.

@@ -7,7 +7,7 @@ cost: free
 layers: [motion]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [SVG spinner and dot loaders, ASCII block-character loaders, shimmering Thinking text states, skeleton and terminal loaders]
 tried_on: null
 example: null

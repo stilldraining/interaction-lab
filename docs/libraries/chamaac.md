@@ -7,7 +7,7 @@ cost: free
 layers: [field, motion, 3d]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [WebGL shader backgrounds, physics-driven text, animated icon set, interactive grid backgrounds]
 tried_on: null
 example: null

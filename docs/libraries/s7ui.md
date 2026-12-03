@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, material, sound]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [retro 1-bit desktop interactions, window zoom-rect animation, dithered images and pixel charts, screensaver and system error scenes]
 tried_on: null
 example: null

@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [Micro-interaction icon animations, Expandable buttons and toolbars, Scroll and scene transitions, Text decode and stroke-trace effects]
 tried_on: null
 example: null

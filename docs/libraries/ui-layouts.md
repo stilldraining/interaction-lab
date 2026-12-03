@@ -7,7 +7,7 @@ cost: free registry; Pro blocks from $139 a year or $198 one-off (sale prices re
 layers: [motion, material, 3d, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [liquid glass and liquid gradient pieces, globe and R3F blob scenes, mouse trails and sparkles, Mac genie and linear modals]
 tried_on: null
 example: null

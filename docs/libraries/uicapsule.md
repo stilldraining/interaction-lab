@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion, 3d, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [replicas of OS gestures, shader orbs and particle clouds, ASCII and pixel-art effects, skeuomorphic dials]
 tried_on: null
 example: null

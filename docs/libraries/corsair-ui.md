@@ -7,7 +7,7 @@ cost: free
 layers: [behaviour, motion, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [animated text effects, pointer effects like magnetic and spotlight, WebGL gradient and contour fields, scroll scenes and split-flap boards]
 tried_on: null
 example: null

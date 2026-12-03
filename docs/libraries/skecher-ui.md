@@ -7,7 +7,7 @@ cost: free
 layers: [motion, behaviour, field, material]
 install: npx shadcn@latest add CoDesign-Spa27/skecher-ui/<component> --view (copy the file by hand; see below)
 status: tried
-verdict: try
+verdict: idea bank
 good_for: [finished motion components to read or adapt, a deployment told as a deck almost exactly, a model for packaging our kit as a registry for our own agents]
 tried_on: 2026-12-02
 example: app/lab/skecher-ui/

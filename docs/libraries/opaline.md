@@ -7,7 +7,7 @@ cost: free
 layers: [material, behaviour]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [liquid glass with real refraction, glass dock and control center, glass knob and stepper, iOS style widgets and sheets]
 tried_on: null
 example: null

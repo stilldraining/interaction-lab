@@ -7,7 +7,7 @@ cost: free; Pro $199 one-off (50+ sections, 9+ templates)
 layers: [motion, material, field]
 install: null
 status: candidate
-verdict: try
+verdict: idea bank
 good_for: [landing-page polish, glyph-matrix dot display, dither, number-ticker, progressive-blur, light rays and beams]
 tried_on: null
 example: null
