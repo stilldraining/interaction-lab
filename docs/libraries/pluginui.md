@@ -35,6 +35,7 @@ From its site, repo and registry index, Registries 301–400. **Not tried yet.**
 - Mostly silent visual controls; some include MIDI and audio-input hooks.
 - Install paths are plain, for example `components/ui/knob.tsx`, but each part pulls several `core-` dependencies, so a single knob may bring many items.
 - Licence terms for the registry source are not found; check before shipping beyond lab MP4s.
+- **Too heavy to try in the shared project** (checked 3 December 2026). Five core items (core-knob, core-oscilloscope, core-chladni-plate, core-dot-matrix-display, core-xy-pad) pull in 15 registry items. Nearly every part imports from `maruaudio/ui/shared/*`: knob-core, theme, use-audio-source, webgpu-spectrogram and so on. `maruaudio` 0.0.11 is 62 MB unpacked, with 21 dependencies including vite, esbuild, typescript, svgo, @tailwindcss/node and @tailwindcss/oxide. That's a whole toolchain, and its own Tailwind engine could clash with ours. We tried [litt.md](litt.md) instead for hardware-style controls. Trying PluginUI needs its own sandbox project.
 
 ## What we made with it
 
