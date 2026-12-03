@@ -277,3 +277,354 @@ Made from full-frame-rate contact sheets of a Done (4.55–6.03 s) and a Skip (1
 9. **The chip text is much brighter** (#dad9dc), and the title slightly brighter (#f4f4f4).
 10. **The body line wraps slightly narrower** in the clip (line 2 ends ~8 px sooner).
 11. **The Skip label brightens on hover**, nearly to white.
+
+### 2026-12-03: the blind tables, and the merged list
+
+Two fresh subagents watched only the clip, told that the user had rejected the first build and that every earlier list was incomplete. One watched at normal speed for overall impression; the other went element by element on zoomed full-frame-rate crops. Their tables are at the end of this entry, as written.
+
+**What they found that my own table missed** (each checked against the frames before it was accepted):
+
+| # | The frames show | The analysis said | My first table | Checked |
+|---|---|---|---|---|
+| 1 | **The stack fans on hover.** With the pointer on the card, the front card lifts ~4 px, cards 2 and 3 rise (~6 and ~17 video px) and tilt ±1–3° in alternating directions, and a 4th blurred sheet appears. It settles flat when the pointer leaves, with no bounce | "Nothing at rest; no hover tilt on the card" | missing | yes, 7.2–10.2 s at 5 fps |
+| 2 | **Each card owns its tilt.** The incoming card swings from its fan tilt (+2.2°) to level over ~190 ms | not mentioned | missing | yes |
+| 3 | **The cards behind are blank.** Surfaces #141316 and #131215, with card 3 blurred. Content fades in as a card comes forward | "two card edges peek" | missing | yes |
+| 4 | **The squeeze pulls the whole card's content toward the Done button**, up to ~15 video px, bending the text lines; the card shell stays put | not mentioned | missing | yes, warp frames 2.50–2.73 |
+| 5 | **The pill is gooey.** It narrows 141 → 107 px over ~190 ms with a wobbling blob outline, squashing its label | "squeezes from the sides into an oval, ~40 ms" | "squeezes" | yes |
+| 6 | **The orb is two beats:** a grey pill inside a tiny dotted ring, then a dark "black hole" pill inside ~30 specks with a faint pink halo | "a small grey-to-dark blurred orb" | partly | yes |
+| 7 | **Lensing at the ring front.** Content just outside the ring is pushed outward and sheared along it; the badge rotates ~−8° | "a few px, radial" | "smears slightly" | yes, 4.81–4.95 |
+| 8 | **The border charges.** Each edge flashes as the ring crosses it, then stays lit (#5a595c–#727174) through the hold, with an iridescent tint: gold at the top right, violet-pink at the bottom right | "~1 px, ~#5a5a5e" | "lit, fading" | yes |
+| 9 | **Leftover specks drift away from the button**, slowing and twinkling, for ~0.4 s | "a few linger" | "linger" | yes |
+| 10 | **The Done exit is a fade in place** (scale ~0.993, ~0.15 s) after a ~330–450 ms hold. No tip | "dims, then tips back with a tilt" | "darkens, then vanishes" | yes, 5.29–5.66 |
+| 11 | **Skip has no press state.** From the click the card falls with an accelerating ease-in (~115 video px), turns ~−1.5° anticlockwise, blurs and fades over ~330 ms; the next card is already in front, under it; a blurred ghost of its pills lingers below the new card | "press sinks ~10 px, release drops" | "sinks while held" | yes: the "sink" is the start of the fall |
+| 12 | Skip hover: the bg goes #201f22 → #272629 and the label to near-white | "label brightens slightly" | label only | yes |
+| 13 | Text hierarchy: body #858488, model name and "Just now" #515054, chip text #cdcdcf on #212023 with a 1 px #2b2a2d border; a violet-tinted shadow #09080b ~38 px below | partly | partly | sampled |
+
+**Where they disagreed with my measurements, and what I kept:**
+- **Ring speed.** Both eyeballed ~0.2 s. My frame-by-frame radius gives ~0.39 s from first visible to the far corner, identical on four Dones (2.70, 4.65, 15.33, 19.10 s). The clip duplicates most frames, which halves a naive frame count. Kept 0.39 s.
+- **Done pill colour.** It rests at #ebeaed and goes white on hover (sampled at eight moments). Both readings were half right.
+
+**The merged list of what to change** (the first build against all three tables):
+1. The ring: about 2.3× slower (radius ≈ 590·√t CSS px from the burst, reaching the corner ~0.4 s later), a wider, softer and dimmer band (~120 CSS px across, peak lum ~120), and a fade at the corner over ~7 frames.
+2. The haze and orb beats before the ring (grey pill in dotted specks, then a black-hole pill with ~30 specks and a pink halo).
+3. A gooey pill squeeze (141 → 107) and a gravity pull of the whole card's content toward it.
+4. Stronger lensing at the ring front: outward push plus shear.
+5. The Done state blurred just behind the ring and sharp further in; fully sharp only after the ring clears.
+6. A charged, iridescent border through the hold; specks drifting outward.
+7. The Done exit as a fade in place; the next card swinging level from its own tilt.
+8. Skip rebuilt as a fall on click: ease-in, ~69 CSS px, −1.5°, blur and fade over ~330 ms, with no press state.
+9. The stack: deeper offsets (−12.6 and −26 CSS px), narrower (scale 0.94 and 0.88), blank and darker back cards; it fans out on hover, and the card keeps its tilt as it comes forward.
+10. Hover states: Done white with a dark-green check; Skip bg #272629 with a near-white label.
+11. Colours and sizes: body #858488, model and "Just now" #515054, chips #cdcdcf on #212023 with a #2b2a2d border; card 362 × 250, radius 17; body text a hair smaller.
+
+<details><summary>Blind table A: at normal speed, overall impression (as written)</summary>
+
+# Task card stack: what a viewer notices (blind observer A)
+
+Source: media-1.mp4, 1200×920, 25.1 s. Method: whole clip at 4 fps and 10 fps, every action at 15–20 fps, chosen moments at 27 fps and at full resolution. Times are seconds into the clip. "Counted" means read off frames; "estimated" means judged by eye.
+
+## 0. The scene at rest (what's on screen)
+
+- Near-black page (about #0f0f10). One card, centred: about 600×412 px, corner radius about 28 px, surface about #19191b, a hairline border just lighter than the surface with a slightly brighter top edge, and a soft dark drop shadow under it.
+- **The stack behind:** three more cards peek out above the top card. Each is offset upward about 12–15 px, a little narrower, darker, and **soft (blurred), not crisp**. They are not perfectly square: each sits at a very slight rotation (about 0.5–1°), so the edges make a loose, papery pile rather than a neat ladder.
+- Card layout: top-left, an accent icon tile (about 62 px rounded square in a dark tint of the accent, with a hairline border in that accent and a small solid accent dot in the centre). Top-right, a small grey model label ("Haiku 5.5", "Opus 5.5" or "Sonnet 5.5"). Then a white medium-weight title (about 24 px, Inter-like grotesk). Then 2–3 lines of mid-grey body text (about 20 px, generous line height around 35 px) with inline code chips: monospace, dark-grey fill, faint border, small radius. Bottom row: **Skip** on the left (dark pill, faint border, grey text) and **Done** on the right (light pill about #ececec, near-black text, outlined check-circle icon).
+- Accent colours rotate per card: red, purple, teal, amber, green, indigo/blue, and so on. Model labels rotate Haiku, Opus, Sonnet.
+
+## 1. Timeline of every action
+
+| # | Card (model, accent) | Action | Key times (s), counted at 10–27 fps |
+|---|---|---|---|
+| 1 | Fix a failing test (Haiku, red) | **Skip** | cursor on Skip 0.5; card starts falling 1.08; gone about 1.30 |
+| 2 | Review a pull request (Opus, purple) | **Skip** | falls about 1.55–1.65; next card sharp about 1.75 |
+| 3 | Update dependencies (Sonnet, teal) | **Done** | hover 2.12; squeeze 2.57–2.73; burst 2.75; ring finished about 2.95; done state 3.0–3.4; fades 3.40–3.55 |
+| 4 | Write a migration (Haiku, amber) | **Done** | arrives 3.55–3.70; hover about 4.1; burst about 4.69; done state about 4.95; exit about 5.4 |
+| 5 | Profile a slow query (Opus, green) | **Done** | arrives about 5.5; burst about 6.19; done state about 6.5; exit about 6.95 |
+| 6 | Add rate limiting (Sonnet, indigo) | idle, then **Skip** | arrives about 7.0; cursor wanders on and off the card 7.3–10.1 (the stack fans and closes); Skip hover 10.1; falls 10.55; gone about 10.75 |
+| 7 | Clean up feature flags (Haiku, red) | **Skip** | falls about 11.4–11.5 |
+| 8 | Document the webhooks (Opus, purple) | **Skip** | falls about 12.0–12.15 |
+| 9 | Fix a memory leak (Sonnet, teal) | **Skip** | falls about 12.9–13.05 |
+| 10 | Add dark mode tokens (Haiku, amber) | **Skip** | falls about 13.8–13.9 |
+| 11 | Split a large file (Opus, green) | **Done** | cursor rests on Skip, then moves to Done 14.4–14.8; squeeze about 15.1–15.35; burst about 15.38; done state about 15.7; exit about 16.1–16.2 |
+| 12 | Add an audit log (Sonnet, indigo) | **Done** | arrives about 16.3; squeeze about 16.95–17.15; burst about 17.18; done state about 17.5; exit about 17.8–17.9 |
+| 13 | Retry failed emails (Haiku, red) | **Done** (longest hover) | arrives 18.0–18.15 already under the cursor; hover held 18.15–18.9; squeeze 18.95–19.1; burst 19.15; done state about 19.4; exit about 19.8–19.9 |
+| 14 | Tighten types (Opus, purple) | **Skip** | arrives about 20.0; Skip hover 20.6; falls about 20.9–21.0 |
+| 15 | Speed up CI (Sonnet, teal) | nothing | arrives about 21.2; Skip hovered briefly but not pressed; cursor wanders and leaves; rests to the end (25.1) |
+
+That's 8 Skips, 6 Dones and 15 cards, all shown in the same top slot. The stack never runs out.
+
+## 2. Each kind of moment, as a viewer sees it
+
+### Rest
+Calm and matte. Nothing moves when the cursor is away from the card. The pile behind reads as real, slightly imperfect paper: soft, offset and a little rotated.
+
+### Hover on the card: the stack fans (easy to miss, but you feel it)
+- When the cursor enters the card, **the cards behind fan out**: they rise (the back-most top edge moves up about 20–30 px) and **each tilts a different way** (about 1–2°, alternating), like a deck spread by a thumb. When the cursor leaves, they settle back into a tidy pile. Counted at 7.5–9.0 s: open by about 0.1–0.2 s after entry, closed about 0.2 s after exit, a soft ease with no visible bounce.
+- The fan pattern isn't identical each time (7.7 s and 8.7 s differ). It may follow the cursor position (estimated).
+- The top card itself barely moves (perhaps a 1–2 px lift, estimated). There's no 3D tilt-to-cursor on the top card.
+
+### Hover on Skip
+The Skip label brightens from grey (about #8a8a8a) to white, and the pill gets slightly lighter, over about 0.1 s (10.1→10.2). Nothing else happens. The cursor becomes a pointer hand.
+
+### Hover on Done
+The pill goes from soft light grey to **pure white**, and the **check icon turns green** (green outline circle and check). It's instant-ish (1–2 frames, about 2.12 s). That's the only change.
+
+### Skip press, release and swap (quick, casual, gravity)
+- The button itself shows no press dip. The **whole card drops**: it falls downward with an **accelerating, ease-in** motion (about 25 px after 0.11 s, about 60 px after 0.15 s, counted at 10.55–10.70) and **rotates slightly** as it falls (about 1–2°, edges going off level, the contents gaining a faint perspective skew). It doesn't scale noticeably. It reads like a card being tipped off the front of the pile.
+- While it's still falling, the next card is already visible in the top slot behind it. The falling card then **dissolves with heavy blur** (opacity down, blur up) over about 0.1 s. For a moment you see its blurred text over the new card, then only **a ghost of its Skip/Done pills, blurred, below the new card's bottom edge**, lingering faintly for about 0.15–0.2 s.
+- The new card comes in **slightly blurred and translucent**. Its Done pill looks grey because it's semi-transparent over the dark card. It sharpens to crisp in about 0.1–0.15 s. If the stack was fanned, the incoming card starts with a slight tilt and settles level.
+- Total, from the card starting to move to the next card crisp: **about 0.25–0.3 s**. Rapid Skips (11.4, 12.0, 13.0, 13.85) come about every 0.6–0.9 s, and each still reads clearly.
+
+### Done press: the squeeze (the gravity well)
+- After the hover (about 0.45 s on the first Done, 0.75 s on the Retry card), the Done pill stops being a crisp pill: **it deforms like liquid**. It shrinks toward the cursor, its outline goes lumpy and egg-shaped, the check icon shrinks, and the "Done" letters squash and warp (the "e" shrinks). It ends as a narrower white oval (about 110 px wide against 140 px). That takes about 0.15–0.2 s (2.57–2.73, 18.95–19.1).
+- **The whole card's contents bend toward the button at the same time.** The title and body baselines curve and slope down toward the bottom right, and text shifts a few px toward the Done corner, like a lens or gravitational pinch. The card outline itself stays put. This is subtle in a single still and obvious in motion: the card looks like it's being sucked into the button.
+
+### Done burst and sweep (the hero moment, very fast)
+- **About 2.75 s:** the white pill flips to a **dark, blurred void** the same size, ringed by **a halo of tiny white star specks**, with a faint lighter haze around it on the card. This lasts 1–2 frames.
+- **2.77–2.95 s (about 0.2 s):** **a ring of light expands from the Done button** across the whole card, reaching past the top-left corner. Its make-up:
+  - Outer edge: a soft **magenta/pink** glow. Then a pale lavender-white band. Then a **teal/blue-grey haze** inside it, fading to near-black.
+  - The ring is wide (about 60–90 px) and very soft, with no hard line.
+  - Inside the ring the card becomes **deep space**: near-black, sprinkled with **tiny white stars** of mixed size (1–2 px), denser near the origin at first.
+  - **The text at the ring's edge is refracted, not just covered.** Letters just outside the ring lift and curve (as in "Update dependen-cies"), blur, and fade. Text beyond the ring stays sharp and untouched until the ring reaches it.
+  - The card's **border lights up where the ring touches it** (the top-right edge glows as the ring hits).
+  - The colour is the same for all six Dones, regardless of the card's accent.
+- **The done content is revealed inside the ring as it passes.** Behind the ring edge, the new content is already there but blurred. It sharpens with distance from the edge, so the title reads "…dencies" first, then "…pdate dependencies".
+
+### Done result
+- About 2.96 s: the icon tile is first a **soft green bloom** (an out-of-focus green glow), and resolves in about 0.05 s into a solid green circle with a dark check, inside a dark-green-tinted rounded square with a green hairline.
+- The title stays but turns **dimmer** (light grey rather than white). Under it is **"Done" in green**. The body text and both buttons are gone. **"Just now"** sits bottom-left in muted grey. The card keeps its full height and is mostly empty.
+- **The card border is now a clearly visible bright rim** (about 1.5 px, much brighter than at rest), slightly iridescent: warm or golden at the top-right corner, pink-violet along the bottom-right. That glossy rim is the main sign that the card is "complete".
+- A handful of star specks linger and fade over about 0.4 s.
+- It holds for about 0.4–0.5 s (3.0→3.4).
+
+### Done exit
+- **It fades in place** (no fly-off, unlike Skip). Over about 0.15 s (3.40→3.55, counted) the whole card, rim included, goes to zero opacity, perhaps with a tiny shrink (estimated). It's quiet and anticlimactic on purpose, after the burst.
+
+### Next card arrival (after Done)
+- The next card is revealed from the pile. It appears **tilted** (about 1–2°, inheriting the fanned stack's rotation, because the cursor is over the card), **translucent and blurred**. It **rotates level, sharpens and brightens** over about 0.12–0.15 s (3.55→3.70). There's no bounce or overshoot. A fresh card has a grey Done pill that turns white as it reaches full opacity. If the cursor is already on Done (18.0 s), the check turns green during the arrival.
+
+## 3. Things a copy must get right or it will look wrong (most important first)
+
+1. **The Done ring is refractive light, not a coloured wipe.** It's a soft, wide, expanding ring (magenta outside, pale band, teal haze inside) centred on the Done button, with deep space and tiny stars inside it. A flat gradient circle or a clip-path wipe will look cheap.
+2. **The text at the ring's edge bends, blurs and fades.** It isn't simply hidden. Letters just outside the ring lift and curve, like light through a lens. Without this, the sweep looks like a mask.
+3. **The done content is revealed behind the ring and goes from blurred to sharp with distance from the edge.** A copy that swaps content after the ring finishes, or shows it sharp straight away, loses the "through the portal" feel.
+4. **The Done sweep is fast: about 0.2 s from the button to past the top-left corner**, and about 0.3 s from the void to a settled result. A 0.6–1 s ring will feel slow and heavy.
+5. **The squeeze before the burst:** the Done pill melts into a lumpy, shrinking white oval toward the cursor over about 0.15–0.2 s, and **the whole card's text bends toward the button** in a gravitational pinch. Skip this and the burst comes from nowhere.
+6. **The pill becomes a dark void ringed with star specks for 1–2 frames before the ring.** It's the "black hole" beat that motivates the space inside the ring.
+7. **Skip is gravity, not a slide:** the card drops down, accelerating (ease-in), tilts slightly, then **dissolves with heavy blur**, leaving a blurred ghost of its buttons below the new card. A sideways swipe, a fade-only, or a spring with overshoot would all be wrong. It should feel light and quick (about 0.25–0.3 s).
+8. **The two actions must feel opposite:** Skip is quick, physical and dismissive (a fall). Done is slow-building and cosmic (a squeeze, a void, a ring, a glowing result), then a quiet fade. Don't give them similar exits: Done fades in place, Skip falls.
+9. **The stack behind is soft, offset and slightly rotated**: three blurred, darker, narrower cards peeking above, not crisp rectangles in a perfect ladder.
+10. **Hovering the card fans the stack:** the back cards rise and tilt in alternating directions, and settle when the cursor leaves, with an ease and no bounce. A static stack makes the whole thing feel dead between actions.
+11. **Incoming cards arrive blurred, translucent and slightly tilted, then sharpen and level in about 0.12–0.15 s.** Popping in crisp looks like a re-render, and a long slide-up looks late.
+12. **The done card's rim:** a bright, slightly iridescent 1.5 px border (gold at the top-right, pink-violet at the bottom-right) that appears with the done state. At rest the border is almost invisible.
+13. **The green check blooms first** (an out-of-focus green glow), then resolves into a solid green circle with a dark check in a green-tinted tile.
+14. **Done-state typography:** the title dims to light grey, "Done" in green below it, "Just now" in muted grey at the bottom, body and buttons removed, and the card keeps its height.
+15. **The Done hover is two things at once:** the pill goes from light grey to pure white, and the check icon turns green, instantly. No scale or lift.
+16. **The Skip hover is the label going grey to white**, with the pill lightening slightly. It's subtle, and there's no movement.
+17. **Leftover stars twinkle and fade over about 0.4 s in the done state.** Without them the result feels stamped on rather than left behind by the burst.
+18. **The burst colour is the same magenta/teal every time.** It's not the card's accent colour.
+19. **The card border catches light where the ring touches it** (the top-right edge glows briefly).
+20. **The ghost after Skip:** blurred pill shapes linger under the new card for about 0.15–0.2 s. Cutting the old card instantly looks cheap.
+21. **Typography:** an Inter-like grotesk, medium-weight white title, grey body with generous line height, monospace code chips in dark rounded boxes, and a small grey model label at the top right. The Done pill is light grey, not stark white, until hovered.
+22. **No overshoot anywhere.** Every settle (fan, arrival, level-out) is a smooth ease-out. Bouncy springs would read as toy-like.
+
+## 4. Surprising or easy to miss
+
+- **The card's contents warp during the Done press**, not just the button. Compare the frames at 2.50 and 2.70: the body text baselines curve toward the Done corner. It's the easiest thing to miss when looking only at the button.
+- **The incoming card's tilt comes from the fanned stack.** Because the cursor is over the card, the back cards are fanned and rotated, so the promoted card starts tilted and levels out. With the cursor away, it would arrive straight (estimated).
+- **On Skip, the next card is visible in the top slot while the old card is still falling in front of it.** The old card is drawn on top and blurs out over the new one. It isn't "old leaves, then new arrives".
+- **On Done, the stack doesn't move during the burst.** All the drama stays inside the top card's bounds. The ring is clipped to the card's rounded rectangle and doesn't spill onto the page.
+- **The hover before Done varies a lot (about 0.45–0.75 s) but the squeeze always lasts about 0.15–0.2 s**, so the squeeze is probably tied to the press itself, possibly press-and-hold with the burst on release (estimated).
+- **The Skip button shows no pressed state.** The feedback is entirely the card falling.
+- **"Just now" and "Done"** replace the body. The done card is mostly empty space, and that emptiness, plus the glowing rim, is what makes it read as complete.
+- The clip ends with 3.5 s of nothing: the cursor wanders and the stack opens and closes as it crosses the card (21.5–25.1).
+
+</details>
+
+<details><summary>Blind table B: element by element, zoomed, full frame rate (as written)</summary>
+
+# Task-card stack reference: element-by-element, moment-by-moment
+
+Source: `reference/x-a1x45h-2125954480701329717/source/media-1.mp4`, 1200×920. The file is variable frame rate: it sits on a 60 fps (16.7 ms) tick grid with dropped ticks, averaging 54.4 fps across 1362 frames. Frame numbers `fN` are decode order (0-based). Times are the frame's pts in seconds.
+
+Marks: **M** = measured with ffmpeg pixel sampling or tracking scripts. **E** = estimated by eye from zoomed full-rate frames. Pixel values are video pixels. If the capture was 2× DPR, halve them for CSS px.
+
+---
+
+## 0. Event map (all M)
+
+| # | Card (title / model / badge colour) | What happens | Key frames (time) |
+|---|---|---|---|
+| – | Fix a failing test / Haiku 5.5 / red | Pointer enters the card from below | f21 (0.400) lift starts |
+| 1 | Fix a failing test | **Skip** | card starts to move f58 (1.050) |
+| 2 | Review a pull request / Opus 5.5 / violet | **Skip** (rapid, ~0.45 s after the last) | f84 (1.500) |
+| 3 | Update dependencies / Sonnet 5.5 / cyan | Done hover f117 (2.067). **Done** squeeze f144 (2.550), orb f156 (2.758), ring f157–167 (2.775–2.950), Done state settled f172 (3.042), hold until f191 (3.367), exit f192–201 (3.383–3.542), next card arrives f202–213 (3.558–3.750) | |
+| 4 | Write a migration / Haiku 5.5 / amber | **Done**: squeeze f256 (4.492), orb f267/268, ring f269–280, exit f304–314, next arrives f315–326 | |
+| 5 | Profile a slow query / Opus 5.5 / green | **Done**: squeeze f342 (6.050), exit f389–400, next arrives f401–413 | |
+| – | Add rate limiting / Sonnet 5.5 / blue | Pointer leaves (un-hover) f411–416, enters f431 (7.600), leaves f458 (8.067), enters f485, leaves f512, enters f546 | |
+| 6–10 | Add rate limiting → Clean up feature flags (Haiku, red) → Document the webhooks (Opus, violet) → Fix a memory leak (Sonnet, cyan) → Add dark mode tokens (Haiku, amber) | Five **Skips** in a row: f594 (10.542), f629 (11.342), f665 (11.975), f701 (12.892), f737 (13.700) | |
+| 11 | Split a large file / Opus 5.5 / green | **Done**: squeeze f822 (15.233), exit f870–879, arrive f880–891 | |
+| 12 | Add an audit log / Sonnet 5.5 / blue | **Done**: squeeze f920 (16.967), exit f968–979, arrive f979–991 | |
+| 13 | Retry failed emails / Haiku 5.5 / red | **Done**: squeeze f1034 (18.942), exit f1080–1092, arrive f1092–1104 | |
+| 14 | Tighten types / Opus 5.5 / violet | **Skip** f1144 (20.875) | |
+| 15 | Speed up CI / Sonnet 5.5 / cyan | Hover-out f1189 (21.675), in f1225, out f1258, in f1293, out f1330 (24.283). The video ends at rest | |
+
+Content rotates on two independent cycles (M). Badge colour runs red → violet → cyan → amber → green → blue. Model runs Haiku → Opus → Sonnet.
+
+Card copy, read from the frames (M):
+1. Fix a failing test: `checkout.spec.ts` breaks on a rounding error. Paste the trace and get a one-line patch.
+2. Review a pull request: `#482` touches auth and billing. A short summary first, then the risky lines to check.
+3. Update dependencies: 12 packages have patch releases. Bump them, run `pnpm test` and flag anything that breaks.
+4. Write a migration: Add a nullable `archived_at` column to `projects`, backfill it in batches and keep it reversible.
+5. Profile a slow query: The dashboard takes 4s to load. Find the query behind it and suggest the right index.
+6. Add rate limiting: Cap the public API at 60 requests a minute per key, with `X-RateLimit` headers that show what is left.
+7. Clean up feature flags: Nine flags have been on for every user since March. Remove them and the dead branches.
+8. Document the webhooks: Write a page for each event with its payload, retries and how to verify the signature.
+9. Fix a memory leak: The `queue-worker` grows 40 MB an hour. Find what holds on to job results and release it.
+10. Add dark mode tokens: Map every surface and text colour to a semantic token so the theme switch is one line.
+11. Split a large file: `utils.ts` has grown to 1,900 lines. Break it into modules without changing behaviour.
+12. Add an audit log: Record who changed a billing setting, when, and the before and after values.
+13. Retry failed emails: Queue sends that hit `ETIMEDOUT` and retry them with backoff, then alert after the third miss.
+14. Tighten types: Replace the `any` types in the payments client with real interfaces from the API schema.
+15. Speed up CI: The pipeline takes 18 minutes. Cache dependencies and run the test shards in parallel.
+
+Body copy runs to 2 or 3 lines, so card height does not change with content. Every card is the same size (M).
+
+---
+
+## 1. Resting frame: every element (f10, pointer outside the card)
+
+| Element | Geometry | Colour / style | Mark |
+|---|---|---|---|
+| Stage | full frame | flat `#0f0f0f`. Sampled at the corners, centre-top and centre-bottom: no gradient and no vignette | M |
+| Front card | x 297–900 (604 wide), y 258–673 (416 tall). Radius ≈28 px. Centre ≈(598, 465), slightly above frame centre | fill `#161518` (cool, slightly violet near-black) | M |
+| Front card edge light | 1–2 px inner line all round. Top edge `#1f1e21`–`#222124` (brightest). Left `#1a191c`/`#1b1a1d`, right `#19181b`–`#1a191c`, bottom `#18171a`–`#19181b` | a gradient border, lit from the top: top brighter than bottom | M |
+| Front card shadow | darker than the stage: `#09080b` right under the bottom edge, ramping to `#0d0c0f` and back to `#0f0f0f`. About 38 px below the card, about 12 px at the sides (x 285–296 and 901–911). None visible above | violet-tinted, very soft, offset downward (≈0 12px 40px, E) | M |
+| Back card 2 (directly behind) | top highlight y 236–239, flat. Span ≈x 320–880 (≈560 wide, scale ≈0.93). Visible band 238→258 = 20 px above the front card | surface `#141316` (darker than the front). Highlight peak `#181818` (lum 24). No content visible. Edges slightly soft | M |
+| Back card 3 | top edge is a soft ramp y 215→222 (≈7 px blur), highlight peak at 222 (lum 20). Span ≈x 331–869 (≈538 wide, scale ≈0.89). Band 222→238 ≈16–19 px | surface `#131215`/`#131313`, **blurred** (edges smeared ≈6–8 px), no content | M |
+| Card 4+ | not visible at rest | – | M |
+| Stack spacing | tops at ≈258 / 238 / 219: each step ≈20 px up and ≈4–5 % narrower | | M |
+| Padding | 34 px on every side (badge top 292−258, text left 331−297, right text edge 866 vs 900, buttons end 640 vs 673) | | M |
+| Badge | 64×64 at (331, 292). Radius ≈16 | fill is a dark tint of the badge colour (red card: `#2d1c1f`). 2 px border, lighter tint (`#4f2631`/`#52242f`) | M |
+| Badge dot | 14 px circle centred (363, 324) | red `#df4860`. Other cards: violet, cyan `#5cc7df`, amber, green, blue (E for exact hues) | M |
+| Model name | right-aligned, ink right edge x 865, ink y 316–331 (cap H 15 px ≈ 21 px font) | `#515054`–`#565559`, regular weight. Very dim | M |
+| Title | ink x 333–523, y 396–423. Cap F 19 px tall (≈26–27 px font, E) | `#ededee`–`#f4f4f4`, semibold (E), crisp | M |
+| Body line 1 | ink y 443–466, line pitch 35 px | `#858488`, regular. 2–3 lines | M |
+| Body line 2 | ink y 478–501. Cap P 17 px (≈24 px font, E) | `#858488` | M |
+| Inline code chip | `checkout.spec.ts` box x 331–557, y 436–468 (227×33). Radius ≈6 (E) | fill `#212023`/`#222126`, 1 px border `#2b2a2d`/`#2c2b2e`. Monospace text `#cdcdcf`, brighter than the body text. Glyph c 18 px. Text inset ≈8 px | M |
+| Skip button | x 331–427 (97 wide), y 585–639 (55 tall), full pill | fill `#201f22`, 1–2 px border `#242326`/`#28272a`. Label "Skip" `#868588` medium (E), cap S 18 px | M |
+| Done button | x 726–867 (142 wide), y 584–640 (57 tall), full pill | fill `#ebeaed` (off-white, not pure white). Label "Done" near-black `#0b0a0d`–`#121114`, medium/semibold (E). Icon: outline circle-check, ≈22 px, stroke ≈2 px, same near-black, at x≈748–770 | M |
+| Cursor | macOS arrow. Becomes a pointing hand over buttons only (not over the card body) | | M |
+
+---
+
+## 2. Moments × elements
+
+Columns are moments. Durations are counted in frames on the 16.7 ms grid.
+
+### 2a. Pointer moments (no press)
+
+| Element | **Card hover-in** (f21→31, 0.400→0.575, ≈170 ms, ease-out) | **Card hover-out** (f458→469, ≈190 ms) | **Skip hover** (hand at f25, fill f26→36, ≈170 ms) | **Done hover** (hand at f117, f119→127, ≈130 ms) |
+|---|---|---|---|---|
+| Front card | translateY −4 px (top 258→254, bottom 673→669). No scale, no tilt (edges 297/900 stay) M | back to 258 M | unchanged (already lifted) M | unchanged M |
+| Card 2 | **fans**: rises and tilts (first card: **CCW ≈−2.4°**; the sign varies by card, see "Fan tilts"). Highlight at x 340/470/600/730/860 = 244/238/232/226/222 (centre 238→232) M | flattens back to y 238 M | – | – |
+| Card 3 | rises ≈17 px and tilts CCW ≈−1.8°. Highlight 217/212/205/202/201 at the same x M | back to 222 flat M | – | – |
+| Card 4 (new) | **a fourth sheet appears** above card 3, blurred, tilted the other way (**CW ≈+1.6°**). Top ≈176/172/178/184/190 at the same x, lum 17–18 on the `#0f0f0f` stage M | slides back under card 3 M | – | – |
+| Fan tilts | **the centre heights are fixed and the tilt varies per card.** At x=600, card 2's highlight is always at y 232–233, card 3's at 204–206 and card 4's top at 176–179 (8 hovered frames checked). The sign and size of the tilt change with the card in that slot. Card 2 tilt by frame, from its highlight y at x 340 vs 860: f50 244/223 (CCW ≈−2.3°), f135 222/244 (CW ≈+2.4°), f240 238/228 (CCW ≈−1.1°), f330 241/222 (CCW ≈−2.1°), f620 223/239 (CW ≈+1.8°), f1000 246/222 (CCW ≈−2.6°), f1120 ≈218/248 (CW ≈+3.3°). Each card keeps its tilt as it moves up the stack. The incoming card for Done #1 (the f135 card 2) arrived at +2.2°. The tilt belongs to the card, not to the slot M | | | |
+| Skip | – | – | fill `#201f22`→`#272629`, border →`#302f32`, label `#868588`→`#eeedf0` (near-white). No scale M | – |
+| Done | – | – | – | fill `#ebeaed`→`#ffffff`. **Icon turns green** (`≈#1c773d`, a dark/forest green) over f119→123. Label stays near-black. No scale M |
+| Stage, text | unchanged | unchanged | unchanged | unchanged |
+
+### 2b. Skip
+
+| Element | **Skip press** (f58, 1.050) | **Card leaving** (f58→f78, ≈330 ms) | **Next card arriving** (f68→f84, ≈280 ms) |
+|---|---|---|---|
+| Skip button | no visible press state (no shrink, no colour change). The swap starts on the first frame after the click M | goes with the card | the new card's Skip is under the pointer, so it fades in already in hover colours (`#272629` by f83) M |
+| Outgoing card position | – | **drops down**: Done pill top 580→581→582→584→587→590→594→599→604→607→610→622→637→644→651→659→667→676→684→695. Accelerating, about +115 px by f76. Bottom edge 669→≈750 M | – |
+| Outgoing tilt | – | rotates **CCW**: −0.1° (f59) → −0.4° (f64) → −0.8° (f67) → −1.3° (f69) → ≈−1.5° (f72) M | – |
+| Outgoing scale | – | narrows slightly: left edge 297→302/308, right 900→892 ≈ scale 0.98 M | – |
+| Outgoing opacity / blur | – | fully opaque to f68, then fades. Its white Done pill's brightest pixel goes 248 → 225 → 201 → 176 → 151 → 124 → 104 → 88 → 75 → 64 → gone (f69→f78, ≈170 ms). **Blurs** from about f68: text unreadable by f70, pill edge spreads 57→61 px (≈3–5 px blur) M/E | – |
+| Layering | – | from f69 the incoming card is seen over the top of the outgoing one, and the outgoing card's blurred text shows through the new card's body. They cross-fade, and the outgoing card ends up lower and behind the new one E | |
+| Incoming card (was #2) | – | – | moves **down** into the front slot and grows: its Done pill top 564 (f71) → 580 (f84), pill height 53→57 (scale ≈0.93→1.0). Top edge 238→254. Slight leftover CCW tilt at f74 (left edge 299/300/301), flat by f80 M |
+| Incoming content | – | – | content fades in from dark: its Done pill brightness 67 (f71) → 111 → 154 → 192 → 225 → 250 (f82). Text arrives soft and blurred and is sharp by ≈f75 M/E |
+| Back cards | each shifts forward one slot. A new card fades in at the back. The fan stays open because the pointer never leaves the card M/E | | |
+| Total | from click to the next card settled ≈26 frames ≈450 ms. Skip #2 fired at f84, the moment #1 had settled. Later Skips run 0.6–0.9 s apart, each a full cycle | | |
+
+### 2c. Done (cycle 1: f143–f213. The other five Done cycles match it frame-for-frame, M)
+
+| Element | **Press / pill squeeze** (f144→155, 2.550→2.742, 192 ms) | **Orb** (f156, 2.758. In cycle 2: f267 grey, f268 dark) | **Burst + ring sweep** (f157→167, 2.775→2.950, ≈175 ms) | **Done state appears** (f164→172, 2.900→3.042) | **Done hold** (f172→191, ≈330 ms) | **Done card exit** (f192→201, 3.383→3.542, ≈160 ms) | **Next card arrival** (f202→213, 3.558→3.750, ≈190 ms) |
+|---|---|---|---|---|---|---|---|
+| Done pill | **squeezes horizontally**, symmetric about its centre: width 141→140→139→135→129→125→121→117→113→111→109→109→107 (−17 px each side, scaleX ≈0.76, ease-out). Height unchanged. Outline goes **wobbly/gooey**: the left end bulges, the top-right lifts, the lower-left flattens, so the shape is a blob, not a pill. "Done" label and icon are **squashed** with it (letters condensed, the final "e" narrowed). Fill stays `#ffffff`, icon stays green M/E | 1 frame: pill **turns grey** (white → mid-grey gradient). A **ring of tiny white dots** (≈30–35 px radius, dashed-circle look) appears centred on it. Next frame: pill is **dark grey `≈#2a2a2c`**, wider again (≈122 px), a ghost "Done" just visible, with ≈30 specks around it in a loose ellipse ≈60 px out M/E | pill gone. A **black hole** sits at its centre (darker than the card) M/E | – | – | – | new card's Done pill brightness 0x28 → `#ebeaed` (f203→214). It then hovers to `#ffffff` (f234→242) because the pointer is still over it M |
+| Specks | – | ring of specks (≈1–2 px each, white) M/E | a starfield of ≈40–60 specks, 1–3 px, white with a few blue-tinted, **inside the ring only**. They drift outward with the sweep E | most fade out | **3–6 survive**, scattered. They **drift slowly up-left (away from the button) and decelerate** (one went 540,326 → 510,299 over f176→193: 3 px/frame → 1 px/frame). They **twinkle**: peak lum flickers 75–206 frame to frame M | fade with the card | none |
+| Ring | – | pink/violet soft halo, radius ≈100–200 px, around the hole M/E | **expanding circle centred on the Done button (≈796, 612)**. Radius of the magenta peak: 170 (f157) → 260 (f158) → 310 → 355 → 405–420 → 445 → 485 → 513 → 559 → 585 → 592 (f167). Fast then decelerating (≈3.6 px/ms at the start, ≈1.5 px/ms at the end). Clipped to the card's rounded rect: no pixels leak outside. It disappears as it reaches the far top-left corner (612 px away) M | gone | – | – | – |
+| Ring cross-section (f161, inside → outside) | | | ≈200 px wide and very soft. Dark interior `#18171a` → **dark teal** `#191d21`→`#1d2931` (r ≈250–300) → **blue-violet** `#252e3b`→`#423e54` → **lavender / pale mauve peak** `#83648a` (r ≈380, the brightest) → **magenta** `#7d4c7d`→`#633464` → fades to `#1d171e` → untouched card (r ≈455). Toward horizontal (left ray) the peak is **whiter/greyer** (`#777387`, `#727482`) and the magenta is weaker. Toward the bottom edge there is an **olive/yellow-gold** tint (E). Peak brightness is only lum ≈120, a glow, not a hard white line M | | | | |
+| Old content outside the ring | **gravitational pull toward the Done button during the squeeze**: Skip left edge +11 px right, title/badge +9 px right, title top +5 px down on the left and +12 px down nearer the middle, body line 2 +3 px down on its left end and **+15 px down near the button**. Lines tilt and bend: "Bump them," sits lower than "12 packages". Warp grows with nearness to the button M | content starts to relax back (Skip left 342→340) M | **lensing at the ring front**: just outside the ring, content is pushed outward/up and **sheared and smeared along the ring tangent**. The title's end lifts ("dependencies" curves up). The badge is **rotated ≈−8° and displaced up-left** (f163), then smeared away. Text right at the ring is blurred and dimmed; text inside the ring is gone M/E | – | – | – | – |
+| New (Done-state) content | – | – | revealed **inside** the ring. Near the ring it is heavily blurred and sharpens with depth into the interior, so the title appears right-end first ("…dencies") and sharpens leftward M/E | **badge**: blurred green glow, no box (f167–168) → box appears with a soft check (f169) → check crisp (f170–172). **"Done"** green text: blurred at f166, sharp by f169. **"Just now"** sharpens last (f170–172) M/E | static layout (section 3) | fades out with the card | – |
+| Card border | unchanged | right/bottom edges start to tint (`#232024`) M | **each edge flashes the ring colour as the ring crosses it**: right edge `#796770` (f158), top `#8d4e72`→`#96879b` (f160–161), bottom `#7c6e8a`/`#8a8391`, left `#7c4682`→`#898a8f` (f164–165). **Afterwards the edges stay lit**: a brighter grey border (`#5a595c`–`#727174`) with a **violet tint on the lower right side** (`#4b2f59`, f172–190) M | – | lit border **slowly decays** (top `#5a595c`→`#4b4a4d`, top right `#727174`→`#5f5f5f`) but stays far brighter than the normal `#1f1e21` M | border fades with the card M | – |
+| Card shell | position and size unchanged: no shake, no scale. Bottom stays 669 M | unchanged M | unchanged M | unchanged | unchanged | **fades in place**. Barely moves (bottom 669→667) and shrinks very slightly (left 297→299, right 900→898, scale ≈0.993). No drop, no tilt. Opacity 1→0 over ≈10 frames M | – |
+| Incoming card (was #2) | – | – | – | – | stays fanned behind (the pointer is still on the card) M | visible behind the fading card E | **swings in from its fanned pose**: starts tilted **+2.2° (CW)** and ≈32 px higher (bottom 627–647 → 669), with left edge 307→297 (scale ≈0.97→1). Rotation decays +2.2 → 1.9 → 1.5 → 1.2 → 1.1 → 0.7 → 0.55 → 0.44 → 0.22 → 0 (f202→213, ease-out). Content and brightness fade in from dim, and the text is blurred for the first 1–2 frames M |
+| Back stack | fanned (hovered) throughout M | | | | | | |
+| Cursor | hand over Done | hand | hand, then switches to arrow at ≈f162 once the button is gone M | arrow | arrow | arrow | hand again once the new Done is under it |
+
+---
+
+## 3. Done-state layout (f186)
+
+| Element | Geometry (card lifted −4 px) | Colour | Mark |
+|---|---|---|---|
+| Badge box | 64×64 at (331, 288), same place as the normal badge | fill `#1e2a21` (green-tinted dark), 2 px border `#294d33`/`#264c2f` | M |
+| Badge icon | **filled** green circle Ø≈30 px centred (362, 320), with a **dark check** cut in (stroke ≈3 px, `#061e13`) | `#3cbd52` (bright green, not the dark green of the hover icon) | M |
+| Model name | unchanged, right-aligned (e.g. "Sonnet 5.5") | `#515054` | M |
+| Title | same position and size as before (ink y 392–419) | **dimmed to `#c4c3c7`** (from `#ededee`) | M |
+| "Done" | where body line 1 was. Ink x 333–388, y 440–456. Body size | green `≈#53a863` (top-3 % mean) | M |
+| Body text, chips | **removed**. The lines below are empty | – | M |
+| Buttons | **removed** | – | M |
+| "Just now" | left-aligned at x 332 in the button row, vertically centred on where the buttons were (ink y 600–615) | `#504f53` (same dim grey as the model name) | M |
+| Border | lit: `#5x5x5x`–`#727174`, violet tint low on the right | see 2c | M |
+| Specks | 3–6 drifting, twinkling dots | white | M |
+| Card size | identical to the active card (604×416) | | M |
+
+---
+
+## 4. Timing summary (frames on the 16.7 ms grid)
+
+| Step | Frames | ms | Mark |
+|---|---|---|---|
+| Card hover lift + fan | 10 | ≈170 | M |
+| Card un-hover | 11 | ≈190 | M |
+| Skip hover colour | 9–10 | ≈160 | M |
+| Done hover (white + green icon) | 8 | ≈130 | M |
+| Skip: click → outgoing gone | 20 | ≈330 | M |
+| Skip: incoming card settle | 16 | ≈280 | M |
+| Done: squeeze | 11–12 | ≈190 | M |
+| Done: orb (grey pill → dark pill + speck ring) | 1–2 | ≈17–35 | M |
+| Done: ring sweep | 10 | ≈175 | M |
+| Done: new content sharpening | ≈8 (overlaps the ring) | ≈140 | M |
+| Done: hold | ≈19 | ≈330 | M |
+| Done: exit fade | 10 | ≈160 | M |
+| Done: next card swing-in | 11–12 | ≈190 | M |
+| Done: click → next card settled | ≈70 | ≈1.2 s | M |
+
+---
+
+## Details a copy is most likely to miss
+
+1. **The back stack reacts to hover, not just to swaps.** When the pointer enters the card, the front card lifts 4 px and the stack **fans out**: card 2's centre goes 238→232, card 3's 222→205, and **a fourth, blurred sheet appears** with its top at about 177. Each sheet tilts by roughly ±1–3°, with neighbouring sheets often tilted opposite ways (first card: −2.4°, −1.8°, +1.6°). When the pointer leaves, it collapses back to three flat, evenly stepped sheets. The video does this on purpose (7.3–9.6 s and 21.7–24.3 s).
+2. **Tilt belongs to each card, not to its slot.** Cards keep their own tilt as they move forward. The incoming card swings in from that tilt (+2.2° → 0 for Done #1).
+3. **Back cards are blank.** Darker surfaces (`#141316`, `#131215`) with no content, and card 3 is blurred. Content fades in only while a card travels forward.
+4. **Skip and Done exits are different motions.** Skip: the card **drops (~115 px), turns CCW to ~−1.5°, blurs and fades** while the next card comes forward over it. Done: after a ~330 ms hold the card **just fades in place** (scale 0.993), and the next card **swings down from its tilted fan pose**.
+5. **Done hover turns the icon green**, a dark forest green outline, and the pill goes from off-white `#ebeaed` to pure `#ffffff`. The resting Done pill is not pure white.
+6. **The squeeze is gooey and squashes the label.** The pill narrows 141→107 px with a wobbling blob outline, and the text and icon are compressed horizontally with it.
+7. **Gravity before the burst.** During the squeeze the **whole card content is pulled toward the Done button**: up to ~15 px near it, ~9–11 px at the far left. Text lines bend and slope. The card shell does not move.
+8. **The orb is a two-frame beat.** The pill goes grey with a tiny dotted ring of specks, then becomes a **dark grey pill (black hole) inside a ring of ~30 specks**, with a faint pink halo.
+9. **The ring is a soft ~200 px gradient band, not a stroke.** From inside out: dark teal → blue-violet → **lavender/pale-mauve peak** → magenta → nothing. It is whiter toward the sides and has an olive/gold hint near the bottom. Peak brightness is only about lum 120. It is centred on the Done button and clipped to the card. Its radius goes 170→592 px in ~175 ms, fast then slowing.
+10. **Lensing at the ring front.** Content just outside the ring is pushed outward, sheared and smeared along the ring: the title's end curves up, the badge rotates about −8° and slides. Content inside is replaced by the Done state, which comes in blurred near the ring and sharpens behind it.
+11. **The card border "charges".** Each edge flashes as the ring crosses it, then **stays lit grey with a violet tint at the lower right** for the whole hold, decaying slowly. It never returns to the dim border before the exit.
+12. **Specks outlive the ring.** A few white dots remain during the hold, **drifting away from the button, slowing down and twinkling**.
+13. **The Done state is a reduced layout, not an overlay.** The badge becomes a green box with a filled green check circle (Ø≈30), the title dims to `#c4c3c7`, green "Done" takes body line 1, the body and buttons disappear, and "Just now" sits where the buttons were.
+14. **The badge rebuilds in steps.** Green glow blob → box with a soft check → crisp check, over about 5 frames, after the ring has passed.
+15. **Text colours are a tight hierarchy.** Title `#ededee`. Body `#858488`. Code chip text `#cdcdcf` (brighter than the body) on `#212023` with a 1 px `#2b2a2d` border. Model name and "Just now" `#515054`. Skip label `#868588`, near-white on hover.
+16. **The card surface and shadow are cool-violet**, not neutral: `#161518` fill and `#09080b` shadow on a neutral `#0f0f0f` stage. The top edge is lit (`#1f1e21`), brighter than the bottom.
+17. **No press state on Skip**, and the cursor becomes a hand only over buttons. After the Done press it turns back into an arrow once the button is gone. The new card's buttons arrive already in their hover colours when the pointer is over them.
+18. **Rapid Skips chain cleanly.** The second Skip fires the moment the first incoming card settles (0.45 s), so the stack has to accept a new swap right after the previous one ends.
+
+</details>
