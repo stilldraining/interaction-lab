@@ -47,19 +47,37 @@ const browser = await chromium.launch({
 })
 const page = await browser.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: scale })
 await page.clock.install()
+// PIECE_FROM_MOUNT=1 pauses the clock before the page loads, so frame n sits at a fixed
+// time from mount and a clip's opening frames can be compared. Default: settle 800 ms first.
+const fromMount = process.env.PIECE_FROM_MOUNT === "1"
+if (fromMount) await page.clock.pauseAt(Date.now() + 1000)
 await page.addInitScript(() => {
   delete Element.prototype.animate
 })
 await page.goto(url, { waitUntil: "networkidle" })
 await page.addStyleTag({ content: "nextjs-portal { display: none }" })
 await page.evaluate(() => document.fonts.ready)
-const now = await page.evaluate(() => Date.now())
-await page.clock.pauseAt(now + 50)
-await page.clock.runFor(800)
+if (!fromMount) {
+  const now = await page.evaluate(() => Date.now())
+  await page.clock.pauseAt(now + 50)
+  await page.clock.runFor(800)
+}
+
+// Step the clock in whole milliseconds against a running total. runFor(16.667) is
+// rounded up to 17 ms by Playwright, which ran every 60 fps capture ~2% fast
+// (found by the deployment deck thread, 2026-12-03).
+let clockTarget = 0
+let clockMs = 0
+const advance = async (ms) => {
+  clockTarget += ms
+  const next = Math.round(clockTarget)
+  if (next > clockMs) await page.clock.runFor(next - clockMs)
+  clockMs = next
+}
 
 let n = 0
 const shot = async () => {
-  await page.clock.runFor(frameMs)
+  await advance(frameMs)
   await page.screenshot({ path: path.join(out, `f${String(++n).padStart(3, "0")}.png`) })
 }
 const centre = async (selector) => {
@@ -72,7 +90,7 @@ for (const step of steps) {
   if (step.down) await page.mouse.down()
   if (step.up) await page.mouse.up()
   if (step.click) await page.locator(step.click).first().click()
-  if (step.wait) await page.clock.runFor(step.wait)
+  if (step.wait) await advance(step.wait)
   for (let i = 0; i < (step.capture ?? 0); i++) await shot()
 }
 while (n < total) await shot()

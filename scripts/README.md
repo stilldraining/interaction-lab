@@ -41,6 +41,7 @@ Some shaders take minutes to compile on Windows' Direct3D 11, and that froze the
 - **When to run it:** before the browser pane or an artifact shows any WebGL it hasn't shown before. The export step and the review gate run it every time.
 
 ## Capture traps these scripts already handle
+- **Whole-millisecond steps:** `piece-frames` steps its frozen clock in whole ms against a running total, because Playwright rounds `runFor(16.667)` up to 17 ms (every 60 fps capture ran ~2% fast until 2026-12-03). `PIECE_FROM_MOUNT=1` pauses the clock before the page loads, so frame n is a fixed time from mount.
 - **Frozen clock:** `piece-frames` and `record` delete `Element.prototype.animate`. Otherwise Motion runs opacity and filter on the browser's own clock, and captures show swaps stuck mid-way.
 - **Steady rate:** `frames:ref` always resamples (`fps=`). Counting the raw frames of a variable-rate clip padded the toast stack's timings to ~2.2×.
 - **GPU:** `piece-frames` and `record` render on Direct3D 11 in headless Edge. For a heavy shader, set `RECORD_ANGLE=vulkan`, which adds `--use-angle=vulkan --enable-gpu --ignore-gpu-blocklist`.
