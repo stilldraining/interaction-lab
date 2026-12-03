@@ -517,7 +517,18 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
    - **Notion: one row per piece, linked to the post's row** (your decision, 2026-12-03: "one row per piece, linked to the post"). The piece's thread creates its row when it creates the piece's record (step 3). How the link is made in Notion is Main's to set up.
    - **Decisions it makes on its own** (now stated, not hidden): the working size, brand stand-ins, made-up behaviour for what the clip doesn't show, whether to compare, copying the clip's own layout versus a lookalike (the terrain only matched once it used the clip's own map).
    - **What you're told at steps 3–4:** nothing normally; one line if a piece is waiting on Libraries; one line if a library costs money or needs an account; optionally, for a remix, one line naming the feel before building starts.
-5. Build it.
+5. **Build it — agreed: "We should do what the evaluators are suggesting" (2026-12-03):**
+   - **Build to step 3's list:** every measured value goes into the piece, marked measured, estimated or invented; every state on the list gets built (rest, hover, press, things that follow the pointer), and so does any made-up behaviour.
+   - **Small checks while building:** after each part, film just that part, put it next to the clip, measure its key number. If two tries can't close a gap, change technique (and write down why). The later check then confirms rather than discovers.
+   - **For a replica, copy from the clip by default:** its maps, masks, per-cell colours, movement curves (used directly as the easing) and the mechanism the frames show; no lookalikes or shapes traced by eye.
+   - **One settings file per piece for every value** (timings and randomness included), split into "structure" and "feel", so a remix swaps only the feel.
+   - **Make the piece easy to film frame by frame,** and save how it's filmed in the piece's folder; the checks, the reviewer and the final video reuse it.
+   - Real clickable controls; the actual typeface identified and bundled; the description under the artifact kept up to date; one line on reduced motion; its own folder and styles file; the WebGL freeze check before showing any new or changed WebGL.
+   - **Handover note** updated at every checkpoint, not just every round (the butterfly's thread was cut off mid-round).
+   - **Previewing:** the thread builds and films the artifact version in its own copy; it merges into the main project only once, at hand-off (for the live-app check and publishing). A preview slot is needed only while a server is actually running.
+   - **Installs:** threads install free packages themselves, as you first decided (2026-12-02), pinned and recorded; the turn-taking (one install at a time, since every thread shares one package list) is made automatic, not routed through Main.
+   - **Things you should know (once, not per piece):** pieces are built at one size for desktop Chrome; phones, Safari and Firefox have never been checked.
+   - **Hand-off to step 6:** building checks one part at a time and decides how it's made; step 6 only judges, filming the whole piece fresh on every stretch from step 3, with the same saved views, in the live app and the artifact.
 6. Check it against the reference.
 7. Get an independent reviewer to agree it's good enough.
 8. Publish it as an artifact.
@@ -526,6 +537,11 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
     - **For later:** once you approve, delete the frames to save disk space ("That doesn't come yet"). Safe, because they can be remade from the original video; the originals are never deleted.
 
 ## Tool changes for Main (not steps for the thread)
+- Automatic one-at-a-time installs for threads (a simple lock), so they don't need to ask Main.
+- Try whether Next's live preview can run inside a thread's own copy (a setting in Next's docs; untested).
+- Preview slots: enough for "no cap on threads", or slots only while a server runs.
+- Sonar and the butterfly use the green terrain's code directly: give them their own copies, so changing the terrain can't quietly change them.
+- The deployment deck's artifact description still gives licensing as a reason: correct it in its next version.
 - Set up Notion so a piece's row links to its post's row (for example a relation column in 🎞️ References), and say in the brief how a piece thread fills it.
 - **The library catalogue (evaluator, 2026-12-03):** the files are sound (all 268 entries in the new shape, consistent; the reshape batches are committed), but: "proven in a piece" is overstated (it counts five pieces you haven't approved; only the particle toggle counts); only 56 libraries have actually been tried; tags are at 99 of Notion's 100-option limit; Sonar's record wrongly lists textmode.js and d3; **the reshape is finished** (Libraries, 2026-12-03, on your "yes, sync the rest and do step 5"): all 268 Notion rows match the files, the old columns and the stray row are gone, one view per category plus All and Try next. **One exception to one-to-one:** Notion keeps a "Rank" column (the Try next order), which isn't one of the files' eight fields; the order lives in the catalogue's README instead. To decide whether that's acceptable. Files and Notion must map one to one (your words again, 2026-12-03).
 - Build the sheets tool: timeline strip, paged overview, change maps, cropped full-rate sheets, close-ups (whole-step zoom, fixed labelled boost), frame number and time on every frame, suggested stretches for the thread to confirm. It saves every view (frames, area, zoom, boost) so the checking step can make the same views of the piece; the existing side-by-side tool (pair-frames) folds into it, keeping its command working. Sheets live beside the frames (out of git) and are deleted with them after approval; the list of stretches and of saved views are kept.
