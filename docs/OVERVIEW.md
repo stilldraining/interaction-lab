@@ -15,20 +15,20 @@ Everything below serves one of these.
 ## 1. The plan right now
 
 ### A. One thread per piece (replacing Making)
-1. **Making writes its handover** (now): a brief for piece threads, a handover note on each piece, and the rules for the shared files. Then it retires.
-2. **You decide who looks after the shared files** (your point 4), once you've seen Making's list.
-3. **Main opens a thread for each piece** as a one-click card. The first is a test that a new thread can work in the main folder.
+- **Done:** Making wrote its handover and retired (it stays open until you archive it). The rules, briefs and plan describe one thread per piece. The test thread passed.
+- **Now:** Lab Inbox is putting up five cards, one per piece. Click each to open its thread.
 
 | Piece | When you open its thread |
 |---|---|
 | Toast stack (a1x45h) | Ready to review, round 3 |
-| Green dot terrain (dakshpixelup) | Ready to review; known gap: shoreline sometimes too thin |
 | Sonar remix (dakshpixelup) | Ready to review |
+| Green dot terrain (dakshpixelup) | Fixes the shoreline and runs the review gate first |
 | Tracked pixel butterfly (Navedux) | Finishes round 2 first |
 | Deployment deck (stoicdesignn) | Builds round 2 first |
 
-4. **You review inside each piece's thread.** It shows "· in review" in its title and in Notion when it's ready.
-5. **Main updates the plan and briefs** for the new way of working, and Lab Inbox starts making a card for each new replicate or remix.
+- You review inside each piece's thread. It shows "· in review" in its title and in Notion when it's ready.
+- From now on, Lab Inbox makes a card for every replicate or remix.
+- **Shared files:** Main looks after them for now, until you decide otherwise.
 
 ### B. The libraries database (Libraries, working now)
 1. Back up Notion.
