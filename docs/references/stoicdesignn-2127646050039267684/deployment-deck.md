@@ -174,6 +174,69 @@ No audio track.
 - **Changes (feel):** the stage colours, the icons, the LED pattern (chevron, spark, twinkle), the card styling, the copy and log lines, the timings and the fold.
 
 ## What we made from it
+### Handover, round 2 (piece thread, 2026-12-03, stopped by a usage limit)
+
+**State:** round 2's study is **part-done**. No code has changed yet. The two blind tables were started and then stopped before they finished, so **run them again** (piece.md step 2, the same fixed prompt). If anything is left of them, it's in the scratchpad (`blindA/`, `blindB/`), but don't count on it.
+
+**Media made (local, main folder):** `reference/x-stoicdesignn-2127646050039267684/r2/`:
+- `s60/f0001.jpg`…`f1917.jpg`: the whole clip at a steady 60 fps, at a third of full size (1091 × 720), which is 1 px = 1 CSS px. Frame N is at t = (N − 1)/60.
+- `full/t*.png`: full-resolution stills.
+- `gray818.raw`: an 846 MB greyscale dump, used to check the frame rate. Delete it.
+
+**My table so far** (all measured unless marked; CSS px = clip px ÷ 3):
+- **Frame rate:** truly 60 fps (no identical consecutive frames).
+- **Events** (from frame differences): run 1 starts at **0.167 s**. Before that (0–0.167) there is a **pending state**: the bar is empty with no cells, the timestamp reads `--:--:--.---`, and there's no timer or spinner. Folds happen at 2.683, 4.583, 8.383, 13.000 and 15.717 (Deployed). The Redeploy press is at **18.45**. Run 2 starts there with no pending state. Its folds are at 20.867, 22.767 and 26.583, and it fails at **29.333**.
+- **Log swaps:** every **1.4 s from each stage's start**, all 13 checked across both runs (Init 1.57; Cloning 4.18; Installing 6.08 and 7.48; Building 9.88, 11.28 and 12.68; Deploying 14.48). Round 1 spaced them evenly. Cloning's second line is "Cloning completed: 412ms".
+- **The fold is not a shrink.** The next card slides **up and over** the old one, covering its body and leaving only the old card's header showing as a row. On the first frame it's narrower and see-through, and it's full width by about 0.05 s. Its body is empty for about 0.18 s, then the bar and log **blur in** (about 2.88 → 3.0 s for fold 1). The deck re-centres smoothly. The new row's **wash is a sweep of the stage colour, left to right**, that starts about 0.17 s after the fold, lasts about 0.25 s, and leaves the row's duration ("2.4s") showing on the right as it passes.
+- **Geometry:**
+  - Front card 567 × 131, radius about 12.
+  - Rows 29.6 apart, each 10 px narrower per side going up; at most 3 rows.
+  - Cards still to come peek below, up to **3** of them (round 1 had 2): each 8.9 lower, inset about 12, 23 and 31 per side. They overflow the layout.
+  - Layout height is rows plus the front card, centred.
+  - The controls sit 58.7 px below the front card's bottom edge.
+  - The bar well is 15 in from the card sides, 33.7 below the card top, and 536 × 55.7. Cells: 16 rows on a 2.96 pitch, about 179 columns.
+  - The deck sits about 7 px left of the frame's centre.
+- **The fill law:** the edge reaches p = **0.893·(1 − e^(−1.64·u))** of the bar, where u is the share of the stage elapsed. It fits Init, Installing, Building and the failure stop, and ends each stage at about 0.72, so **the bar never fills**. Round 1 filled linearly.
+- **The bar's other marks:**
+  - Ahead of the edge, a colour glow fades over about 45 px.
+  - Behind the edge, the cells ramp brighter over about 30 px.
+  - Chevron bands run about 82 px apart. Their speed is **not settled**: a correlation script (`scratchpad/mine/chev.cjs`) read 0 to −0.17 px a frame, which suggests the bands barely move or move left. Check by eye on full-rate crops.
+  - The filled area mixes stage-colour cells with **pale near-white cells**.
+- **The spark:** a column about 10 px wide that leaves the bar's left end at stage start and **sweeps right at about 965 px/s**, reaching the end about 0.55 s in. Round 1 had a static flash.
+- **The summary:**
+  - The Deployed card slides over the Deploying card the same way, arriving with an outline circle, "15s" and the log line.
+  - The green wash sweeps the Deploying row.
+  - The circle **fills white from its centre** (16.10 → 16.18), then the check shows.
+  - The chips blur in left to right, about 0.04–0.05 s apart, each over about 0.12 s, from 16.08.
+  - "Deployed" blurs in at 16.33 → 16.45.
+- **Controls:**
+  - While disabled, Redeploy is darker with grey text.
+  - A **visible cursor** ticks the checkbox at about 17.9–18.0, then hovers and **presses Redeploy, which shrinks slightly** (about 0.985).
+  - On the press the deck **resets instantly** to Initializing.
+  - Ticked, the checkbox is a white box with a dark check; unticked, it's grey-filled.
+- **Failure:**
+  - The bar blanks for about 2 frames, then shows red static up to where the fill stopped.
+  - The unfilled cells turn dark red.
+  - Border, icon, title and timer ("2s") turn red, with an × in place of the spinner.
+  - The log message blur-swaps to red "Building failed after 2.8s".
+- **Icons:** duotone filled glyphs: a cog, an inbox tray with a down arrow, a package box, three stacked layers (top white, lower ones grey) and a rocket. No installed set matches (Tabler has no filled rocket and isn't duotone), so draw them from the full-resolution frames.
+
+**Next step:**
+1. Re-run the two blind tables.
+2. Settle the chevron speed, the twinkles, the spinner speed and the cell colours by script.
+3. Diff and merge, then commit the tables here.
+4. Rebuild:
+   - the fold becomes the next card sliding over the old one;
+   - three peeking cards;
+   - the pending start state;
+   - the eased fill;
+   - the sweeping spark;
+   - the 1.4 s log beat;
+   - the row wash as a sweep;
+   - the radial check fill;
+   - drawn duotone icons.
+5. Gate, then export round 2 as a **new** artifact.
+
 ### Handover (Making, 2026-12-03)
 
 **Where the code lives:**
