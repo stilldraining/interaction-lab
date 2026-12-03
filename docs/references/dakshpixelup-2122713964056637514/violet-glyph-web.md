@@ -7,7 +7,7 @@ kind: Generative
 drawn_with: [Glyphs, Pixels]
 material: [Flat]
 motion_feel: [Smooth, Stepped]
-libraries: []
+libraries: [textmode.js]
 status: Documented
 made: []
 analysed: 2026-12-02
@@ -116,13 +116,14 @@ No audio track.
 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
-| Web and glyphs | **Custom: Canvas 2D.** Per cell: n = noise(x, y, t); lit if \|n\| < band (ridged noise); glyph and colour from a hash of the cell and a stepped time; draw the glyph as rects and lines | strong | Our ASCII Field already does noise-driven cells on a canvas |
-| Alternative | **textmode.js** with a custom glyph atlas: per-cell GPU logic suits a full-screen glyph field | guess | Seen running in `/lab/textmode-js` as glyph fields, but with font glyphs, not these shapes |
+| Web and flicker | **textmode.js** material shader: per cell, n = noise(x, y, t); lit if \|n\| < band (ridged noise); glyph and colour from a hash of the cell and a stepped time (6–12 re-rolls a second) | strong | Built by Libraries in `/lab/glyph-web` (commit fd5f28c): the drifting web and the flicker read like the reference |
+| Glyph shapes | **Draw them in GLSL** inside the same shader (filled square, outlined square with an inner square, corner bracket, slash, hatched square, dot as cell-local shapes), or load a **bolder pixel font** as a TTF | guess | With Departure Mono (converted to TTF) the glyphs came out thinner and smaller in their cells than the reference's chunky ~16 px squares |
+| Simpler alternative | **Custom: Canvas 2D**, the same rules, drawing each glyph as rects and lines | strong | Our ASCII Field already does noise-driven cells on a canvas; enough for a single poster-sized clip |
 | Not this | Paper shaders `Voronoi` | — | Libraries tried it: it "reads as a cell-wall network", not scattered squares along strands |
 | Semantics and focus | None: a video piece | | |
 | Where state lives | A seed and the time | | |
 
-**Sent to the Libraries thread:** nothing needed.
+**Sent to the Libraries thread:** nothing asked; Libraries tried textmode.js on it on its own (3 December 2026, `/lab/glyph-web`). Details in the textmode.js and Departure Mono entries.
 
 ## What a remix keeps and changes
 
