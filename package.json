@@ -20,7 +20,8 @@
     "measure:ring": "node scripts/ring-radius.mjs",
     "probe:gl": "node scripts/probe-gl.cjs",
     "butterfly:mask": "node scripts/butterfly-mask.mjs",
-    "measure:stack": "node scripts/stack-edges.mjs"
+    "measure:stack": "node scripts/stack-edges.mjs",
+    "media:gif": "node scripts/media-gif.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -56,6 +57,7 @@
     "d3-delaunay": "6.0.6",
     "dots-swarm": "0.1.0-alpha.4",
     "flubber": "0.4.2",
+    "gifsicle": "7.0.1",
     "input-otp": "^1.5.0",
     "jotai": "3.1.0",
     "leva": "0.10.1",
