@@ -7,7 +7,7 @@ kind: Interface
 drawn_with: [Plain UI, Dots]
 material: [Matte, Glow]
 motion_feel: [Smooth]
-libraries: [Skecher UI, Motion]
+libraries: [Motion]
 status: In review
 made: [https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy]
 analysed: 2026-12-02
@@ -29,7 +29,7 @@ analysed: 2026-12-02
 
 ## What happens
 
-Timings from the first run (stages 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report) and counted from 20 fps frames.
+Timings from the first run (stages 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report) and counted from 20 fps frames. In the clip, run 1 starts at 0 s: Cloning ~2.4 s, Installing ~4.3 s, Building ~8.1 s, Deploying ~12.7 s, Deployed ~15.4 s. Run 2 starts ~18.2 s and fails in Building at ~29.3 s.
 
 | # | State or move | What you see | Time | How known |
 |---|---|---|---|---|
@@ -41,8 +41,8 @@ Timings from the first run (stages 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips re
 | 6 | → last stage done | Deploying folds up as the others; the final card arrives with an empty circle and the total ("15s") | ~0.3 s | measured (20 fps frames) |
 | 7 | → summary | Five duration chips blur in one after another, left to right; the circle pops white and a check appears; "Deployed" fades in | chips staggered ~50 ms; done ~0.7 s after the fold | measured (20 fps frames) |
 | 8 | → Redeploy enabled | The Redeploy button's label turns from grey to white | at the end of the run | measured (frames) |
-| 9 | → Redeploy (second run) | The deck resets and starts again at Initializing | ~0.3 s | estimated |
-| 10 | Failure | With "Fail the build next time" ticked: at Building the card turns red, its bar fills with red static, the spinner becomes an ×, and the log reads "Building failed after 2.8s" | — | measured (frames) |
+| 9 | → Redeploy (second run) | The deck resets and starts again at Initializing | at ~18.2 s; reset ~0.3 s | measured (by Making), reset estimated |
+| 10 | Failure | With "Fail the build next time" ticked: at Building the card turns red, its bar fills with red static, the spinner becomes an ×, and the log reads "Building failed after 2.8s" | at ~29.3 s | measured (by Making) |
 
 **Always moving or following the pointer.**
 
@@ -103,7 +103,7 @@ Timings from the first run (stages 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips re
 |---|---|---|---|---|
 | Front card | S | Wide, short card | ~560×130, radius ~12 | measured × 0.33 |
 | Card padding | F | Comfortable | ~18 px sides | measured × 0.33 |
-| LED bar | S | Full card width inside the padding, rounded | ~530×53, radius ~7; ~122 columns × 10 rows of cells | measured (counted) × 0.33 |
+| LED bar | S | Full card width inside the padding, rounded | ~530×53, radius ~7; ~178 columns × 16 rows of cells on a ~2.9 px pitch | measured (by Making, counted at full resolution) |
 | History rows | S | Thin rows stacked above, each a little narrower going up, as if further back | ~30 px tall; each ~10 px narrower per side than the one below | measured × 0.33 |
 | Cards behind | F | Two thin card edges peek below the front card | ~8 px each, narrower | measured × 0.33 |
 | Controls | F | Centred below the deck: Redeploy button, then checkbox and label | button ~87×32 | measured × 0.33 |
@@ -132,15 +132,15 @@ Timings from the first run (stages 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips re
 | Page | F | Black | #040404 | measured (sampled) |
 | Card | F | Charcoal with a faint 1 px lighter border | #161616 | measured (sampled) |
 | Bar well | F | Slightly lighter inset | #1a1a1a | measured (sampled) |
-| Stage colours | F | One per stage | Initializing cyan ~#3fb6d8 · Cloning violet ~#8a6ae0 · Installing magenta ~#e0509a · Building amber ~#e0b030 · Deploying green ~#3fc27a · failure red ~#f0506a | estimated |
+| Stage colours | F | One per stage, muted rather than saturated | Initializing cyan #4b9ab9 · Cloning violet #a491d4 · Installing magenta #b65a8c · Building amber #b99a40 · Deploying green #74c3a0 · failure red #eb5271 | measured (by Making: each stage's brightest LED cells) |
 | Text | F | Title white, rows grey, logs: timestamp white, message grey | ~#f2f2f2 / ~#9a9a9a | estimated |
-| Failed card | F | Red border and title, red log message | ~#f0506a | estimated |
+| Failed card | F | Red border and title, red log message | #eb5271 | measured (by Making) |
 
 ### Drawn with
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| LED cells | S | Small square cells in a grid; filled ones in the stage colour at varied brightness; unfilled ones dim grey | ~2.5 px cells | measured × 0.33 |
+| LED cells | S | Small square cells in a grid; filled ones in the stage colour at varied brightness; unfilled ones dim grey | ~2.9 px pitch | measured (by Making, counted at full resolution) |
 | Red static | F | On failure, filled cells flicker randomly in red | — | measured (frames) |
 
 **How the marks move.**
@@ -159,12 +159,12 @@ No audio track.
 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
-| The whole deck | **Skecher UI** `deployment-process` | strong | Seen running in `/lab/skecher-ui`; Libraries found it "essentially study 4": stage cards peeking in a deck, a dithered dot-matrix track with an igniting spark, a red glitch on failure, a "Deployed" summary with duration chips. Retheme its hard-coded colours and swap its Nucleo icons for Lucide |
-| If we build it ourselves | **Motion** layout animations for the fold and rise, blur swaps for logs; a **custom Canvas 2D** LED bar like our Halogen Timer and Vibe Select | strong | Catalogue: blur text swap and LED dot displays are done techniques |
+| The deck | **Motion** layout animations for the fold and rise, blur swaps for logs; a **custom Canvas 2D** LED bar (~178 × 16 cells) like our Halogen Timer and Vibe Select | confirmed | Made this way and matched (see "What we made from it") |
+| Not this | **Skecher UI** `deployment-process` | — | Same structure, but in `/lab/skecher-ui` it reads as outlined, overlapping cards where the clip has clean filled rows, and its LED grid is much coarser. Building it ourselves was closer |
 | Semantics and focus | An `ol` of stages with an `aria-live` status line (as Skecher's); real `button` and `checkbox` (shadcn) | | |
 | Where state lives | Local: the run's stage index and timings, and the fail toggle | | |
 
-**Sent to the Libraries thread:** nothing needed. Skecher UI is already tried.
+**Sent to the Libraries thread:** nothing needed. Making has told Libraries how Skecher UI's version compared.
 
 ## What a remix keeps and changes
 
