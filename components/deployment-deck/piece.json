@@ -3,17 +3,17 @@
   "kind": "Replica",
   "entry": "app/deployment-deck/page.tsx",
   "what": [
-    "A deploy you can feel progressing. Each stage's card fills an LED track in its own colour, with chevrons of light running through it; when the stage is done the card folds into a slim row on top of the deck, glowing for a moment, and the next stage rises in. At the end the deck settles on a \"Deployed\" card with each stage's time.",
+    "A deploy you can feel progressing. The front card's LED track fills in its stage's colour, easing towards the end without ever quite getting there, with chevrons drifting through the lit cells and a spark sweeping the bar as each stage starts. When a stage is done the next card slides over it; the old card tips back, lifts into a slim row on top and is washed in its colour. The deck ends on a \"Deployed\" card with each stage's time.",
     "Tick \"Fail the build next time\" and press Redeploy: the build turns to red static at Building and stops."
   ],
   "how": [
-    "Motion runs the deck: every stage is one card that animates between its places (front, then row one, two and three, each narrower), so finishing a stage is a single fold. Log lines and the card's content swap with a blur.",
-    "The LED track is a canvas of ~178 × 16 tiny cells, the clip's grid: cells behind the fill edge light in the stage colour through a 4 × 4 Bayer dither whose density rides on moving chevrons and packs solid towards a bright edge; ahead of it the colour glows out into dim grey cells that twinkle. Stage times, colours and log lines are the clip's.",
-    "Built rather than adapted from Skecher UI's deployment-process: the clip's clean filled rows and its finer LED grid were closer from scratch, and this keeps unlicensed code out of the published page."
+    "Motion runs the deck. Every stage is one card that moves between places: cards still to come peeking below, the front, then rows one to three above, each scaled a step smaller. Each hand-over follows paths measured from the clip frame by frame: the old card's 3D tilt and lift, the new card's rise into place and the deck re-centring as it grows.",
+    "The LED track is a canvas of ~179 × 16 cells, the clip's grid. Cells behind the fill edge are lit where a drifting chevron density beats each cell's own threshold, so they toggle in place as the clip's do. They pack denser and brighter towards a solid edge column, ahead of which the colour hazes out into grey cells that twinkle. The fill follows the clip's measured ease, 0.959·(1 − e^(−1.4u)).",
+    "Stage times, colours, log lines and their timestamps are the clip's. The stage glyphs are drawn from its full-resolution frames. Built rather than adapted from Skecher UI's deployment-process, whose look was further from the clip; this also keeps unlicensed code out of the published page."
   ],
   "libraryNotes": {
-    "motion": "the folds, the rising cards and the blur swaps",
-    "lucide-react": "the stage icons (the clip's are duotone glyphs)",
+    "motion": "every hand-over, the row washes, the blur swaps and the summary",
+    "lucide-react": "the checkbox's check (inside shadcn's Checkbox)",
     "radix-ui": "under the shadcn Checkbox and Label",
     "cn": "joins Tailwind classes",
     "react": ""
