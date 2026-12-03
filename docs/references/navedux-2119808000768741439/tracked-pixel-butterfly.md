@@ -180,3 +180,88 @@ Built at `app/tracked-butterfly/` and `components/tracked-butterfly/`, laid out 
   - **HUD lines go from every point** to the box. In the clip a few points have no line.
   - **Not checked:** touch, the artifact viewer itself, phones.
 - **Learned about libraries:** none used.
+
+### 2026-12-03: second study (Making's own table, before any code)
+
+The main thread pulled the first replica back for a second round. This table comes from the clip at its true 60 fps: it has no repeated frames, 720 frames over 12 s, checked by differencing every frame against the next. I worked from:
+- a 4 fps overview of the whole clip;
+- 30 fps contact sheets of a flap (frames 15–61) and two clicks (278–350, 470–566);
+- 3× crops of the body, the right forewing tip and the left forewing;
+- per-frame measurements: the right wingtip's x and the wing brightness on every frame, the antenna tips every 12 frames, and pixel profiles across the cells.
+
+Sizes are in the clip's px (1080 frame). Frame n is at (n−1)/60 s.
+
+**Event map (measured):**
+- **Flaps:** the deepest fold is at frames 39, 109, 181, 253 and 685. Each fold takes ~26 frames (0.43 s) and each opening ~22 (0.37 s). The first four come ~1.2 s apart, then there's a pause of ~7 s (no flap from 277 to 661) while the clicks happen.
+- **Clicks:** at ~284 on the left hindwing (scan half), ~390 near the body, and ~482 on the right hindwing (rendered half).
+- **Pointer:** it rests on the body (LOCK) at the start, then moves out right (TARGET, ~1.7 s), back over the body, left over the scan half (~4 s), and around both halves during the clicks.
+
+| Element | Rest (frame 1) | Pointer moving | Click wave on the scan half | Click wave on the rendered half | After the wave | Flap fold (to ~26 frames) | Flap open (~22 frames) |
+|---|---|---|---|---|---|---|---|
+| Stage | #010101, with a very faint square grid (~96 px pitch, lines ~#0a0a0a). Measured | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged |
+| Butterfly position | Body column at x ≈ 540, antenna tips at (485, 384) and (595, 385). Rendered half x ≈ 540–893, y 348–824; scan half x ≈ 198–540, y 358–823. Measured | **The antennae sway, and the butterfly with them.** Over the clip the tips' midpoint moves x ≈ 515–590 and y ≈ 365–397, apparently leaning toward the pointer. Measured (tips), estimated (cause) | unchanged | unchanged | unchanged | see the flap columns | — |
+| Rendered cells (right half) | Glowing vertical pills on a 7 px × 9.5 px grid. Each is a bright core 2 px wide and ~7 px tall, inside a dim block ~5 px wide (blue ~45 against a core of 190–255), so the wing reads as a soft glowing mesh, not hard bars. Blue #3a5cf0-ish at the body, through violet, to pink at the rim. Brightness varies cell to cell, with pink cells scattered inside the blue. The rim cells fade out, a feathered edge. Measured (pitch, profile), estimated (palette) | unchanged | unchanged | **a broad lavender-white band** (~60 px wide) sweeps through; the cells inside it turn near-white lavender, then return over ~0.3 s. Measured (frames) | blue again; a few small pink rings ("pings") blink on the cells | **the wing folds in 3D**: its width shrinks about the body, the wingtip x going 893 → ~699 (fold depth ~45%). The forewing tip stays high, so it reads as a rotation about the body's axis, not a plain squeeze. **The whole wing brightens toward lavender-white** as it turns (mean brightness 113 → 142). Measured | opens back, dimming to blue; sometimes it opens a little wider than at rest (tip x up to 957 after the second flap). Measured |
+| Scan cells (left half) | Dim green pill outlines (#005736-ish), the same pitch as the rendered half, in eroded patches: dense near the veins, missing elsewhere. Measured (colour), estimated (pattern) | unchanged | **a ring wave**: a thick band, pink at the outer edge (#ff6ac0-ish) and cyan-teal inside, with a dark gap inside it. It isn't a full circle; arcs break up where there are no cells. It grows ~13 px a frame (~800 px/s), reaching the body ~21 frames after the click. Measured (frames, speed) | — | **a teal flood**: the outer parts of the forewing and hindwing stay lit cyan-teal (#40e8d0-ish, glowing), fading over ~1 s. Small teal rings blink on cells behind the wave. Measured (frames) | folds with its wing, mirrored. Measured | opens. Measured |
+| Lit readings (scan) | Mint pills (#5ef0b0-ish), single or in runs of 2–3 along a row, flicker on and off across the scan half. Estimated (rate) | unchanged | swallowed by the wave | — | resume | move with the wing | — |
+| Small rings ("pings") | Small rings 3–4 cells across blink on: teal on the scan half, pink on the rendered half (often near the forewing tip and the right hindwing's tracked point). Measured (frames), estimated (rate) | unchanged | many more, left behind the wave | — | fade | — | — |
+| Body | A column of bright blue pills (2–3 cells wide), brightest along the middle, from below the antennae (y ≈ 500) to y ≈ 690. Measured | moves with the antennae | the wave passes through it | the band crosses it | — | stays; the wings fold toward it | — |
+| Antennae | Two thin pale lavender curves (~1.5 px, #c8c8f0-ish) from the head, bowing outward, with small teardrop tips. Measured | **sway** (see Butterfly position) | unchanged | unchanged | unchanged | stay | — |
+| HUD box | A teal rectangle (~52 × 37 px, ~1.5 px line, #5ee0c8-ish) centred on the pointer, with short ticks (~8 px) out of its left and right sides at mid-height. A cross of the tracking lines meets at its centre. Measured | follows the pointer closely (it sits under the cursor tip in every sheet). Measured | unchanged | unchanged | unchanged | unchanged | unchanged |
+| HUD label | LOCK on the body, TARGET elsewhere, in a small dark box with a thin grey border, ~8 px right of the box's top right. Measured | switches LOCK/TARGET. Measured | unchanged | unchanged | unchanged | unchanged | unchanged |
+| Tracked points | 25 small hollow squares (~13 px, pale grey, 1 px), most on the wings' edges and veins, ~12 on each half. Measured | move with the wings | unchanged | unchanged | unchanged | **ride the fold**, their labels' numbers changing live. Measured | — |
+| Tracking lines | Thin (1 px) pale grey lines from every point to the HUD box's centre, ~40% opacity. Some reach out past the points, beyond the wing. Measured | stretch to the pointer. Measured | unchanged | unchanged | unchanged | move with the points | — |
+| Point labels | `X 866 Y 359` style beside some points (~8 of 25), small mono caps, pale grey, wide tracking. Measured | numbers update with the points. Measured | unchanged | unchanged | unchanged | update every frame | — |
+| Region boxes | HINDWING L and HINDWING R: hairline boxes round each hindwing, each with a boxed label tab on its top edge. Measured | unchanged | unchanged | unchanged | unchanged | **stay put**, so the folded wing pulls away from its box. Measured | — |
+| Corner label | TRACKING 25 POINTS, top left (box at x 65–248, y 108–128), small boxed mono caps. Measured | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged |
+| Glow | A soft bloom on every bright cell, so the wing glows. Measured (profile) | — | the wave glows | the band glows | the teal flood glows | — | — |
+| Type | Thin, wide-tracked mono caps (~12 px). Lighter and wider than a code mono. Measured | — | — | — | — | — | — |
+
+**Differences from my first build that this table shows (before any fix):**
+1. **The butterfly is in the wrong place.** Mine sits ~60 px right and ~20 px lower than the clip's at rest. Round 1 traced its outline from a frame where the butterfly had swayed.
+2. **The cells are hard bars.** The clip's are soft glowing pills inside dim blocks, with bloom, so the wing reads as a dense glowing mesh. Mine look like thin, separate lines.
+3. **No sway.** The clip's antennae and body lean continually, apparently toward the pointer.
+4. **The flap is a squeeze.** The clip's is a 3D turn about the body that lightens the wing toward white, and the flaps come in bursts ~1.2 s apart, not on a 3–4 s timer.
+5. **The waves are too slow and too simple.** The clip's run ~800 px/s, not ~500. On the scan half the ring has a pink edge, cyan inside and a dark gap, and leaves a **teal flood** that lingers ~1 s. On the rendered half it's a broad lavender-white band.
+6. **Small ring pings** blink on both halves all the time; mine has none.
+7. **The HUD box** is ~52 × 37 with side ticks, and its label has its own dark box. The type is thinner and wider-tracked than mine.
+8. **The scan half** is pill outlines on the same pitch as the rendered half, not small round dots.
+
+### 2026-12-03: the blind table, and the merged list
+
+A fresh subagent watched only the clip: no analysis and no table. It measured the clip frame by frame, tracking the cursor, the wingtips, the antenna tips and the cell colours. Its table is at the end of this entry, as written.
+
+**What it found that my table missed or got wrong** (each checked against the frames before it was accepted):
+
+| # | The frames show | The analysis said | My table | Checked |
+|---|---|---|---|---|
+| 1 | **LOCK only when there's no pointer.** With the pointer resting on the body (f373–f391) the label still reads TARGET; the box jumps between the body and the pointer in one frame, with no easing | LOCK over the body | LOCK over the body | yes, f373–391, f95/96, f603/604 |
+| 2 | **The hindwing boxes track the hindwings**: they move with the butterfly and shrink with the fold (f38: the left box 410–521) | "Hairline boxes round each hindwing" | "stay put" (wrong) | yes, f38 and f145 |
+| 3 | **Pings sit on tracked points**: the point's box turns teal and grows to ~22–26 px, then a rounded-square ring of cyan cells grows from ~15 to ~45 px and dims, ~25–30 frames, 1–3 at a time | "after-pulses behind the wave" | small rings on random cells | yes, f1 (375,628) and (812,683) |
+| 4 | **The wave's wake goes dark**: just behind the band the scan's cells go nearly black and the rendered cells drop to ~65%, for ~10 frames, then recover | not mentioned | "a dark gap" on the scan only | yes, f296–304 |
+| 5 | **The wave starts as a filled disc** (r ≈ 30–40 px, pink-white with a cyan rim) on the press frame; across the ring: a cyan front, a pink-white core, a violet or teal back | "pink outside, cyan inside" | partly | yes, f284–286 |
+| 6 | **The flaps stop while clicking.** Flaps start ~70 frames apart (f12, 84, 153, 215); none from f278 to f656; the next comes ~80 frames after the last wave ends | "on a slow timer (every 3–4 s)" | "bursts of four, then a 7 s rest" | yes: every gap fits "every ~1.15 s, paused while a wave runs and ~1.35 s after" |
+| 7 | **The butterfly bobs ±5 px** vertically with the flap rhythm | not mentioned | missing | yes, antenna tips f20–f92 |
+| 8 | **The drift toward the pointer** is ~0.1–0.13 × the pointer's offset, lagging with a time constant of ~22 frames, gliding back (half-life ~15 frames) when the pointer leaves | not mentioned | "the antennae sway" (I corrected it to a drift by measuring before this table came in) | yes |
+| 9 | **The fold lifts the wing**: the forewing tip rises ~28 px and the bottom ~19 px as it narrows; the dark navy cells near the body light up blue | "scale x down to ~0.4" | "the tip stays high" (wrong) | yes, f12–f38 |
+| 10 | **The 25th point is at (375, 628)**, the one pinging at f1 | — | I guessed (517, 516) | yes |
+| 11 | **Odd and even columns differ** in blue, but that's the video's chroma subsampling (2 px blocks against a 7 px pitch), not the design | — | I'd put it in (dull columns) | agreed: removed |
+| 12 | **Text brightness by element**: LOCK/TARGET brightest (#ceceda), then the coordinates (#b5b3bd), the region labels (#a9a7bb), the corner label dimmest (#83818b). The grid is #0d0d0d at x, y = 0, 96 … 1056 | partly | one grey | sampled |
+| 13 | **The box** is 53 × 35.5 with 7 px ticks; its label box sits at +34.5, −32.5 from the box's centre, with an opaque black fill. The lines meet ~2 px up-left of the arrow's tip | "~25 px square" | close | measured |
+| 14 | **The pointer is the system arrow**, not a crosshair | — | — | yes |
+| 15 | The scan's sparkles switch on and off **hard**, for 4–8 frames | "flicker" | "flicker" | yes, f520–526 |
+
+**Where it disagreed with my measurements, and what I kept:**
+- **Row pitch.** It says 9.40 px; mine said 9.5. Fitting the cores' rows over the whole wing height on two frames gives 9.45 (rows at y = 330.8 + 9.45j). I kept 9.45.
+- **Wave speed.** It says 6.5–6.8 px a frame (~400 px/s). My table said ~13 px a frame, which was by eye; the median radius of the pink cells, measured frame by frame, gives ~410 px/s. I kept 410.
+
+**The merged list of what to change** (round 1 against both tables):
+1. **Position and shape:** the body at x ≈ 539, not 595. The wing's cells are taken from the clip's rest frame on its own grid (7 × 9.45 px, cores at x = 7k + 3.5).
+2. **Cells:** a 2 × 7 px bright core in a dim block that touches its neighbours along the row, with a soft glow. Colours: blue at the body, periwinkle, violet, magenta-pink at the outer rim, dim purple at the very edge; a dark navy zone near the body. The scan: soft dark-green split blocks with ~20% holes, and mint sparkles switching hard.
+3. **The flap:** a 3D turn about the body (~45% of the width at full fold), cosine-eased 26 + 26 frames; the wing lifts and lightens to lavender-white. Every ~1.15 s, paused while a wave runs and for ~1.35 s after.
+4. **Drift and bob:** the butterfly drifts ~0.12 × toward the pointer (lag ~0.37 s) and bobs ±5 px with the flaps.
+5. **The wave:** from a ~35 px disc at ~410 px/s, only inside the outline. Across the ring: a cyan front, a pink-white core, a violet or teal back, then a dark wake (black on the scan, ~65% on the rendered half) for ~10 frames.
+6. **Pings on tracked points:** a teal, enlarged box and a growing ring of cyan cells, 25–30 frames, 1–3 at a time.
+7. **HUD:** LOCK only with no pointer; the box sits on the pointer with no easing; the hindwing boxes track and squeeze with the hindwings; the text greys by element; the 25th point is at (375, 628).
+8. **Pointer:** the system arrow, not a crosshair.
+
+*The blind table itself (event map, element-by-moment table, must-get-right and easy-to-miss lists) is still to be appended here as written. It is in the Making session's transcript (2026-12-03).*
