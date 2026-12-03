@@ -486,7 +486,8 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   1. The documentation step (step 2), as agreed.
   2. Main puts up a card in the main thread.
   3. You click it.
-  4. Only then does the new thread start, with the handover (what's in the handover: still to agree).
+  4. Only then does the new thread start, with the handover.
+- **The handover** (agreed, "this is exactly correct"): the task (replicate or remix); your words exactly; the original link (or the file's location); the media folder; the post's page; and "before anything else, read your brief" (`docs/briefs/piece.md`). Nothing else: everything else comes from the brief and the files it points to.
   That's it for this step.
 - *Your words:* "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon." / "if I choose to replicate or remix, you send a new thread with the media that you download. That's it." / "you don't hand it over until I click a button."
 
