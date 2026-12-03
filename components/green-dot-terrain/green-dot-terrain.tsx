@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react"
 
 import { palette, poster, twinkle } from "@/components/green-dot-terrain/terrain-config"
-import { buildMap, flashedAt, twinkleAt, type Cell } from "@/components/green-dot-terrain/terrain-map"
+import { ringAt, terrainCells, twinkleAt, type Cell } from "@/components/green-dot-terrain/terrain-map"
 
-// dakshpixelup's green dot terrain: a still map of noise "land" on a dot grid,
-// with twinkling dots and a white flash that sweeps it three times a loop.
+// dakshpixelup's green dot terrain: a still map of noise "land" on a dot grid, with
+// twinkling dots and a ring of white light that ripples out across it three times a loop.
 // Canvas 2D: the map is drawn once, and each frame only redraws the lit dots.
 export function GreenDotTerrain() {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -15,7 +15,7 @@ export function GreenDotTerrain() {
     const canvas = ref.current
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
-    const cells = buildMap()
+    const cells = terrainCells()
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const base = document.createElement("canvas")
     let scale = 1
@@ -52,15 +52,13 @@ export function GreenDotTerrain() {
       const t = reduced ? 0 : (now / 1000) % poster.loop
       const step = Math.floor(t * twinkle.hz)
       ctx.drawImage(base, 0, 0)
-      for (let i = 0; i < cells.length; i++) {
-        const cell = cells[i]
-        if (!cell.land) continue
-        if (!reduced && flashedAt(cell, t)) dotAt(ctx, cell, palette.white)
-        else {
-          const lit = twinkleAt(cell, step, i)
+      if (!reduced)
+        for (let i = 0; i < cells.length; i++) {
+          const cell = cells[i]
+          if (!cell.size) continue
+          const lit = ringAt(cell, i, t) ?? (twinkleAt(cell, step, i) ? palette.flash : null)
           if (lit) dotAt(ctx, cell, lit)
         }
-      }
       if (!reduced) raf = requestAnimationFrame(draw)
     }
     raf = requestAnimationFrame(draw)
@@ -75,7 +73,7 @@ export function GreenDotTerrain() {
       <canvas
         ref={ref}
         role="img"
-        aria-label="A dark green dot-matrix map of land, outlined in bright dots, with white light sweeping across it"
+        aria-label="A dark green dot-matrix map of land, outlined in bright dots, with rings of white light rippling across it"
         className="aspect-[4/5] w-[min(100vw,80svh)]"
       />
     </main>

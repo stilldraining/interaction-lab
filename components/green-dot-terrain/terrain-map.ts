@@ -1,5 +1,6 @@
 import { fbm, hash, simplex } from "@/components/green-dot-terrain/noise"
-import { bands, dot, elevation, flash, grid, palette, poster, strays, tone, twinkle } from "@/components/green-dot-terrain/terrain-config"
+import { clipAfterglow, clipMap } from "@/components/green-dot-terrain/clip-map"
+import { accents, dot, elevation, grid, map, palette, poster, ring, shares, shore, strays, tone, twinkle } from "@/components/green-dot-terrain/terrain-config"
 
 export type Cell = {
   x: number
@@ -7,109 +8,204 @@ export type Cell = {
   land: boolean
   colour: string
   size: number
-  flashAt: number // this cell's value of the flash field
-  dither: number // a stable 0..1 per cell, for dithered edges
-  hold: number // twinkle hold, in 10 Hz steps
-  phase: number
+  accent: boolean // a permanent white or yellow dot: twinkles skip it
+  radius: number // distance from the ring's origin, px
+  afterglow: boolean // shows yellow for a moment after the ring's white
 }
 
-// The fixed map: every cell's dot, decided once from the seeds.
-export function buildMap(): Cell[] {
-  const ground = simplex(elevation.seed)
-  const warp = simplex(elevation.seed + 1)
-  const fine = simplex(tone.seed)
-  const zones = simplex(tone.seed + 1)
-  const sweep = simplex(flash.seed)
-  const { cols, rows, pitch, offsetX, offsetY } = grid
+type Tone = "mint" | "mid" | "dark"
 
-  const raw: { c: number; r: number; e: number }[] = []
+// The map the piece shows: the clip's own, or one generated from a seed.
+export function terrainCells(): Cell[] {
+  return map.source === "clip" ? clipCells() : buildMap(map.seed)
+}
+
+// The clip's own map, sampled cell by cell (clip-map.ts).
+export function clipCells(): Cell[] {
+  const look: Record<string, string> = { d: palette.dark, m: palette.mid, l: palette.mint, w: palette.white, y: palette.yellow }
+  const cells: Cell[] = []
+  clipMap.forEach((row, r) => {
+    for (let c = 0; c < grid.cols; c++) {
+      const code = row[c]
+      const x = grid.offsetX + c * grid.pitch
+      const y = grid.offsetY + r * grid.pitch
+      const k = code.toLowerCase()
+      const empty = code === "."
+      // A dot with no land beside it (4 ways) is a stray on the water: it takes the ring but never twinkles.
+      const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (clipMap[r + dy]?.[c + dx] ?? ".") !== ".")
+      cells.push({
+        x,
+        y,
+        land: !empty && near,
+        colour: empty ? "" : look[k],
+        size: empty ? 0 : code === k ? dot.small : dot.full,
+        accent: k === "w" || k === "y",
+        radius: Math.hypot(x - ring.origin[0], y - ring.origin[1]),
+        afterglow: clipAfterglow.has(r * grid.cols + c),
+      })
+    }
+  })
+  return cells
+}
+
+// A map generated from a seed, following the clip's measured rules: every cell's dot,
+// decided once from the seeds.
+export function buildMap(seed = elevation.seed): Cell[] {
+  const ground = simplex(seed)
+  const warp = simplex(seed + 1)
+  const fine = simplex(tone.seed)
+  const sizes = simplex(tone.seed + 1)
+  const widthNoise = simplex(shore.seed)
+  const { cols, rows, pitch, offsetX, offsetY } = grid
+  const n = cols * rows
+
+  // Elevation: domain-warped fractal noise gives the coastline its fingers and hooks.
+  const e = new Float64Array(n)
   for (let r = 0; r < rows; r++)
     for (let c = 0; c < cols; c++) {
-      // A little domain warp gives the coastline its fingers and hooks.
       const wx = c + elevation.warp * warp(c / 50, r / 50)
       const wy = r + elevation.warp * warp(c / 50 + 9.1, r / 50 - 3.7)
-      raw.push({ c, r, e: fbm(ground, wx * elevation.scale, wy * elevation.scale, elevation.octaves) })
+      e[r * cols + c] = fbm(ground, wx * elevation.scale, wy * elevation.scale, elevation.octaves)
     }
-  // Cut-offs are quantiles of the field, so each band's share matches the clip.
-  const sorted = raw.map((k) => k.e).sort((a, b) => a - b)
-  const q = (f: number) => sorted[Math.min(sorted.length - 1, Math.floor(f * sorted.length))]
-  const water = q(bands.water)
-  const shore = q(bands.shore)
-  const belt = q(bands.smallBelt)
+  const sorted = Array.from(e).sort((a, b) => a - b)
+  const q = (f: number) => sorted[Math.min(n - 1, Math.floor(f * n))]
+  const waterBelow = q(shares.water)
+  const stubBelow = q(shore.stubBelow)
+  const isWater = (c: number, r: number) => c >= 0 && r >= 0 && c < cols && r < rows && e[r * cols + c] < waterBelow
 
-  const cells = raw.map(({ c, r, e }) => {
+  // Each land cell's straight-line distance to the nearest water cell, in cells.
+  const dist = new Float64Array(n)
+  const reach = 5
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      if (isWater(c, r)) continue
+      let best = 99
+      for (let dy = -reach; dy <= reach; dy++)
+        for (let dx = -reach; dx <= reach; dx++) if (isWater(c + dx, r + dy)) best = Math.min(best, Math.hypot(dx, dy))
+      dist[r * cols + c] = best
+    }
+
+  // Per cell: a tone and whether the dot is small. null tone = empty.
+  const toneOf: (Tone | null)[] = new Array(n).fill(null)
+  const small = new Uint8Array(n)
+  const fixed = new Uint8Array(n) // decided by the shore; the interior pass skips it
+
+  // The mint shoreline: every land cell within a band of the water. The band's width
+  // wanders smoothly: two cells in most places, a staircase on diagonals, three in some.
+  // Low land further in is mint too.
+  const coast: number[] = []
+  for (let i = 0; i < n; i++) {
+    const c = i % cols
+    const r = (i / cols) | 0
+    if (dist[i] === 0) {
+      // Water, bar a rare stray dot.
+      if (hash(c, r, 1) < strays) {
+        toneOf[i] = hash(c, r, 2) < 0.5 ? "mid" : "dark"
+        small[i] = hash(c, r, 3) < 0.5 ? 1 : 0
+      }
+      fixed[i] = 1
+      continue
+    }
+    if (dist[i] === 1) coast.push(i)
+    const width = shore.width + shore.vary * widthNoise(c * shore.scale, r * shore.scale)
+    if (dist[i] <= width || e[i] < stubBelow) {
+      toneOf[i] = "mint"
+      small[i] = hash(c, r, 7) < shore.smallMint ? 1 : 0
+      fixed[i] = 1
+    }
+  }
+  // The cells touching the water: the lowest of them (loosely) are a ragged fringe,
+  // mostly small dots, the rest stay mint. Exposed points are likelier fringe.
+  const byE = [...coast].sort((a, b) => e[a] - e[b])
+  const rank = new Map(byE.map((i, k) => [i, k / byE.length]))
+  const key = (i: number) => (1 - shore.fringeJitter) * rank.get(i)! + shore.fringeJitter * hash(i, 0, 6)
+  coast.sort((a, b) => key(a) - key(b))
+  const fringe = Math.round(coast.length * shore.fringe)
+  for (const i of coast.slice(0, fringe)) {
+    toneOf[i] = hash(i, 0, 8) < tone.smallMid ? "mid" : "dark"
+    small[i] = hash(i, 0, 9) < shore.fringeSmall ? 1 : 0
+    fixed[i] = 1
+  }
+
+  // Inside the land: a few holes, then sizes and tones. Small dots come in patches (a
+  // smooth noise, ranked), so each kind takes the clip's share of the whole grid.
+  const inner: { i: number; s: number; t: number }[] = []
+  for (let i = 0; i < n; i++) {
+    if (fixed[i]) continue
+    const c = i % cols
+    const r = (i / cols) | 0
+    if (hash(c, r, 3) < tone.holes) continue
+    inner.push({
+      i,
+      s: fbm(sizes, c * tone.sizeScale, r * tone.sizeScale, 2) + tone.sizeGrain * (hash(c, r, 10) - 0.5),
+      t: fbm(fine, c * tone.scale, r * tone.scale, 2) + tone.grain * (hash(c, r, 4) - 0.5),
+    })
+  }
+  const smallSoFar = small.reduce((a, b) => a + b, 0)
+  const nSmall = Math.max(0, Math.round(shares.small * n) - smallSoFar)
+  inner.sort((a, b) => a.s - b.s)
+  inner.forEach(({ i }, k) => (small[i] = k < nSmall ? 1 : 0))
+  // Large interior dots: the top of the tone noise is mid green, the rest dark.
+  const large = inner.filter(({ i }) => !small[i]).sort((a, b) => a.t - b.t)
+  const nMid = Math.round(shares.midLarge * n)
+  large.forEach(({ i }, k) => (toneOf[i] = k >= large.length - nMid ? "mid" : "dark"))
+  // Small interior dots: dark or mid by the same noise.
+  for (const { i, t } of inner) if (small[i]) toneOf[i] = t > 0.1 ? "mid" : "dark"
+
+  const cells: Cell[] = []
+  for (let i = 0; i < n; i++) {
+    const c = i % cols
+    const r = (i / cols) | 0
     const x = offsetX + c * pitch
     const y = offsetY + r * pitch
-    const h = hash(c, r, 1)
-    let colour = palette.dark
-    let size = dot.full
-    const land = e >= water
-    if (!land) {
-      // Water: empty, bar a rare stray dot.
-      colour = h < strays ? palette.mid : ""
-      size = h < strays ? dot.small : 0
-    } else if (e < shore) {
-      colour = palette.mint
-    } else {
-      const t = fbm(fine, c * tone.scale, r * tone.scale, 2) + 0.35 * (hash(c, r, 2) - 0.5)
-      if (e < belt || zones(c * tone.zoneScale, r * tone.zoneScale) < tone.smallZoneBelow) {
-        colour = palette.small
-        size = hash(c, r, 3) < tone.tinyChance ? dot.tiny : dot.small
-      } else colour = t > tone.midAbove ? palette.mid : palette.dark
-    }
-    // The flash field: distance from the wave's origin, roughened by noise. It's
-    // ranked among land cells below.
-    const dx = x / poster.width - flash.origin[0]
-    const dy = (y - flash.origin[1] * poster.height) / poster.width
-    const flashAt = Math.hypot(dx, dy) + flash.roughness * fbm(sweep, c * flash.scale, r * flash.scale, 3)
-    return {
+    const t = toneOf[i]
+    const land = dist[i] > 0 && t !== null
+    // Permanent accents, scattered singly over the land.
+    const a = hash(c, r, 11)
+    const accent = land && a < accents.white + accents.yellow
+    const colour = !t ? "" : accent ? (a < accents.white ? palette.white : palette.yellow) : palette[t]
+    cells.push({
       x,
       y,
       land,
       colour,
-      size,
-      flashAt,
-      dither: hash(c, r, 4),
-      hold: twinkle.minHold + Math.floor(hash(c, r, 5) * (twinkle.maxHold - twinkle.minHold + 1)),
-      phase: Math.floor(hash(c, r, 6) * 64),
-    }
-  })
-  // Rank the flash field among land cells, so it runs evenly from 0 to 1.
-  const land = cells.filter((k) => k.land).sort((a, b) => a.flashAt - b.flashAt)
-  land.forEach((k, i) => (k.flashAt = i / (land.length - 1)))
+      size: !t ? 0 : small[i] ? dot.small : dot.full,
+      accent,
+      radius: Math.hypot(x - ring.origin[0], y - ring.origin[1]),
+      afterglow: hash(c, r, 12) < ring.afterglow,
+    })
+  }
   return cells
 }
 
-// Is this cell twinkling at this 10 Hz step, and in which colour?
-export function twinkleAt(cell: Cell, step: number, index: number): string | null {
-  if (!cell.land || !cell.size) return null
-  const cycle = Math.floor((step + cell.phase) / cell.hold)
-  const h = hash(index, cycle, 7)
-  if (h >= twinkle.lit) return null
-  return h < twinkle.lit * twinkle.yellow ? palette.yellow : palette.white
+// Is this cell twinkling at this 10 Hz step? Each tick, a fresh random few.
+export function twinkleAt(cell: Cell, step: number, index: number): boolean {
+  if (!cell.land || cell.accent) return false
+  return hash(index, step, 13) < twinkle.chance
 }
 
-// Is this cell white under a flash at time t (s into the loop)?
-export function flashedAt(cell: Cell, t: number): boolean {
-  if (!cell.land || !cell.size) return false
-  const range = flash.to - flash.from
-  for (const start of flash.starts) {
-    const s = t - start
-    if (s < 0 || s > flash.sweep + flash.linger * 3) continue
-    const p = Math.min(1, s / flash.sweep)
-    const level = flash.from + range * p ** 1.25 // eased in: the clip starts slow
-    // The band swells and shrinks as it goes, so the white builds to a peak and
-    // falls straight off, as in the clip.
-    const width = flash.width * Math.sin(Math.PI * p) ** 2
-    const d = level - cell.flashAt // > 0 once the band has reached the cell
-    if (d < 0) continue
-    // The band's leading edge, dithered.
-    if (d < flash.soft) return cell.dither < d / flash.soft
-    if (d < width) return true
-    // Behind the band: cells stay white for a moment, thinning out as they drain.
-    const since = Math.max(0, d - width) / (range / flash.sweep) + Math.max(0, s - flash.sweep)
-    const keep = Math.exp(-since / flash.linger)
-    if (cell.dither < keep) return true
+// The ring's colour on this cell at time t (s into the loop), or null.
+export function ringAt(cell: Cell, index: number, t: number): string | null {
+  if (!cell.size) return null
+  const { speed, hold, firstRadius, fadeFrom, fadeTo, fadePower, skipFrom, skipSpan, skipMax } = ring
+  for (let w = 0; w < ring.starts.length; w++) {
+    const t0 = ring.starts[w]
+    const jitter = ring.jitter * (2 * hash(index, w, 14) - 1)
+    const on = t0 + Math.max(cell.radius, firstRadius) / speed + jitter
+    if (t < on) continue
+    // Full hold inside fadeFrom; further out, a falling share hold the full 13 frames,
+    // the rest a random 1–12, and some are skipped altogether.
+    const reach = Math.min(1, Math.max(0, (fadeTo - cell.radius) / (fadeTo - fadeFrom))) ** fadePower
+    let off = t0 + cell.radius / speed + hold + jitter
+    let full = true
+    if (hash(index, w, 15) >= reach) {
+      full = false
+      const skip = Math.min(skipMax, Math.max(0, (cell.radius - skipFrom) / skipSpan))
+      if (hash(index, w, 16) < skip) continue
+      off = on + (1 + Math.floor(hash(index, w, 17) * 12)) / poster.fps
+    }
+    if (t < off) return palette.flash
+    if (full && cell.afterglow && t < off + ring.afterglowHold) return palette.yellow
   }
-  return false
+  return null
 }

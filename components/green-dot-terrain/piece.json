@@ -1,15 +1,15 @@
 {
-  "title": "Green Dot Terrain",
+  "title": "Green Dot Terrain (round 2)",
   "kind": "Replica",
   "entry": "app/green-dot-terrain/page.tsx",
   "what": [
-    "A still, mossy map on an old phosphor screen: noise \"land\" on an 80 × 100 dot grid, its coasts and contours picked out in bright mint. A scatter of white and yellow dots twinkles, stepping ten times a second, and three times a loop a band of white light sweeps the land from the top left to the bottom right, then drains away.",
-    "A 6 s poster loop, like the clip. The coastline is our own seed; everything else follows the clip's measurements."
+    "A still, mossy map on an old phosphor screen: land drawn in dots on an 80 × 100 grid, every coast and lake edged by a band of bright mint about two dots thick. White and yellow accent dots are scattered over the land, and a few dots twinkle white for a tenth of a second each, ten times a second.",
+    "Three times a loop, a ring of white light ripples out from a point in the water: each dot it reaches snaps white for 13 frames, the ring breaks into sparkle as it spreads, and a few dots flash yellow as it leaves. A 6 s poster loop, like the clip."
   ],
   "how": [
-    "Canvas 2D. One fractal noise field is the elevation, and it's cut into bands by quantile, so each band takes the same share of the grid as in the clip: water 42%, mint shore and contours 19%, small dots 15%, dark 12% and mid green 9%. A finer noise mixes dark and mid green in patches.",
-    "The map is drawn once to an offscreen canvas; each frame only redraws the lit dots. The twinkles step at 10 Hz, with about one in ten changing per step. The flash is a band of a smooth diagonal field's values, sweeping in about a second and leaving dithered white that drains, at 0.72, 2.33 and 3.80 s, as in the clip.",
-    "Grid, colours, timings and shares are in `terrain-config.ts`."
+    "Canvas 2D, no libraries. The map is the clip's own, sampled cell by cell from its quiet frames (two dot sizes, five colours). It's drawn once to an offscreen canvas; each frame redraws only the lit dots.",
+    "The ring's centre, speed (17.5 px a frame), start times, 13-frame hold and breakup with distance are measured from a per-cell timeline of all 360 frames. The twinkles step on the clip's 10 Hz clock.",
+    "A seeded generator follows the same measured rules (a mint band by distance from the water, a ragged fringe at the edge, small dots in patches), for new posters: set `map.source` to \"seed\" in `terrain-config.ts`."
   ],
   "reference": {
     "url": "https://x.com/dakshpixelup/status/2122713964056637514",
