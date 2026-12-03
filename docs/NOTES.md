@@ -636,6 +636,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - Only this project's CLAUDE.md gets edited; never the shared rules folder other projects use.
 - The writer: rewrite the briefs, DEFINITION, the references README and templates, and CLAUDE.md's project section; move making.md, the library-fields plan and the Atlas study to docs/history; fold analyse.md into piece.md; reduce reference/README.md to a pointer.
 - The cold read adds two cases: a new paste that's documented, and a new paste that's replicated.
+- OVERVIEW.md is retired: remove its mentions from main.md and the briefs README in the rewrite.
 
 **In the restarts:**
 - Libraries re-reads the new brief too (its old one adds pieces to "made with it" as soon as they're published; six entries already link unapproved pieces).
