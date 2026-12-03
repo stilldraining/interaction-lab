@@ -8,7 +8,7 @@ drawn_with: [Pixels, Particles]
 material: [Glass, Glow]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
-status: Documented
+status: Replicated
 made: [https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR]
 analysed: 2026-12-02
 ---

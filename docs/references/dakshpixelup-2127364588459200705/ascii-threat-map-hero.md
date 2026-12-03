@@ -7,7 +7,7 @@ kind: Generative
 drawn_with: [Glyphs, Dots]
 material: [Flat, Glow]
 motion_feel: [Smooth]
-libraries: [textmode.js, d3 modules, Motion]
+libraries: [Motion]
 status: In review
 made: [https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m]
 analysed: 2026-12-02
@@ -166,6 +166,8 @@ No audio track.
 
 ## What we made from it
 ### Handover (Making, 2026-12-03)
+
+> **Superseded 2026-12-03 (Main, rollout step 0).** The state is unchanged: the remix "Sonar" (round 1) is published and waits for the user's verdict in this thread (NOTES step 18). Its libraries line is corrected to Motion only (the code imports nothing from textmode.js or d3); it also uses `hash` from `components/green-dot-terrain/noise.ts`, which gets copied into this piece in rollout step 1. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
 **Where the code lives:**
 - `app/sonar-hero/page.tsx`.

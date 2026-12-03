@@ -9,7 +9,7 @@ material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
 libraries: [Motion, Paper shaders]
 status: In review
-thread: local_d27e4d0a-45fd-4690-83e6-68243351cdae
+thread: none (the old thread is gone; a new card comes in rollout step 4)
 slot: none (round 3 is review only; a slot is taken if a round 4 is needed)
 made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz, https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw, https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY]
 analysed: 2026-12-02
@@ -211,6 +211,8 @@ No audio track.
 
 ## What we made from it
 ### Handover (Making, 2026-12-03)
+
+> **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 3 is published and waits for the user's verdict. Its thread is gone; Main puts up a card for a new thread that only shows the user round 3 (NOTES step 18). The timings below are "at 54 fps"; the clip is really 60 fps, which only matters on a round 4 (step 3 re-measures anyway). This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
 **Where the code lives:**
 - `app/task-toast-stack/page.tsx`.

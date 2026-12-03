@@ -10,7 +10,7 @@ motion_feel: [Smooth]
 libraries: [Motion]
 status: Making
 thread: local_a9ac9fd7-cfdb-416d-84b1-388a5fc76a73
-slot: piece-slot-1
+slot: none (freed 2026-12-03; paused, next step is publish as it stands)
 made: [https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy]
 analysed: 2026-12-02
 ---
@@ -178,6 +178,8 @@ No audio track.
 
 ## What we made from it
 ### Handover (round 2, piece thread, 2026-12-03)
+
+> **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built; the self-check fixes, the sheet text (ae50686) and the failing-run fix (5fa34d4: a failing run no longer schedules Infinity timers that fire at once, which may be the "early reset") are in master; the licensing sentence is gone from the sheet text (2e14a9b). It has not been exported. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact, marked "(3 known issues)": the wrong stage showing for 1.6 s in run 2, the early reset (check whether 5fa34d4 fixed it), the LED texture. No further self-check or gate. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
 **State:** round 2 is being built. The study is done: my table, two blind tables and the merged list are below. The code is rebuilt to the merged list and is being checked frame by frame against the clip.
 

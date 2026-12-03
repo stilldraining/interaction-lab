@@ -143,6 +143,8 @@ No audio track.
 ## What we made from it
 ### Handover (piece thread, 2026-12-03)
 
+> **Superseded 2026-12-03 (Main, rollout step 0).** The state is unchanged: round 2 is published and waits for the user's verdict in this thread (NOTES step 18). On "not good enough", follow the new brief, not "After a not good enough" in the old piece.md. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
+
 **Where the code lives:**
 - `app/green-dot-terrain/page.tsx` and `components/green-dot-terrain/`. Canvas 2D, no libraries.
 - `terrain-config.ts`: every measured value (grid, sizes, colours, shoreline rules, ring, twinkles) and `map.source` ("clip" or "seed").

@@ -10,7 +10,7 @@ motion_feel: [Smooth, Springy]
 libraries: [Motion]
 status: Making
 thread: local_577f87b4-14f1-41b4-be38-668c2124b2b3
-slot: piece-slot-2
+slot: none (freed 2026-12-03; paused, next step is publish as it stands)
 made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev]
 analysed: 2026-12-02
 ---
@@ -161,6 +161,8 @@ No audio track.
 
 ## What we made from it
 ### Handover (Making, 2026-12-03)
+
+> **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built and went through four review gates after this Handover was written (2a54705, a613713, d62c463, 4630ce2 "gate 4 fixes"); it has not been exported. The thread was paused there. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact for the user's review (round 1 stays as it is); no more gates. Steps 1–11 below are done or dropped. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
 **Where the code lives:**
 - `app/tracked-butterfly/page.tsx`.
