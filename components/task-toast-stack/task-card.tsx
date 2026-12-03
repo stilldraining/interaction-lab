@@ -6,18 +6,17 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useIsPresent,
   useReducedMotion,
   useTransform,
 } from "motion/react"
-import { useEffect, useId, useRef, useState } from "react"
+import { useId, useRef, useState } from "react"
 
 import { DoneFace, OpenFace } from "@/components/task-toast-stack/card-face"
 import type { TaskCard as Task } from "@/components/task-toast-stack/cards"
 import { FilmRing } from "@/components/task-toast-stack/film-ring"
 import { LensFilter } from "@/components/task-toast-stack/lens-filter"
 import { PullFilter } from "@/components/task-toast-stack/pull-filter"
-import { card as size, doneExit, doneHold, greyBeat, orbBeat, pillLight, ring, specks, squeeze } from "@/components/task-toast-stack/toast-motion"
+import { card as size, doneHold, greyBeat, orbBeat, pillLight, ring, specks, squeeze } from "@/components/task-toast-stack/toast-motion"
 
 type Phase = "open" | "squeeze" | "grey" | "orb" | "ring" | "done"
 
@@ -65,13 +64,6 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
   const rim = useMotionValue(0)
   const doneOpacity = useMotionValue(0)
   const settleIn = useMotionValue(ring.settleFrom)
-  // When the finished card leaves, its content fades first, fast.
-  const present = useIsPresent()
-  useEffect(() => {
-    if (present || phase !== "done") return
-    // The lit rim and any last specks go with it.
-    for (const v of [settleIn, rim, speck]) animate(v, doneExit.content.map((c) => c * v.get()), { duration: doneExit.duration, times: doneExit.times, ease: "linear" })
-  }, [present, phase, settleIn, rim, speck])
   const cx = useMotionValue(0)
   const cy = useMotionValue(0)
 

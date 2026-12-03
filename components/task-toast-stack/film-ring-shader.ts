@@ -52,18 +52,18 @@ void main() {
   // outside the wavefront (sigma ~30 px), exponential inside (~38 px), peaking just
   // outside it, with a dim peak (lum ~120 in the clip).
   float xc = x - 3.0;
-  float level = xc > 0.0 ? exp(-xc * xc / 882.0) : max(exp(xc / 18.0), exp(-xc * xc / 300.0));
+  float level = xc > 0.0 ? exp(-xc * xc / 882.0) : max(exp(xc / 26.0), exp(-xc * xc / 300.0));
   // A crisp bright inner line, white-lavender, just inside the peak.
   float line = exp(-pow((x + 6.0) / 10.0, 2.0));
   // Its colour slides from the inner glow, through the peak, to the outer tail.
   // Measured at the lower left (low) and straight up (top), at full strength.
-  vec3 inLow = vec3(0.40, 0.54, 0.63), pkLow = vec3(0.38, 0.37, 0.44), outLow = vec3(0.38, 0.20, 0.40);
-  vec3 inTop = vec3(0.52, 0.34, 0.56), pkTop = vec3(0.46, 0.32, 0.39), outTop = vec3(0.48, 0.14, 0.34);
+  vec3 inLow = vec3(0.26, 0.52, 0.62), pkLow = vec3(0.34, 0.33, 0.40), outLow = vec3(0.38, 0.20, 0.40);
+  vec3 inTop = vec3(0.38, 0.40, 0.56), pkTop = vec3(0.42, 0.29, 0.36), outTop = vec3(0.48, 0.14, 0.34);
   vec3 cin = mix(inLow, inTop, up), cpk = mix(pkLow, pkTop, up), cout = mix(outLow, outTop, up);
   vec3 tint = x < 0.0 ? mix(cin, cpk, smoothstep(-24.0, 0.0, x)) : mix(cpk, cout, smoothstep(0.0, 18.0, x));
   // Born small and dark: the band only emerges as the ring grows (the clip shows a
   // dark speckled haze for its first few frames).
-  vec3 band = (tint * level + vec3(0.1, 0.09, 0.14) * line) * smoothstep(20.0, 110.0, u_radius);
+  vec3 band = (tint * level + vec3(0.07, 0.065, 0.1) * line) * smoothstep(20.0, 110.0, u_radius);
   // The interior is dark blue-teal.
   band += vec3(0.002, 0.007, 0.012) * smoothstep(0.0, -20.0, x);
   band *= u_fade;

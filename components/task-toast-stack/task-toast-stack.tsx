@@ -15,7 +15,6 @@ import {
   settle,
   skipArrive,
   skipFall,
-  tilts,
   visibleBehind,
 } from "@/components/task-toast-stack/toast-motion"
 
@@ -34,6 +33,7 @@ const leave: Variants = {
           // see-through, its pills a ghost below the new card until ~0.37 s.
           y: [0, skipFall.slowY, skipFall.y],
           rotate: [0, 0.3, skipFall.rotate],
+          scale: [1, 0.99, skipFall.scale],
           filter: [look(1, 0), look(1, 0), look(1, skipFall.blur)],
           opacity: [1, 1, 0],
           // It stays in front of the new card, see-through as it goes.
@@ -48,11 +48,12 @@ const leave: Variants = {
         }
       : {
           // It dims to about a third, lingers faint, then goes.
-          // Its content fades (in TaskCard); the card holds, then goes.
-          opacity: [1, 1, 0],
-          filter: [look(1, 0), look(0.95, 0), look(0.8, 1.5)],
+          // The whole card goes see-through, fast at first (~0.78 a frame), the sheet
+          // behind showing through it.
+          opacity: doneExit.content,
+          filter: [look(1, 0), look(0.95, 0.3), look(0.9, 0.6), look(0.85, 1), look(0.8, 1.4), look(0.75, 2)],
           scale: doneExit.scale,
-          transition: { duration: doneExit.duration, times: [0, doneExit.bodyHold, 1], ease: "linear" },
+          transition: { duration: doneExit.duration, times: doneExit.times, ease: "linear" },
         },
 }
 
@@ -92,22 +93,21 @@ export function TaskToastStack() {
           <AnimatePresence custom={lastExit} initial={false}>
             {cards.slice(index, index + visibleBehind + 1).map((task, k) => {
               const i = index + k
-              const tilt = tilts[i % tilts.length]
               // The card just promoted to the front, while the stack settles.
               const arriving = k === 0 && busy && index > 0 ? lastExit : null
               // A card coming forward arrives level (only the leaving card tips).
               const target =
                 arriving === "skip"
-                  ? { ...depth(0, fanned, tilt), opacity: [skipArrive.opacity, 1], filter: [look(0.8, 1), look(1, 0)] }
+                  ? { ...depth(0, fanned), opacity: [skipArrive.opacity, 1], filter: [look(0.8, 1), look(1, 0)] }
                   : arriving === "done"
                     ? {
-                        ...depth(0, fanned, tilt),
+                        ...depth(0, fanned),
                         // The sheet behind stays where it is as the old card fades off it.
                         filter: look(1, 0),
                         opacity: 1,
-                        rotate: [Math.sign(tilt) * doneArrive.tilt, 0],
+                        rotate: [fanned ? -doneArrive.tilt : 0, 0],
                       }
-                    : depth(k, fanned, tilt)
+                    : depth(k, fanned)
               const transition =
                 arriving === "skip"
                   ? {
@@ -132,7 +132,7 @@ export function TaskToastStack() {
                   key={i}
                   custom={lastExit}
                   variants={leave}
-                  initial={{ ...depth(k + 1, fanned, tilt), opacity: 0 }}
+                  initial={{ ...depth(k + 1, fanned), opacity: 0 }}
                   animate={target}
                   exit="exit"
                   transition={transition}
@@ -145,7 +145,7 @@ export function TaskToastStack() {
                     task={task}
                     front={k === 0}
                     live={k === 0 && !busy}
-                    contentDelay={arriving === "skip" ? skipFall.slow + 0.03 : arriving === "done" ? doneArrive.contentDelay : 0.03}
+                    contentDelay={arriving === "skip" ? skipFall.slow : arriving === "done" ? doneArrive.contentDelay : 0.03}
                     onSkip={() => {
                       setBusy(true)
                       advance("skip")
