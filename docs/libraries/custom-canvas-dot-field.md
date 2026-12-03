@@ -13,7 +13,7 @@ price: Free
 
 ## What it is
 
-Our own code, no library: a fixed grid of round dots drawn with Canvas 2D, where each cell's colour and size come from noise that we compute. Making wrote it for dakshpixelup's green dot terrain (`components/green-dot-terrain/`). It **won the [dot-field comparison](comparisons/dot-fields.md)**: it tied first with dotgrain by eye, and dotgrain needed about 12 layers to match it.
+Our own code, no library: a fixed grid of round dots drawn with Canvas 2D, where each cell's colour and size come from noise that we compute. Making, and then the green dot terrain's own thread, wrote it for dakshpixelup's green dot terrain (`components/green-dot-terrain/`). It **won the [dot-field comparison](comparisons/dot-fields.md)**: it tied first with dotgrain by eye, and dotgrain needed about 12 layers to match it.
 
 Source: no public repo · our own code
 
@@ -21,7 +21,7 @@ Source: no public repo · our own code
 
 All seen, in our own piece and comparison builds.
 
-- **On screen** (seen): a still map of flat round dots on a regular grid, every dot one solid colour with no outline, glow or shading. Several tones (shore, mid, dark) and two or three dot sizes share one field. Land and water are noise cut into bands, so coasts wander and the bands keep fixed shares of the grid. A scatter of white and yellow dots twinkles by stepping on and off, about ten times a second, not by fading. A band of white sweeps the land and drains, lighting whole dots only.
+- **On screen** (seen): a still map of flat round dots on a regular grid, every dot one solid colour with no outline, glow or shading. Several tones (shore, mid, dark) and two or three dot sizes share one field. Land and water are noise cut into bands, so coasts wander and the bands keep fixed shares of the grid. A scatter of white and yellow dots twinkles by stepping on and off, about ten times a second, not by fading. A flash of white lights whole dots only: in round 1 a noise band that sweeps the land and drains; since round 2 an expanding ring in which each dot holds white for 13 frames, as in the clip.
 - **Gives it away, against look-alikes** (seen):
   - **Every mark is a true circle** locked to the grid at any size. [dotgrain](dotgrain.md) draws square marks (round only under a CSS mask), and [Crucible UI](crucible-ui.md)'s stipple and [Componentry](componentry.md) draw square blocks.
   - **Several tones and sizes in one field.** dotgrain draws one colour per layer, so matching this costs it about 12 stacked layers.
@@ -46,4 +46,11 @@ All seen, in our own piece and comparison builds.
 - **The piece:** an 80 × 100 grid on a 13.5 px pitch, five bands by quantile, twinkles at 10 Hz, a flash three times a 6 s loop.
 - **Comparison:** a fresh same-budget build, `ours`, under `/lab/compare/terrain/`, for the [dot-field comparison](comparisons/dot-fields.md). It tied first with dotgrain by eye.
 - **Related:** the pixel canvas in Vibe Select is the same idea with fewer tones. Halogen Timer's LED display looks similar but is DOM dots (`rounded-full` cells), not a canvas.
-- **What bit us:** in the comparison, the shipped terrain's mint shoreline often read one dot wide where the clip's is two or three. Making has been told.
+- **What bit us:** in the comparison, the shipped terrain's mint shoreline often read one dot wide where the clip's is two or three. Round 2 measured it from the clip.
+
+### 2026-12-03: Round 2, matched to the clip
+
+- **Where:** the green dot terrain's thread, commits 7199f93 and 0c3539f, in `components/green-dot-terrain/`. Round 1's map code is kept unchanged at `components/green-dot-terrain/round-1/`, which the comparison pages now import.
+- **What changed:** the map is sampled from the clip, the shoreline is measured, and the flash and twinkles follow the clip.
+- **What we saw** (seen, in the clip by the thread): the flash is an expanding ring of per-dot 13-frame holds, not a noise band.
+- **What bit us** (seen): small dots in an H.264 4:2:0 clip read greyer than their true colour, so sampling a clip's small-dot colours undershoots. Proved by encoding our own frames at the clip's bitrate. Compare against our frames encoded the same way, not against raw canvas pixels.

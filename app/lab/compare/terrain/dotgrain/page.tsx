@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import { DitherImage } from "@/components/lab-vendor/dotgrain/compare/dither-image"
-import { buildMap, type Cell } from "@/components/green-dot-terrain/terrain-map"
-import { flash, grid, palette, twinkle } from "@/components/green-dot-terrain/terrain-config"
+import { buildMap, type Cell } from "@/components/green-dot-terrain/round-1/terrain-map"
+import { flash, grid, palette, twinkle } from "@/components/green-dot-terrain/round-1/terrain-config"
 import { hash } from "@/components/green-dot-terrain/noise"
 
 // Each layer is one dotgrain DitherImage: an 80 x 100 luminance image (one value per
