@@ -81,8 +81,8 @@ export const deck = {
 export const card = {
   padX: 15,
   header: 32, // header row height; text centred in it
-  bar: { top: 33.7, height: 55.7, radius: 7 },
-  logTop: 100.5,
+  bar: { top: 34, height: 55.7, radius: 7 }, // top rounded from 33.7 so the canvas sits on whole pixels
+  logTop: 98.8,
   chipsTop: 38,
 }
 
@@ -97,22 +97,21 @@ export const led = {
   fill: { a: 0.959, k: 1.4 },
   chevron: { period: 28, speed: 20.3, slant: 1.15 }, // cells, cells/s, cells per row
   ramp: 13, // cells behind the edge that pack denser and brighter
-  glow: 14, // cells ahead of the edge the colour tints
+  glow: 22, // cells ahead of the edge the colour tints
   spark: { speed: 965, width: 3 }, // px/s, cells
   twinkle: { every: 0.133, share: 0.02 },
   unlitCell: "#343434",
-  unlitFilled: "#2a2623",
   staticEvery: 0.1, // s between red static re-rolls on failure
 }
 
 // Motion, s. Each was fitted to the clip's edges frame by frame.
 export const motion = {
   lift: 12, // px the old front card rises past its row slot
-  liftPeak: 0.2,
+  liftPeak: 0.19,
   tilt: 16, // deg the old front card tips back as it hands over (edges lean, wider at the bottom)
   tiltFor: 0.2,
   perspective: 1000,
-  settle: 0.45,
+  settle: 0.42,
   rowMove: 0.3,
   rowDelay: 0.1, // rows above wait this long when the deck doesn't re-centre
   enterRise: 6, // px the new front card rises past its slot
@@ -120,9 +119,10 @@ export const motion = {
   enterFrom: [7, 22], // px below its place the new front card starts: deck re-centring, deck full
   bodyHold: 0.2, // the new card's body stays empty this long
   bodyIn: 0.15,
-  wash: { start: 0.15, sweep: 0.3, end: 0.5 },
+  wash: { start: 0.15, sweep: 0.15, end: 0.5 },
   logSwap: 0.12, // old line blurs up and out in ~2 frames; the new one blurs in from 4 px below
-  chipsAt: 0.37, // after the Deployed card's fold
+  chipsAt: 0.32, // after the Deployed card's fold
+  doneHold: 0.16, // the Deploying card stays on top this long as Deployed arrives
   chipStagger: 0.045,
   chipIn: 0.12,
   checkAt: 0.38,

@@ -69,7 +69,7 @@ export function RocketGlyph({ className }: GlyphProps) {
 // Deployed: a white disc with a dark check. The disc fills from its centre.
 export function CheckDisc({ fill, check }: { fill: number; check: number }) {
   return (
-    <svg viewBox="0 0 16 16" className="size-[18px]" aria-hidden>
+    <svg viewBox="0 0 16 16" className="size-[19px]" aria-hidden>
       <circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" strokeOpacity={0.55} strokeWidth="1" />
       <circle cx="8" cy="8" r={7.5 * fill} fill="currentColor" />
       <path

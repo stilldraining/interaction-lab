@@ -47,7 +47,6 @@ export function LedBar(props: Props) {
     const rows = led.rows
     const mid = (rows - 1) / 2
     const grey = rgb(led.unlitCell)
-    const warm = rgb(led.unlitFilled)
     const dark = [24, 24, 24]
     const red = rgb(failColour)
     let raf = 0
@@ -64,8 +63,8 @@ export function LedBar(props: Props) {
       raf = requestAnimationFrame(draw)
       if (pending) return
       const failed = failedAt !== undefined && now >= failedAt
-      // The clip blanks the bar for two frames as it fails.
-      if (failed && now - failedAt < 33) return
+      // The clip blanks the bar for one frame as it fails.
+      if (failed && now - failedAt < 17) return
       const t = Math.max(0, (now - start) / 1000)
       const tFill = failed ? (failedAt - start) / 1000 : t
       const p = fillAt(tFill / seconds)
@@ -79,6 +78,17 @@ export function LedBar(props: Props) {
       const half = Math.floor(t / led.staticEvery + 0.5)
       const sparkCol = (t * led.spark.speed - led.padX) / led.pitch
 
+      // A faint haze of the colour over the well just ahead of the edge.
+      if (!failed) {
+        const ex = led.padX + edge * led.pitch
+        const len = led.glow * led.pitch
+        const g = ctx.createLinearGradient(ex, 0, ex + len, 0)
+        g.addColorStop(0, `rgba(${E[0]},${E[1]},${E[2]},0.13)`)
+        g.addColorStop(1, `rgba(${E[0]},${E[1]},${E[2]},0)`)
+        ctx.fillStyle = g
+        ctx.fillRect(ex, led.padY - 1, len, rows * led.pitch)
+      }
+
       for (let r = 0; r < rows; r++)
         for (let c = 0; c < cols; c++) {
           const x = led.padX + c * led.pitch
@@ -90,10 +100,10 @@ export function LedBar(props: Props) {
               // Re-rolled every 6 frames, with about a third of the cells re-rolled
               // half-way between (the clip's static steps both ways).
               const n = hash(c, r, hash(c, r, 5) < 0.35 ? half + 1000 : roll)
-              if (n < 0.4) {
+              if (n < 0.34) {
                 col = n < 0.05 ? mix(red, [255, 225, 232], 0.6) : red
                 a = 0.5 + 0.5 * hash(c, r, roll + 3)
-              } else col = mix(warm, red, 0.18)
+              } else col = mix(dark, red, 0.12 + 0.1 * hash(c, r, roll + 9))
             } else {
               const back = edge - c
               if (back < 1) {
@@ -117,9 +127,9 @@ export function LedBar(props: Props) {
           } else {
             const ahead = c - edge
             if (failed) {
-              col = mix(grey, red, 0.22)
+              col = mix(dark, red, 0.1)
               a = 0.8
-              if (hash(c, r, roll) < 0.03) col = mix(grey, red, 0.6)
+              if (hash(c, r, roll) < 0.22) col = mix(dark, red, 0.22 + 0.2 * hash(c, r, roll + 4))
             } else {
               const glow = Math.max(0, 1 - ahead / led.glow)
               col = mix(grey, E, glow * glow * 0.62)

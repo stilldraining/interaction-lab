@@ -112,6 +112,9 @@ export function DeploymentDeck() {
   const [failedAt, setFailedAt] = useState<number>()
   const [now, setNow] = useState(0)
   const [clockZero, setClockZero] = useState<number | null>(null)
+  // As the Deployed card arrives, the Deploying card stays on top for a moment
+  // while its body blurs out.
+  const [handingOver, setHandingOver] = useState(false)
 
   // One run: every change is a timer from the run's start.
   useEffect(() => {
@@ -153,6 +156,8 @@ export function DeploymentDeck() {
       timers.push(
         setTimeout(() => {
           setActive(DONE)
+          setHandingOver(true)
+          timers.push(setTimeout(() => setHandingOver(false), m.doneHold * 1000))
           setPhase("done")
         }, ((first ? timing.pending : 0) + at) * 1000),
       )
@@ -171,6 +176,7 @@ export function DeploymentDeck() {
     setLogIndex(0)
     setStarts([])
     setFailedAt(undefined)
+    setHandingOver(false)
     setRun((n) => n + 1)
   }
 
@@ -194,7 +200,7 @@ export function DeploymentDeck() {
             animate={{ color: red ? failColour : isFront ? "#f2f2f2" : "#8f8f8f" }}
             transition={{ duration: 0.2 }}
           >
-            <Icon className="size-[14px]" />
+            <Icon className="size-[15.5px]" />
           </motion.span>
         )}
         <motion.span
@@ -221,7 +227,7 @@ export function DeploymentDeck() {
           )}
           {!isFront && st && (
             <motion.span
-              className="text-[#737373]"
+              className="text-[11.5px] text-[#6b6b6b]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: level === 1 ? 0.3 : 0, duration: 0.15 }}
@@ -240,7 +246,7 @@ export function DeploymentDeck() {
       phase === "pending" || starts[i] === undefined || clockZero === null
         ? null
         : (clipStamps[run]?.[i] ?? clockStart + Math.max(0, starts[i] - clockZero))
-    const seconds = st.seconds + (run === 0 && i === 0 ? timing.lead : 0)
+    const seconds = st.seconds // the bar fills over the labelled time, even the first stage's longer one
     return (
       <motion.div
         className="absolute inset-0"
@@ -285,13 +291,13 @@ export function DeploymentDeck() {
         {stages.map((st, k) => (
           <motion.span
             key={st.id}
-            className="flex h-[25px] items-center rounded-[8px] border border-[#2a2a2a] px-[8px] text-[13px] whitespace-nowrap text-[#8f8f8f]"
+            className="flex h-[25px] items-center rounded-[8px] border border-[#2a2a2a] px-[7.5px] text-[12.2px] whitespace-nowrap text-[#8f8f8f]"
             initial={{ opacity: 0, filter: "blur(5px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ delay: m.chipsAt - m.bodyHold + k * m.chipStagger, duration: m.chipIn }}
+            transition={{ delay: m.chipsAt + k * m.chipStagger, duration: m.chipIn }}
           >
             {st.label}
-            <span className={`ml-[6px] ${mono} text-[12px]`}>{st.seconds.toFixed(1)}s</span>
+            <span className={`ml-[5.5px] ${mono} text-[11.4px]`}>{st.seconds.toFixed(1)}s</span>
           </motion.span>
         ))}
       </div>
@@ -306,14 +312,14 @@ export function DeploymentDeck() {
     <div className="absolute top-0 flex items-center" style={{ left: card.padX + 0.5, right: 16.5, height: card.header }}>
       <DoneCheck />
       <motion.span
-        className="ml-[8.5px] text-[15px] font-[500] text-[#fbfbfb]"
+        className="ml-[8.5px] text-[14.3px] text-[#fbfbfb]"
         initial={{ opacity: 0, filter: "blur(5px)" }}
         animate={{ opacity: 1, filter: "blur(0px)" }}
         transition={{ delay: m.titleAt, duration: m.chipIn }}
       >
         Deployed
       </motion.span>
-      <span className={`ml-auto text-[13px] text-[#a3a3a3] ${mono}`}>{Math.round(total)}s</span>
+      <span className={`ml-auto text-[12px] text-[#a3a3a3] ${mono}`}>{Math.round(total)}s</span>
     </div>
   )
 
@@ -384,6 +390,7 @@ export function DeploymentDeck() {
               const isFront = level === 0
               const entering = folded && isFront
               const z = level >= 0 ? 20 - level : 10 + level
+              const zIndex = handingOver && phase === "done" && level === 1 ? 22 : z
               const red = isFront && failed
               return (
                 <motion.li
@@ -395,11 +402,10 @@ export function DeploymentDeck() {
                     borderRadius: deck.radius,
                     originY: 0,
                     transformPerspective: m.perspective,
-                    zIndex: z,
                   }}
                   initial={prev === undefined ? { y: target.y, scale: target.scale } : st === null ? { ...place(-1, prev.rows), opacity: 0.6 } : false}
-                  animate={{ y, scale, opacity, rotateX, borderColor: red ? "rgba(235,82,113,0.6)" : "#2b2b2b" }}
-                  transition={{ ...transition, borderColor: { duration: 0.28 } }}
+                  animate={{ y, scale, opacity, rotateX, zIndex, borderColor: red ? "rgba(235,82,113,0.6)" : "#2b2b2b" }}
+                  transition={{ ...transition, borderColor: { duration: 0.28 }, zIndex: { duration: 0 } }}
                 >
                   {st ? header(st, level, i, entering) : doneHeader()}
                   <AnimatePresence initial={false} custom={phase === "done"}>
@@ -456,7 +462,7 @@ function DoneCheck() {
     }
   }, [])
   return (
-    <motion.span className="flex size-[18px] text-white" initial={false}>
+    <motion.span className="flex size-[19px] text-white" initial={false}>
       <motion.span className="contents">
         <DiscFill fill={fill} check={check} />
       </motion.span>
@@ -485,20 +491,20 @@ function DiscFill({ fill, check }: { fill: number; check: number }) {
 // Deployed card arrives it blurs out instead.
 const bodyExit = {
   exit: (done: boolean) =>
-    done ? { opacity: 0, filter: "blur(6px)", transition: { duration: 0.12 } } : { opacity: 0, transition: { duration: 0.02 } },
+    done ? { opacity: 0, filter: "blur(6px)", transition: { duration: 0.15 } } : { opacity: 0, transition: { duration: 0.02 } },
 }
 
 function Wash({ colour }: { colour: string }) {
-  // A wash of the stage colour, brightest at its leading edge, sweeps left to right
-  // across the new row and fades as it reaches the end.
+  // The stage colour fills the new row from the left, brightest at its leading
+  // edge with a dimmer trail, until it covers the row; then it fades.
   const { start, sweep, end } = m.wash
   return (
     <motion.div
       aria-hidden
       className="pointer-events-none absolute inset-0"
-      style={{ background: `linear-gradient(90deg, transparent, ${colour}40 55%, ${colour}88 88%, transparent)` }}
+      style={{ background: `linear-gradient(90deg, ${colour}1c, ${colour}45 50%, ${colour}80 80%, ${colour}40 92%, transparent)` }}
       initial={{ x: "-100%", opacity: 0 }}
-      animate={{ x: ["-100%", "-100%", "100%"], opacity: [0, 0, 1, 1, 0] }}
+      animate={{ x: ["-100%", "-100%", "0%"], opacity: [0, 0, 1, 1, 0] }}
       transition={{
         x: { duration: start + sweep, times: [0, start / (start + sweep), 1], ease: "linear" },
         opacity: { duration: end, times: [0, start / end, (start + 0.05) / end, (start + sweep * 0.75) / end, 1], ease: "linear" },
