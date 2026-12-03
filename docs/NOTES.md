@@ -590,7 +590,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 ## 18. The five paused pieces — agreed ("Yeah, I essentially think everything gets published for human review that is paused.", 2026-12-03)
 - **Everything paused goes to you for review.** After the brief is rewritten from this page, each open thread re-reads it first.
   - **Butterfly:** round 2 published as it stands, for your review.
-  - **Deployment deck:** published for your review (whether its three real problems are fixed first: to confirm).
+  - **Deployment deck:** published **as it stands** for your review, marked "(3 known issues)": the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture ("as it stands, with the known issues marked").
   - **Green terrain** (round 2) and **Sonar** (round 1): already published; you review them in their threads.
   - **Toast stack:** its thread is gone; Main puts up a card for a new thread that only shows you round 3 for your verdict.
 
