@@ -2,70 +2,60 @@
 
 import { useEffect, useRef } from "react"
 
-import { antennae, body, cells, flap, forewing, hindwing, hud, ink, pitch, ripple, stage } from "@/components/tracked-butterfly/butterfly-config"
+import { body, cells, flap, grid, hud, ink, points, pose, stage, wave } from "@/components/tracked-butterfly/butterfly-config"
+import { firstCol, firstRow, right as rightMask, scan as scanMask } from "@/components/tracked-butterfly/wing-mask"
 import { hash } from "@/components/green-dot-terrain/noise"
 
 import "./butterfly-fonts.css"
 
-type Cell = { x: number; y: number; right: boolean; isBody: boolean; d: number; h: number; edge: number }
 type Wave = { x: number; y: number; born: number }
+type Ping = { k: number; j: number; born: number; right: boolean }
+type Rgb = number[]
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
-const mix = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i] - v) * k)
+const mix = (a: Rgb, b: Rgb, k: number) => a.map((v, i) => v + (b[i] - v) * k)
+const rgb = (c: Rgb) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 const wingStops = ink.wing.map(hex)
 function wingColour(d: number) {
-  const f = Math.min(0.999, Math.max(0, d)) * (wingStops.length - 1)
+  const f = clamp01(d) * (wingStops.length - 1 - 1e-6)
   const i = Math.floor(f)
   return mix(wingStops[i], wingStops[i + 1], f - i)
 }
+const WHITE = [255, 255, 255]
+const LIT = ink.lit
+const PINK = ink.wavePink
+const CYAN = ink.waveCyan
+const MINT = hex(ink.mint)
 
-// Sample the outline onto the grid once: which cells are wing, which half, how far
-// from the body (for the gradient), and how close to the edge (for the scallops).
-function buildCells(): Cell[] {
-  const path = new Path2D()
-  for (const outline of [forewing, hindwing])
-    for (const side of [1, -1]) {
-      outline.forEach(([x, y], i) => {
-        const px = body.x + (x - body.x) * side
-        if (i === 0) path.moveTo(px, y)
-        else path.lineTo(px, y)
-      })
-      path.closePath()
-    }
-  const probe = document.createElement("canvas").getContext("2d")!
-  const out: Cell[] = []
-  const reach = 380
-  for (let y = 300; y < 900; y += pitch.y)
-    for (let x = body.x - 420 + ((420 % pitch.x) - pitch.x / 2); x < body.x + 420; x += pitch.x) {
-      const isBody = Math.abs(x - body.x) <= body.half && y >= body.top && y <= body.bottom
-      if (!isBody && !probe.isPointInPath(path, x, y)) continue
-      // How deep inside the outline: count neighbours one and two cells out.
-      let edge = 0
-      for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]])
-        if (!probe.isPointInPath(path, x + ox * pitch.x * 1.5, y + oy * pitch.y)) edge++
-      const c = Math.round(x / pitch.x)
-      const r = Math.round(y / pitch.y)
-      out.push({ x, y, right: x >= body.x, isBody, d: Math.hypot(x - body.x, (y - 560) * 1.15) / reach, h: hash(c, r, 1), edge })
-    }
-  return out
+// The mask, by wing column (0 = the first column out from the body) and grid row.
+const level = (col: number, row: number) => {
+  const line = rightMask[row - firstRow]
+  const k = col + 78 - firstCol
+  return line && k >= 0 && k < line.length ? Number(line[k]) : 0
 }
-
-// 25 points spread over both wings, none closer than minSpacing.
-function pickPoints(all: Cell[]) {
-  const wing = all.filter((c) => !c.isBody && c.edge < 3)
-  const order = [...wing].sort((a, b) => hash(a.x, a.y, 9) - hash(b.x, b.y, 9))
-  const picked: Cell[] = []
-  for (const c of order) {
-    if (picked.length >= hud.points) break
-    if (picked.every((p) => Math.hypot(p.x - c.x, p.y - c.y) > hud.minSpacing)) picked.push(c)
+const scanned = (col: number, row: number) => {
+  const line = scanMask[row - firstRow]
+  return line && col >= 0 && col < line.length ? line[col] === "1" : false
+}
+// How far a cell is from the wing's edge, in cells (0 at the rim, up to 3).
+const rimCache = new Map<number, number>()
+function rimDepth(col: number, row: number) {
+  const key = col * 1000 + row
+  let v = rimCache.get(key)
+  if (v === undefined) {
+    v = 3
+    for (let r = 1; r <= 3 && v === 3; r++)
+      for (const [a, b] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (col + a >= 0 && level(col + a, row + b) === 0) v = r - 1
+    rimCache.set(key, v)
   }
-  return picked
+  return v
 }
 
-// Navedux's tracked pixel butterfly: the right half rendered in glowing pills, the
-// left half its scan in dark dots and flickering mint readings, and a HUD that ties
-// 25 tracked points to your pointer, locking onto the body. Click to send a ripple
-// across the wings; click the body, or wait, and it flaps.
+// Navedux's tracked pixel butterfly: the right half rendered in glowing cells, the
+// left half its scan, and a HUD that ties 25 tracked points to your pointer. The
+// wings are held in a shallow V and turn toward the pointer; they flap in bursts;
+// a click sends a wave across them.
 export function TrackedButterfly() {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -74,14 +64,15 @@ export function TrackedButterfly() {
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const all = buildCells()
-    const points = pickPoints(all)
     const waves: Wave[] = []
+    const pings: Ping[] = []
     let pointer: { x: number; y: number } | null = null
-    const box = { x: body.x, y: (body.top + body.bottom) / 2 }
+    const boxAt = { x: body.x, y: body.y }
+    const turn = { yaw: 0, dx: 0, dy: 0 }
     let t = 0
     let last = performance.now()
-    let flapStart = flap.first
+    let nextPing = 0.1
+    let bodyFlapAt = -10
     let raf = 0
     const layer = document.createElement("canvas")
     const lctx = layer.getContext("2d")!
@@ -90,32 +81,40 @@ export function TrackedButterfly() {
       const r = canvas.getBoundingClientRect()
       return { x: ((e.clientX - r.left) / r.width) * stage, y: ((e.clientY - r.top) / r.height) * stage }
     }
-    const onBody = (p: { x: number; y: number }) => Math.abs(p.x - body.x) < 30 && p.y > body.top - 20 && p.y < body.bottom + 20
+    const bodyX = () => body.x + turn.dx
+    const onBody = (p: { x: number; y: number }) => Math.abs(p.x - bodyX()) < 30 && p.y > body.top - 25 + turn.dy && p.y < body.bottom + 20 + turn.dy
     const move = (e: PointerEvent) => (pointer = toStage(e))
     const leave = () => (pointer = null)
     const down = (e: PointerEvent) => {
       const p = toStage(e)
       pointer = p
       if (reduced) return
-      if (onBody(p)) flapStart = t
+      if (onBody(p)) bodyFlapAt = t
       else waves.push({ ...p, born: t })
     }
     canvas.addEventListener("pointermove", move)
     canvas.addEventListener("pointerleave", leave)
     canvas.addEventListener("pointerdown", down)
 
-    // How folded the wings are, 0 (open) to 1: a quick fold and a slower open.
-    const folded = () => {
-      const s = t - flapStart
-      if (s < 0) return 0
-      if (s < flap.fold) return 1 - (1 - s / flap.fold) ** 2
-      if (s < flap.fold + flap.open) {
-        const k = (s - flap.fold) / flap.open
-        return 1 - k * k * (3 - 2 * k)
+    // One flap's extra angle, s seconds after it starts: an even fold, a quicker open.
+    const flapShape = (s: number) => {
+      if (s < 0 || s > flap.fold + flap.open) return 0
+      if (s < flap.fold) return (1 - Math.cos((Math.PI * s) / flap.fold)) / 2
+      const k = (s - flap.fold) / flap.open
+      return (1 + Math.cos(Math.PI * k)) / 2
+    }
+    // Bursts of four flaps, ~1.2 s apart, then a rest.
+    const flapAngle = () => {
+      if (reduced) return 0
+      const cycle = (flap.burst - 1) * flap.every + flap.fold + flap.open + flap.rest
+      const s = t - flap.first
+      let a = 0
+      if (s >= 0) {
+        const c = s % cycle
+        for (let i = 0; i < flap.burst; i++) a = Math.max(a, flapShape(c - i * flap.every))
       }
-      // Schedule the next idle flap.
-      flapStart = t + flap.every[0] + hash(Math.floor(t * 10), 3) * (flap.every[1] - flap.every[0])
-      return 0
+      a = Math.max(a, flapShape(t - bodyFlapAt))
+      return a * flap.angle
     }
 
     const draw = (now: number) => {
@@ -130,172 +129,283 @@ export function TrackedButterfly() {
       ctx.fillStyle = ink.stage
       ctx.fillRect(0, 0, stage, stage)
 
-      // Faint background grid.
+      // The faint background grid.
       ctx.strokeStyle = ink.grid
       ctx.lineWidth = 1
+      ctx.beginPath()
       for (let g = 0; g <= stage; g += 96) {
-        ctx.beginPath()
-        ctx.moveTo(g, 0)
-        ctx.lineTo(g, stage)
-        ctx.moveTo(0, g)
-        ctx.lineTo(stage, g)
-        ctx.stroke()
+        ctx.moveTo(g + 0.5, 0)
+        ctx.lineTo(g + 0.5, stage)
+        ctx.moveTo(0, g + 0.5)
+        ctx.lineTo(stage, g + 0.5)
+      }
+      ctx.stroke()
+
+      // The pose: a turn toward the pointer, eased, and the flap.
+      const aim = pointer && !reduced ? pointer : { x: body.x, y: body.y }
+      const ease = 1 - Math.exp(-pose.follow * dt)
+      turn.yaw += (Math.max(-1, Math.min(1, (aim.x - body.x) / pose.yawReach)) * pose.yaw - turn.yaw) * ease
+      const clampTo = (v: number, m: number) => Math.max(-m, Math.min(m, v))
+      turn.dx += (clampTo((aim.x - body.x) * pose.shift.x, pose.shift.maxX) - turn.dx) * ease
+      turn.dy += (clampTo((aim.y - body.y) * pose.shift.y, pose.shift.maxY) - turn.dy) * ease
+      const phi = flapAngle()
+      const bx = bodyX()
+      const dy = turn.dy
+      const restCos = Math.cos(pose.rest)
+      // Each wing's width against its width at rest.
+      const widthR = Math.cos(pose.rest + phi - turn.yaw) / restCos
+      const widthL = Math.cos(pose.rest + phi + turn.yaw) / restCos
+      // How far each wing has turned to face the light (the fold lights it up).
+      const lightR = clamp01((1 - widthR) / 0.55) * flap.light
+      const lightL = clamp01((1 - widthL) / 0.55) * flap.light
+      // Where a wing point is on screen now.
+      const project = (x: number, y: number) => {
+        const u = x - body.x
+        return { x: bx + u * (u >= 0 ? widthR : widthL), y: y + dy }
       }
 
-      const f = reduced ? 0 : folded()
-      const sx = 1 - flap.depth * f
-      const place = (x: number) => body.x + (x - body.x) * sx
-      const lightBand = (t * 0.12) % 1.6 - 0.3 // a soft lighter band sliding across the wing
-      const flick = Math.floor(t * cells.flicker)
-      const live = waves.filter((w) => t - w.born < ripple.life)
+      // Waves: radius now, and age.
+      const live = waves.filter((w) => t - w.born < wave.life)
       waves.length = 0
       waves.push(...live)
+      // Pings: small rings of lit cells blinking on now and then.
+      if (!reduced && t > nextPing) {
+        const right = hash(Math.floor(t * 10), 4) > 0.45
+        for (let tries = 0; tries < 20; tries++) {
+          const col = Math.floor(hash(t * 7, tries, 5) * 50) + 2
+          const row = Math.floor(hash(t * 3, tries, 6) * 46) + firstRow + 4
+          if (right ? level(col, row) >= 2 : scanned(col, row)) {
+            pings.push({ k: col, j: row, born: t, right })
+            break
+          }
+        }
+        nextPing = t + cells.pings.every * (0.5 + hash(t, 8))
+      }
+      const livePings = pings.filter((p) => t - p.born < cells.pings.life)
+      pings.length = 0
+      pings.push(...livePings)
+      const flick = Math.floor(t * 6)
 
-      // Cells go to their own layer, drawn twice below: blurred for the glow, then sharp.
       if (layer.width !== size) layer.width = layer.height = size
       lctx.setTransform(1, 0, 0, 1, 0, 0)
       lctx.clearRect(0, 0, size, size)
       lctx.setTransform(k, 0, 0, k, 0, 0)
-      const cx = lctx
-      cx.globalCompositeOperation = "lighter"
-      for (const c of all) {
-        // Scalloped, eroded edges: outer cells drop out by a stable chance.
-        if (c.edge >= 3 && c.h < 0.5) continue
-        const x = place(c.x)
-        const y = c.y
-        // The ripple: is this cell inside a ring's band?
-        let wave: number[] | null = null
-        for (const w of live) {
-          const age = t - w.born
-          const radius = ripple.speed * age
-          const dd = Math.hypot(x - w.x, y - w.y) - radius
-          if (Math.abs(dd) < ripple.band / 2) {
-            const fade = 1 - age / ripple.life
-            wave = c.right ? [...ink.rippleLight, fade] : [...(dd > 0 ? ink.ripplePink : ink.rippleCyan), fade]
+      const c = lctx
+      c.globalCompositeOperation = "lighter"
+
+      const rowShift = Math.round(dy / grid.dy)
+      for (let j = firstRow - 3; j < firstRow + rightMask.length + 3; j++) {
+        const y = grid.y0 + grid.dy * j
+        const wingRow = Math.round((y - dy - grid.y0) / grid.dy)
+        void rowShift
+        for (let kk = 20; kk < 140; kk++) {
+          const x = grid.x0 + grid.dx * kk
+          const side = x >= bx ? 1 : -1
+          const w = side > 0 ? widthR : widthL
+          if (w <= 0.05) continue
+          // Back to the wing: how far out from the body this cell looks.
+          const u = Math.abs(x - bx) / w
+          const col = Math.round((u - (grid.x0 + grid.dx * 78 - body.x)) / grid.dx)
+          const isBody = Math.abs(x - bx) < grid.dx
+          let lv = 0
+          if (isBody) lv = level(x < bx ? -2 : -1, wingRow)
+          else if (col >= 0) lv = side > 0 ? level(col, wingRow) : scanned(col, wingRow) ? 2 : level(col, wingRow) ? -1 : 0
+          // -1: inside the outline on the scan half, but no scan cell; only a wave lights it.
+          if (!lv) continue
+          if (lv < 0 && !live.length) continue
+          const h = hash(kk, j, 11)
+
+          // The wave over this cell: where it sits against the band, and the band's strength.
+          let pink = 0
+          let cyan = 0
+          let band = 0
+          let gap = 0
+          let flood = 0
+          for (const wv of live) {
+            const age = t - wv.born
+            const r = wave.r0 + wave.speed * age
+            const d = Math.hypot(x - wv.x, y - wv.y) - r
+            const fade = clamp01((wave.life - age) / wave.fade)
+            if (side < 0 && !isBody) {
+              // Across the ring: a cyan rim, a pink core, cyan again, then a dimmed
+              // inside with a faint teal glow.
+              if (d < 8 && d > -wave.cyan - 12) {
+                if (d > -4 || d < -wave.cyan + 4) cyan = Math.max(cyan, fade * (d > -4 ? clamp01((8 - d) / 6) : 0.9))
+                else pink = Math.max(pink, fade)
+              }
+              if (d <= -wave.cyan - 12 && d > -wave.gap - 12) gap = Math.max(gap, fade)
+              if (d <= -wave.cyan - 12) flood = Math.max(flood, fade * 0.12 * Math.exp((d + wave.cyan + 12) / 40))
+            } else {
+              band = Math.max(band, fade * 0.8 * Math.exp(-(((d + 6) / (wave.band / 2)) ** 2)))
+            }
           }
-        }
-        if (c.isBody) {
-          cx.fillStyle = c.h > 0.75 ? ink.bodyBright : ink.bodyCell
-          cx.globalAlpha = 0.95
-          cx.fillRect(x - cells.pill.w / 2, y - cells.pill.h / 2, cells.pill.w, cells.pill.h)
-        } else if (c.right) {
-          // Blue from the body, turning violet, then pink only at the rim.
-          let [r, g, b] = wingColour(0.5 * c.d + 0.5 * Math.min(1, c.edge / 2))
-          const lift = 0.25 * Math.exp(-(((c.d - lightBand) / 0.12) ** 2)) + 0.18 * (c.h - 0.5)
-          ;[r, g, b] = mix([r, g, b], [255, 255, 255], Math.max(0, lift))
-          if (wave) [r, g, b] = mix([r, g, b], wave.slice(0, 3), wave[3])
-          cx.globalAlpha = 0.35 + 0.65 * c.h * c.h
-          cx.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`
-          cx.fillRect(x - (cells.pill.w * sx) / 2, y - cells.pill.h / 2, Math.max(1.5, cells.pill.w * sx), cells.pill.h)
-        } else {
-          // The scan: eroded patches of dim dots, with mint readings flickering on.
-          if (hash(Math.round(c.x / 36), Math.round(c.y / 36), 2) < cells.sparse && c.h < 0.7) continue
-          if (wave) {
-            cx.globalAlpha = wave[3]
-            cx.fillStyle = `rgb(${wave[0]},${wave[1]},${wave[2]})`
-            cx.beginPath()
-            cx.ellipse(x, y, cells.dot.rx + 0.6, cells.dot.ry + 0.6, 0, 0, Math.PI * 2)
-            cx.fill()
-            continue
+          for (const p of pings) {
+            if ((p.right ? 1 : -1) !== side) continue
+            const pc = side > 0 ? col : col
+            const dd = Math.hypot(pc - p.k, (wingRow - p.j) * 1.36)
+            if (Math.abs(dd - cells.pings.radius) < 0.75) {
+              const a = 1 - (t - p.born) / cells.pings.life
+              if (side > 0) band = Math.max(band, a * 0.9)
+              else cyan = Math.max(cyan, a)
+            }
           }
-          if (hash(c.x, c.y, flick) < cells.litShare) {
-            cx.globalAlpha = 0.95
-            cx.fillStyle = ink.mint
-            cx.fillRect(x - cells.bar.w / 2, y - cells.bar.h / 2, cells.bar.w, cells.bar.h)
+
+          if (isBody) {
+            const base = mix(hex(ink.bodyCell), WHITE, 0.15 * lightR)
+            c.globalAlpha = 0.25
+            c.fillStyle = rgb(base)
+            c.fillRect(x - cells.block.w / 2, y - cells.block.h / 2, cells.block.w, cells.block.h)
+            c.globalAlpha = 1
+            c.fillStyle = h > 0.7 ? ink.bodyBright : rgb(mix(base, WHITE, band))
+            c.fillRect(x - cells.core.w / 2, y - cells.core.h / 2, cells.core.w, cells.core.h)
+          } else if (side > 0) {
+            // Rendered: a bright core in a dim block; blue at the body to pink at the rim.
+            const depth = rimDepth(col, wingRow)
+            const out = col / 52
+            // Pink only toward the outer rim; the edges near the body stay blue.
+            const rim = (depth === 0 ? 1 : depth === 1 ? 0.5 : 0) * clamp01((out - 0.35) / 0.4)
+            let base = wingColour(Math.max(out ** 1.25 * 0.82, rim * 0.95))
+            if (h > 0.93 && col > 12) base = mix(base, wingStops[5], 0.7) // scattered pink cells
+            const strength = (lv === 3 ? 1 : lv === 2 ? 0.7 : 0.3) * (0.78 + 0.32 * h) * (kk % 2 ? ink.dullColumn : 1)
+            const lit = Math.max(lightR * (0.8 + 0.2 * h), band)
+            const fill = mix(base, LIT, lit)
+            c.globalAlpha = (cells.block.alpha + 0.6 * lit) * strength
+            c.fillStyle = rgb(fill)
+            c.fillRect(x - cells.block.w / 2, y - cells.block.h / 2, cells.block.w, cells.block.h)
+            c.globalAlpha = strength
+            c.fillStyle = rgb(mix(base, WHITE, lit * 0.75))
+            const ch = cells.core.h - 4 * lit
+            c.fillRect(x - cells.core.w / 2, y - ch / 2, cells.core.w, ch)
           } else {
-            cx.globalAlpha = 0.75
-            cx.fillStyle = ink.dot
-            cx.beginPath()
-            cx.ellipse(x, y, cells.dot.rx, cells.dot.ry, 0, 0, Math.PI * 2)
-            cx.fill()
+            // The scan: dim pill outlines, mint readings flickering, the wave in pink and cyan.
+            const dim = 1 - 0.7 * gap
+            const scanInk = rgb(mix(hex(ink.scan), [120, 255, 210], lightL * 0.5))
+            if (lv > 0) {
+              // A soft dim block, touching its neighbours along the row, split by a dark line.
+              c.globalAlpha = (0.42 + 0.22 * h) * dim
+              c.fillStyle = scanInk
+              c.beginPath()
+              c.roundRect(x - cells.scan.w / 2, y - cells.scan.h / 2, cells.scan.w, cells.scan.h, 2.5)
+              c.fill()
+              c.globalAlpha = 0.35 * dim
+              c.fillStyle = "#000"
+              c.globalCompositeOperation = "source-over"
+              c.fillRect(x - 0.5, y - cells.scan.h / 2 + 1.5, 1, cells.scan.h - 3)
+              c.globalCompositeOperation = "lighter"
+            }
+            const reading = lv > 0 && hash(kk + (Math.floor(hash(kk, j, 3) * 7) + flick) * 0.37, j, 12) < cells.flicker.share * (1 - gap)
+            const hot = Math.max(pink, cyan, flood, reading ? 0.9 : 0)
+            if (hot > 0.02) {
+              const colr = pink > 0.02 && pink >= cyan && pink >= flood ? PINK : cyan > 0.02 || flood > 0.02 ? CYAN : MINT
+              c.globalAlpha = (colr === MINT ? 0.12 : 0.35) * hot
+              c.fillStyle = rgb(colr)
+              c.fillRect(x - cells.block.w / 2, y - cells.block.h / 2, cells.block.w, cells.block.h)
+              c.globalAlpha = hot
+              c.fillRect(x - cells.core.w / 2, y - cells.core.h / 2, cells.core.w, cells.core.h)
+            }
           }
         }
       }
-      cx.globalCompositeOperation = "source-over"
-      cx.globalAlpha = 1
+      c.globalCompositeOperation = "source-over"
+      c.globalAlpha = 1
+      // The cells twice: blurred for the glow, then sharp.
       ctx.save()
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.globalCompositeOperation = "lighter"
-      ctx.filter = `blur(${7 * k}px)`
-      ctx.globalAlpha = 0.7
+      ctx.filter = `blur(${4 * k}px)`
+      ctx.globalAlpha = 0.35
       ctx.drawImage(layer, 0, 0)
       ctx.filter = "none"
       ctx.globalAlpha = 1
       ctx.drawImage(layer, 0, 0)
       ctx.restore()
 
-      // Antennae: thin curves with teardrop tips.
+      // Antennae: thin curves bowing out, with teardrop tips; they lean with the turn.
+      const root = { x: bx, y: body.top + dy }
       ctx.strokeStyle = ink.antenna
       ctx.fillStyle = ink.antenna
-      ctx.lineWidth = 2.2
-      for (const [tx, ty] of antennae.tips) {
-        const [rx, ry] = antennae.root
+      ctx.lineWidth = 1.6
+      for (const s of [-1, 1]) {
+        const tip = { x: bx + s * 55 * (s > 0 ? widthR : widthL) ** 0.3, y: 384 + dy }
         ctx.beginPath()
-        ctx.moveTo(rx, ry)
-        ctx.quadraticCurveTo((rx + tx) / 2 + (tx < rx ? antennae.bend : -antennae.bend), (ry + ty) / 2 + 10, tx, ty)
+        ctx.moveTo(root.x + s * 2, root.y)
+        ctx.quadraticCurveTo(root.x + s * 10, root.y - 80, tip.x, tip.y)
         ctx.stroke()
         ctx.beginPath()
-        ctx.ellipse(tx, ty, 4.5, 7, Math.atan2(ty - ry, tx - rx) + Math.PI / 2, 0, Math.PI * 2)
+        ctx.ellipse(tip.x, tip.y, 3.5, 6, s * 0.55, 0, Math.PI * 2)
         ctx.fill()
       }
 
-      // The HUD box: follows the pointer on a short spring, locks onto the body.
+      // The HUD box sits on the pointer, or locks onto the body.
       const lock = !pointer || onBody(pointer)
-      const goal = lock ? { x: body.x, y: (body.top + body.bottom) / 2 } : pointer!
-      const ease = 1 - Math.exp(-hud.follow * dt)
-      box.x += (goal.x - box.x) * ease
-      box.y += (goal.y - box.y) * ease
+      const goal = lock ? { x: bx, y: body.y + dy } : pointer!
+      const follow = 1 - Math.exp(-hud.follow * dt)
+      boxAt.x += (goal.x - boxAt.x) * follow
+      boxAt.y += (goal.y - boxAt.y) * follow
 
-      ctx.font = `400 13px "Fly Mono", ui-monospace, monospace`
+      ctx.font = `300 12px "Fly Mono", ui-monospace, monospace`
+      ctx.letterSpacing = "1.6px"
       ctx.textBaseline = "middle"
       ctx.lineWidth = 1
-      ctx.strokeStyle = ink.hud
-      for (const [i, p] of points.entries()) {
-        const x = place(p.x)
+      for (const [x0, y0, labelled] of points) {
+        const p = project(x0, y0)
+        ctx.strokeStyle = ink.hud
         ctx.beginPath()
-        ctx.moveTo(x, p.y)
-        ctx.lineTo(box.x, box.y)
+        ctx.moveTo(p.x, p.y)
+        ctx.lineTo(boxAt.x, boxAt.y)
         ctx.stroke()
-        ctx.strokeRect(x - 7, p.y - 7, 14, 14)
-        if (i < hud.labelled) {
+        ctx.strokeStyle = "rgba(210, 210, 222, 0.75)"
+        ctx.strokeRect(Math.round(p.x) - 6.5, Math.round(p.y) - 6.5, 13, 13)
+        if (labelled) {
           ctx.fillStyle = ink.hudText
-          ctx.fillText(`X ${Math.round(x)}  Y ${Math.round(p.y)}`.replace(/ {2}/g, " "), x + 12, p.y - 2)
+          ctx.fillText(`X ${Math.round(p.x)} Y ${Math.round(p.y)}`, p.x + 11, p.y - 16)
         }
       }
 
-      // Hindwing boxes, which fold with the wings.
-      const region = (x0: number, x1: number, label: string) => {
-        const a = place(x0)
-        const b = place(x1)
+      // The hindwing boxes stay put while the wings turn.
+      const region = (x: number, label: string) => {
+        ctx.strokeStyle = "rgba(200, 200, 214, 0.3)"
+        ctx.strokeRect(x + 0.5, 607.5 + dy, 209, 183)
+        const lw = ctx.measureText(label).width + 12
+        ctx.fillStyle = "#050507"
+        ctx.fillRect(x + 1, 582 + dy, lw, 20)
         ctx.strokeStyle = ink.hud
-        ctx.strokeRect(Math.min(a, b), 612, Math.abs(b - a), 188)
-        ctx.strokeRect(Math.min(a, b), 586, ctx.measureText(label).width + 14, 20)
+        ctx.strokeRect(x + 1.5, 582.5 + dy, lw, 20)
         ctx.fillStyle = ink.hudText
-        ctx.fillText(label, Math.min(a, b) + 7, 596)
+        ctx.fillText(label, x + 7, 593 + dy)
       }
-      region(340, 551, "HINDWING L")
-      region(632, 838, "HINDWING R")
+      region(291 + turn.dx, "HINDWING L")
+      region(581 + turn.dx, "HINDWING R")
 
-      // The box and its tab.
+      // The box, its side ticks and its tab.
       ctx.strokeStyle = ink.box
       ctx.lineWidth = 1.5
-      ctx.strokeRect(box.x - hud.box / 2, box.y - hud.box / 2, hud.box, hud.box)
+      const bw = hud.box.w
+      const bh = hud.box.h
+      ctx.strokeRect(boxAt.x - bw / 2, boxAt.y - bh / 2, bw, bh)
+      ctx.beginPath()
+      ctx.moveTo(boxAt.x - bw / 2 - hud.tick, boxAt.y)
+      ctx.lineTo(boxAt.x - bw / 2, boxAt.y)
+      ctx.moveTo(boxAt.x + bw / 2, boxAt.y)
+      ctx.lineTo(boxAt.x + bw / 2 + hud.tick, boxAt.y)
+      ctx.stroke()
       const label = lock ? "LOCK" : "TARGET"
-      const lw = ctx.measureText(label).width + 14
+      const lw = ctx.measureText(label).width + 12
+      ctx.fillStyle = "#050507"
+      ctx.fillRect(boxAt.x + bw / 2 + 9, boxAt.y - 33, lw, 20)
       ctx.lineWidth = 1
       ctx.strokeStyle = ink.hud
-      ctx.beginPath()
-      ctx.moveTo(box.x + hud.box / 2, box.y)
-      ctx.lineTo(box.x + hud.box / 2 + 8, box.y)
-      ctx.stroke()
-      ctx.strokeRect(box.x + hud.box / 2 + 8, box.y - 30, lw, 20)
+      ctx.strokeRect(boxAt.x + bw / 2 + 9.5, boxAt.y - 32.5, lw, 20)
       ctx.fillStyle = ink.hudText
-      ctx.fillText(label, box.x + hud.box / 2 + 15, box.y - 20)
+      ctx.fillText(label, boxAt.x + bw / 2 + 15, boxAt.y - 22)
 
       // Corner label.
-      const corner = `TRACKING ${hud.points} POINTS`
-      ctx.strokeRect(66, 108, ctx.measureText(corner).width + 12, 20)
-      ctx.fillText(corner, 72, 118)
+      const corner = `TRACKING ${points.length} POINTS`
+      const cw = ctx.measureText(corner).width + 12
+      ctx.strokeStyle = ink.hud
+      ctx.strokeRect(65.5, 108.5, cw, 20)
+      ctx.fillText(corner, 71, 119)
+      ctx.letterSpacing = "0px"
 
       raf = requestAnimationFrame(draw)
     }
