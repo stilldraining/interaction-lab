@@ -85,7 +85,7 @@ Set the status to **Making** in the concept file and its Notion row (the Referen
 If something visible can't be closed with the current technique, change the technique. If you're stuck between options, ask the main thread with the options.
 
 ### 7. Publish
-Publish the export from step 5 (`showcase/export/<piece>/index.html` in the main folder, by full path) as a **new** artifact with the artifact tools (`publish_files`), titled "<Piece> (round N)". Never overwrite an artifact the user has reviewed, and never make one by hand. Add a row to `showcase/export/README.md`'s table.
+Publish the export from step 5 (`showcase/export/<piece>/index.html` in the main folder, by full path; if `publish_files` refuses that path, copy the file into your worktree's `showcase/export/<piece>/` and publish that copy, which is the route the green terrain used on 2026-12-03) as a **new** artifact with the artifact tools (`publish_files`), titled "<Piece> (round N)". Never overwrite an artifact the user has reviewed, and never make one by hand. Add a row to `showcase/export/README.md`'s table.
 
 ### 8. Hand off
 Set **In review** in the concept file and in Notion (add the link to "Made"). Log every gate's verdict in the concept's verdict log. Add " · in review" to the end of this session's title (`set_session_title`). Then:
