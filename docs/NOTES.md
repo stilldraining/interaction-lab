@@ -491,7 +491,8 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   That's it for this step.
 - *Your words:* "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon." / "if I choose to replicate or remix, you send a new thread with the media that you download. That's it." / "you don't hand it over until I click a button."
 
-## What the piece's thread has to do (the outline, 2026-12-03; each item to walk through)
+## What the piece's thread has to do — the whole brief agreed ("I'm happy with the brief now", 2026-12-03)
+*"Not good enough" with words about the artifact page ("I don't like how we're presenting this") changes the page, not the piece; how the page looks is still to be decided later.*
 1. If the post has several pieces, ask you which to make. *(Swapped to first, 2026-12-03, so only the chosen pieces' videos get captured.)*
 2. Get the media ready — **agreed ("Yes, put that in the notes", 2026-12-03):**
    - Capture **every single frame** of each video of the chosen pieces, the **whole clip**, at **full size**, as **PNG**.
