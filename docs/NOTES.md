@@ -492,8 +492,15 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - *Your words:* "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon." / "if I choose to replicate or remix, you send a new thread with the media that you download. That's it." / "you don't hand it over until I click a button."
 
 ## What the piece's thread has to do (the outline, 2026-12-03; each item to walk through)
-1. Get the media ready: add the frame-by-frame folders to what was handed over.
-2. If the post has several pieces, ask you which to make.
+1. If the post has several pieces, ask you which to make. *(Swapped to first, 2026-12-03, so only the chosen pieces' videos get captured.)*
+2. Get the media ready — **agreed ("Yes, put that in the notes", 2026-12-03):**
+   - Capture **every single frame** of each video of the chosen pieces, the **whole clip**, at **full size**, as **PNG**.
+   - Resample to a **steady rate at the clip's real frame rate**, worked out from the video (not a fixed number: the toast clip is really 60, and the old fixed 54 lost 11% of its frames).
+   - The thread's tools read every frame; the thread itself looks at sheets and close-ups made from them.
+   - **Drop** the automatic "moments" and movement sheets; keep the overview sheet and rough timeline as the map.
+   - **Note when a clip has sound** (frames don't capture it).
+   - Frames live in the media folder (kept out of git), apart from the piece's own captures, so they're easy to delete later.
+   - *Your words:* "I think that we should capture every single frame." Evaluator: right, with the real-rate, look-via-sheets and ask-first corrections. Cost about 0.1–4 GB a clip; takes seconds.
 3. Understand the reference: what it is, what happens and when, how it moves, what it's made of.
 4. Decide how to make it, including which libraries or our own code (may mean waiting for Libraries).
 5. Build it.
@@ -502,9 +509,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 8. Publish it as an artifact.
 9. Tell you it's ready for review.
 10. Act on your verdict: finish if approved, go again if not good enough.
-
-- **Item 1 (being decided):** capture every single frame, at a steady rate, full size ("I think that we should capture every single frame"); with the evaluator.
-- **For later (item 10, approved):** "Once we are happy with the replication or the remix, we can delete these frames to save disk space also. That doesn't come yet."
+    - **For later:** once you approve, delete the frames to save disk space ("That doesn't come yet"). Safe, because they can be remade from the original video; the originals are never deleted.
 
 ## 4. A post with several pieces — agreed in principle
 - The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
