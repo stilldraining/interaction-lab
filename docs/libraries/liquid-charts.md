@@ -41,7 +41,7 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. We fetched four chart fami
   - **On Windows,** Chrome draws WebGL through ANGLE on Direct3D 11, which compiles shaders with Microsoft's HLSL compiler. On an RTX 5090, linking this shader took **more than 84 s**; the run was killed still waiting. The page's main thread blocks on the link (`getProgramParameter(LINK_STATUS)`), so the debugger can't pause it: it's waiting on the GPU process, not running JavaScript.
   - **On Vulkan,** the same link took **61 ms** and everything ran.
   - **The area chart's own liquid "pour" shader** (17,592 characters) blocks for **about 3.7 s** on Direct3D, and it compiles **even with `material="flat"`**.
-- **Why it took the whole app down:** the Claude desktop app's browser pane shares one GPU process with the app's windows. A blocked link stalls all of it, and Windows closed `claude.exe` as hung (Application log, event 1002, at 09:54, 09:55 and 09:58). In a normal Chrome on Windows it would freeze the tab instead.
+- **Why it took the whole app down:** the Claude desktop app's browser pane shares one GPU process with the app's windows. A blocked link stalls all of it, and Windows closed `claude.exe` as hung (Application log, event 1002, at 09:54, 09:55 and 09:58). In Chrome or Brave on Windows it probably stalls the whole browser too, not just the tab, because their tabs also share one GPU process. That's the evaluator's inference, untested. The evaluator reproduced the hang headless: the gauge alone blocked for more than 120 s on Direct3D 11 and under 20 ms on Vulkan.
 - **How it was found:** without opening the page in the app again. We used headless Chrome (playwright-core, already in the project) with a time limit, and probed it for memory, DOM size, WebGL contexts, console messages and responsiveness. Then we turned off one chart at a time, and finally timed every shader compile and link on Direct3D 11, OpenGL and Vulkan. The scripts are worth keeping for any heavy WebGL library: try a page headless first.
 - **What's safe:**
   - Without `<LiquidProvider>` the bar, donut and gauge draw flat with no WebGL and no compile.
@@ -61,7 +61,7 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. We fetched four chart fami
 
 `app/lab/liquid-charts/`, at http://localhost:3010/lab/liquid-charts.
 - **By default:** BarChart, DonutChart and Gauge, flat, safe anywhere.
-- **`?glass=1`:** wraps them in `<LiquidProvider>` and adds the liquid AreaChart, with a warning on the page. Don't use it in the Claude app or Windows Chrome.
+- **`?glass=1`:** first checks its own backend. A throwaway WebGL2 context names the renderer, and on Direct3D 11 the glass is refused (flat charts and a note) unless `&force=1` is added. On any other backend it wraps the charts in `<LiquidProvider>` and adds the liquid AreaChart.
 - **`?only=bar|area|donut|gauge`:** shows one chart.
 
 ## When to reach for it

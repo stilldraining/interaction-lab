@@ -1,3 +1,5 @@
+import { Suspense } from "react"
+
 import { LiquidBoard } from "./_components/liquid-board"
 
 export const metadata = { title: "Liquid Charts · Lab · Interaction Lab" }
@@ -18,7 +20,10 @@ export default function Page() {
           Vulkan and Metal.
         </p>
       </header>
-      <LiquidBoard />
+      {/* nuqs reads search params, which needs a Suspense boundary on a static page */}
+      <Suspense>
+        <LiquidBoard />
+      </Suspense>
     </main>
   )
 }

@@ -1,5 +1,8 @@
 "use client"
 
+import { parseAsStringLiteral, useQueryState } from "nuqs"
+import { useEffect, useState } from "react"
+
 import { AreaChart } from "@/components/lab-vendor/liquid-charts/liquid/charts/area"
 import { BarChart } from "@/components/lab-vendor/liquid-charts/liquid/charts/bar"
 import { DonutChart, Gauge } from "@/components/lab-vendor/liquid-charts/liquid/charts/ring"
@@ -44,9 +47,24 @@ export function LiquidBoard() {
   // desktop app three times (see docs/libraries/liquid-charts.md). ?only=bar|area|donut|gauge
   // renders one chart. The area chart only shows with ?glass=1: it compiles its liquid "pour"
   // shader even when set flat, and that takes about 4 s on Direct3D, enough to stall the app.
-  const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search)
-  const only = params?.get("only")
-  const glass = params?.get("glass") === "1"
+  const [only] = useQueryState("only", parseAsStringLiteral(["bar", "area", "donut", "gauge"] as const))
+  const [glassParam] = useQueryState("glass", parseAsStringLiteral(["1"] as const))
+  const glassAsked = glassParam === "1"
+  const [forceParam] = useQueryState("force", parseAsStringLiteral(["1"] as const))
+  const force = forceParam === "1"
+  // ?glass=1 checks its own backend first: a throwaway WebGL2 context names the renderer, and
+  // glass is refused on Direct3D 11 unless &force=1. The glass stays off until this has run.
+  const [backend, setBackend] = useState<{ renderer: string; d3d11: boolean } | null>(null)
+  useEffect(() => {
+    if (!glassAsked) return
+    const gl = document.createElement("canvas").getContext("webgl2")
+    const ext = gl?.getExtension("WEBGL_debug_renderer_info")
+    const renderer = gl && ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : gl ? String(gl.getParameter(gl.RENDERER)) : "no WebGL2"
+    gl?.getExtension("WEBGL_lose_context")?.loseContext()
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the browser, after mount
+    setBackend({ renderer, d3d11: /Direct3D11|D3D11/i.test(renderer) })
+  }, [glassAsked])
+  const glass = glassAsked && backend !== null && (!backend.d3d11 || force)
   const show = (name: string) => !only || only === name
   const board = (
       <div className="grid w-full max-w-240 grid-cols-1 gap-6 md:grid-cols-2">
@@ -86,5 +104,17 @@ export function LiquidBoard() {
         </Panel>}
       </div>
   )
-  return glass ? <LiquidProvider>{board}</LiquidProvider> : board
+  const refused = glassAsked && backend?.d3d11 && !force
+  return (
+    <>
+      {refused && (
+        <p className="max-w-120 text-center text-xs text-destructive">
+          Glass refused: this browser draws WebGL with Direct3D 11 ({backend?.renderer}), where the glass shader takes
+          minutes to compile and hangs the browser. Showing flat charts. Add &amp;force=1 only on a machine you can afford
+          to hang.
+        </p>
+      )}
+      {glass ? <LiquidProvider>{board}</LiquidProvider> : board}
+    </>
+  )
 }
