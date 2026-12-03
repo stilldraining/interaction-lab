@@ -225,7 +225,7 @@ export function DeploymentDeck() {
               {red ? <Cross /> : <Spinner colour={st?.edge ?? "#fff"} />}
             </motion.span>
           )}
-          {!isFront && st && (
+          {level >= 1 && st && (
             <motion.span
               className="text-[11.5px] text-[#6b6b6b]"
               initial={{ opacity: 0 }}
@@ -395,6 +395,7 @@ export function DeploymentDeck() {
               return (
                 <motion.li
                   key={key}
+                  aria-hidden={level < 0 || evicted}
                   className="absolute top-0 left-0 list-none overflow-hidden border bg-deck-card"
                   style={{
                     width: deck.width,
