@@ -1,0 +1,43 @@
+/*
+ * Motiq tokens (dark set), from its registry cssVars, 3 December 2026.
+ * The registry would write these to :root in globals.css; here they are scoped to
+ * .motiq-scope and imported only by /lab/motiq.
+ */
+
+@reference "../../../app/globals.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@source "../../../app/lab/motiq";
+
+.motiq-scope {
+  --color-accent: #4f7cff;
+  --color-accent-fg: #080c14;
+  --color-accent-hover: #6f91ff;
+  --color-accent-text: #7f9fff;
+  --color-bg: #080c14;
+  --color-bg-elevated: #0d1420;
+  --color-bg-secondary: #0d1420;
+  --color-border: #263449;
+  --color-border-strong: #354863;
+  --color-code-bg: #0d1420;
+  --color-code-fg: #cbd5e1;
+  --color-error: #ff5c70;
+  --color-error-foreground: #2a0308;
+  --color-fg: #f8fafc;
+  --color-fg-secondary: #cbd5e1;
+  --color-focus: #4f7cff;
+  --color-info: #38bdf8;
+  --color-info-foreground: #04121f;
+  --color-muted: #9caabd;
+  --color-neutral: #b2bccd;
+  --color-neutral-foreground: #111827;
+  --color-secondary-accent: #22c7d9;
+  --color-signature: #ff6b5e;
+  --color-success: #32d583;
+  --color-success-foreground: #04150c;
+  --color-surface: #111827;
+  --color-surface-2: #192337;
+  --color-warning: #f6b94a;
+  --color-warning-foreground: #2a1a00;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
