@@ -21,6 +21,9 @@
     "probe:gl": "node scripts/probe-gl.cjs",
     "butterfly:mask": "node scripts/butterfly-mask.mjs",
     "measure:stack": "node scripts/stack-edges.mjs",
+    "frames:canvas": "node scripts/canvas-frames.mjs",
+    "measure:cells": "node scripts/cell-timeline.mjs",
+    "measure:cellmap": "node scripts/cell-map.mjs",
     "media:gif": "node scripts/media-gif.mjs"
   },
   "dependencies": {
