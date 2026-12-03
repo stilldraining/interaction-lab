@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { DitheredLogo } from "@/components/lab-vendor/componentry/compare/dithered-logo"
-import { buildMap, flashedAt, twinkleAt } from "@/components/green-dot-terrain/round-1/terrain-map"
-import { grid, palette } from "@/components/green-dot-terrain/round-1/terrain-config"
+import { buildMap, flashedAt, twinkleAt } from "../_terrain-round-1/terrain-map"
+import { grid, palette } from "../_terrain-round-1/terrain-config"
 
 // Componentry DitheredLogo, fed one 80 x 100 mask image per tone. The library
 // dithers each mask (threshold 128, no blur: 1 pixel = 1 cell) and draws the marks.

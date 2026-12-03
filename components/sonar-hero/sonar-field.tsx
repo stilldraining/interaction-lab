@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
-import { hash, simplex } from "@/components/green-dot-terrain/noise"
+import { hash, simplex } from "@/components/sonar-hero/noise"
 import { bands, cell, copy, edgeGlyphs, fieldHeight, ink, ping, poster, ringGlyphs } from "@/components/sonar-hero/sonar-config"
 
 type Ping = { id: number; x: number; y: number; born: number; tag: string }

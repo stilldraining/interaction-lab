@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 
 import { bob, body, cells, drift, flap, grid, hud, ink, ping, points, regions, stage, wave } from "@/components/tracked-butterfly/butterfly-config"
 import { colour as colourMask, firstCol, firstRow, right as rightMask, scan as scanMask } from "@/components/tracked-butterfly/wing-mask"
-import { hash } from "@/components/green-dot-terrain/noise"
+import { hash } from "@/components/tracked-butterfly/noise"
 
 import "./butterfly-fonts.css"
 
