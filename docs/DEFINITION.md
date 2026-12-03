@@ -32,13 +32,11 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 
 ### You paste a reference
 - A reference is a visual starting point: an X post, a video or an image. **You paste it in the main thread.** *(From 2026-12-03; until then it went to a separate Lab Inbox thread.)*
-- **The main thread puts up a one-click card; you click it, and the reference gets its own thread.** That thread does everything for it from then on. *(Your decision, 2026-12-03: "analyzing the reference should be done by the agent that spawns as a thread".)*
-- The reference's thread analyses it and documents it in the reference library, every time, so nothing you paste goes to waste.
-- It works out how we should make it (see "How it's built" below). If a library we don't know looks like the best way, it's marked "to learn".
-- It describes the piece to you, then asks one question: **replicate, remix or document only?**
-- Replicate or remix: any library marked "to learn" is learned first, and it waits for Libraries. Then the same thread builds it, and you review it there.
-- Document only: it stays in the reference library for later, and nothing waits. Any library to learn goes to the Libraries thread, which learns it in its own time, and the recipe is updated afterwards. *(Option A, 2026-12-02.)*
-- *(The first version, Option C of Claude's three, 2026-12-02, had a separate inbox that never made anything. Replaced 2026-12-03.)*
+- **The main thread asks you one question straight away: document, replicate or remix?** *(Your decision, 2026-12-03.)*
+- **Document:** the main thread has it analysed (by a background helper, so no new thread) and saved to the reference library and Notion. Nothing is made. Say "make that one" any time later and it gets a thread, starting from the saved analysis.
+- **Replicate or remix:** the main thread puts up a one-click card; you click it, and the reference gets its own thread. That thread analyses it, learns any library it needs first (waiting for Libraries), builds it, and you review it there. *("analyzing the reference should be done by the agent that spawns as a thread", 2026-12-03.)*
+- Every analysis follows the same guide ([briefs/analyse.md](briefs/analyse.md)) and works out how we should make it (see "How it's built" below).
+- *(The first version, 2026-12-02, had a separate inbox thread that analysed first and asked afterwards. Replaced 2026-12-03.)*
 
 ### You choose to replicate a piece
 - The result is almost an exact copy of the reference.
