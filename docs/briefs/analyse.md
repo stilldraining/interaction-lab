@@ -11,7 +11,7 @@ Until 2026-12-03 this was the Lab Inbox's brief. Now **each reference gets its o
 5. [docs/libraries/by-need.md](../libraries/by-need.md), [docs/libraries/TAGS.md](../libraries/TAGS.md) and the entries they point at: what you match the reference against.
 
 ## The analysis
-The user pasted a reference: an X post, a video or an image. Then:
+The user pasted a reference: an X post, a video or an image. A video or image from their computer arrives as a file path: copy it into the main folder at `reference/local-<short-name>/source/` first and grab from there (`npm run reference -- <file>` takes a file too). Then:
 1. **Grab it.** `npm run reference -- <link or file>` saves the media, frames and timings in `reference/`.
 2. **Split it into concepts** (the rule is in the references README) and write the post's README.md.
 3. **Analyse each concept** with the template.
@@ -26,7 +26,7 @@ The user pasted a reference: an X post, a video or an image. Then:
    - (If no choice was given, ask: replicate, remix or document only?)
    - **Document only:** set **Documented**, tell the main thread in one line, and stop. Any library marked "to learn" goes to Libraries without waiting.
    - **Replicate or remix:** if a library is "to learn", or a part needs a comparison, ask Libraries, set **Waiting on Libraries**, and wait for its reply. Libraries writes the comparison result into the concept's recipe. Then set **Making** and carry on with [piece.md](piece.md), in this same thread.
-   - **A post with several concepts:** make the one the user picks here. For each other concept they want made, ask the main thread to start a thread for it.
+   - **A post with several concepts** (the user's rule, 2026-12-03): once you've split it, list the pieces in a line each and ask the user whether to make **all of them or only some**. Make the first one they choose here. For each other one, ask the main thread to start a thread for it, pointing at its concept file.
 6. **Correct analyses in place.** When building shows the analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top.
 
 ## History: the first run (Lab Inbox, 2026-12-02)
