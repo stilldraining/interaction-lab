@@ -147,6 +147,8 @@ Read from [shadcn's registry index](https://ui.shadcn.com/r/registries.json) on 
 
 The relevant registries from a pass over all 631 in [shadcn's registry directory](https://ui.shadcn.com/r/registries.json) (2 December 2026). Ones we can't make pieces with (AI chat kits, dashboards, tables, forms, auth, billing, editors) are skipped and not listed.
 
+**How relevance was decided:** a registry is catalogued if the lab could plausibly make an alive interaction or a generative piece with it: motion, effects, fields, shaders, particles, 3D, sound, or rich or tactile controls. Plain business kits, ordinary charts, forms, auth, billing, editors and AI chat kits fail that bar however well made. Every registry was first judged from its directory description; the ones that passed were then read in full (site, registry index, repo), and 11 more were dropped on that closer read. A second look on 3 December at five borderline ones added @litt and @yiui; @kanpeki, @flightcn and @wick-charts stayed out.
+
 **Registries 1–100**
 
 | Library | Registry | Layer | Verdict | Use it for |
@@ -333,6 +335,13 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Whiskeyjack](whiskeyjack.md) | `@whiskeyjack` | Behaviour | watch | Thumb-first Tauri parts: pivot nav, frosted bottom bar, confirm button, reorder list, pull-to-refresh hooks. |
 | [knot-ui](knot-ui.md) | `@knot-ui` | Motion, Material | try | 15 hover-driven showpieces: snowflake button, 3D flip button, fan and open folders, dithered theme toggle. |
 | [Corsair UI](corsair-ui.md) | `@corsair-ui` | Behaviour, Motion, Field | try | 148 copy-in parts: scramble, split-flap and dissolve text, magnetic, spotlight, WebGL warp-gradient, topography, scroll-scene. |
+
+**Second look (3 December 2026)**
+
+| Library | Registry | Layer | Verdict | Use it for |
+|---|---|---|---|---|
+| [litt.md](litt.md) | `@litt` | Behaviour, Motion, Material | try | Hardware-style controls (knob, fader, VU meter, step sequencer, seven-segment) plus spring and curve editors, in several skins. |
+| [Yi UI](yiui.md) | `@yiui` | Motion, Field, 3D | try | Line-grid style kit with a glyph-field canvas, a dot globe, orbit and ripple motifs, a shuffle grid and an XY pad. |
 
 Agent tooling (MCPs, skills, the Figma and chrome-devtools servers) isn't catalogued here; see the brief's "Agent tooling" section.
 
