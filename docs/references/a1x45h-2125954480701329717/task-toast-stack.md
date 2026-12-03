@@ -364,6 +364,30 @@ A new artifact beside the first (which stays as the user reviewed it). Built fro
 "the hovering of the cards is not as fluid as it is in the reference, when you hover a card, the cards behind expand slightly more... and they are in a messy stack behind the first card not a tight mathematically correct stack like we have, they are all tilted a bit... you can see if you analyse the reference properly."
 
 Reviewer yes, user no. All nine gates judged sheets of a Done and a Skip only. None showed the stack at rest or under the pointer (7.3–10.1 s and 21.2–25.1 s), which is where the user looked.
+### 2026-12-03: round 3 study, fresh blind looks at rest, hover and arrival
+
+Two new subagents, told "The user rejected this. The previous checks missed something. Assume every earlier list is incomplete." Each had only the clip, resampled to 54 fps. Look A watched at normal speed for feel; look B measured edge fits on zoomed full-frame-rate crops of the rest stretches, both hover stretches (7.0–10.4 s, 21.0–25.1 s) and every arrival. They agree on everything below. Numbers are at the clip's 1200 × 920; M = measured, E = estimated.
+
+**What every earlier list missed:**
+
+| # | The frames show | Round 2 did |
+|---|---|---|
+| 1 | **At rest the sheets lie flat** (0°, edges parallel within 1 px over 520 px). **On each hover every sheet takes a random tilt**, 1.2–3.4° either way (never near 0), different on every hover of the same card (three hovers of the same four cards: +2.86/+1.86/+2.18, +3.25/−1.41/−3.08, −1.24/+2.11/+2.46). M (~35 samples) | one fixed tilt per card, the same every hover |
+| 2 | **A card keeps its tilt as it moves forward** (S3 → S2 → S1, ±0.2°) and straightens only as it becomes the front. The new back sheet comes with its own new tilt. Nothing follows the pointer's position. M (14 advances) | partly (tilt per card), but re-used, not re-rolled |
+| 3 | **The fan is uneven**: the front lifts 4 px, S1 rises 5.5 px, S2 15 px, S3 34 px. Gaps between top edges go from 21 / 15.5 / 7 at rest to ~22.5 / 25 / 26 on hover. M | S1 rose most, S3 least |
+| 4 | **Three sheets**, S3 only a 7–8 px blurred strip at rest. Widths 0.94 / 0.91 / 0.88 of the card, centred; corner radius scales with them. M | a fourth sheet appeared on hover; widths 0.94 / 0.88 / 0.83 |
+| 5 | **Depth**: faces 22 (front), 19–20, 19, 17 grey; light borders 33, 24, 20–22, none; blur ≈1 / 2 / 3 px. The sheets are darker than the front. M (greys), E (blur) | close |
+| 6 | **Timing, no overshoot, no stagger.** Hover in: ~0.24 s on a CSS-`ease`-like curve (progress 10, 20, 30, 44, 55, 62, 73, 80, 86, 89, 92, 96, 98% per frame). Out: ~0.18 s, closer to ease-in-out. Arrivals: all slots together over ~0.23 s, a steeper ease-out (37% at 2 frames, 85% at 6). M | one 0.18 s tween for everything |
+| 7 | **Arrival**: Skip advances all slots ~0.13 s after the press; Done ~0.13 s after the old card starts fading. The new back sheet fades in where it sits (grey 15 → 16 over 7–9 frames), already tilted. The new front straightens as it travels. M | the sheets behind moved at once, before the front |
+
+**Merged list of what to change:**
+1. Tilts: random per card, ±(1.2–3.4)°, re-rolled on every hover-enter, kept as the card advances, 0 at rest and at the front. Rotation about the top line's centre.
+2. Fan offsets (CSS px, from the front's resting top): rest S1 −12.6, S2 −21.9, S3 −26.1; hover front −2.4, S1 −15.9, S2 −30.9, S3 −46.5. Three sheets only.
+3. Widths 0.94 / 0.91 / 0.88; faces dimmed to 0.89 / 0.86 / 0.77; blur 1 / 2 / 3 px (CSS 0.6 / 1.2 / 1.8).
+4. Hover in 0.24 s `ease`; out 0.19 s ease-in-out; arrivals 0.23 s steep ease-out, all slots together, no stagger.
+5. Arrivals: the sheets behind wait for the front's move (Skip ~0.13 s, Done after the fade); the new back sheet fades in in place.
+6. The review gate gets rest, hover-in, hover-out and arrival-under-the-pointer sheets, and the reviewer judges them as hard as the clicks.
+
 
 <details><summary>Blind table A: at normal speed, overall impression (as written)</summary>
 
