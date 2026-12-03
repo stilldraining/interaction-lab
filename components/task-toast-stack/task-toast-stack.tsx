@@ -72,7 +72,8 @@ export function TaskToastStack() {
   const [busy, setBusy] = useState(false)
   const [fanned, setFanned] = useState(false)
   // A new roll of the sheets' tilts on every hover.
-  const [roll, setRoll] = useState(0)
+  // Seeded per page load, so a reload doesn't repeat the same fan.
+  const [roll, setRoll] = useState(() => Math.floor(Math.random() * 997))
   // The stack is moving up one place after a Skip or a Done.
   const [advancing, setAdvancing] = useState(false)
 
@@ -95,7 +96,8 @@ export function TaskToastStack() {
           {front ? `${front.title}. ${front.body.replaceAll("`", "")}` : "All caught up"}
         </p>
         <div
-          className="relative"
+          // The clip's card sits ~2.7 px below the middle of the page.
+          className="relative translate-y-[2.7px]"
           style={{ width: card.width, height: card.height }}
           // The pile fans while the pointer is on the card.
           onPointerEnter={() => {
@@ -158,7 +160,7 @@ export function TaskToastStack() {
                   // Earlier cards in the queue sit above later ones, so a leaving card is
                   // always on top of the one replacing it, from its first frame.
                   style={{ zIndex: cards.length - i, transformOrigin: "50% 30%" }}
-                  className={cn("absolute inset-0 overflow-clip rounded-[17px] border bg-toast-card shadow-toast-card", k === 0 ? "border-white/[0.045]" : "border-white/[0.04]")}
+                  className={cn("absolute inset-0 overflow-clip rounded-[17px] border bg-toast-card", k === 0 ? "border-white/[0.045] shadow-toast-card" : "border-white/[0.04]")}
                 >
                   <TaskCard
                     task={task}

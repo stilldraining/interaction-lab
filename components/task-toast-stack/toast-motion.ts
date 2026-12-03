@@ -17,9 +17,9 @@ export const look = (brightness: number, blur: number) => `brightness(${brightne
 // 75 · (1 − scale); `y` below takes that off, so the tops land where measured.
 const sheet = [
   { top: 0, hover: -2.4, scale: 1, brightness: 1, blur: 0 },
-  { top: -12.6, hover: -15.9, scale: 0.94, brightness: 0.89, blur: 0.6 },
-  { top: -21.9, hover: -30.9, scale: 0.91, brightness: 0.86, blur: 1.2 },
-  { top: -26.1, hover: -46.5, scale: 0.88, brightness: 0.77, blur: 1.8 },
+  { top: -12.6, hover: -15.9, scale: 0.94, brightness: 0.89, blur: 1 },
+  { top: -21.9, hover: -30.9, scale: 0.91, brightness: 0.86, blur: 1.8 },
+  { top: -26.1, hover: -46.5, scale: 0.88, brightness: 0.77, blur: 2.6 },
 ]
 export const visibleBehind = 3
 
@@ -50,7 +50,9 @@ export const depth = (d: number, fanned: boolean, tilt = 0) => {
 // in ~0.24 s on a CSS-ease-like curve; out ~0.19 s, more even; arrivals ~0.23 s on
 // a steeper ease-out (37% two frames in, 85% at six).
 export const fanIn = { type: "tween", duration: 0.26, ease: [0.25, 0.1, 0.25, 1] } as const
-export const fanOut = { type: "tween", duration: 0.19, ease: [0.42, 0, 0.58, 1] } as const
+// Leaving, the fan snaps shut: a third closed in one frame, two thirds in three, then
+// a soft tail to ~0.28 s (gate 1 of round 3, against the clip's hover-out).
+export const fanOut = { type: "tween", duration: 0.28, ease: [0.12, 0.75, 0.25, 1] } as const
 export const advanceEase = [0.215, 0.61, 0.355, 1] as const
 export const advanceDuration = 0.23
 // The whole stack advances ~0.13 s after a Skip's click, and after the Done card's
