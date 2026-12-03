@@ -46,10 +46,10 @@ const leave: Variants = {
         }
       : {
           // It dims to about a third, lingers faint, then goes.
-          opacity: [1, 0.45, 0.3, 0],
+          opacity: [1, 0.3, 0.15, 0],
           filter: [look(1, 0), look(0.8, 0.5), look(0.7, 1.5), look(0.6, 2)],
           scale: doneExit.scale,
-          transition: { duration: doneExit.duration, times: [0, 0.55, 0.85, 1], ease: "linear" },
+          transition: { duration: doneExit.duration, times: [0, 0.45, 0.8, 1], ease: "linear" },
         },
 }
 
@@ -67,7 +67,7 @@ export function TaskToastStack() {
     setLastExit(kind)
     setIndex((i) => i + 1)
     // Live (and its Done pill lit) once the new card has settled.
-    const settled = kind === "skip" ? skipFall.slow + skipArrive.duration * 0.6 + 0.05 : doneExit.duration + 0.05
+    const settled = kind === "skip" ? skipFall.slow + skipArrive.duration * 0.6 + 0.05 : doneArrive.delay + 0.06
     setTimeout(() => setBusy(false), settled * 1000)
   }
 
@@ -100,6 +100,7 @@ export function TaskToastStack() {
                     ? {
                         ...depth(0, fanned, tilt),
                         filter: [look(doneArrive.brightness, 2.5), look(1, 0)],
+                        opacity: [0, 1],
                         rotate: [Math.sign(tilt) * doneArrive.tilt, 0],
                       }
                     : depth(k, fanned, tilt)
@@ -120,6 +121,7 @@ export function TaskToastStack() {
                         delay: doneArrive.delay,
                         filter: { delay: doneArrive.delay, duration: doneArrive.brighten, ease: "easeOut" as const },
                         rotate: { delay: doneArrive.delay, duration: doneArrive.duration, ease: "easeOut" as const },
+                        opacity: { delay: doneArrive.delay, duration: 0.05 },
                       }
                     : settle
               return (

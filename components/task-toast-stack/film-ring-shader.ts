@@ -72,8 +72,10 @@ void main() {
   // drift outward, slowing as u_spread eases out.
   vec2 q = u_center + (p - u_center) / u_spread;
   vec2 cell = floor(q / 9.0);
-  float h = hash(cell);
-  vec2 at = (cell + 0.2 + 0.6 * vec2(hash(cell + 7.1), hash(cell + 3.3))) * 9.0;
+  // The specks re-scatter every couple of frames, like the clip's.
+  float tick = floor(u_time * 27.0);
+  float h = hash(cell + tick * 0.37);
+  vec2 at = (cell + 0.2 + 0.6 * vec2(hash(cell + 7.1 + tick), hash(cell + 3.3 + tick))) * 9.0;
   float size = mix(0.25, 0.55, hash(cell + 1.7));
   float spot = smoothstep(size + 0.6, size - 0.2, length(q - at) * u_spread);
   float twinkle = 0.55 + 0.45 * sin(u_time * 11.0 + h * 40.0);

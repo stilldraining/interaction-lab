@@ -156,7 +156,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
     rim.set(1)
     // The badge blooms in once the band has passed it.
     const sBadge = (Math.hypot(x - 39, y - 39) / ring.k) ** 2
-    animate(badgeBlur, 0, { delay: Math.max(sBadge + 0.02, sCorner + 0.03), duration: 0.09, ease: "easeOut" })
+    animate(badgeBlur, 0, { delay: Math.max(sBadge, sCorner), duration: 0.08, ease: "easeOut" })
     // The sharp layer catches up with the band only as the ring clears the card.
     animate(lag, 0, { delay: sCorner - 0.02, duration: 0.09, ease: "easeOut" })
     // Leftover specks drift out, slowing, and thin.
@@ -222,14 +222,17 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
               phase === "orb" || phase === "ring"
                 ? "absolute inset-0 rounded-full bg-[#121114]/80 blur-[4px]"
                 : phase === "squeeze"
-                  ? "absolute inset-0 rounded-[50%] bg-toast-done"
+                  ? "absolute inset-0 rounded-full bg-white"
                   : phase === "grey"
-                  ? "absolute inset-0 rounded-[50%] bg-toast-oval/80 outline-1 outline-offset-4 outline-dotted outline-white/40"
-                  : `absolute inset-0 rounded-full bg-toast-done transition-colors duration-75 ${hoverReady ? "group-enabled:group-hover:bg-white" : ""}`
+                  ? "absolute inset-0 rounded-full bg-toast-oval/80"
+                  : `absolute inset-0 rounded-full bg-toast-done transition-colors duration-75 ${hoverReady && live ? "group-hover:bg-white" : ""}`
             }
           />
           <span className={phase === "orb" || phase === "ring" ? "hidden" : "relative flex size-full items-center justify-center gap-[6px]"}>
-            <CircleCheck className={`size-4 transition-colors duration-75 ${hoverReady ? "group-enabled:group-hover:text-toast-check-hover" : ""}`} strokeWidth={2.2} />
+            <CircleCheck
+              className={`size-4 transition-colors duration-75 ${phase !== "open" ? "text-toast-check-hover" : hoverReady && live ? "group-hover:text-toast-check-hover" : ""}`}
+              strokeWidth={2.2}
+            />
             Done
           </span>
         </span>
@@ -296,7 +299,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
           <motion.div
             aria-hidden
             className="absolute inset-0"
-            style={reduced ? { opacity: doneOpacity } : { maskImage: doneMask, WebkitMaskImage: doneMask }}
+            style={reduced ? { opacity: doneOpacity } : { maskImage: sharpMask, WebkitMaskImage: sharpMask }}
           >
             <DoneFace card={task} layer="model" />
           </motion.div>
