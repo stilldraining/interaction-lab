@@ -7,46 +7,55 @@ export const card = { width: 362, height: 250, radius: 17 }
 // The clip dims cards by darkening them, not by fading: nothing shows through.
 export const look = (brightness: number, blur: number) => `brightness(${brightness}) blur(${blur}px)`
 
-// The pile behind: blank sheets, each higher, narrower and darker (measured: tops
-// 21 and 43 video px above the front, 18 and 36 px narrower per side, fills #141316
-// and #131215, the third blurred). A fourth hides behind the third until the pile fans.
-const rest = [
-  { y: 0, scale: 1, brightness: 1, blur: 0 },
-  { y: -12.6, scale: 0.94, brightness: 0.9, blur: 0.8 },
-  { y: -25.8, scale: 0.88, brightness: 0.8, blur: 2 },
-  { y: -25.8, scale: 0.88, brightness: 0.72, blur: 3 },
-]
-// With the pointer on the card the pile fans: the front lifts ~4 video px, the sheets
-// behind rise and take their own tilt, and the fourth shows (measured at 7.2–10.2 s).
-// Measured with the pointer on the card (gate 8): tops 24, 50 and 79 video px above
-// the front, fills 20, 19 and 18 against the card's 22, each tipped right side up,
-// more the further back (−1.1°, −1.7°, −2.6°).
-const fan = [
-  { y: 1.2, scale: 1, brightness: 1, blur: 0, rotate: 0 },
-  { y: -17.7, scale: 0.94, brightness: 0.91, blur: 1, rotate: -1.1 },
-  { y: -37.8, scale: 0.88, brightness: 0.87, blur: 2.2, rotate: -1.7 },
-  { y: -59, scale: 0.83, brightness: 0.82, blur: 3.4, rotate: -2.6 },
+// The pile behind: three blank sheets, each narrower, darker and softer (round 3,
+// edge fits on the clip at rest and under the pointer). Tops, in CSS px from the
+// front card's resting top: at rest −12.6, −21.9, −26.1 (the third only a thin
+// blurred strip); with the pointer on the card the front lifts 2.4 and the sheets fan
+// unevenly to −15.9, −30.9, −46.5 (the back sheet moves most). Widths 0.94, 0.91,
+// 0.88; faces 19–20, 19 and 17 grey against the front's 22; blur ~1, 2, 3 video px.
+// Cards scale about a point 30% down, which moves a sheet's top down by
+// 75 · (1 − scale); `y` below takes that off, so the tops land where measured.
+const sheet = [
+  { top: 0, hover: -2.4, scale: 1, brightness: 1, blur: 0 },
+  { top: -12.6, hover: -15.9, scale: 0.94, brightness: 0.89, blur: 0.6 },
+  { top: -21.9, hover: -30.9, scale: 0.91, brightness: 0.86, blur: 1.2 },
+  { top: -26.1, hover: -46.5, scale: 0.88, brightness: 0.77, blur: 1.8 },
 ]
 export const visibleBehind = 3
 
-// Each card owns a tilt, which it shows only while fanned behind the front, and
-// swings out of as it comes forward (measured: −2.4°, −1.8°, +1.6°; the incoming
-// card +2.2° → 0).
-export const tilts = [1.2, -1.1, -0.9, 0.8, -0.7, 1.0, -1.3, 0.7]
+// Tilt: flat at rest. On every hover each card behind takes a new random tilt of
+// 1.2–3.4° either way (never near 0; the same cards differed on three hovers), keeps
+// it as it moves forward, and straightens only as it reaches the front. Nothing
+// follows the pointer's position.
+export const tiltOf = (card: number, roll: number) => {
+  const h = (n: number) => {
+    const s = Math.sin(card * 12.9898 + roll * 78.233 + n * 37.719) * 43758.5453
+    return s - Math.floor(s)
+  }
+  return (h(1) < 0.5 ? -1 : 1) * (1.2 + 2.2 * h(2))
+}
 
-export const depth = (d: number, fanned: boolean) => {
-  const p = (fanned ? fan : rest)[Math.min(d, 3)]
+export const depth = (d: number, fanned: boolean, tilt = 0) => {
+  const p = sheet[Math.min(d, 3)]
   return {
-    y: p.y,
+    y: (fanned ? p.hover : p.top) - 75 * (1 - p.scale),
     scale: p.scale,
     opacity: d <= 3 ? 1 : 0,
     filter: look(p.brightness, p.blur),
-    rotate: fanned ? fan[Math.min(d, 3)].rotate : 0,
+    rotate: fanned && d > 0 ? tilt : 0,
   }
 }
 
-// The pile settles smoothly, with no bounce anywhere.
-export const settle = { type: "tween", duration: 0.18, ease: [0.25, 0.1, 0.25, 1] } as const
+// The pile moves smoothly, never past its mark, every sheet together. Measured:
+// in ~0.24 s on a CSS-ease-like curve; out ~0.19 s, more even; arrivals ~0.23 s on
+// a steeper ease-out (37% two frames in, 85% at six).
+export const fanIn = { type: "tween", duration: 0.26, ease: [0.25, 0.1, 0.25, 1] } as const
+export const fanOut = { type: "tween", duration: 0.19, ease: [0.42, 0, 0.58, 1] } as const
+export const advanceEase = [0.215, 0.61, 0.355, 1] as const
+export const advanceDuration = 0.23
+// The whole stack advances ~0.13 s after a Skip's click, and after the Done card's
+// fade has begun.
+export const advanceAfterSkip = 0.13
 
 // Skip: no press state. From the click the card falls with an ease-in (36 video px
 // in ~10 frames, 0.185 s), then drops fast and dissolves (to ~115 px, −1.5°, heavy

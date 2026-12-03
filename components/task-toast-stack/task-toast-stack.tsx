@@ -11,10 +11,15 @@ import {
   depth,
   doneArrive,
   doneExit,
+  advanceAfterSkip,
+  advanceDuration,
+  advanceEase,
+  fanIn,
+  fanOut,
   look,
-  settle,
   skipArrive,
   skipFall,
+  tiltOf,
   visibleBehind,
 } from "@/components/task-toast-stack/toast-motion"
 
@@ -66,13 +71,19 @@ export function TaskToastStack() {
   const [lastExit, setLastExit] = useState<Exit>("skip")
   const [busy, setBusy] = useState(false)
   const [fanned, setFanned] = useState(false)
+  // A new roll of the sheets' tilts on every hover.
+  const [roll, setRoll] = useState(0)
+  // The stack is moving up one place after a Skip or a Done.
+  const [advancing, setAdvancing] = useState(false)
 
   function advance(kind: Exit) {
     setLastExit(kind)
     setIndex((i) => i + 1)
+    setAdvancing(true)
     // Live (and its Done pill lit) once the new card has settled.
     const settled = kind === "skip" ? skipFall.slow + 0.06 : doneArrive.move + 0.05
     setTimeout(() => setBusy(false), settled * 1000)
+    setTimeout(() => setAdvancing(false), ((kind === "skip" ? advanceAfterSkip : doneArrive.move) + advanceDuration + 0.05) * 1000)
   }
 
   const front = cards[index]
@@ -87,14 +98,20 @@ export function TaskToastStack() {
           className="relative"
           style={{ width: card.width, height: card.height }}
           // The pile fans while the pointer is on the card.
-          onPointerEnter={() => setFanned(true)}
+          onPointerEnter={() => {
+            setFanned(true)
+            setRoll((r) => r + 1)
+          }}
           onPointerLeave={() => setFanned(false)}
         >
           <AnimatePresence custom={lastExit} initial={false}>
             {cards.slice(index, index + visibleBehind + 1).map((task, k) => {
               const i = index + k
+              const tilt = tiltOf(i, roll)
               // The card just promoted to the front, while the stack settles.
-              const arriving = k === 0 && busy && index > 0 ? lastExit : null
+              const arriving = k === 0 && advancing ? lastExit : null
+              // Every place in the stack moves together, once the front card starts to.
+              const advanceDelay = lastExit === "skip" ? advanceAfterSkip : doneArrive.move
               // A card coming forward arrives level (only the leaving card tips).
               const target =
                 arriving === "skip"
@@ -105,34 +122,36 @@ export function TaskToastStack() {
                         // The sheet behind stays where it is as the old card fades off it.
                         filter: look(1, 0),
                         opacity: 1,
-                        rotate: [fanned ? -doneArrive.tilt : 0, 0],
                       }
-                    : depth(k, fanned)
+                    : depth(k, fanned, tilt)
               const transition =
                 arriving === "skip"
                   ? {
-                      duration: skipArrive.duration,
-                      ease: "easeOut" as const,
-                      delay: skipFall.slow * 0.8,
-                      rotate: { duration: 0 },
-                      opacity: { delay: skipFall.slow * 0.8, duration: skipArrive.firm },
+                      duration: advanceDuration,
+                      ease: advanceEase,
+                      delay: advanceAfterSkip,
+                      opacity: { delay: advanceAfterSkip, duration: skipArrive.firm },
                       filter: { delay: skipFall.slow + 0.03, duration: 0.08, ease: "easeOut" as const },
                     }
                   : arriving === "done"
                     ? {
-                        duration: doneArrive.duration,
-                        ease: [0.25, 0.1, 0.25, 1] as const,
+                        duration: advanceDuration,
+                        ease: advanceEase,
                         delay: doneArrive.move,
                         filter: { delay: doneArrive.move, duration: doneArrive.brighten, ease: "easeOut" as const },
-                        rotate: { delay: doneArrive.move, duration: doneArrive.duration, ease: "easeOut" as const },
                       }
-                    : settle
+                    : advancing
+                      ? { duration: advanceDuration, ease: advanceEase, delay: advanceDelay }
+                      : fanned
+                        ? fanIn
+                        : fanOut
               return (
                 <motion.div
                   key={i}
                   custom={lastExit}
                   variants={leave}
-                  initial={{ ...depth(k + 1, fanned), opacity: 0 }}
+                  // A new back sheet fades in where it sits, already tilted.
+                  initial={{ ...depth(k + 1, fanned, tilt), opacity: 0 }}
                   animate={target}
                   exit="exit"
                   transition={transition}
