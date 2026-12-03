@@ -137,6 +137,30 @@ No audio track.
 - **Changes (feel):** the colours, the dot shape and sizes, the flash colour, path and cadence, the twinkles and their step rate, the texture patches.
 
 ## What we made from it
+### Handover (Making, 2026-12-03)
+
+**Where the code lives:**
+- `app/green-dot-terrain/page.tsx`.
+- `components/green-dot-terrain/`. Its `noise.ts` (`hash` and value noise) is also used by the Sonar remix and the butterfly, so don't change its signatures.
+- Colours, sizes and the schedule: `components/green-dot-terrain/terrain-config.ts`; the land is `terrain-map.ts`; `--terrain-ground` in `app/globals.css`. Canvas 2D, no libraries.
+
+**State:**
+- **Round 1** (https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj) is **In review** with the user.
+- It was built before the blind-table and review-gate method existed, so it has had neither.
+- Libraries' dot-field comparison picked this build (tied with dotgrain), so Canvas 2D stays. See `docs/libraries/comparisons/dot-fields.md`.
+
+**Still different from the clip:**
+- "Fell short" above: the coastline is our own seed, not the clip's map; the flash's path is approximated; the fine interior pattern blocks aren't drawn.
+- **Libraries' blind reviewer:** the mint shoreline often reads one dot wide, where the clip's is 2–3 cells. The share of mint is right (9.8% against 10.1%); only its thickness in places is off.
+- **Never checked:** the rest state against the clip for long stretches, phones, reduced motion.
+
+**Next step:** wait for the user's verdict. If it comes back, or before any new round:
+1. Run the full method from step 2: blind tables, merged list, self-check, gate.
+2. Fix the shoreline's thickness first.
+3. Ask whether a traced map (the clip's own land shapes, sampled like the butterfly's wing) is wanted. It would close the biggest gap.
+
+**StrictMode trap:** the land is drawn once to an offscreen canvas. Check the offscreen canvas's size, not the visible one's, or StrictMode's second run never draws.
+
 
 ### 2026-12-02: replica, https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj
 

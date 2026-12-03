@@ -172,6 +172,34 @@ No audio track.
 - **Changes (feel):** the stage colours, the icons, the LED pattern (chevron, spark, twinkle), the card styling, the copy and log lines, the timings and the fold.
 
 ## What we made from it
+### Handover (Making, 2026-12-03)
+
+**Where the code lives:**
+- `app/deployment-deck/page.tsx`.
+- `components/deployment-deck/`: Motion for the rows and swaps, a canvas for the LED track, shadcn controls around it.
+- Colours and sizes: `components/deployment-deck/deck-config.ts`, plus `--deck-page` and `--deck-card` in `app/globals.css`. The LED track is `led-bar.tsx`.
+
+**State:**
+- **Round 1** (https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy) was built before the method existed. The main thread pulled it back to **Making** for a second round: blind tables, the review gate, then a new artifact.
+- **That round hasn't started:** no study, no code changes since round 1.
+
+**Still different from the clip:** see "Fell short" above:
+- the icons are Lucide line icons, where the clip's are filled duotone glyphs;
+- the log lines are evenly timed (estimated);
+- the deck sits a few px off, and the title font may be Inter rather than Geist;
+- reduced motion, phones and the artifact viewer aren't checked.
+
+**Next step:** the brief's step 2, study twice and blind.
+1. Extract the clip at a steady rate. Check its true frame rate first.
+2. Write your table, with rest and hover as their own columns.
+3. Run a blind table, merge the two, and commit.
+4. Then rebuild, self-check, gate and export round 2.
+
+Watch for:
+- the LED grid: ~178 × 16 cells on a ~2.9 px pitch, measured;
+- the log's swap timings, which round 1 only estimated;
+- the icons: if no library has the duotone set, draw them.
+
 
 ### 2026-12-02: replica, https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy
 

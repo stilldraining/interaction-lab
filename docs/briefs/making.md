@@ -1,5 +1,7 @@
 # Brief: Making
 
+> **Retired (2026-12-03).** Each piece now has its own thread. Its brief is [piece.md](piece.md), which carries over everything here plus the full Lessons, tools, traps and shared-file rules. This file is kept for history.
+
 You're the Making thread of Interaction Lab. Name this session **Making**.
 
 ## How the user reviews

@@ -163,6 +163,28 @@ No audio track.
 - **Changes (feel):** the colourway, the glyph sets, the contour gradient, the tag colours and texts, the copy, the type, the grain, the speeds and event cadence.
 
 ## What we made from it
+### Handover (Making, 2026-12-03)
+
+**Where the code lives:**
+- `app/sonar-hero/page.tsx`.
+- `components/sonar-hero/`: a Canvas 2D glyph field, with Motion for the tags. It uses `components/green-dot-terrain/noise.ts`.
+- Colours: `--sonar-*` in `app/globals.css`.
+
+**State:**
+- **The remix "Sonar"** (https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m) is **In review** with the user.
+- It was built before the blind-table and review-gate method existed. For a remix, the gate judges structure and whether the feel holds together, not a 1:1 match.
+
+**Still different from the clip (structure):** see "Fell short" above:
+- the letter-pair fragments by the contours aren't drawn;
+- the bead colours shift by position, not along each line;
+- there's one colourway against the clip's three;
+- the per-frame redraw of every glyph hasn't been profiled on a slow machine.
+
+**Next step:** wait for the user's verdict. If it's "not good enough":
+1. Fresh blind looks at the clip's structure. Normal speed matters most for a remix.
+2. Compare the remix's structure frame by frame with clip 1.
+3. Keep the chosen feel unless the user says otherwise.
+
 
 ### 2026-12-02: remix ("Sonar"), https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m
 

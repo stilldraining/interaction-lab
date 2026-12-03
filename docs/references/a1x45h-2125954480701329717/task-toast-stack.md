@@ -208,6 +208,50 @@ No audio track.
 - **Changes (feel):** the palette and type, the card content, the ring's colours and thickness, the specks and orb beats, the gooey squeeze and its pull, the hover fan, the depth spacing, the timings and the tilt.
 
 ## What we made from it
+### Handover (Making, 2026-12-03)
+
+**Where the code lives:**
+- `app/task-toast-stack/page.tsx`.
+- `components/task-toast-stack/`:
+  - `toast-motion.ts`: every size and timing, and the stack model (`sheet`, `tiltOf`, `depth`, `fanIn`, `fanOut`, the advance timings);
+  - `task-toast-stack.tsx`: the stack, the hover fan, the exits and the arrivals;
+  - `task-card.tsx`: the Done sequence (squeeze, grey, orb, ring, done state);
+  - `film-ring.tsx` and `film-ring-shader.ts`: our own GLSL on Paper's `ShaderMount`;
+  - `lens-filter.tsx` and `pull-filter.tsx`: SVG displacement;
+  - `card-face.tsx`, `cards.ts` (the content, copied exactly) and `toast-fonts.css` (Geist and Geist Mono);
+  - `piece.json`: the sheet.
+- Colours: `--toast-*` in `app/globals.css`.
+
+**State:**
+- **Round 3** (https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY, code at 47e983d) is **In review** with the user. It passed review gate 3, which judged rest, hover-in and hover-out as well as Done and Skip.
+- Rounds 1 and 2 were rejected; their artifacts are kept as reviewed.
+
+**Still different from the clip (all frame-only, gate 3):**
+- after Done, the next card comes forward ~2 frames quick and starts ~5 px high;
+- after Skip, the new card settles 3–5 frames early and misses the clip's ~1.7 px overshoot;
+- the orb shows a frame late, and the done content sharpens 1–2 frames early;
+- the Done-state border is a uniform grey, where the clip's keeps an uneven soap-film glint (cool top-left, purple bottom-right);
+- on leave, the residual tilt is gone by frame 9 (the clip's by ~18).
+
+**How the gate sheets were made** (the scripts lived in a scratch folder; rebuild them from this):
+- **Clip stretches, at 54 fps with `frames:ref`:**
+  - Done: 4.55–6.03 s;
+  - Skip: 12.70–13.30 s;
+  - hover: 7.0–10.4 s, where rest is frames 26–32, the pointer enters at 33 and leaves at 59. A second hover stretch is 21.0–25.1 s.
+- **The piece:** `frames:piece` with `--viewport 720x552 --scale 1.6667 --fps 54`.
+  - Done: move to the Done button, wait 200 ms, click. Shift the capture +1 frame against the clip.
+  - Skip: the same on Skip.
+  - Hover-in: `at` [20,20], wait 600, capture 7, `at` [360,300], capture 29.
+  - Hover-out: `at` [360,300], wait 800, capture 3, `at` [360,520], capture 21.
+- **Pairing:** Done and Skip with `--crop 700:640:250:100 --width 250`; hover with `--crop 700:420:250:80`.
+- **Boosting:** contrast-boosted hover copies with ffmpeg `lutrgb=r='clip((val-10)*5,0,255)'` (same for g and b).
+- **Edge fits:** the round 3 blind look's `fit.mjs` fits each sheet's top edge per frame. It's worth adding to `scripts/`.
+
+**Next step:** wait for the user's verdict on round 3. If it's "not good enough":
+1. Follow the brief's "After a not good enough".
+2. Start with the frame-only items above, which were the nearest to visible: the Done arrival, and the done-state border's glint.
+3. Then everything no gate has judged yet, such as a long rest with the pointer off the card, and a Done with the pointer off the card.
+
 
 ### 2026-12-02: replica, https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz
 
