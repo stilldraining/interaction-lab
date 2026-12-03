@@ -482,8 +482,13 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - *Your words:* "6 shouldn't be done, and 7 shouldn't be done" (splitting into pieces, and tags); "Yes, and I have told you that about five times at least by now." Earlier: "documentation should fully download whatever the assets are"; "We don't need a … still"; "Let's do the linking for now"; "does it store it lightly?" → yes.
 
 ## 3. Replicate or remix — agreed (2026-12-03)
-- **What happens:** the documentation step (step 2) as agreed, then Main starts a new thread with the media it downloaded. That's it for this step.
-- *Your words:* "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon." / "if I choose to replicate or remix, you send a new thread with the media that you download. That's it."
+- **What happens:**
+  1. The documentation step (step 2), as agreed.
+  2. Main puts up a card in the main thread.
+  3. You click it.
+  4. Only then does the new thread start, with the handover (what's in the handover: still to agree).
+  That's it for this step.
+- *Your words:* "if I say I want to replicate or remix, that still means we need to do the documentation step that we've already agreed upon." / "if I choose to replicate or remix, you send a new thread with the media that you download. That's it." / "you don't hand it over until I click a button."
 
 ## 4. A post with several pieces — agreed in principle
 - The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
