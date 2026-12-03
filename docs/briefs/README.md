@@ -50,7 +50,7 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 - **Never archive, stop or delete a thread,** yours or another's. Only the user does that.
 
 **Where lessons go** (one home for each, so they don't drift)
-- How to measure → `docs/references/README.md`.
+- How to measure → message the main thread, which adds it to `docs/references/README.md`.
 - A quirk of a library → that library's catalogue entry (during the reshape: your concept file, plus a message to Libraries).
 - A process lesson from a piece → message the main thread; only the main thread adds it to the Lessons list in `piece.md`.
 - The user's words about taste → NOTES.md (message the main thread).

@@ -28,6 +28,8 @@ docs/references/
 5. **Shortlist, then work out how we should make it** (the recipe). For each part, list 2–3 candidates from the "by need" table in `docs/libraries/by-need.md`, then a search of the entries' `tags` (words in `docs/libraries/TAGS.md`), plus "write it ourselves". If none of them has been tried, search the registry directory for that need first. Note which parts need a comparison (rules in DEFINITION.md, "Choosing which libraries make it 1:1"); Libraries runs those before building starts. Look at it and match it against the library catalogue (`docs/libraries/`), using the post's text as supporting evidence. "Custom technique" is a valid answer and doesn't wait on anyone. When a library we don't know looks like the best way (the post names one, or the look clearly comes from a library rather than custom code), note it in the recipe as "to learn".
 6. **Ask the Libraries thread** to learn any library marked "to learn", or run any comparison, and wait for it (status: Waiting on Libraries). Then the same thread builds it (status: Making) and you review it there.
 
+**A file from the user's computer** has no post: its folders are `reference/local-<short-name>/` and `docs/references/local-<short-name>/`, Author stays empty, and the post link is the file's path.
+
 ## Splitting a post into concepts
 
 A **concept** is one thing someone could make and use on its own: a component, a control, a scene.

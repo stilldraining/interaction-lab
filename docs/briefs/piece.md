@@ -30,7 +30,7 @@ The user reviews in this thread. Their verdict is **good enough** or **not good 
 7. [NOTES.md](../NOTES.md), "Your taste, from feedback on the pieces we built", for a remix's feel.
 
 ## Lessons (read before every round)
-Claude doesn't remember between sessions; only what's written here carries over. Each lesson is a check that would have caught a miss, tagged with the step that missed it. **Every In review report to the main thread (and the concept file) gives one line per lesson saying how it was applied.**  The main thread deletes a lesson once a step or a tool enforces it; keep the list to about 10. Measuring lessons go in `docs/references/README.md`, library quirks in the library's catalogue entry (during the reshape: see README.md, "Where lessons go"), the user's taste in NOTES.md, facts about one piece in its concept file. Only process lessons live here.
+Claude doesn't remember between sessions; only what's written here carries over. Each lesson is a check that would have caught a miss, tagged with the step that missed it. **Every In review report to the main thread (and the concept file) gives one line per lesson saying how it was applied.**  The main thread deletes a lesson once a step or a tool enforces it; keep the list to about 10. Measuring lessons go to the main thread (it adds them to `docs/references/README.md`), library quirks in the library's catalogue entry (during the reshape: see README.md, "Where lessons go"), the user's taste in NOTES.md, facts about one piece in its concept file. Only process lessons live here.
 
 1. **The frames beat the analysis.** Measure before trusting any number from the analysis or from an earlier table, including your own. *(The toast stack, the green terrain and the butterfly, 2026-12-02/03. Missed by: the analysis; the butterfly's first outline was traced from a frame where it had drifted 55 px.)*
 2. **Watch with the pointer on.** Include the idle stretches between actions: the toast stack fans out on hover, the butterfly drifts toward the pointer and bobs. Looking only at the clicks missed both. *(2026-12-03. Missed by: the observation table.)*
@@ -150,7 +150,7 @@ Everything is in `scripts/`; [scripts/README.md](../../scripts/README.md) has ea
 - **Exports and publishing:** build the export and publish it from the main folder, by full path, after fast-forwarding master. `showcase/export/` is kept out of git, so an export built in a worktree is lost when the worktree is cleaned up.
 
 ## Shared files
-These are used by every piece. The main thread owns them for now (see README.md). Change them only as below, through the main thread, in a commit of their own.
+These are used by every piece. The main thread owns them for now (see README.md). Change them only as below, through the main thread, in a commit of their own. (The one exception: add your own piece's row to `showcase/export/README.md` yourself.)
 
 | File | What it is | What depends on it | Changing it safely |
 |---|---|---|---|
