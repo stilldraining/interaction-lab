@@ -245,7 +245,7 @@ No audio track.
   - Hover-out: `at` [360,300], wait 800, capture 3, `at` [360,520], capture 21.
 - **Pairing:** Done and Skip with `--crop 700:640:250:100 --width 250`; hover with `--crop 700:420:250:80`.
 - **Boosting:** contrast-boosted hover copies with ffmpeg `lutrgb=r='clip((val-10)*5,0,255)'` (same for g and b).
-- **Edge fits:** the round 3 blind look's `fit.mjs` fits each sheet's top edge per frame. It's worth adding to `scripts/`.
+- **Edge fits:** `npm run measure:stack -- <frames dir> <first> <last>` (scripts/stack-edges.mjs, from the round 3 blind look) fits each sheet's top edge per frame: spread and tilt, clip and piece alike.
 
 **Next step:** wait for the user's verdict on round 3. If it's "not good enough":
 1. Follow the brief's "After a not good enough".

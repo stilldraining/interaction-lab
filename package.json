@@ -19,7 +19,8 @@
     "frames:pair": "node scripts/pair-frames.mjs",
     "measure:ring": "node scripts/ring-radius.mjs",
     "probe:gl": "node scripts/probe-gl.cjs",
-    "butterfly:mask": "node scripts/butterfly-mask.mjs"
+    "butterfly:mask": "node scripts/butterfly-mask.mjs",
+    "measure:stack": "node scripts/stack-edges.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
