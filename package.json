@@ -25,7 +25,11 @@
     "frames:canvas": "node scripts/canvas-frames.mjs",
     "measure:cells": "node scripts/cell-timeline.mjs",
     "measure:cellmap": "node scripts/cell-map.mjs",
-    "media:gif": "node scripts/media-gif.mjs"
+    "media:gif": "node scripts/media-gif.mjs",
+    "queue": "node scripts/queue.mjs",
+    "export": "node scripts/export-piece.mjs",
+    "round": "node scripts/round.mjs",
+    "approve": "node scripts/approve.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

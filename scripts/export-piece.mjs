@@ -1,16 +1,29 @@
-// The export step: builds a piece's artifact page from the project's own code.
+// The export step: builds a piece's artifact page from the project's own code,
+// checks it, and keeps the checked page as the piece's next round.
 //
-//   node scripts/export-piece.mjs <piece>
+//   npm run export -- <piece> [--preview]
+//   (same as node scripts/export-piece.mjs <piece> [--preview])
 //
 // It bundles the piece's route (app/<piece>/page.tsx) with esbuild, compiles
 // app/globals.css with Tailwind against only the files that bundle uses, and
 // writes one self-contained page: the live piece on its stage, then a short
 // sheet (what it is, how it's built, libraries, the reference post) read from
-// components/<piece>/piece.json. Output: showcase/export/<piece>/index.html.
-// Publishing that file is a separate step: see showcase/export/README.md.
+// components/<piece>/piece.json, with the round number on it.
+//
+// It refuses a piece whose description fails the checklist, whose code imports
+// another piece's folder, or whose approved code has changed (scripts/piece-rules.mjs).
+// The page goes to showcase/export/<piece>/index.html (for the preview server) and
+// through the probe (scripts/probe-gl.cjs: freezes, errors, missing files, a blank
+// stage; a freeze fail is retried once). A page that passes, built from committed
+// code, is saved as round N in showcase/rounds/<piece>/round-<N>/ in the main folder
+// and in this copy, never overwriting a published round; the export prints the folder
+// to publish. Uncommitted code, an approved piece, or --preview: a preview only.
+// The whole run holds the lab's heavy-job lock (scripts/lab-lock.cjs).
 
-import { execSync, spawnSync } from "node:child_process"
+import { execSync, spawn } from "node:child_process"
+import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -18,22 +31,58 @@ import tailwind from "@tailwindcss/postcss"
 import esbuild from "esbuild"
 import postcss from "postcss"
 
+import {
+  borrowedCode,
+  changedSinceApproval,
+  checkDescription,
+  findRecord,
+  mainDir,
+  nextRound,
+  printChecklist,
+  roundDirs,
+  writeRoundFiles,
+} from "./piece-rules.mjs"
+
+const { acquire } = createRequire(import.meta.url)("./lab-lock.cjs")
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const slash = (p) => p.split(path.sep).join("/")
 const rel = (p) => slash(path.relative(root, p))
 const fail = (msg) => {
-  console.error(`export: ${msg}`)
+  console.error(`export refused: ${msg}`)
   process.exit(1)
 }
 
-const piece = process.argv[2]
-if (!piece) fail("name a piece, e.g. node scripts/export-piece.mjs particle-toggle")
+const args = process.argv.slice(2)
+const piece = args.find((a) => !a.startsWith("--"))
+const previewAsked = args.includes("--preview")
+if (!piece) fail("name a piece, e.g. npm run export -- particle-toggle")
 
 const sheetPath = path.join(root, "components", piece, "piece.json")
 if (!existsSync(sheetPath)) fail(`no sheet at ${rel(sheetPath)}`)
 const sheet = JSON.parse(readFileSync(sheetPath, "utf8"))
 const entry = path.join(root, sheet.entry ?? `app/${piece}/page.tsx`)
 if (!existsSync(entry)) fail(`no entry at ${rel(entry)}`)
+const entryDir = slash(path.dirname(rel(entry)))
+
+// The description, before anything is built.
+const descChecks = checkDescription(sheet)
+printChecklist(descChecks, rel(sheetPath))
+if (descChecks.some((c) => !c.ok)) fail(`the description in ${rel(sheetPath)} fails the checklist above. Fix the sheet and export again.`)
+
+// Its record (for the round number) and its approval.
+const recordFile = findRecord(root, piece, sheet)
+if (!recordFile) fail(`can't find the piece's record (docs/references/<post>/<concept>.md) from reference.url; add "record": "docs/references/<post>/<concept>.md" to ${rel(sheetPath)}`)
+const approval = changedSinceApproval(root, piece, sheet)
+if (approval?.changed.length)
+  fail(
+    `${piece} was approved (${approval.tag}) and its code has changed since:\n  ${approval.changed.join("\n  ")}\n` +
+      `Approved work is never overwritten: make the change as a new version beside it (a new piece folder, e.g. components/${piece}-v2/), ` +
+      `or put the approved code back with: git checkout ${approval.tag} -- ${approval.paths.join(" ")}`,
+  )
+
+// One heavy job at a time, across every worktree.
+const release = await acquire({ job: `export ${piece}` })
 
 // 1. Bundle. The route's page is mounted the way app/layout.tsx mounts it, with
 // two stand-ins: nuqs gets an in-memory adapter (an artifact can't keep a query
@@ -47,6 +96,7 @@ createRoot(document.getElementById("piece")).render(
 )`
 const built = await esbuild.build({
   stdin: { contents: mount, loader: "tsx", resolveDir: root, sourcefile: "export-mount.tsx" },
+  absWorkingDir: root, // the metafile's paths are relative to the project
   bundle: true,
   write: false,
   // Never written (write: false), but naming it lets esbuild emit a .css output
@@ -70,8 +120,26 @@ const importedCss = built.outputFiles.find((f) => f.path.endsWith(".css"))?.text
 // What went in: the project's own files, and the packages they pulled in.
 const inputs = Object.keys(built.metafile.inputs).filter((p) => !p.startsWith("<stdin>") && p !== "export-mount.tsx")
 const ownFiles = inputs.filter((p) => !p.includes("node_modules/")).map((p) => path.resolve(root, p))
-const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"))
-const direct = { ...pkg.dependencies, ...pkg.devDependencies }
+// Pieces never use each other's code.
+const borrowed = borrowedCode(built.metafile, piece, entryDir)
+if (borrowed.length)
+  fail(
+    `${piece} imports code from outside its own folder:\n  ${borrowed.map((b) => `${b.to}  (imported by ${b.from})`).join("\n  ")}\n` +
+      `Pieces never use each other's code: copy what it needs into components/${piece}/. ` +
+      `Allowed: components/${piece}/, ${entryDir}/, components/ui/, lib/, hooks/, components/theme-provider.tsx and packages.`,
+  )
+
+// The packages it lists: this copy's package.json, plus the main folder's (an install
+// through the queue lands there first).
+const pkgOf = (dir) => {
+  try {
+    const p = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"))
+    return { ...p.dependencies, ...p.devDependencies }
+  } catch {
+    return {}
+  }
+}
+const direct = { ...pkgOf(mainDir(root)), ...pkgOf(root) }
 const packages = new Map()
 // Only packages the piece's own files import: the export's mount (react-dom, the
 // nuqs stand-in) isn't the piece's choice of library.
@@ -85,6 +153,9 @@ for (const p of imported) {
   packages.set(name, version)
 }
 const libraries = [...packages].sort(([a], [b]) => a.localeCompare(b))
+const notesCheck = checkDescription(sheet, libraries.map(([n]) => n)).at(-1)
+console.log(`    ${notesCheck.ok ? "ok  " : "FAIL"}  ${notesCheck.rule}${notesCheck.ok ? "" : `: ${notesCheck.detail}`}`)
+if (!notesCheck.ok) fail(`the description in ${rel(sheetPath)} fails the checklist above. Fix the sheet and export again.`)
 
 // 2. Styles: the project's globals.css, with Tailwind scanning only the bundled files.
 const globalsPath = path.join(root, "app", "globals.css")
@@ -177,11 +248,26 @@ const git = (cmd) => {
   }
 }
 const commit = git("rev-parse --short HEAD") || "unknown"
+const fullCommit = git("rev-parse HEAD") || "unknown"
 const tracked = [entry, globalsPath, sheetPath, ...ownFiles].map((f) => JSON.stringify(rel(f))).join(" ")
 const changed = git(`status --porcelain -- ${tracked}`)
 const today = new Date().toLocaleDateString("en-CA")
 
-// 4. The page.
+// 4. Which round. Every published page is a round, and the numbers only go up: the
+// next one is after the last link in the record's made: line, or the last round saved
+// as published, whichever is higher. A round is only kept from committed code.
+const { round, made } = nextRound(root, piece, recordFile)
+const notRound = previewAsked
+  ? "you asked for a preview"
+  : changed
+    ? "some of its files have uncommitted changes (a round is kept only from committed code, so it can be traced)"
+    : approval
+      ? `it's approved (${approval.tag}), and an approved page is never republished`
+      : null
+const pageTitle = notRound ? `${sheet.title} (preview)` : `${sheet.title} (round ${round})`
+const roundLabel = notRound ? "Preview, not a round" : `Round ${round}`
+
+// 5. The page.
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
 // Sheet text is plain, with `code` in backticks.
@@ -195,7 +281,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(sheet.title)}</title>
+<title>${esc(pageTitle)}</title>
 <meta name="generator" content="Interaction Lab export step, commit ${esc(commit)}">
 <style>${css}</style>${importedCss ? `\n<style>${importedCss}</style>` : ""}
 <style>
@@ -218,7 +304,7 @@ html { --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-se
 <div id="piece"></div>
 <section class="sheet" aria-label="About this piece"><div class="in">
 <h1>${esc(sheet.title)}</h1>
-<p class="meta">${esc(sheet.kind ?? "Piece")}${ref ? ` of <a href="${esc(ref.url)}">${esc(ref.author)}'s post</a>` : ""}</p>
+<p class="meta">${esc(roundLabel)} · ${esc(sheet.kind ?? "Piece")}${ref ? ` of <a href="${esc(ref.url)}">${esc(ref.author)}'s post</a>` : ""}</p>
 <h2>What it is</h2>
 ${paras(sheet.what)}
 <h2>How it's built</h2>
@@ -248,13 +334,72 @@ console.log(`  files: ${ownFiles.map(rel).join(", ")}`)
 console.log(`  libraries: ${libraries.map(([n, v]) => `${n}@${v}`).join(", ")}`)
 if (changed) console.log("  note: some of these files have uncommitted changes")
 
-// The WebGL probe: a page whose shaders could freeze the Claude app on Direct3D 11
-// must never be published. On a fail the page is removed, so it can't be.
-const probe = spawnSync(process.execPath, [path.join(root, "scripts", "probe-gl.cjs"), outFile], { encoding: "utf8" })
-const probeLine = (probe.stdout || "").split(/\r?\n/).find((l) => l.startsWith("probe:gl")) ?? `probe:gl could not run (exit ${probe.status})`
-console.log(`  ${probeLine}`)
-if (probe.status !== 0) {
-  rmSync(outFile)
-  console.error(`export refused: the WebGL probe didn't pass, so ${rel(outFile)} was removed. Run npm run probe:gl -- <page> for details.`)
-  process.exit(1)
+// 6. The probe: a page that could freeze the Claude app, throws, misses a file or
+// draws nothing must never be published. A freeze fail is retried once (the export
+// holds the lock, so it runs alone); on a second fail the page is removed.
+const runProbe = () =>
+  new Promise((resolve) => {
+    const child = spawn(process.execPath, [path.join(root, "scripts", "probe-gl.cjs"), outFile], { env: process.env })
+    let out = ""
+    child.stdout.on("data", (d) => (out += d))
+    child.stderr.on("data", (d) => (out += d))
+    child.on("error", (e) => resolve({ code: 1, out: `probe:gl could not run: ${e.message}` }))
+    child.on("exit", (code) => resolve({ code: code ?? 1, out }))
+  })
+const verdictOf = (p) => p.out.split(/\r?\n/).find((l) => l.startsWith("probe:gl")) ?? `probe:gl could not run (exit ${p.code})`
+let probe = await runProbe()
+if (probe.code === 2 || probe.code === 3) {
+  console.log(`  ${verdictOf(probe)}\n  retrying the probe once, on its own`)
+  probe = await runProbe()
 }
+const probeLine = verdictOf(probe)
+console.log(`  ${probeLine}`)
+if (probe.code !== 0) {
+  const details = probe.out.split(/\r?\n/).filter((l) => / (THREW|FAILED|CONSOLE ERROR|RENDERER CRASHED|HARD STOP)|stopped answering|compileShader|linkProgram/.test(l))
+  for (const l of details.slice(0, 6)) console.log(`    ${l}`)
+  rmSync(outFile)
+  fail(`the page didn't pass the probe (${probeLine.replace(/^probe:gl FAIL \([^)]*\): /, "")}), so ${rel(outFile)} was removed. npm run probe:gl -- <page> shows the details.`)
+}
+
+// 7. Keep the checked page as the round: exactly these bytes, in the main folder (it
+// survives this copy being cleaned up) and in this copy (the one to publish).
+if (notRound) {
+  console.log(`  not saved as a round: ${notRound}. Preview: ${rel(outFile)}`)
+} else {
+  const dirs = roundDirs(root, piece)
+  for (const d of dirs) {
+    const j = path.join(d, `round-${round}.json`)
+    if (!existsSync(j)) continue
+    const earlier = JSON.parse(readFileSync(j, "utf8"))
+    if (earlier.artifact) fail(`round ${round} of ${piece} is already published (${earlier.artifact}) but the record's made: line doesn't list it; add it there, then export again`)
+    console.log(`  replacing round ${round}'s earlier build (${earlier.date}, commit ${String(earlier.commit).slice(0, 7)}), which was never published`)
+  }
+  const sha256 = createHash("sha256").update(html, "utf8").digest("hex")
+  const info = {
+    piece,
+    round,
+    title: pageTitle,
+    commit: fullCommit,
+    date: today,
+    exportedFrom: root,
+    record: rel(recordFile),
+    files: ownFiles.map(rel),
+    libraries: Object.fromEntries(libraries),
+    checks: { description: "passed", borrowedCode: "none", probe: probeLine },
+    sha256,
+    artifact: null,
+    published: null,
+  }
+  const folders = writeRoundFiles(dirs, round, html, info)
+  for (const f of folders) {
+    const got = createHash("sha256").update(readFileSync(path.join(f, "index.html"))).digest("hex")
+    if (got !== sha256) fail(`the saved copy at ${f} doesn't match what was checked (sha256 ${got})`)
+  }
+  console.log(`  round ${round} saved (the record lists ${made} published round${made === 1 ? "" : "s"})`)
+  console.log(`  publish this folder: ${folders.at(-1)}`)
+  console.log(`    as a new artifact titled "${pageTitle}"; its index.html has sha256 ${sha256}`)
+  console.log(`    (after publishing, the artifact's index.html should show the same sha256)`)
+  if (folders.length > 1) console.log(`  kept for good in the main folder: ${folders[0]}`)
+  console.log(`  then record the link: npm run round -- published ${piece} <artifact link>`)
+}
+release({ exit: 0 })
