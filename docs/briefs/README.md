@@ -43,6 +43,7 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 **Talking to the user**
 - **The user talks in the main thread and the Lab Inbox.** Questions, reviews, and anything that costs money or needs an account go to the main thread.
 - **Making is the exception.** When the user wants quick back-and-forth to tune a piece, they may talk to Making directly. Making writes their words, verbatim, into the concept's "What we made from it".
+- **Load heavy shader pages headless first.** A big custom WebGL shader can take over a minute to compile on Windows (Direct3D 11), and that freezes the whole Claude app: Liquid Charts glass crashed it three times on 2026-12-03. Open a page with a large raymarched or custom shader in headless Chrome under a time limit first (playwright-core is installed), and only open it in the browser pane once it loads quickly there.
 - **Installs:** free packages from the official registry are fine, pinned to an exact version and recorded in the catalogue. Spending money or creating an account always needs the user's yes, asked in the main thread.
 
 ## Order for the first run
