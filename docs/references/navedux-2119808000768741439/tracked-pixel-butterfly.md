@@ -187,6 +187,12 @@ No audio track.
 - **The wave:** linear, 28 px + 410 px/s, which matches the clip's pink-ring radius within ~1–2 frames. On the scan half: a cyan rim, a pink core, cyan behind, then a dimmed gap. On the rendered half: a lavender band.
 - **HUD:** the 25 points, the 9 coordinate labels in screen px, the hindwing boxes (translated only), the corner label, and the LOCK/TARGET box.
 
+**Update (piece thread local_577f87b4, 2026-12-03, cut off by the usage limit):** steps 1–9 are now coded and committed (WIP, not checked frame by frame):
+- the mask was regenerated at y = 406.4 + 9.45j, and `butterfly:mask` now also writes each rendered cell's colour, sampled from the clip's rest frame (the draft's cores were too pale: #5277f1 against the clip's #4386ff), plus a scan green level per cell;
+- the config and draw loop were rewritten: the measured flap width curve, lift, the navy cells lighting, the bob, the flap schedule with the pause after waves, the drift (0.11×, τ 22 frames, no turn: measured, the wingtips move with the body), the HUD (LOCK only with no pointer, no easing, tab offsets, greys by element), the hindwing boxes following the fold, pings on tracked points, the wave's profile (r0 50, 390 px/s at the front), and the arrow cursor.
+- **Known bugs:** the two pings that start on frame 1 show on the wrong points (check `ping.start` indices against `points`); the antennae and the text sizes aren't compared yet.
+- **Next:** fix those, then step 10 (piece.json) and step 11 (self-check, gate, export round 2 as a new artifact). The clip's frames at 60 fps are in `reference/x-navedux-2119808000768741439/f60/`. To export from a worktree, junction its `node_modules` to the main folder's first.
+
 **What's left, in order** (the merged list above has the measurements):
 1. **The grid:** regenerate the mask at the measured row pitch with `npm run butterfly:mask -- <rest frame>` (defaults y0 406.4, dy 9.45). Set `grid` in `butterfly-config.ts` to match.
 2. **The HUD:**

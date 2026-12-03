@@ -1,95 +1,137 @@
 // Navedux's tracked pixel butterfly, measured from the clip (1080 × 1080, a true
 // 60 fps). Laid out in the clip's own pixels and scaled to fit; the coordinate
-// labels read in those pixels, as in the clip. Second study, 2026-12-03.
+// labels read in those pixels, as in the clip. Round 2, 2026-12-03: every value
+// here is measured on the clip's frames unless it says "estimated".
 
 export const stage = 1080
+const f = (frames: number) => frames / 60 // the clip's frames, in seconds
 
 // The cells sit on a fixed screen grid: columns at x = 7k + 3.5, rows at
-// y = 405 + 9.5j (measured from the phase of the cores across the wing). The
-// butterfly moves and turns; the grid doesn't, so the wing is re-sampled onto it.
-export const grid = { x0: 3.5, dx: 7, y0: 405, dy: 9.5 }
+// y = 406.4 + 9.45j (fitted over the whole wing on two frames). The butterfly
+// moves and folds; the grid doesn't, so the wing is re-sampled onto it each frame.
+// wing-mask.ts must be generated on the same grid (npm run butterfly:mask).
+export const grid = { x0: 3.5, dx: 7, y0: 406.4, dy: 9.45 }
 
-// The body: two columns centred at x ≈ 539 (the antenna tips' midpoint at rest).
-export const body = { x: 539, y: 545, top: 500, bottom: 690 }
+// The body: two bright columns at x 535.5 and 542.5 (k = 76, 77) and a dimmer
+// column either side, from y ≈ 501 to 680. The HUD locks onto (541, 545).
+export const body = { x: 539, y: 545, top: 501, bottom: 690, lock: { x: 541, y: 545 } }
 
-// The butterfly drifts toward the pointer: with the pointer out at the right the
-// body moved ~50 px right (antenna tips, the hindwing boxes and both wings with it),
-// ~18 px left with the pointer at the left, and up to ~20 px up or down with its
-// height. The wings are held at ~35° to the screen (a shallow V) and turn a little
-// with it. A flap turns both wings ~34° further (the wingtip 893 → ~697).
-export const pose = {
-  rest: (35 * Math.PI) / 180,
-  yaw: (6 * Math.PI) / 180, // at most
-  yawReach: 320,
-  shift: { x: 0.15, maxX: 55, y: 0.06, maxY: 20 },
-  follow: 2.2, // per second: it eases after the pointer over ~0.5 s
-}
+// The butterfly drifts toward the pointer by ~0.11 × its offset from the body,
+// lagging with a time constant of ~22 frames, and glides back the same way (a
+// half-life of ~15 frames) when the pointer leaves. It doesn't turn.
+export const drift = { gain: 0.11, lag: f(22) }
 
-// Flaps come in bursts: four, ~1.2 s apart, then a rest of ~7 s (measured: deepest
-// folds at 0.65, 1.8, 3.0, 4.2 s, then none until 11.4 s). Each folds ~0.5 s and
-// opens ~0.45 s (the wingtip 893 → 697 over frames 9–39, back by 65). A click on
-// the body flaps too.
+// The flap: the right wing's width past the body on the first flap, every few
+// frames from its start, against its width at rest (353 px): 347, 340, 312, 277,
+// 228, 200, 172, 159, 179, 208, 250, 298, 333, 354, 360. The fold lifts the wing
+// (the forewing tip ~28 px, the bottom ~19 px) and lightens it toward
+// lavender-white; the dark navy cells by the body light blue.
 export const flap = {
-  angle: (34 * Math.PI) / 180,
-  fold: 0.5,
-  open: 0.45,
-  burst: 4,
-  every: 1.18,
-  rest: 6.25, // last fold of a burst to the next burst's first: ~7.2 s
-  first: 0.17, // the first fold starts here, deepest at ~0.65 s
-  light: 0.5, // how far a fully folded wing lightens toward lavender (brightness 113 → 142)
+  width: [
+    [0, 1], [2, 0.975], [6, 0.89], [10, 0.79], [14, 0.655], [18, 0.57], [22, 0.49], [26, 0.45],
+    [30, 0.51], [34, 0.59], [38, 0.71], [42, 0.85], [46, 0.945], [50, 1.005], [52, 1.02], [58, 1],
+  ] as [number, number][],
+  every: 1.15, // flap starts ~69 frames apart (f12, 84, 153, 215)
+  first: f(11),
+  afterWave: 1.35, // none while a wave runs, and for ~82 frames after it ends
+  lift: 28,
+  light: 0.8, // how far a fully folded wing mixes toward `ink.lit`
+  boxSqueeze: 0.85, // the hindwing boxes narrow a little less than the wings (53% at full fold)
 }
 
-// The 25 tracked points, at rest, in the clip's px (found as 13 px squares on the
-// first frame). The labelled ones carry their coordinates, as in the clip.
+// The whole butterfly bobs ±5 px with the flaps: lowest ~8 frames after a flap
+// starts, highest ~15 frames after full fold.
+export const bob = { amp: 5, low: f(8), period: f(68), hold: f(76), settle: 0.5 }
+
+// The 25 tracked points at rest, in the clip's px (14 px squares on the first
+// frame). The 9 labelled ones carry their own screen coordinates.
 export const points: [number, number, boolean][] = [
   [866, 359, true], [785, 365, false], [814, 372, false], [876, 378, false],
   [706, 397, false], [734, 398, true], [639, 442, true], [666, 437, false],
   [685, 594, false], [708, 615, true], [762, 626, false], [777, 653, false], [812, 683, true],
   [281, 419, false], [318, 441, false], [307, 478, true], [373, 504, false], [461, 489, false],
-  [435, 533, true], [314, 537, false], [517, 516, false],
+  [435, 533, true], [314, 537, false], [375, 628, false],
   [343, 719, true], [437, 708, false], [423, 745, true], [412, 767, false],
 ]
 
-// Colours, sampled where marked.
+// The hindwing boxes at rest: 1 px rectangles round each hindwing, with a label
+// tab on the top edge (left + 1, 26 px above, 20 tall). They move and narrow with
+// their wing.
+export const regions = [
+  { label: "HINDWING L", x0: 291, x1: 500, y0: 608, y1: 789 },
+  { label: "HINDWING R", x0: 581, x1: 790, y0: 608, y1: 789 },
+]
+
+// Colours, sampled from the clip. The rendered cells' own colours come from the
+// clip's rest frame, cell by cell (wing-mask.ts).
 export const ink = {
   stage: "#010101",
-  grid: "rgba(255,255,255,0.03)",
-  // Rendered cores from the body out (sampled along three rows): blue, periwinkle,
-  // violet, then pink at the rim.
-  wing: ["#3478ff", "#5279f5", "#6e74f2", "#8a6ef6", "#b26de8", "#ec7cff"],
-  // Every other column is a little duller (sampled: #3286ff beside #3363b5).
-  dullColumn: 0.72,
-  bodyCell: "#4a7cff",
-  bodyBright: "#d9e6ff",
-  // The colour a cell turns as it faces the light (the fold) or the wave crosses it.
-  lit: [214, 206, 255],
-  // Scan half.
-  scan: "#0a5034", // the dim blocks (sampled #005736 at a cell's brightest)
-  mint: "#5ef0b0",
-  antenna: "#c8c8f0",
-  hud: "rgba(200, 200, 214, 0.4)",
-  hudText: "#c8c8d0",
-  box: "#5ee0c8",
-  // The wave: a pink edge and cyan behind it on the scan, a lavender-white band on
-  // the rendered half; the scan stays lit teal behind it for a while.
-  wavePink: [255, 106, 192],
-  waveCyan: [64, 232, 208],
+  grid: "#0d0d0d", // 1 px every 96 px
+  lit: [206, 202, 246], // a fully folded wing turns pale lavender-white (#cac9f5 / #dcc5f6)
+  navyLit: [92, 105, 208], // the navy cells by the body in the fold (#5c69d0)
+  scan: [26, 56, 44], // a scan cell at its brightest (#1a382c, averaged over 390 cells)
+  sparkle: [[108, 176, 137], [123, 161, 138], [118, 248, 161], [165, 243, 212]],
+  antenna: "#c5c5e1",
+  line: "rgba(226, 226, 236, 0.4)", // the tracking lines, peak #646464–#737373
+  point: "#b0b0c6", // the tracked points' squares
+  rect: "#363636", // the hindwing rectangles
+  tab: "#55555c", // the label tabs' borders
+  corner: "#3a3a3e", // the corner label's border
+  box: "#6ae4c0", // the hub box
+  tick: "#78a297",
+  text: { lock: "#ceceda", coords: "#b5b3bd", region: "#a9a7bb", corner: "#83818b" },
 }
 
+// Cells, from their averaged profile on the rest frame: a 2 × 7 core at full
+// colour inside a dim block that fills the 7 px column (~0.3 of the core), with a
+// soft glow. The scan's cells are softer and dimmer, 5 px wide.
 export const cells = {
-  core: { w: 2, h: 7 }, // the bright core, measured
-  block: { w: 7, h: 7.5, alpha: 0.2 }, // the dim block round it, touching its neighbours along the row (blue ~45 against ~200)
-  scan: { w: 6.5, h: 6 }, // soft green blocks, nearly touching along the row
-  flicker: { share: 0.05, life: [0.18, 0.6] as [number, number] },
-  pings: { every: 0.35, life: 0.45, radius: 2 }, // small rings of lit cells, in cells
+  core: { w: 2, h: 7 },
+  block: { w: 7, h: 8, alpha: 0.28 },
+  scan: { w: 5, h: 8, alpha: 0.55 },
+  glow: { blur: 2, alpha: 0.45 },
+  // Sparkles: random scan cells switch hard to mint for 4–8 frames, sometimes 2–3
+  // along a row; others switch off for a while.
+  sparkle: { share: 0.035, off: 0.03, frames: [4, 8] as [number, number] },
 }
 
-// The wave: its pink edge starts ~28 px out and grows at a steady ~410 px/s (the
-// median radius of its pink cells, frame by frame on the first click: 42 px one
-// frame in, 83 at 7, 121 at 13, 162 at 19, 198 at 25). It lights the whole wing's
-// outline, not only the cells the scan shows.
-export const wave = { r0: 28, speed: 410, life: 1.5, fade: 0.5, pink: 10, cyan: 28, gap: 50, band: 50 }
+// The click wave: a filled disc on the press frame (pink-white, a cyan rim at
+// r ≈ 50), then a ring whose front grows ~6.5 px a frame (W1: r ≈ 160 at +16
+// frames, 340 at +46, 470 at +66). Across the ring, from its front inward (px):
+// a cyan front, a pink-white core, a violet (scan: teal) back, then a dark wake
+// (scan cells off, rendered cells at ~65%) that recovers. Only cells inside the
+// butterfly's outline light.
+export const wave = {
+  r0: 50,
+  speed: 390,
+  front: 10,
+  core: 38,
+  back: 54,
+  wake: 120,
+  recover: 172,
+  wakeDim: 0.65,
+  rendered: { front: [150, 230, 236], core: [242, 192, 242], back: [156, 115, 236] },
+  scan: { front: [70, 238, 236], core: [238, 160, 234], back: [27, 184, 180] },
+}
 
-// The HUD box sits on the pointer (it's under the cursor's tip in every frame).
-export const hud = { box: { w: 52, h: 37 }, tick: 8, follow: 40 }
+// Pings: one tracked point at a time lights up, 1–3 at once, each ~27 frames.
+// Its box turns teal and grows to ~25 px, then shrinks back to 14 px grey over
+// ~15 frames; the cells in it light; a rounded-square ring of cells grows from
+// ~15 to ~45 px across (frames 3–14) and dims to dark teal by frame 27.
+export const ping = {
+  life: f(27),
+  max: 3,
+  gap: [0.12, 0.55] as [number, number],
+  box: 25,
+  ring: [15, 45] as [number, number],
+  cyan: [80, 236, 236],
+  teal: [20, 120, 112],
+  pink: [249, 200, 240],
+  // Running on the clip's first frame: (375, 628) 14 frames in, (812, 683) 2 in.
+  start: [[20, f(14)], [12, f(2)]] as [number, number][],
+}
+
+// The HUD: a 53 × 35.5 box centred on the pointer with no easing (on the body,
+// reading LOCK, only when there's no pointer), 7 px ticks out of its sides, and a
+// label tab at +34.5 / −32.5 from its centre with an opaque black fill.
+export const hud = { box: { w: 53, h: 35.5 }, tick: 7, tab: { dx: 34.5, dy: -32.5, h: 20 } }
