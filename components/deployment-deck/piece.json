@@ -9,7 +9,7 @@
   "how": [
     "Motion runs the deck. Every stage is one card that moves between places: cards still to come peeking below, the front, then rows one to three above, each scaled a step smaller. Each hand-over follows paths measured from the clip frame by frame: the old card's 3D tilt and lift, the new card's rise into place and the deck re-centring as it grows.",
     "The LED track is a canvas of ~179 × 16 cells, the clip's grid. Cells behind the fill edge are lit where a drifting chevron density beats each cell's own threshold, so they toggle in place as the clip's do. They pack denser and brighter towards a solid edge column, ahead of which the colour hazes out into grey cells that twinkle. The fill follows the clip's measured ease, 0.959·(1 − e^(−1.4u)).",
-    "Stage times, colours, log lines and their timestamps are the clip's. The stage glyphs are drawn from its full-resolution frames. Built rather than adapted from Skecher UI's deployment-process, whose look was further from the clip; this also keeps unlicensed code out of the published page."
+    "Stage times, colours, log lines and their timestamps are the clip's. The stage glyphs are drawn from its full-resolution frames. Built rather than adapted from Skecher UI's deployment-process, whose look was further from the clip."
   ],
   "libraryNotes": {
     "motion": "every hand-over, the row washes, the blur swaps and the summary",
