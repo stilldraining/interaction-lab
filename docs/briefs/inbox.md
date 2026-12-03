@@ -26,6 +26,7 @@ The user pastes references here: an X post, a video or an image. For each one:
      - Use `start_session` as a proposal card (nothing runs until the user clicks it). Title: "Make <piece name>" (or "Remix …"). The prompt is short and stands alone: "You are the piece thread for <piece>. Read `C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md` first, then the concept file `<full path>`, all of it. Task: <replicate | remix>. The user's words: <verbatim, if any>." Don't paste the analysis; the thread reads it.
      - Tell the user in one line that the card is there to click.
      - The thread messages you when it starts. If it doesn't, once the user has clicked, tell the main thread.
+     - **Keep it top level.** Piece threads detach themselves first (piece.md). As a backstop, when a thread you started says it has begun, check `list_sessions` {"linked": true}; if it's still nested under you, run `detach_session` on it. Never archive it; the user decides that.
    - **The main thread may also ask you for a card** (for a piece that already exists, or to continue a lost piece thread). Make it the same way, with the task it gives.
 6. **Never make anything yourself.**
 7. **Correct analyses in place.** When a piece thread's notes show an analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top. Read the latest version from the main folder first, make the fix in your copy, commit it, and tell the main thread to bring it across.
