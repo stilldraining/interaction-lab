@@ -8,8 +8,8 @@ drawn_with: [Plain UI, Dots]
 material: [Matte, Glow]
 motion_feel: [Smooth]
 libraries: [Skecher UI, Motion]
-status: Making
-made: []
+status: In review
+made: [https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy]
 analysed: 2026-12-02
 ---
 
@@ -173,4 +173,23 @@ No audio track.
 
 ## What we made from it
 
-*(Empty until something is made.)*
+### 2026-12-02: replica, https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy
+
+Built at `app/deployment-deck/` and `components/deployment-deck/`. Checked against the clip at its working size (a third of 3272 × 2160), at three moments side by side: mid-Installing (6.0 s), Deployed (17.5 s) and the failed run (30.5 s).
+
+- **Matched:**
+  - **The deck:** the geometry (front card 565 × 130, 30 px rows each 10 px narrower per side, at most three, cards still to come peeking below), the surfaces (page #040404, card #161616) and the controls 60 px below.
+  - **Timings:** the clip's stage times (2.4, 1.9, 3.8, 4.6, 2.7 s, measured from its own timeline), with the Deployed card at ~15.4 s.
+  - **Stage colours:** each is the brightest of its LED cells in the clip: cyan #4b9ab9, violet #a491d4, magenta #b65a8c, amber #b99a40, green #74c3a0, and failure red #eb5271.
+  - **Copy:** every log line, the clock from 11:34:27.231, the chips and "Ready in 15s", and "Building failed after 2.8s" with the red border, title and ×.
+  - **The LED track:** the clip's fine grid (~178 × 16 cells) with dithered chevrons, a solid bright edge, a glow ahead of it, grey cells with twinkles and an igniting spark. Red static on failure.
+  - **Motion:** the fold into a row with a wash of the stage colour, the next card rising in, the blur swaps, the chips blurring in one by one, and the check popping in.
+- **Changed from the recipe, and why:** built ourselves (Motion and a canvas track), not adapted from Skecher UI's `deployment-process`. Seen running in `/lab/skecher-ui`, Skecher's version reads as outlined, overlapping cards, where the clip has clean filled rows. The clip's LED grid is also much finer than Skecher's. Building it ourselves also keeps an unlicensed file out of the published page.
+- **Corrected from the analysis:** the LED grid is ~178 × 16 cells on a ~2.9 px pitch, not ~122 × 10.
+- **Fell short, still different:**
+  - **Icons:** the clip's are small filled duotone glyphs; ours are Lucide line icons.
+  - **Log timing:** the lines are spaced evenly through each stage. The clip's swap points were hard to read from the frames, so they're estimated.
+  - **Small offsets:** the deck sits a few pixels lower and to the right of the clip's on the page. The title type is Geist; the clip's may be Inter.
+  - **Not checked:** reduced motion, phones and the artifact viewer itself.
+- **What it took:** frame captures on a frozen clock showed half-finished swaps until Motion's browser-run animations were switched off in the capture script (`npm run record` does the same). That's worth knowing for every Motion piece checked this way.
+- **Learned about libraries:** Skecher UI's `deployment-process` was close in structure but not in look. I've told Libraries.
