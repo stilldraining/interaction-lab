@@ -6,10 +6,10 @@ licence: MIT (LICENSE file credits Ryan Cuff with portions by Saurabh Chauhan; G
 cost: free (54 components); Pro $99/year or $159 lifetime; Studio from $750
 layers: [behaviour, motion]
 install: null
-status: candidate
+status: tried
 verdict: try
 good_for: [Dynamic island and morphing search layout animations, Hold-to-confirm and pull-to-refresh gestures, Notification stacks and expandable tabs, AI streaming and loading states]
-tried_on: null
+tried_on: 2026-12-03
 example: null
 ---
 
@@ -21,9 +21,12 @@ Made by rjcuff (copyright Ryan Cuff, as in the LICENSE). React components with s
 
 ## How to recognise it
 
-- **On screen:** A pill that reshapes between live-activity views, a circular search button that grows into a text field, a deck of notifications that fans out on hover, a theme switch that reveals the new theme as a growing circle, digits that roll one at a time.
-- **Gives it away:** Registry descriptions are unusually specific about behaviour ("the same element reshaping via layout animation"), and a block of AI-interface parts: streaming-text, tool-approval, reasoning-disclosure, agent-loading-states.
-- **From its own demos** (read from its pages, not seen running): https://easeui.dev
+- **On screen** (notification-stack, seen in a comparison build on 3 December 2026): a card with flat blank sheets peeking behind it. On dismiss, the card fades and shrinks slightly in place in about 0.15 s, and the next card springs up from well below the stack. On hover the stack opens into a flat vertical list.
+- **Gives it away:**
+  - A fade-and-shrink exit.
+  - The next card rising from below rather than coming forward from behind.
+  - Sheets that never move.
+- **Our frames:** `app/lab/compare/toast/easeui/` (comparison build).
 
 ## What it can do, and what it can't
 
@@ -37,7 +40,11 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 
 ## What we made with it
 
-Nothing yet. Found in the shadcn registry directory pass (`@easeui`).
+A comparison build, 3 December 2026: `app/lab/compare/toast/easeui/` (notification-stack, restyled through slots we added).
+
+## Not this
+
+- **For a stack whose card falls and the next comes forward** ([toast-stack comparison](comparisons/toast-stacks.md), 5th of 6, 3/10). Its exit is an opacity fade plus scale 0.96, hard-coded at 0.15 s. Only the top item is mounted while collapsed, so the next card is a fresh mount that rises from below, and the sheets are empty shapes.
 
 ## When to reach for it
 

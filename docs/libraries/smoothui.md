@@ -81,6 +81,10 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
 - **A foil trading card** for SmoothUI, with pattern buttons.
 - **A shader reveal** cycling through four lab routes, with all eight variants.
 
+## Not this
+
+- **For a stack whose card falls away** ([toast-stack comparison](comparisons/toast-stacks.md), 4th of 6, 4/10). Time Machine's exit is fixed: the card drops by twice `offsetY`, scales up to 1 + 2 × `scaleStep` and fades on a 0.25 s ease-out, with no tilt or blur. The two cards' text overlaps for about two frames. The rest layout is right.
+
 ## When to reach for it
 
 - **The depth stack with focus pull:** `time-machine-stack`.

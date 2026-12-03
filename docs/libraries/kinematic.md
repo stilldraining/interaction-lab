@@ -37,6 +37,10 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 Nothing yet. Candidate from the shadcn registry index (`@kinematic`), passed on by the main thread.
 
+## Not this
+
+- **For a stack of cards** ([toast-stack comparison](comparisons/toast-stacks.md), ruled out at screening, 3 December 2026): it's one live-activity surface that morphs between states, not a deck.
+
 ## When to reach for it
 
 The "toast that morphs into an island" idea, already built. Compare with [affectUI](affect-ui.md)'s stack, Ding and Cloudlet. Try `activity`, then `activity-timer`.

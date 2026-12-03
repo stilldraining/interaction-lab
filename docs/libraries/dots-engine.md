@@ -6,10 +6,10 @@ licence: MIT with the Commons Clause (you can use it in any app but not sell the
 cost: free
 layers: [field, motion]
 install: null
-status: candidate
+status: tried
 verdict: try
 good_for: [generative dot-matrix patterns, Game of Life and flocking dot grids, dot loaders and progress marks, dot text and morphs]
-tried_on: null
+tried_on: 2026-12-03
 example: null
 ---
 
@@ -21,9 +21,12 @@ Made by the author linked on the site as dobroslav_dev. The homepage shows an En
 
 ## How to recognise it
 
-- **On screen:** grids of small dots that animate into spinners, orbiting rings, scanning sweeps, rippling waves, equaliser bars, raining dots and flocks, in square, round, hex or ring layouts.
-- **Gives it away:** everything is one uniform dot grid with brightness changes only, and it can morph between patterns and render dot text such as clocks and departure boards.
-- **From its own demos** (read from its pages, not seen running): https://dotsengine.dev
+- **On screen** (`dot-matrix` with a custom scene, seen in a comparison build on 3 December 2026): perfectly uniform round dots on a lattice with no glow, each dot's size, light and tint set per cell. Transitions between tints pass through in-between colours, so a sweeping white band picks up grey-green dots at its edge.
+- **Gives it away:**
+  - Very even, glow-free dots.
+  - Clean bands with a few in-between dots at their edges.
+  - Loops that repeat on a short cycle, because the scene is baked ahead.
+- **Our frames:** `app/lab/compare/terrain/dots-engine/` (comparison build).
 
 ## What it can do, and what it can't
 
@@ -38,7 +41,11 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 
 ## What we made with it
 
-Nothing yet. Found in the shadcn registry directory pass (`@dots-engine`).
+A comparison build, 3 December 2026: `app/lab/compare/terrain/dots-engine/` (`dot-matrix` with a `ScenePattern` on an 80 × 100 lattice).
+
+## Not this
+
+- **For a long or live dot animation** ([dot-field comparison](comparisons/dot-fields.md), 4th of 8 by eye, but the closest flash curve on the numbers). It bakes the scene ahead at 30 fps: a 6 s loop took 45 s, and baking synchronously blocked the page for about 10 s on load. Its worker bake doesn't finish under a frozen clock. It needs the beta `@ui-sdk` packages.
 
 ## When to reach for it
 

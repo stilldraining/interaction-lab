@@ -6,10 +6,10 @@ licence: MIT per the site; the GitHub repo shows no licence
 cost: free; a Sponsors page exists
 layers: [behaviour, motion, material, sound]
 install: null
-status: candidate
+status: tried
 verdict: try
 good_for: [tactile hardware-style widgets, cursor-reactive liquid and ASCII effects, spring sliders and wheel inputs, isometric card stacks]
-tried_on: null
+tried_on: 2026-12-03
 example: null
 ---
 
@@ -21,9 +21,13 @@ Made by Syed (Abu Shaid), a developer in Dhaka, as a personal portfolio plus com
 
 ## How to recognise it
 
-- **On screen:** hardware-like widgets with bezels, dials and dot-matrix readouts; a spotlight cone sweeping over an ASCII field; blobby gooey text that swells under the cursor; stacked isometric cards that lift on hover; a deck of cards flicked to the back.
-- **Gives it away:** a dark Swiss-editorial and retro-hardware look with spring physics and small clicks, applied to unusual controls (number wheel, FM tuner, thermal receipt).
-- **From its own demos** (read from its pages, not seen running): https://syed.flinkeo.online/components
+- **On screen** (task-notification-stack, seen in a comparison build on 3 December 2026): a compact card about 150 px tall with a double bezel (a charcoal outer ring around a darker panel). It has round "…" and "×" buttons on its top edge, a bell-icon Skip and a glossy green Done pill with a scalloped check. Its sheets stack below it about 18 px apart. Skip sinks and fades the card while the next one springs up, overlapping it for a few frames.
+- **Gives it away:**
+  - The double bezel.
+  - The "…" and "×" buttons.
+  - The green Done pill.
+  - Sheets below rather than above.
+- **Our frames:** `app/lab/compare/toast/abushaidislam/` (comparison build).
 
 ## What it can do, and what it can't
 
@@ -37,7 +41,11 @@ From its site, repo and registry index, Coverage gaps (3 December 2026). **Not t
 
 ## What we made with it
 
-Nothing yet. Found in the shadcn registry directory pass (`@abushaidislam`).
+A comparison build, 3 December 2026: `app/lab/compare/toast/abushaidislam/` (`task-notification-stack`, verbatim).
+
+## Not this
+
+- **For a task-card stack like a1x45h's** ([toast-stack comparison](comparisons/toast-stacks.md), last of 6, 1.5/10). Its sheets stack downward from a bottom origin, with no prop to flip that. The card's size and layout are fixed, and Skip is a snooze that slides 26 px and fades, with no tilt or blur.
 
 ## When to reach for it
 

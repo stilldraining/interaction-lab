@@ -95,6 +95,10 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
 - **Violet scatter:** `Voronoi` with dark cells and a lit `colorGap` (pink edges, teal glow). It reads as a cell-wall network; the reference is closer to scattered squares along flow lines.
 - **Orange lattice walkers:** `NeuroNoise` in orange as the nearest match. Not a match; needs custom GLSL.
 
+## Not this
+
+- **As the dither for a multi-tone dot map** ([dot-field comparison](comparisons/dot-fields.md), 6th of 8, 3 December 2026). Stock `Dithering`, `DotGrid` and `HalftoneDots` take no per-cell input, so they can't draw a coastline or a timed flash. With our own GLSL on `ShaderMount` it drew round dots, but at equal budget the interiors came out dark and the flash blobby and early. Use it as a canvas for our GLSL, and prefer Canvas 2D for cell maps.
+
 ## When to reach for it
 
 - **Use it for:**

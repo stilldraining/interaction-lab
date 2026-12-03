@@ -35,6 +35,10 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 Nothing yet. Candidate from the shadcn registry index (`@cloudlet`), passed on by the main thread.
 
+## Not this
+
+- **For a card stack that one card falls out of** ([toast-stack comparison](comparisons/toast-stacks.md), ruled out at screening, 3 December 2026). The toaster collapses to a pill and morphs into an "Island". Its stack behaviour lives in the npm package `@cloudlet/toast` 1.6.0; the registry item is a thin wrapper.
+
 ## When to reach for it
 
 Morphing notification surfaces. Compare with [Ding](ding.md), [Kinematic](kinematic.md) and [affectUI](affect-ui.md). Try `toaster` and `onboarding`.

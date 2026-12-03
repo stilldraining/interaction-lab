@@ -48,6 +48,12 @@ Dot-matrix React components in the style of Nothing OS, by Ahmad Raza (MrReal). 
 
 `app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. `DotText` (our SVG renderer over `textCells`) spells "EDGE · LONDON" at the top.
 
+A comparison build, 3 December 2026: `app/lab/compare/terrain/doto/`, with a forked `dot-canvas` in `components/lab-vendor/doto-ui/compare/`.
+
+## Not this
+
+- **For a large dot map** ([dot-field comparison](comparisons/dot-fields.md), 3rd of 8, 7/10). Its `dot-canvas` is a fixed 232 × 288 widget with a 10 px grid, its own "N" glyph and no props. It had to be forked into plain canvas dots, so nothing of Doto UI shows in the result.
+
 ## When to reach for it
 
 The LED dot-matrix part in Nothing OS style. Try `dots` and `dotfont` first, then `hold-confirm`.

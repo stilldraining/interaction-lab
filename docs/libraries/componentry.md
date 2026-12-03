@@ -6,10 +6,10 @@ licence: MIT
 cost: free
 layers: [motion, field, material]
 install: null
-status: candidate
+status: tried
 verdict: try
 good_for: [dither and ASCII image effects, WebGL liquid and glass backgrounds, cursor trails and magnetic fields, scroll choreography and text morphs]
-tried_on: null
+tried_on: 2026-12-03
 example: null
 ---
 
@@ -21,9 +21,13 @@ Componentry is a set of interactive React and Tailwind components credited to ha
 
 ## How to recognise it
 
-- **On screen:** Dithered gradient fields, images rebuilt from ASCII characters, liquid WebGL hero backdrops, grids of lines turning to face the pointer, image trails behind the cursor.
-- **Gives it away:** Items like `ascii-effect`, `dither-prism-hero`, `pixel-canvas`, `magnet-lines` and `spectral-ribbon` (a rainbow-fringed light ribbon on pure black).
-- **From its own demos** (read from its pages, not seen running): https://componentry.fun
+- **On screen** (`dithered-logo`, seen in a comparison build on 3 December 2026): a mosaic of filled square tiles, each with a 1–2 px dark seam, so any image reads as a spreadsheet-like grid. Edges are hard stair-steps, not dithered dots.
+- **Gives it away:**
+  - Square tiles with visible seams.
+  - One colour per layer.
+  - Changes that arrive in pairs of frames, because each new image decodes before it shows.
+- **Not seen yet:** its other items.
+- **Our frames:** `app/lab/compare/terrain/componentry/` (comparison build).
 
 ## What it can do, and what it can't
 
@@ -38,7 +42,11 @@ From its site, repo and registry index, Registries 101–200. **Not tried yet.**
 
 ## What we made with it
 
-Nothing yet. Found in the shadcn registry directory pass (`@componentry`).
+A comparison build, 3 December 2026: `app/lab/compare/terrain/componentry/` (eight `DitheredLogo` layers fed per-cell masks).
+
+## Not this
+
+- **For a dot field** ([dot-field comparison](comparisons/dot-fields.md), 7th of 8, 3.5/10). `dithered-logo` draws only squares (`fillRect`), takes only an image, one colour per instance, and never redraws on its own. Every change is a new image, decoded asynchronously, so motion lags a frame and steps in pairs.
 
 ## When to reach for it
 

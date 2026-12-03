@@ -36,6 +36,10 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 
 Nothing yet. Candidate from the shadcn registry index (`@ding`), passed on by the main thread.
 
+## Not this
+
+- **For a stack of cards** ([toast-stack comparison](comparisons/toast-stacks.md), ruled out at screening, 3 December 2026): it's one spring toast that morphs in place, with no deck behind it.
+
 ## When to reach for it
 
 A single toast that morphs rather than stacks. Compare with [affectUI](affect-ui.md)'s stack, [Cloudlet](cloudlet.md) and [Kinematic](kinematic.md).

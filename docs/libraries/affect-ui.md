@@ -63,6 +63,10 @@ Tried on 2 December 2026 with `@affectui/notification-stack` through shadcn 4.21
 - **Controls:** "Add notice", "Reset", and an "Our tokens / Stock" toggle.
 - **Readout:** a list of what was dismissed.
 
+## Not this
+
+- **For a stack whose cards leave by a specific fall** ([toast-stack comparison](comparisons/toast-stacks.md), 3rd of 6, 5.5/10, the best kit). Notification Stack's leaving card is removed by a hard-coded 320 ms timer, so a longer fall is cut off. Sheets sit below via inline transforms and z-index; putting them above needs `!important` overrides. It has no content slot, and its CSS transitions don't follow a frozen clock.
+
 ## When to reach for it
 
 - **A dismiss stack or notification pile:** this one, themed with `--aui-*`.

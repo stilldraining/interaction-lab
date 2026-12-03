@@ -52,6 +52,10 @@ Animated React components for dark interfaces (original shaders, physical motion
 
 `app/lab/instrument-panel/`, at http://localhost:3010/lab/instrument-panel: an instrument panel built from registry batch 1 (Crucible, Doto UI, Tactile UI, Cult UI, Bevel, Soundza and the SmoothUI stepper). Sound is off until its switch is on. Contour is the panel's backdrop behind the odometer; Sonar and Stipple are two of its three tiles.
 
+## Not this
+
+- **For a dot map with coastlines** ([dot-field comparison](comparisons/dot-fields.md), last of 8, 1.5/10). `stipple` draws square Bayer blocks (`pixelSize` 2–16, whole pixels) over its own drifting fbm noise. It takes no map, so there are no shorelines or held-still land, and no round dots, sizes or twinkles.
+
 ## When to reach for it
 
 Contours and pulse rings. Try `contour`, `sonar` and `stipple`.
