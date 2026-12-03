@@ -239,3 +239,41 @@ Built in the project at `app/task-toast-stack/` and `components/task-toast-stack
 
 ### 2026-12-02: review of the first replica (the user, verbatim)
 "Toaststack is not acceptable in its current state." "Honestly, it's not a bad first pass, but I just feel as if the making agent hasn't reviewed the reference in enough depth. If they had, I don't think they would have made the mistakes that they have."
+
+### 2026-12-03: second study (Making's own table, before any code)
+
+Made from full-frame-rate contact sheets of a Done (4.55–6.03 s) and a Skip (12.70–13.30 s), 2× crops of the stack's top edges and of the text, and measurements with `npm run frames:ref`, `frames:piece` and `frames:pair` (committed d235669). Sizes in video px (× 0.6 for CSS). The clip renders every frame twice, so motion steps at ~27 fps.
+
+**Moments, measured on the 4.645 s Done and the 12.70 s Skip:** rest; hover; Done press (frames 1–3); grey pill (4–5); dark orb with specks (6); haze (7–9); ring sweep (10–28); band fading at the corner (28–35); Done state sharpening (26–40); hold; dim; vanish; next card arriving; Skip press (1–22); Skip release (23–30); new card sharpening (25–36); its Done pill lighting (~36–48).
+
+| Element | Rest | Press | Done: pill → orb → haze | Done: ring sweep | Done: state, hold | Done: exit, arrival | Skip: press | Skip: release, swap |
+|---|---|---|---|---|---|---|---|---|
+| Stage | #0f0f0f, flat. Measured | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged |
+| Card 3 (back) | Top edge ~43 px above the front card's, soft (blurred), fill #131316, ~36 px narrower each side. Measured | unchanged | unchanged | unchanged | unchanged | unchanged | stays while the front sinks, so more of it shows | it and card 2 move up one place as the new card takes the front. Estimated |
+| Card 2 (behind) | Top edge ~21 px above the front's, with a faint light rim (#18181a), fill #141316, ~18 px narrower each side. Measured | unchanged | unchanged | unchanged | unchanged | unchanged | as card 3 | as card 3 |
+| Front card | 598 × 415 at (300, 258), radius ~26, fill #161518, a 1 px top rim (#1f1e21), soft shadow below. Measured | unchanged | unchanged | edge lit all round, ~#4a4a4f, as the ring passes. Measured | edge stays lit, fading over ~0.4 s. Measured | darkens in place over ~6 frames (no movement), then vanishes, ~3 frames. Measured | sinks 36 px down over ~20 frames, easing in and out, and shrinks ~1% (415 → 411 tall, 598 → 592 wide). No tilt while held. Measured | heavy blur, a slight clockwise tilt (~1°, estimated), drops ~60 px and fades over ~6 frames, staying on top of the new card. Measured (drop), estimated (tilt) |
+| Badge | 38 × 38 at 1×, tinted fill and 1 px tinted border, 8 px dot. Dot e.g. #df4d68. Measured | unchanged | unchanged | hidden inside the ring | first a blurred green glow, then sharpens to a green check disc on #1e2a22 (~6 frames). Measured | dims with the card | moves with the card | blurs with the card |
+| Model name | ~12.5 px, #555457, top right. Measured | unchanged | unchanged | hidden inside the ring | **stays sharp**, with no blur, while the rest sharpens. Measured | dims with the card | moves | blurs |
+| Title | 15 px medium, #f4f4f4 (brighter than the body). Measured | unchanged | unchanged | old title cut off by the ring | Done title blurred, then sharp at the same place, #c2c1c4 (dimmer than the open title). Measured | dims | moves | blurs |
+| Body | ~13.5 px, #929194; two lines; line 2 ends ~8 px narrower than mine. Measured | unchanged | unchanged | cut off by the ring; the text near the band smears slightly outward. Estimated | replaced by green "Done" (#3bbc51) and grey "Just now" | dims | moves | blurs |
+| Code chips | Mono, text #dad9dc (much brighter than the body text), bg #222126, radius ~4. Measured | unchanged | unchanged | cut off | gone | — | moves | blurs |
+| Skip pill | Bg #201f22 on a 1 px darker border, label #858487; on hover the label brightens to ~#e0e0e0. Measured | under the finger it sinks with the card | unchanged | hidden by the ring | gone | — | sinks with the card | blurs |
+| Done pill | 85 × 33 at 1×, **pure white (#fbfafd)**, label and circle-check dark; on hover the check turns green. Measured | stays white, the check green, for ~3 frames | grey, semi-transparent pill with its dark label still legible (2 frames) → dark grey blurred ellipse with white specks spraying round it (1 frame) → a dark speckled haze around the pill, growing (3 frames) | — | gone | the next card's pill arrives grey (#9a9a9c-ish), lights to white over ~12 frames, after the card has sharpened | unchanged | the new card's pill starts grey and lights to white over ~12 frames, ~10 frames after the swap |
+| Ring band | — | — | not yet visible, only the haze | first clearly visible at r ≈ 248 px; grows as r² = 248² + 17,939·frame, i.e. r ≈ 984·√(t) px from a burst at ~4.75 s; reaches the far top-left corner (r ≈ 620) at ~0.42 s. Wide and soft: magenta outer edge, lavender peak, a cool teal-white glow inside, brightest and whitest at lower left. Measured | holds at the corner and fades over ~7 frames | — | — | — |
+| Ring interior | — | — | — | dark, slightly blue (#191b1f), with sparse white specks; it hides the open face entirely. Measured | specks linger, a few for ~0.5 s. Measured | — | — | — |
+| Done state | — | — | — | revealed under the ring, still blurred | sharpens fully only ~4 frames after the ring has passed the far corner, not right behind the band. Measured | — | — | — |
+| Next card | — | — | — | — | — | appears dark and blurred at the front position as the old one vanishes, then brightens and sharpens over ~6 frames with no slide. Measured | — | appears dim and blurred at the front position at once (no slide up); sharpens over ~10 frames. The old card falls away on top of it. Measured |
+| Pointer | arrow; hand over buttons | — | — | — | — | — | — | — |
+
+**Differences from my first build that this table shows (before any fix):**
+1. **The ring is ~2.3× too fast.** Mine reaches the corner in 0.185 s; the clip takes ~0.42 s. My first radius measurement was wrong.
+2. **The haze before the ring is missing.** The clip's orb grows into a dark speckled haze for ~3 frames before the band appears; mine jumps from the orb straight to the ring.
+3. **The pill steps.** The clip's grey pill keeps its dark label legible; mine fades it. The clip's orb is a grey blurred ellipse with specks spraying; mine is a plain dark oval.
+4. **The Done state sharpens too early.** Mine sharpens right behind the band; the clip's stays blurred until the ring has passed the corner.
+5. **The press shrinks, it doesn't grow.** Mine scales the card up 1.5% under the finger; the clip's shrinks ~1%.
+6. **Skip release.** The clip's old card tilts slightly, blurs heavily and falls ~60 px. Mine drops 36 px with less blur and no tilt.
+7. **The cards behind are deeper.** The clip's are ~21 and ~43 video px above the front card (≈ 12.6 and 26 CSS px); mine are 8.5 and 17 CSS px.
+8. **The Done pill is pure white** (#fbfafd), not #ebeaed.
+9. **The chip text is much brighter** (#dad9dc), and the title slightly brighter (#f4f4f4).
+10. **The body line wraps slightly narrower** in the clip (line 2 ends ~8 px sooner).
+11. **The Skip label brightens on hover**, nearly to white.
