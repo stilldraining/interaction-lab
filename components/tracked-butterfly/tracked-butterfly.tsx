@@ -239,6 +239,13 @@ export function TrackedButterfly() {
         c.globalAlpha = (1 - ba) * 0.38 * a
         c.fillRect(cx - 1, cy - 2.5, cells.core.w, 5)
       }
+      // A cell lit by a wave or a ping: the same, with its core running white-hot.
+      const hotCell = (x: number, y: number, col: Rgb, a: number, scan = true) => {
+        cell(x, y, col, a, cells.block.w, cells.block.h, scan ? cells.hot : cells.hotRendered)
+        c.fillStyle = rgb(mix(col, [255, 255, 255], 0.35))
+        c.globalAlpha = (scan ? 0.4 : 0.08) * a * a
+        c.fillRect(x - 0.5, Math.round(y) - 2, cells.core.w, 5)
+      }
       const flick = t * 60
 
       const j0 = firstRow - 6
@@ -269,8 +276,9 @@ export function TrackedButterfly() {
             }
           } else {
             lv = scanLevel(kw, jw)
-            // A gap in the scan lights only beside a scan cell, so a wave never leaves the wing.
-            if (!lv && insideScan(kw, jw) && (scanLevel(kw - 1, jw) || scanLevel(kw + 1, jw) || scanLevel(kw, jw - 1) || scanLevel(kw, jw + 1))) lv = -1
+            // A gap in the scan still lights in a wave if it's inside the wing's outline (the
+            // rendered wing's, mirrored: it's smooth, so the wave reads as a round glow).
+            if (!lv && insideScan(kw, jw) && level(153 - kw, jw) > 0) lv = -1
           }
           const inside = lv !== 0
           if (!inside && !pingNow.length) continue
@@ -288,11 +296,11 @@ export function TrackedButterfly() {
               const pal = scanSide ? wave.scan : wave.rendered
               if (d < -2 || d > pal.recover) continue
               const age = t - wv.born
-              const soft = scanSide ? (0.7 + 0.2 * h) + 0.1 * hash(kk, j, Math.floor(flick / 3), 31) : Math.max(0.5, 1 - age / (2 * wave.fadeRendered))
+              const soft = scanSide ? (0.4 + 0.45 * h) + 0.15 * hash(kk, j, Math.floor(flick / 3), 31) : Math.max(0.5, 1 - age / (2 * wave.fadeRendered))
               let a = 0
               let col: Rgb = pal.colours.core
               if (d < pal.front) {
-                a = clamp01((d + 2) / 4)
+                a = clamp01((d + 4) / 10)
                 col = pal.colours.front
               } else if (d < pal.core + Math.max(0, 60 - age * 400)) {
                 // (just after the press the core fills the whole disc)
@@ -306,8 +314,12 @@ export function TrackedButterfly() {
                 }
                 // On the rendered half it's a mix of pink-white and deeper pink cells.
                 else if (h > 0.4) col = wave.rendered.colours.pink
+                else if (h < 0.15) col = wave.rendered.colours.white
+                // and white-hot round the click for its first few frames
+                if (!scanSide && age < 0.15 && r - d < 34) col = wave.rendered.colours.white
               } else if (d < pal.back) {
-                a = 1 - 0.6 * ((d - pal.core) / (pal.back - pal.core))
+                // the back fades out softly (on the scan, a long teal tail)
+                a = scanSide ? (1 - smooth(pal.core, pal.back, d)) * 0.9 : 1 - 0.6 * ((d - pal.core) / (pal.back - pal.core))
                 // On the rendered half a broken cyan arc rides just inside the pink core.
                 col = !scanSide && d < pal.core + 8 && h > 0.35 ? wave.rendered.colours.inner : pal.colours.back
               } else if (d < pal.wake) {
@@ -363,28 +375,32 @@ export function TrackedButterfly() {
               const off = hash(kk, j, slot, 23) < cells.sparkle.off
               const share = cells.sparkle.share * (1 + 2 * fold)
               const lit = hash(kk, j, slot, 24) < share || (hash(kk - 1, j, Math.floor(flick / period + hash(kk - 1, j, 22)), 24) < share && h < 0.5)
-              const g = scale(ink.scan, Math.min(1.3, (30 + 10 * lv) / 56) * (1 + 0.8 * fold))
+              const g = scale(ink.scan, Math.min(1.3, (30 + 10 * lv) / 56) * (1 + 0.2 * fold))
               if (!off) cell(x, y, g, dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
               if (lit && !off && hot < 0.5) cell(x, y, ink.sparkle[Math.floor(hash(kk, j, slot, 25) * 4)], dim * (1 - hot), cells.block.w, cells.block.h, 0.22)
             }
             // In the fold the scan fills in: its gaps light as dim cells.
-            else if (fold > 0.05 && hash(kk, j, 32) < fold * 0.6) cell(x, y, scale(ink.scan, 0.9 + 0.6 * fold), dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
-            if (hot > 0.02) cell(x, y, hotCol, hot, cells.block.w, cells.block.h, 0.3)
+            else if (fold > 0.05 && hash(kk, j, 32) < fold * 0.4) cell(x, y, scale(ink.scan, 0.9 + 0.6 * fold), dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
+            if (hot > 0.02) hotCell(x, y, hotCol, hot)
           } else if (inside) {
             // Rendered (and the body): the clip's colour for this cell, lightened as the wing folds.
             let col = base
             if (navy) col = mix(col, ink.navyLit, fold)
             else {
               // The forewing pales most as it turns to the light; the hindwing keeps its colours.
+              // Scattered cells flash near-white, a few at the forewing's tip go mint.
               const fore = clamp01((610 - (grid.y0 + grid.dy * jw)) / 170)
-              col = mix(col, ink.lit, fold * flap.light * (0.5 + 0.5 * h) * (0.2 + 0.8 * fore))
-              col = scale(col, 1 + 0.2 * fold)
+              const glint = h > 0.72 ? 1 : 0
+              col = mix(col, ink.lit, fold * flap.light * (0.35 + 0.65 * glint) * (0.25 + 0.75 * fore))
+              if (glint && fold > 0.3) col = mix(col, [255, 250, 255], (fold - 0.3) * 0.9 * fore)
+              if (h < 0.05 && fore > 0.6 && kw > 115) col = mix(col, ink.sparkle[3], fold)
+              col = scale(col, 1 + 0.15 * fold)
             }
             const fade = lv === 1 && !navy && rimDepth(kw, jw) === 0 ? 0.9 : 1
             cell(x, y, col, dim * fade * (1 - hot), cells.block.w, cells.block.h, cells.block.alpha)
-            if (hot > 0.02) cell(x, y, hotCol, hot, cells.block.w, cells.block.h, 0.3)
+            if (hot > 0.02) hotCell(x, y, hotCol, hot, false)
           } else if (hot > 0.02) {
-            cell(x, y, hotCol, hot, cells.block.w, cells.block.h, 0.3)
+            hotCell(x, y, hotCol, hot)
           }
         }
       }
@@ -494,7 +510,7 @@ export function TrackedButterfly() {
       tab(Math.round(hub.x + hud.tab.dx), Math.round(hub.y + hud.tab.dy), lock ? "LOCK" : "TARGET", ink.text.lock, ink.tab)
 
       // The corner label.
-      font(14, 1.2)
+      font(14, 1.9)
       const corner = `TRACKING ${points.length} POINTS`
       const cw = 183
       ctx.strokeStyle = ink.corner
