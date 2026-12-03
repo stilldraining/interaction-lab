@@ -22,7 +22,8 @@ A public registry that ships a single Loader component with 50 built-in variants
 ## How to recognise it
 
 - **On screen:** Small looping spinners: classic ring, dots, bars, skeleton shimmer, a snake that traces a square outline, DNA, matrix, atom, solar system, radar sweep.
-- **Gives it away:** One component named loader switched by a variant prop. Animations are keyframes added to your CSS (animate-snake, animate-shimmer), and each variant is under 1 KB.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** One component named loader switched by a variant prop; animations are keyframes added to your CSS (animate-snake, animate-shimmer); each variant is under 1 KB.
 - **From its own demos** (read from its pages, not seen running): https://shadcn-loaders.vercel.app
 
 ## What it can do, and what it can't

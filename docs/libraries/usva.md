@@ -22,7 +22,8 @@ Built by Matt Pasek (matt-pasek). A React design language in three themes (kajo 
 ## How to recognise it
 
 - **On screen:** Moody, editorial pages with a slow WebGL field behind the content (haze, glow, a glowing filament, frost, ripples, translucence), lowercase copy with a trailing full stop, and calm dense controls on sisu and savi.
-- **Gives it away:** Lowercase headings like 'usva.' and Finnish names for the atmospheres (utu, kajastus, kynnos, hehku, loimu, routa, vare, kuulto). Components are named sula-* for the motion set. The three theme names kajo, sisu and savi.
+- **Gives it away:** Lowercase headings with a trailing full stop (like 'usva.') over a slow, moody WebGL field.
+- **Not visible in a clip:** Finnish names for the atmospheres (utu, kajastus, kynnos, hehku, loimu, routa, vare, kuulto), motion components named `sula-*`, and theme names kajo, sisu and savi.
 - **From its own demos** (read from its pages, not seen running): https://usva.build
 
 ## What it can do, and what it can't

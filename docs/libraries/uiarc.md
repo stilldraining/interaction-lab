@@ -21,8 +21,9 @@ Made by kuratlielia as a React library for AI agents, with Markdown docs, llms.t
 
 ## How to recognise it
 
-- **On screen:** Quiet, restrained light UI with hairline dividers and soft springs. Components grow out of their triggers (select, date range picker, colour picker) and numbers or text roll letter by letter.
-- **Gives it away:** Item names like `elastic-slider` (stretches past its ends), `ruler-slider` (tape of ticks under a needle), `text-morph`, `slot-text` and `confirm-morph`, all sharing `arc-motion-tokens` (one set of durations, easings and springs).
+- **On screen:** Quiet, restrained light UI with hairline dividers and soft springs. Components grow out of their triggers (select, date range picker, colour picker) and numbers or text roll letter by letter. Sliders include one that stretches past its ends and one shaped like a tape of ticks under a needle.
+- **Gives it away:** Light, quiet UI where pickers grow out of their triggers, plus a stretching slider and a ruler-tape slider. Very close to Silicon UI in feel, so look at the specific controls.
+- **Not visible in a clip:** Item names `elastic-slider`, `ruler-slider`, `text-morph`, `slot-text` and `confirm-morph`, all sharing `arc-motion-tokens`.
 - **From its own demos** (read from its pages, not seen running): https://uiarc.dev
 
 ## What it can do, and what it can't

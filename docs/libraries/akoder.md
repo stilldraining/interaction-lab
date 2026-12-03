@@ -22,7 +22,8 @@ Made by Aditya Ojha, from his portfolio repo (adityaojha, 97 stars, last pushed 
 ## How to recognise it
 
 - **On screen:** minimal monochrome components with hairline grids and dotted fields: a world map drawn in dots tinted by heat, a contribution calendar of round dots, and a pill cloud that rains down and piles up.
-- **Gives it away:** dot-lattice motifs (snake, glyph-card whose background resolves into plus marks on hover, dotted-world-map), a beveled press-button that flips label to spinner to confirm, and a stack-rolodex of pills.
+- **Gives it away:** dot-lattice motifs (a dotted world map, round-dot calendar, a card whose background resolves into plus marks on hover); a beveled press-button that flips label to spinner to confirm; a rolodex-style stack of pills.
+- **Not visible in a clip:** item names snake, glyph-card, dotted-world-map, press-button and stack-rolodex.
 - **From its own demos** (read from its pages, not seen running): https://akoder.xyz
 
 ## What it can do, and what it can't

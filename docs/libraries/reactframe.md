@@ -22,7 +22,8 @@ Made by Ahmet Loca (the site credits the operator by name); animated React compo
 ## How to recognise it
 
 - **On screen:** A very wide mix: a fluid-ink cursor, photo-trail cursor, click bursts, a plasma cloud, northern lights, warp-speed tunnel, electric storm, 3D photo cylinders, domes and tunnels, liquid-distorted text, tilting holographic glare cards.
-- **Gives it away:** Catalogue breadth (components, blocks, pages, templates, dashboards, icons, kits) with item names like fluid-ink-cursor, plasma-cloud, northern-lights, dome-photo-sphere, poster-tunnel, chrome-liquid-logo, liquid-text, gooey-blob-merge, ascii-art-title. Many items depend only on clsx and tailwind-merge, so effects are hand-written canvas or CSS.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running. Only its breadth is known.
+- **Not visible in a clip:** Catalogue breadth (components, blocks, pages, templates, dashboards, icons, kits) with item names like fluid-ink-cursor, plasma-cloud, northern-lights, dome-photo-sphere, poster-tunnel, chrome-liquid-logo, liquid-text, gooey-blob-merge, ascii-art-title. Many items depend only on clsx and tailwind-merge.
 - **From its own demos** (read from its pages, not seen running): https://reactframe.com
 
 ## What it can do, and what it can't

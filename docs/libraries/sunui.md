@@ -22,7 +22,8 @@ By Sun (SunZhi-Will on GitHub). A registry of animated React and Tailwind blocks
 ## How to recognise it
 
 - **On screen:** Raised, softly shadowed surfaces that dip when pressed, rolling-label buttons, odometer numbers, fanned coupon stacks, a readable 3D book, curtains and spheres in CSS 3D. Anime-series controls smear and squash on a spring.
-- **Gives it away:** Items carry `meta.tier` (every item in the free index is `free`) and a `--sunui-` token prefix; series names `motion`, `product`, `story`, `showcase`, `craft`, `anime`. Install page shows `npx shadcn@latest add https://sunui.synvize.com/r/<name>.json`.
+- **Gives it away:** Raised soft-shadow surfaces that dip when pressed, and anime-style controls that smear and squash on a spring.
+- **Not visible in a clip:** Items carry `meta.tier` (all `free` in the free index) and a `--sunui-` token prefix. Series names are `motion`, `product`, `story`, `showcase`, `craft`, `anime`. Install is `npx shadcn@latest add https://sunui.synvize.com/r/<name>.json`.
 - **From its own demos** (read from its pages, not seen running): https://sunui.synvize.com
 
 ## What it can do, and what it can't

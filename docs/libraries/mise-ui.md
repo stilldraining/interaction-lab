@@ -21,8 +21,9 @@ Hosted on a workers.dev address by junsu4621 (the llms.txt links the GitHub user
 
 ## How to recognise it
 
-- **On screen:** A shadcn-like full component set plus whole page blocks (dashboard, docs layout, pricing table) and AI-era pieces: a breathing sphere that changes by state, an edge glow while the assistant listens, microphone-level bars.
-- **Gives it away:** Every item description names the psychology behind it (Fogg behaviour model, Labor illusion, Information scent) and a rule for when not to use it; themes named theme-cobalt, theme-ember, theme-forest and theme-ink.
+- **On screen:** a shadcn-like full component set plus whole page blocks (dashboard, docs layout, pricing table) and AI-era pieces: a breathing sphere that changes by state, an edge glow while the assistant listens, microphone-level bars.
+- **Gives it away:** a breathing sphere that changes by state, an edge glow while the assistant listens, and microphone-level bars.
+- **Not visible in a clip:** every item description names the psychology behind it (Fogg behaviour model, Labor illusion, Information scent) and a rule for when not to use it; themes named theme-cobalt, theme-ember, theme-forest and theme-ink.
 - **From its own demos** (read from its pages, not seen running): https://miseui.junsu4621.workers.dev
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Open-source set of animated React icons based on Lucide, powered by Motion, from
 
 ## How to recognise it
 
-- **On screen:** Plain Lucide line icons (same stroke weight and shapes) that play a short hand-tuned motion when hovered: a bell swings, an arrow nudges, a check draws itself.
-- **Gives it away:** Component names like ActivityIcon and BellIcon, imports from components/icons/<name>, and the animation is per-part (the bell body and clapper move separately) rather than a generic scale or fade on the whole icon.
+- **On screen:** plain Lucide line icons (same stroke weight and shapes) that play a short hand-tuned motion when hovered: a bell swings, an arrow nudges, a check draws itself.
+- **Gives it away:** the motion is per-part (the bell body and clapper move separately) rather than a generic scale or fade on the whole icon.
+- **Not visible in a clip:** component names like ActivityIcon and BellIcon; imports from components/icons/<name>.
 - **From its own demos** (read from its pages, not seen running): https://lucide-animated.com
 
 ## What it can do, and what it can't

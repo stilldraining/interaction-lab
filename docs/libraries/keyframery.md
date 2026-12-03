@@ -21,8 +21,9 @@ Made by keyframery (the site also links BriyanPatel). A free component library f
 
 ## How to recognise it
 
-- **On screen:** Quiet, product-style controls whose movement can be switched between Subtle, Calm, Springy, Snappy and Playful: digits that roll, sheets on phones, a thinking line with a light passing through.
-- **Gives it away:** Depends on `@ui-sdk/core` and `@ui-sdk/react` at `0.1.0-beta.23`. A "motion style" setting changes the whole set at once. Every component page has an Agent view.
+- **On screen:** quiet, product-style controls whose movement can be switched between Subtle, Calm, Springy, Snappy and Playful: digits that roll, sheets on phones, a thinking line with a light passing through.
+- **Gives it away:** one motion setting that changes the pace of every control at once, from subtle to playful.
+- **Not visible in a clip:** depends on `@ui-sdk/core` and `@ui-sdk/react` at `0.1.0-beta.23`; every component page has an Agent view.
 - **From its own demos** (read from its pages, not seen running): https://keyframery.com
 
 ## What it can do, and what it can't

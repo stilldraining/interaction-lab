@@ -21,8 +21,9 @@ Copy-paste React microinteractions by henriquegpb, each one a single TypeScript 
 
 ## How to recognise it
 
-- **On screen:** Small, polished buttons and inputs: a circle that fills on hover, a label that swaps letter by letter, a button that glows toward the cursor, tabs with a gliding pill.
-- **Gives it away:** Long descriptive item names (cursor-edge-glow-button, hold-to-delete-button, fuse-undo-button, staggered-letter-text-swap) and a site that previews each in a Click feedback or Hover category; React and plain CSS versions are offered.
+- **On screen:** small, polished buttons and inputs: a circle that fills on hover, a label that swaps letter by letter, a button that glows toward the cursor, tabs with a gliding pill.
+- **Gives it away:** a label that swaps letter by letter and a button whose glow leans toward the cursor.
+- **Not visible in a clip:** long descriptive item names (cursor-edge-glow-button, hold-to-delete-button, fuse-undo-button, staggered-letter-text-swap); the site previews each in a Click feedback or Hover category; React and plain CSS versions are offered.
 - **From its own demos** (read from its pages, not seen running): https://microkit.co
 
 ## What it can do, and what it can't

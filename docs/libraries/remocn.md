@@ -22,7 +22,8 @@ Made by Remocn; production-ready animations, transitions, backgrounds and scenes
 ## How to recognise it
 
 - **On screen:** Video, not web UI: kinetic type (Soft Blur In, Matrix Decode, RGB Glitch Text, Slot Machine Roll), animated shader gradients in many named palettes, scene compositions such as a launch board dashboard filling with a video, or a prompt becoming an app.
-- **Gives it away:** Items render on Remotion frames (useCurrentFrame style timing), so they are made for export rather than interaction; names with palette suffixes (shader-mesh-gradient-dusk, shader-warp-silk) and a hero reel at cdn.remocn.dev. 882 items depend on remotion.
+- **Gives it away:** Made for video export rather than interaction: scrubbed, frame-timed motion with shader gradients in many palettes.
+- **Not visible in a clip:** Items render on Remotion frames (useCurrentFrame style timing); names carry palette suffixes (shader-mesh-gradient-dusk, shader-warp-silk); a hero reel sits at cdn.remocn.dev; 882 items depend on remotion.
 - **From its own demos** (read from its pages, not seen running): https://www.remocn.dev/
 
 ## What it can do, and what it can't

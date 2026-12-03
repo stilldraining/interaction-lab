@@ -22,7 +22,8 @@ By UI Layouts (ui-layouts on GitHub). Components, effects, design tools and bloc
 ## How to recognise it
 
 - **On screen:** Frosted liquid-glass widgets (weather, notifications, mobile icons, sidebar), blurred-vignette video, noise and ripple image effects, a spinning cobe globe, an R3F blob, mesh and shader gradient backgrounds, image trails that follow the pointer, sparkling titles, a window that sucks into the dock like macOS genie.
-- **Gives it away:** Item names are plain and sometimes misspelled (`verticle-marquee`, `infintyband`, `type-writter`, `marque-testimonial`); sections `btn-hover-*`, `hovercard`, `productcard`, `clippath`, `imagemasking`, `videomasking`, `hero-*`, `about-*`, `team-*`. Site banner pushes UI-Layouts Pro.
+- **Gives it away:** The window that sucks into the dock like macOS genie, plus frosted glass widgets and pointer image trails. A broad grab-bag, so no single look.
+- **Not visible in a clip:** Item names are plain and sometimes misspelled (`verticle-marquee`, `infintyband`, `type-writter`, `marque-testimonial`); sections `btn-hover-*`, `hovercard`, `productcard`, `clippath`, `imagemasking`, `videomasking`, `hero-*`, `about-*`, `team-*`. The site banner pushes UI-Layouts Pro.
 - **From its own demos** (read from its pages, not seen running): https://ui-layouts.com/
 
 ## What it can do, and what it can't

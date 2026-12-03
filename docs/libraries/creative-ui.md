@@ -22,6 +22,8 @@ Art-directed image effects and carousels by Krutik Raut (Infinity Linkage), plus
 ## How to recognise it
 
 - **On screen:** art-directed image pieces: a DNA-helix carousel, a rotunda carousel, tear-away and scratch-card reveals, halftone and duotone images, marbled paper, grain overlays.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** it also ships Claude skills alongside the components.
 - **From its own demos** (read from its pages, not seen running): https://ui.krutikraut.com
 
 ## What it can do, and what it can't

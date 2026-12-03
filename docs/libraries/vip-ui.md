@@ -21,8 +21,9 @@ Made by thevipinmishra: accessible React components on React Aria and Tailwind v
 
 ## How to recognise it
 
-- **On screen:** A clean, conventional product UI (dashboards, forms, date pickers, command palette) with subtle motion; charts in a shared TanStack style.
-- **Gives it away:** The `react-aria-components` base and `tailwind-variants`, Phosphor icons on most items, and a 14-item `motion-effects` category (`border-beam`, `text-scramble`, `layout-morph`, `icon-swap`).
+- **On screen:** A clean, conventional product UI (dashboards, forms, date pickers, command palette) with subtle motion; charts in a shared TanStack style. A motion-effects category adds a border beam, text scramble, layout morph and icon swap.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** Built on `react-aria-components` and `tailwind-variants`, Phosphor icons on most items, and a 14-item `motion-effects` category (`border-beam`, `text-scramble`, `layout-morph`, `icon-swap`).
 - **From its own demos** (read from its pages, not seen running): https://vip-ui.dev
 
 ## What it can do, and what it can't

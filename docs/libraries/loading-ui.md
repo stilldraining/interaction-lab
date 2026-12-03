@@ -21,8 +21,9 @@ Made by the TurboStarter team (the site links TurboStarter). Free and open-sourc
 
 ## How to recognise it
 
-- **On screen:** Rings, spirals, orbiting dots and pulses, plus loaders made of block characters (░ ▒ ▓ █) in rows and grids, and short text lines such as a shimmering "Thinking".
-- **Gives it away:** A homepage that is just a wall of loaders, each with a Copy component button. Names such as `comet-spinner`, `satellite-ring`, `square-snake`, `wandering-eyes`. Registry index has a `registry:style` item called `index`.
+- **On screen:** rings, spirals, orbiting dots and pulses, plus loaders made of block characters (░ ▒ ▓ █) in rows and grids, and short text lines such as a shimmering "Thinking".
+- **Gives it away:** loaders drawn with block characters, and a shimmering "Thinking" text line.
+- **Not visible in a clip:** a homepage that is a wall of loaders, each with a Copy component button; names such as `comet-spinner`, `satellite-ring`, `square-snake`, `wandering-eyes`; a `registry:style` item called `index`.
 - **From its own demos** (read from its pages, not seen running): https://loading-ui.com
 
 ## What it can do, and what it can't

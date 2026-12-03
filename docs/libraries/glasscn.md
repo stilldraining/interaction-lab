@@ -21,8 +21,9 @@ By kostyniuk (91 stars, last push 2026-09-17). A shadcn-compatible registry of 6
 
 ## How to recognise it
 
-- **On screen:** Frosted glass buttons, cards, dialogs, sidebars and inputs; liquid-glass switch, badge, text and a watch.
-- **Gives it away:** Built on @base-ui/react rather than Radix (23 items), a glass-variants helper, and liquid-* items that use @paper-design/shaders-react (3 items).
+- **On screen:** frosted glass buttons, cards, dialogs, sidebars and inputs; liquid-glass switch, badge, text and a watch.
+- **Gives it away:** the liquid-glass items (switch, badge, text, watch) among otherwise plain frosted shadcn parts.
+- **Not visible in a clip:** built on @base-ui/react rather than Radix (23 items); a glass-variants helper; the liquid-* items use @paper-design/shaders-react (3 items).
 - **From its own demos** (read from its pages, not seen running): https://glasscn-components.vercel.app/
 
 ## What it can do, and what it can't

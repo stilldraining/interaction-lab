@@ -22,7 +22,8 @@ Labs page of Ashutosh Tiwari: tactile micro-interactions and design-engineering 
 ## How to recognise it
 
 - **On screen:** small polished details: dots that form a phrase and disperse under the cursor, a theme toggle that reveals the new theme as a growing circle, a command palette with spring motion, and phrases that loop through a blur shimmer.
-- **Gives it away:** a hand-written arrow callout (arrow-text), a font-changer with 34 Google Fonts, and the install command pointing at his domain.
+- **Gives it away:** a hand-written arrow callout beside text; a theme toggle that reveals the new theme as a growing circle.
+- **Not visible in a clip:** a font-changer with 34 Google Fonts, and the install command pointing at his domain.
 - **From its own demos** (read from its pages, not seen running): https://www.ashutoshtiwari.is-a.dev/labs
 
 ## What it can do, and what it can't

@@ -22,7 +22,8 @@ Pipecat UI from the Pipecat team (pipecat-ai): components, hooks, visualizers an
 ## How to recognise it
 
 - **On screen:** Call-style voice interface: connect button, mic and camera controls, live audio bars, a radial visualizer and a waveform, conversation transcript, a DTMF keypad, and a node graph of the voice pipeline.
-- **Gives it away:** Install handles are `@pipecat/...` and items are wired to the Pipecat client (use-pipecat-app, bot-audio, client-status). Graph parts are named graph-node, graph-node-wire, graph-node-connector.
+- **Gives it away:** A call-style voice panel with a wired node graph of the voice pipeline.
+- **Not visible in a clip:** Install handles are `@pipecat/...` and items are wired to the Pipecat client (use-pipecat-app, bot-audio, client-status). Graph parts are named graph-node, graph-node-wire, graph-node-connector.
 - **From its own demos** (read from its pages, not seen running): https://ui.pipecat.ai
 
 ## What it can do, and what it can't

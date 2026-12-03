@@ -21,8 +21,9 @@ Made by Dot (building in public as @Dha__runX per the site footer). Motion-first
 
 ## How to recognise it
 
-- **On screen:** Dark, product-launch style showpieces: a logo turned into glittering particles or flowing liquid chrome, a dot-matrix LED clock on a board of unlit dots, isometric card stacks and keyboards, pixel-art Saturn, preloaders that weave a star out of one dot.
-- **Gives it away:** Items are tagged free or pro in registry meta; the Pro ones answer 401 asking for a Dot API token. Names like Glass Key, Neural Brain and Exploded Keyboard are its own.
+- **On screen:** dark, product-launch style showpieces: a logo turned into glittering particles or flowing liquid chrome, a dot-matrix LED clock on a board of unlit dots, isometric card stacks and keyboards, pixel-art Saturn, preloaders that weave a star out of one dot.
+- **Gives it away:** a logo turned into glittering particles or liquid chrome; a dot-matrix LED clock on a board of unlit dots; a preloader that weaves a star out of one dot.
+- **Not visible in a clip:** items are tagged free or pro in registry meta; Pro ones answer 401 asking for a Dot API token. Names like Glass Key, Neural Brain and Exploded Keyboard are its own.
 - **From its own demos** (read from its pages, not seen running): https://bydot.co
 
 ## What it can do, and what it can't

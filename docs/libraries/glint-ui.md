@@ -21,8 +21,9 @@ By gabbygab18 (17 stars, last push 2026-12-02). Billed as 354 animated component
 
 ## How to recognise it
 
-- **On screen:** Playful, unusual effects: real-time ink fluid off the cursor, Bayer-dithered waves, liquid metaball orbs, rotating dotted globes, physics boxes where elements tumble.
-- **Gives it away:** Many oddly named items (bead-bin, droop-field, toggle-vault, crumple-delete, fling-toast, drum-picker), scoped WebGL2 solvers written in-house, and descriptions that read like short specs.
+- **On screen:** playful, unusual effects: real-time ink fluid off the cursor, Bayer-dithered waves, liquid metaball orbs, rotating dotted globes, physics boxes where elements tumble.
+- **Gives it away:** ink fluid following the cursor, dithered waves and elements that tumble as physics boxes.
+- **Not visible in a clip:** oddly named items (bead-bin, droop-field, toggle-vault, crumple-delete, fling-toast, drum-picker); scoped WebGL2 solvers written in-house; descriptions that read like short specs.
 - **From its own demos** (read from its pages, not seen running): https://glint-ui-seven.vercel.app
 
 ## What it can do, and what it can't

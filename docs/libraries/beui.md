@@ -21,8 +21,9 @@ By starc007 (Saurabh in item metadata). Bespoke motion components for React, wit
 
 ## How to recognise it
 
-- **On screen:** Tactile, spring-physics UI: pills that glide between hovered items, popovers and modals that morph out of their trigger, sliders with ruler, wave, bubble or fluid fills, slot-machine digits.
-- **Gives it away:** Many `-morph` and `action-swap-*` variants, button state transitions (idle to loading to success), and a set of named sounds (`success-sound`, `coin-sound`, `switch-sound`).
+- **On screen:** tactile, spring-physics UI: pills that glide between hovered items, popovers and modals that morph out of their trigger, sliders with ruler, wave, bubble or fluid fills, slot-machine digits.
+- **Gives it away:** popovers and modals that morph out of their trigger; button states that change from idle to loading to success; sliders with ruler or wave fills; digits that roll like a slot machine.
+- **Not visible in a clip:** many -morph and action-swap-* item names, and named sounds (success-sound, coin-sound, switch-sound).
 - **From its own demos** (read from its pages, not seen running): https://beui.dev
 
 ## What it can do, and what it can't

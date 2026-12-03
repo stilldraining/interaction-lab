@@ -22,7 +22,8 @@ Made by Lukas van Uden. A SaaS UI kit built on Base UI and React Aria with a ski
 ## How to recognise it
 
 - **On screen:** Clean, conventional SaaS screens: settings lists, customer tables, an inbox and assistant panel, filter bars, detail drawers and dashboards. Micro-interactions such as hover fills, morphing menu icons and sun and moon toggles are built in.
-- **Gives it away:** Every item is named for its role and comes with many `-example` variants; installs depend on a shared `@siteplane/base` item. Phosphor icons are used rather than lucide.
+- **Gives it away:** Phosphor-style icons rather than lucide, on otherwise ordinary SaaS screens. Weak tell.
+- **Not visible in a clip:** Items are named for their role with many `-example` variants, and installs depend on a shared `@siteplane/base` item.
 - **From its own demos** (read from its pages, not seen running): https://ui.siteplane.io
 
 ## What it can do, and what it can't

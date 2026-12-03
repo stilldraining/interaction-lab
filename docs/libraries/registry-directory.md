@@ -21,7 +21,9 @@ A discovery site and cross-registry index of shadcn registries by rbadillap, plu
 
 ## How to recognise it
 
-- **Not visual:** a search site for shadcn registries. Nothing of its own appears in a piece.
+- **On screen:** not known yet; it is a search site for shadcn registries and nothing of its own appears in a piece.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** It is a discovery site and proxy registry.
 
 ## What it can do, and what it can't
 

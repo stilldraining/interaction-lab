@@ -22,7 +22,8 @@ Made by ajibadedapo (GitHub owner), a small component that wraps the agentfaces 
 ## How to recognise it
 
 - **On screen:** a small expressive face that changes expression for thinking, working, needs you, done, listening and speaking, with an optional text label beside it.
-- **Gives it away:** the one item agent-face exports AgentFace and AgentStatus, and the site says it also supports React Native and plain SVG.
+- **Gives it away:** a small face that changes expression with the agent's state.
+- **Not visible in a clip:** the one item agent-face exports AgentFace and AgentStatus; the site says it also supports React Native and plain SVG.
 - **From its own demos** (read from its pages, not seen running): https://ajibadedapo.github.io/agentfaces/
 
 ## What it can do, and what it can't

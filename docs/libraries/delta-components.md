@@ -21,8 +21,9 @@ Delta Components is a curated registry of refined UI parts by pprunty (12 stars,
 
 ## How to recognise it
 
-- **On screen:** Clean, neutral components built on an eight-level surface and shadow ladder; a pill-thumb switch, markdown that edits in place, waveform seek bar.
-- **Gives it away:** `switch` with a double-bounce thumb, `thinking-effort` (model picker with draggable effort slider) and the `surfaces` and `motion` token items.
+- **On screen:** clean, neutral components built on an eight-level surface and shadow ladder; a pill-thumb switch, markdown that edits in place, waveform seek bar.
+- **Gives it away:** a switch whose thumb bounces twice; a model picker with a draggable effort slider; a waveform seek bar.
+- **Not visible in a clip:** item names switch, thinking-effort, and the surfaces and motion token items.
 - **From its own demos** (read from its pages, not seen running): https://deltacomponents.dev
 
 ## What it can do, and what it can't

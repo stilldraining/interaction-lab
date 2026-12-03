@@ -22,7 +22,8 @@ A small lab of everyday components by Moumen, written for frontend and design en
 ## How to recognise it
 
 - **On screen:** Familiar controls with unusually good physics: a picker drum that snaps like iOS, list items that glide one slot and drop with a FLIP, a card whose height morphs between steps.
-- **Gives it away:** Only 14 items with descriptions about how they work (native scroll-snap, a single real input behind six cells, FLIP, caret-safe masking) and a shared lab-theme item.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** Only 14 items, with descriptions about how they work (native scroll-snap, a single real input behind six cells, FLIP, caret-safe masking), and a shared lab-theme item.
 - **From its own demos** (read from its pages, not seen running): https://lab.moumen.dev
 
 ## What it can do, and what it can't

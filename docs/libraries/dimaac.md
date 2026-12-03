@@ -21,8 +21,9 @@ Made by HankTheTank (DiMaac), who turns the effects from his videos into compone
 
 ## How to recognise it
 
-- **On screen:** Editorial, agency-portfolio motion: photo cards fanning and flipping, image trails following the cursor, counters climbing to 100 while photos open, headlines rising line by line out of a mask, a dot grid that parts around the cursor, huge letters that drop and pile up under physics.
-- **Gives it away:** Photo-led demos in a fashion and studio style, GSAP and ScrollTrigger timing rather than springs, and playful names like Clothes Rack, Postcard Word, Portrait Burst and Ink Hover. Items are one self-contained component each.
+- **On screen:** editorial, agency-portfolio motion: photo cards fanning and flipping, image trails following the cursor, counters climbing to 100 while photos open, headlines rising line by line out of a mask, a dot grid that parts around the cursor, huge letters that drop and pile up under physics.
+- **Gives it away:** photo-led demos in a fashion and studio style, with GSAP and ScrollTrigger timing rather than springs.
+- **Not visible in a clip:** playful names like Clothes Rack, Postcard Word, Portrait Burst and Ink Hover; each item is one self-contained component.
 - **From its own demos** (read from its pages, not seen running): https://ui.dimaac.com
 
 ## What it can do, and what it can't

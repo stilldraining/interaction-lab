@@ -22,7 +22,8 @@ A port of React95 plus the rest of shadcn/ui in the Windows 95 look, from the hj
 ## How to recognise it
 
 - **On screen:** Grey 3D-bevelled buttons, navy title bars, tiled windows, tree views, hourglass cursors and pixel type, like Windows 95 on the web.
-- **Gives it away:** A window component, a frame, a group-box, a menu-list and an hourglass; bevel utility classes and 59 named themes in the theme item; optional pixel fonts (UnifontExMono named on the site) that are not bundled.
+- **Gives it away:** Window, frame, group-box, menu-list and hourglass pieces in the Windows 95 bevel look.
+- **Not visible in a clip:** Bevel utility classes, 59 named themes in the theme item, and optional pixel fonts (UnifontExMono named on the site) that are not bundled.
 - **From its own demos** (read from its pages, not seen running): https://react95-ui.hjjam100.workers.dev/
 
 ## What it can do, and what it can't

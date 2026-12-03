@@ -21,8 +21,9 @@ By SimonAmable. A curated registry of creative components and motion effects for
 
 ## How to recognise it
 
-- **On screen:** Full-bleed WebGL backgrounds: drifting smoke, rippling caustics, a cloudscape, and an interactive sky with clouds, sun, moon, rain and aurora.
-- **Gives it away:** Each shader item ships with a shared `shader-utils.ts` and a large prop surface, alongside a marquee strip.
+- **On screen:** full-bleed WebGL backgrounds: drifting smoke, rippling caustics, a cloudscape, and an interactive sky with clouds, sun, moon, rain and aurora.
+- **Gives it away:** full-bleed shader backgrounds of smoke, caustics and sky, next to a marquee strip.
+- **Not visible in a clip:** each shader item ships a shared shader-utils.ts and a large prop surface.
 - **From its own demos** (read from its pages, not seen running): https://awwwardedui.vercel.app
 
 ## What it can do, and what it can't

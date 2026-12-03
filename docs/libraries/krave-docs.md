@@ -21,8 +21,9 @@ Made by an unnamed author under the name krave-docs. Real-time computer vision c
 
 ## How to recognise it
 
-- **On screen:** A webcam feed with boxes, hand skeletons or face meshes drawn over it, with a camera on/off control and a position setting for the camera.
-- **Gives it away:** Single-file components (`components/FaceDetection.tsx`) depending on `@mediapipe/tasks-vision`, with props such as `position` and `boxColor`.
+- **On screen:** a webcam feed with boxes, hand skeletons or face meshes drawn over it, with a camera on/off control and a position setting for the camera.
+- **Gives it away:** boxes, hand skeletons or face meshes drawn live over a webcam image.
+- **Not visible in a clip:** single-file components (`components/FaceDetection.tsx`) depending on `@mediapipe/tasks-vision`, with props such as `position` and `boxColor`.
 - **From its own demos** (read from its pages, not seen running): https://computer-vision-mediapipe.vercel.app (restricted page when read; the registry declares krave-docs.vercel.app as its homepage, which returned 200 but was not read)
 
 ## What it can do, and what it can't

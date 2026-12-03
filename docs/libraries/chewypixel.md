@@ -21,8 +21,8 @@ By Chewypixel, which sells app templates built with Next.js, shadcn/ui and Motio
 
 ## How to recognise it
 
-- **On screen:** Soft, squishy controls: a switch thumb that springs and stretches when pressed, a checkbox that draws its tick, radios that squish, and frosted popovers, menus and tooltips that scale out of their trigger.
-- **Gives it away:** Press-squish on every control, a sliding highlight in segmented control and tabs, and an eye icon that swaps in the password field.
+- **On screen:** soft, squishy controls: a switch thumb that springs and stretches when pressed, a checkbox that draws its tick, radios that squish, and frosted popovers, menus and tooltips that scale out of their trigger.
+- **Gives it away:** press-squish on every control, a sliding highlight in segmented control and tabs, and an eye icon that swaps in the password field.
 - **From its own demos** (read from its pages, not seen running): https://chewypixel.io/components
 
 ## What it can do, and what it can't

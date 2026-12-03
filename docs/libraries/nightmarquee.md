@@ -22,7 +22,8 @@ NightMarquee is a commercial studio selling cinematic Next.js page designs with 
 ## How to recognise it
 
 - **On screen:** Whole full-viewport website scenes, each with one theme (a pizza being made, a lathe cutting a bowl, an alpaca following the cursor, an ice cream machine) driven by scroll or cursor, usually over filmed or generated clips.
-- **Gives it away:** Items are named like brands (aetheris-voyage, twist-stop, roll-call, side-eye, snail-courier) and are blocks, not components. The site advertises a 100 out of 100 score on its own public AI-look test and a Next scene countdown.
+- **Gives it away:** Full-page scenes built around filmed or generated footage, one theme per scene, rather than separate components.
+- **Not visible in a clip:** Items are named like brands (aetheris-voyage, twist-stop, roll-call, side-eye, snail-courier) and are blocks, not components. The site advertises a 100 out of 100 score on its own public AI-look test and a Next scene countdown.
 - **From its own demos** (read from its pages, not seen running): https://nightmarquee.com
 
 ## What it can do, and what it can't

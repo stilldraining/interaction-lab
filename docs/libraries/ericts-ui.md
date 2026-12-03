@@ -21,8 +21,9 @@ Made by EricTsai83 (as credited). A shadcn-compatible registry of fluid animated
 
 ## How to recognise it
 
-- **On screen:** Tactile controls that grow and morph: an arc menu fanning along an arc, a heads-up ring that fills around an icon, a heart that collapses to a ring with confetti dots, text that morphs matching characters, buttons that expand into toolbars and dialogs.
-- **Gives it away:** Descriptions are detailed and mention reduced motion and interruptible changes; the set mixes Motion with Base UI, and includes scene blocks with names like ripple-scene, vertical-scene and deck-lift.
+- **On screen:** tactile controls that grow and morph: an arc menu fanning along an arc, a heads-up ring that fills around an icon, a heart that collapses to a ring with confetti dots, text that morphs matching characters, buttons that expand into toolbars and dialogs.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** item descriptions are detailed and mention reduced motion and interruptible changes; the set mixes Motion with Base UI; scene blocks are named ripple-scene, vertical-scene and deck-lift.
 - **From its own demos** (read from its pages, not seen running): https://ui.ericts.com
 
 ## What it can do, and what it can't

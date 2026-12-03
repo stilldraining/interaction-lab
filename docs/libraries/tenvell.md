@@ -22,7 +22,8 @@ By the tenvell project (raven-ai-esh on GitHub). A React 19 UI kit for glassmorp
 ## How to recognise it
 
 - **On screen:** Thin translucent panels with hairline edges and soft light, in light and dark themes, with a material picker for four glass finishes; messenger, task tracker and deposit dashboard demo screens.
-- **Gives it away:** Items are chunky bundles (`button` covers buttons, inputs and textareas; `primitives`, `disclosure`, `charts` each hold many controls). Registry and package versions are pinned at 0.2.1 and 0.2 appears in the nav.
+- **Gives it away:** Thin translucent panels with hairline edges, and a picker that switches between four glass finishes.
+- **Not visible in a clip:** Items are chunky bundles (`button` covers buttons, inputs and textareas; `primitives`, `disclosure`, `charts` each hold many controls). Registry and package versions are pinned at 0.2.1.
 - **From its own demos** (read from its pages, not seen running): https://tenvell.space
 
 ## What it can do, and what it can't

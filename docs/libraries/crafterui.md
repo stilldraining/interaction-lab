@@ -21,8 +21,9 @@ Crafter UI is a set of motion and interaction components for React and Tailwind,
 
 ## How to recognise it
 
-- **On screen:** Liquid-metal blobs that pour out of buttons, carousels that melt cards together or bend them through a glass lens, a spiral of dithered cards, and a gallery you fly down.
-- **Gives it away:** The mercury- items (SVG metaball filter with a pull-a-finger drag gesture), `molten-ring-carousel` (one distance-field pass, cards fuse) and `dither-helix-carousel`.
+- **On screen:** liquid-metal blobs that pour out of buttons, carousels that melt cards together or bend them through a glass lens, a spiral of dithered cards, and a gallery you fly down.
+- **Gives it away:** liquid-metal blobs pulled out with a finger drag; a carousel whose cards fuse into each other; a spiral of dithered cards.
+- **Not visible in a clip:** item names starting mercury-, molten-ring-carousel and dither-helix-carousel.
 - **From its own demos** (read from its pages, not seen running): https://crafterui.com
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Corr UI is a registry of shadcn-based components and blocks built up over time; 
 
 ## How to recognise it
 
-- **On screen:** Subdued, product-style components: animated buttons, disclosure panels, progress bars, shimmer skeletons and dashboard blocks.
-- **Gives it away:** Item names prefixed animated- (`animated-number`, `animated-toggle-card`, `animated-disclosure`) and chart items described as styled EvilCharts charts.
+- **On screen:** subdued, product-style components: animated buttons, disclosure panels, progress bars, shimmer skeletons and dashboard blocks.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** item names prefixed animated- (animated-number, animated-toggle-card, animated-disclosure) and chart items described as styled EvilCharts charts.
 - **From its own demos** (read from its pages, not seen running): https://ui.corr.sh
 
 ## What it can do, and what it can't

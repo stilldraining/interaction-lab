@@ -21,7 +21,8 @@ A paper-and-stationery design system by Sahil Gangurde (lostmartian), published 
 
 ## How to recognise it
 
-- **On screen:** paper and stationery: receipts that print, tickets, boarding passes, polaroids, rubber stamps, wax seals, on cream, kraft, blueprint or newsprint papers.
+- **On screen:** paper and stationery: receipts that print, tickets, boarding passes, polaroids, rubber stamps and wax seals, on cream, kraft, blueprint or newsprint papers.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
 - **From its own demos** (read from its pages, not seen running): https://ephemera.kerrshift.com
 
 ## What it can do, and what it can't

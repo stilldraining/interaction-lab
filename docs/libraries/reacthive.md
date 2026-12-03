@@ -22,7 +22,8 @@ Made by ReactHive, a template studio; it credits other sites where they sparked 
 ## How to recognise it
 
 - **On screen:** Craft-heavy single-screen pieces: a headline swum by sardines printed as a cyanotype, a clock cast in liquid mercury, a photo on satin floating onto a table, a split-flap departures board, a film reel that arcs and twists, stickers slapped down on click, a kaleidoscope tunnel of square frames.
-- **Gives it away:** Whimsical one-line descriptions ("A foil pack of cards to open", "A paragraph that arrives on the wind") and sources that import only react: the WebGL ones use hand-written WebGL2 rather than three or ogl. Each item has a preview MP4 on its cdn.
+- **Gives it away:** Whimsical, handcrafted single-screen scenes with tactile materials (print, mercury, satin, foil).
+- **Not visible in a clip:** Whimsical one-line descriptions ("A foil pack of cards to open", "A paragraph that arrives on the wind"); sources import only react and the WebGL ones use hand-written WebGL2 rather than three or ogl; each item has a preview MP4 on its cdn.
 - **From its own demos** (read from its pages, not seen running): https://reacthive.dev/components
 
 ## What it can do, and what it can't

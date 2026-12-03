@@ -21,8 +21,9 @@ Made by kavynUI; the templates page credits Enzo. Open-source library of animate
 
 ## How to recognise it
 
-- **On screen:** Greyscale, iOS-system-grey look in light and dark: buttons whose blobs merge on hover, a button with edge heat-shimmer, letters that turn to dust, a live dotted globe, an exploded isometric stack.
-- **Gives it away:** Monochrome by design; item names are playful (`ember-button`, `ink-bleed-button`, `dust-letters`, `weight-wave`, `dial-counter`, `commit-grove`). Registry add command uses a custom registry URL, `npx shadcn@latest registry add @kavynui=https://www.kavynui.com/r/{name}.json`.
+- **On screen:** greyscale, iOS-system-grey look in light and dark: buttons whose blobs merge on hover, a button with edge heat-shimmer, letters that turn to dust, a live dotted globe, an exploded isometric stack.
+- **Gives it away:** monochrome by design, with letters that turn to dust and buttons whose blobs merge on hover.
+- **Not visible in a clip:** playful item names (`ember-button`, `ink-bleed-button`, `dust-letters`, `weight-wave`, `dial-counter`, `commit-grove`); the registry add command uses a custom URL, `npx shadcn@latest registry add @kavynui=https://www.kavynui.com/r/{name}.json`.
 - **From its own demos** (read from its pages, not seen running): https://www.kavynui.com
 
 ## What it can do, and what it can't

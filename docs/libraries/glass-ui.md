@@ -21,8 +21,9 @@ By Crenspire (repo crenspire/glass-ui, 105 stars, last push 2026-10-14). Describ
 
 ## How to recognise it
 
-- **On screen:** Translucent blurred panels, buttons and dialogs with soft glows, shimmer and ripple on interaction.
-- **Gives it away:** A full shadcn-style kit (button, dialog, sheet, sidebar, calendar, chart, cropper, command) each restyled as glass; uses clsx, tailwind-merge and class-variance-authority throughout, and Radix for several parts.
+- **On screen:** translucent blurred panels, buttons and dialogs with soft glows, shimmer and ripple on interaction.
+- **Gives it away:** a full shadcn-style kit (button, dialog, sheet, sidebar, calendar, chart, cropper, command) all restyled as frosted glass, with a shimmer and ripple on interaction. It is plain blur, not refraction. Hard to tell from other glass kits by eye.
+- **Not visible in a clip:** clsx, tailwind-merge and class-variance-authority throughout, and Radix for several parts.
 - **From its own demos** (read from its pages, not seen running): https://glass-ui.crenspire.com
 
 ## What it can do, and what it can't

@@ -22,7 +22,8 @@ Made by e-suiss (as credited). Copy-paste components, patterns, interactions, ch
 ## How to recognise it
 
 - **On screen:** Clean, neutral, Apple-like UI: floating pills, a scrolling 3D wheel of options, list rows that reveal buttons on swipe, a context menu that lifts the pressed item into a preview, chat bubbles and agent trace rows.
-- **Gives it away:** The registry URL has a `{style}` placeholder (nine styles), items carry the `@esuiss/` namespace, 585 of 817 items are examples, and one design is shared across web, Expo, SwiftUI and Compose.
+- **Gives it away:** Apple-like neutral look, with the 3D scrolling wheel and the context menu that lifts the pressed item into a preview. Other iOS-style kits look similar, so this is a soft tell.
+- **Not visible in a clip:** The registry URL has a `{style}` placeholder (nine styles), items use the `@esuiss/` namespace, 585 of 817 items are examples, and one design is shared across web, Expo, SwiftUI and Compose.
 - **From its own demos** (read from its pages, not seen running): https://suiss.app/ui
 
 ## What it can do, and what it can't

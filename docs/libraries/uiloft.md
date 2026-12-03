@@ -22,7 +22,8 @@ Made by UI Loft (no individual credited on the pages read); the site lists 1,464
 ## How to recognise it
 
 - **On screen:** Each button, toggle or loader is a small themed object: a bubble-wrap button that pops, a ferrofluid magnet button, a rocker switch, a glass vial that fills, a twist cube loader. Icons draw themselves on hover.
-- **Gives it away:** Very long descriptive names (`ferrofluid-toggle`, `diorama-text`, `filament-text`, `gooey-dots-loader`, `droplet-sidebar`), files split into a component plus a `-motion.ts`, and almost no dependencies beyond lucide-react.
+- **Gives it away:** Controls drawn as little physical objects (bubble wrap, ferrofluid, glass vial, rocker switch), and icons that draw themselves on hover.
+- **Not visible in a clip:** Very long descriptive names (`ferrofluid-toggle`, `diorama-text`, `filament-text`, `gooey-dots-loader`, `droplet-sidebar`), files split into a component plus a `-motion.ts`, and almost no dependencies beyond lucide-react.
 - **From its own demos** (read from its pages, not seen running): https://uiloft.dev
 
 ## What it can do, and what it can't

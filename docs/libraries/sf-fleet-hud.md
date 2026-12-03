@@ -22,7 +22,8 @@ A dark sci-fi fleet-ops UI kit for shadcn/ui, published by m-nagasaka-singleorig
 ## How to recognise it
 
 - **On screen:** Black panels with a monochrome palette and a single orange accent, sharp square corners (radius 0), thin 3px telemetry bars with mono labels, a rotating radar sweep and a dotted earth that you drag to spin. Optional scanline and blue-glow overlays and a cyan accent theme.
-- **Gives it away:** Saira Condensed headings with Share Tech Mono readouts, uppercase military-style labels (callsigns, "AUTH A-1", timestamps) and every standard control restyled with the `hud-` prefix. Radius is 0 everywhere, unlike most shadcn themes.
+- **Gives it away:** Saira Condensed headings with Share Tech Mono readouts, uppercase military-style labels (callsigns, "AUTH A-1", timestamps) and square corners everywhere, unlike most shadcn themes.
+- **Not visible in a clip:** Every standard control restyled under the `hud-` prefix.
 - **From its own demos** (read from its pages, not seen running): https://sf-fleet-hud.vercel.app
 
 ## What it can do, and what it can't

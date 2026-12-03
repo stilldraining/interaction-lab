@@ -22,7 +22,8 @@ Opaline by deepraj21 (buildlab): a liquid glass component library for React inst
 ## How to recognise it
 
 - **On screen:** Translucent glass surfaces that bend what is behind them through a displacement map, with light-catching rims; controls melt into lens shapes when touched. Looks like Apple's liquid glass: a macOS-style dock, iOS control center, weather and calendar widgets.
-- **Gives it away:** Every item is named `glass-*` and the homepage shows each on a wallpaper-style backdrop with its install path. Real refraction rather than a plain blur.
+- **Gives it away:** Real refraction of the backdrop rather than a plain blur, shown on wallpaper-style backgrounds.
+- **Not visible in a clip:** Every item is named `glass-*`, and the homepage lists each install path.
 - **From its own demos** (read from its pages, not seen running): https://opaline.buildlab.in
 
 ## What it can do, and what it can't

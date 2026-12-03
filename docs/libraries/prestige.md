@@ -22,7 +22,8 @@ Made by vora-aryan; animated React components and full-page blocks on Tailwind a
 ## How to recognise it
 
 - **On screen:** Polished, expensive-looking marketing blocks (pricing, heroes, testimonials, footers) over shader stages, plus small clever controls: a delete button where the trash can lid lifts as you hold, and a slider where the ink follows the thumb and flips the label colour.
-- **Gives it away:** Pricing blocks described as sitting on a "warm shader stage", "dune horizon" or "halftone planet"; named backgrounds like background-aurora, background-dither, background-refraction and background-ink; illustration-* blocks of beams travelling along wires between tool logos.
+- **Gives it away:** Pricing blocks sitting on a warm shader stage, a dune horizon or a halftone planet; aurora, dither, refraction and ink backgrounds; beams travelling along wires between tool logos.
+- **Not visible in a clip:** Item names such as background-aurora, background-dither, background-refraction, background-ink and illustration-*.
 - **From its own demos** (read from its pages, not seen running): https://prestigeui.com
 
 ## What it can do, and what it can't

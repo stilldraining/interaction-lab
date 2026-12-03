@@ -22,7 +22,7 @@ Made by 1k24bytes (zerodegree host); Pop-Brutalist primitives and design system 
 ## How to recognise it
 
 - **On screen:** Flat off-white pages with thick black borders, hard offset black shadows, capsule shapes and bright yellow, mint, sky and pink fills; buttons that sink into their shadow when pressed.
-- **Gives it away:** Neo-brutalist "hard shadow" plus spring press, the Syne display font and Plus Jakarta Sans body type, capsule steppers and bar charts. Look-alikes are other neobrutalism kits; this one adds Motion springs.
+- **Gives it away:** Neo-brutalist hard shadows plus a springy press, the Syne display font with Plus Jakarta Sans body type, capsule steppers and bar charts. Other neobrutalism kits look alike; this one adds spring motion.
 - **From its own demos** (read from its pages, not seen running): https://rawkitui.zerodegree.tech
 
 ## What it can do, and what it can't

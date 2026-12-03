@@ -22,7 +22,7 @@ Components, kits, templates and themes for Vercel's UI SDK in plain CSS, by supe
 ## How to recognise it
 
 - **On screen:** UI SDK components in skins with their own look, sound and feel: an LED level meter, knobs, faders, a step sequencer, a patch bay.
-- **Gives it away:** studio-hardware styling, with sound on some skins.
+- **Gives it away:** Studio-hardware styling: LED meters, knobs, faders and a patch bay. Some skins also make sound.
 - **From its own demos** (read from its pages, not seen running): https://uiset.dev
 
 ## What it can do, and what it can't

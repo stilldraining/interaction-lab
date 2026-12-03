@@ -21,8 +21,9 @@ By honestui (8 stars, last push 2026-12-02). React components, animated interact
 
 ## How to recognise it
 
-- **On screen:** Shader and generative backgrounds (reaction-diffusion, metaballs, voronoi, silk, smoke-ring, water, warp), dithered and halftone fields, liquid metal and iridescent foil, plus polished controls.
-- **Gives it away:** Items like fluted-glass, dither-wave, reaction-diffusion, effect-canvas, shader-container and use-fullscreen-shader; installs via npx honestui add as well as the shadcn CLI; many product marketing blocks (hero-, cta-, pricing-).
+- **On screen:** shader and generative backgrounds (reaction-diffusion, metaballs, voronoi, silk, smoke-ring, water, warp), dithered and halftone fields, liquid metal and iridescent foil, plus polished controls.
+- **Gives it away:** reaction-diffusion and fluted-glass looks, dithered waves and liquid metal or iridescent foil.
+- **Not visible in a clip:** item names (fluted-glass, dither-wave, reaction-diffusion, effect-canvas, shader-container, use-fullscreen-shader); installs via npx honestui add as well as the shadcn CLI; many product marketing blocks (hero-, cta-, pricing-).
 - **From its own demos** (read from its pages, not seen running): https://www.honestui.com
 
 ## What it can do, and what it can't

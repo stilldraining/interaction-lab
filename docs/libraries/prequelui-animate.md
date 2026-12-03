@@ -22,7 +22,8 @@ Made by the PrequelUI team (terravidhal host); animated primitives for React, Vu
 ## How to recognise it
 
 - **On screen:** Small, soft, physical-feeling controls: a rotary dial that clicks between eight notches, a jelly pad that ripples when pressed, a bead on an elastic string that vibrates back, a rocker switch that tips in 3D. Alongside them sit the usual animated buttons, morphing and rolling text, counting numbers, and pointer fields of stars, dots and contour lines.
-- **Gives it away:** The "moments" family (36 of them, with names like detent-dial, jelly-pad, elastic-string, scrub-wave, magnet-grid, rubber-search, flip-coin) and the bulk icon sets named prequel-* in Solid, Duotone, Color and Emoji variants. The Base UI primitives are also offered in five frameworks. A big "linear-*" family (about 190 items) is a separate set of component illustrations (for example linear-card-3d and linear-signature-pad are described as scenes of cards and a stylus).
+- **Gives it away:** The notched rotary dial, jelly pad, elastic-string bead and 3D rocker switch.
+- **Not visible in a clip:** The "moments" family (36 items, with names like detent-dial, jelly-pad, elastic-string, scrub-wave, magnet-grid, rubber-search, flip-coin), the bulk icon sets named prequel-* in Solid, Duotone, Color and Emoji variants, and the Base UI primitives offered in five frameworks. A big "linear-*" family (about 190 items) is a separate set of component illustrations (for example linear-card-3d and linear-signature-pad are described as scenes of cards and a stylus).
 - **From its own demos** (read from its pages, not seen running): https://prequeluianimate.terravidhal.me
 
 ## What it can do, and what it can't

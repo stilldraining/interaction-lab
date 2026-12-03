@@ -21,8 +21,9 @@ By goosen-x (33 stars, last push 2026-12-02). An open-source component library w
 
 ## How to recognise it
 
-- **On screen:** A conventional app kit with some effects: a Bayer-dithered two-colour background, drifting blurred blobs under film grain, a snapping rotary dial, a half-circle gauge, confetti, click sparks.
-- **Gives it away:** Items sorted into ui, hooks and effects folders, and a use-sound-effects hook that synthesises sounds with Web Audio and no audio files.
+- **On screen:** a conventional app kit with some effects: a Bayer-dithered two-colour background, drifting blurred blobs under film grain, a snapping rotary dial, a half-circle gauge, confetti, click sparks.
+- **Gives it away:** the two-colour dithered background, blurred blobs under film grain and the click-spark effect. A use-sound-effects hook makes synthesised sounds.
+- **Not visible in a clip:** items sorted into ui, hooks and effects folders; the sounds are made with Web Audio and no audio files.
 - **From its own demos** (read from its pages, not seen running): https://gooseui.pro
 
 ## What it can do, and what it can't

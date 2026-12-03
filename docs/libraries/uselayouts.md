@@ -22,7 +22,8 @@ Made by iurvish as free animated components on Motion and Tailwind, copied as a 
 ## How to recognise it
 
 - **On screen:** Physical, playful pieces: a cloth-bound bookshelf, polaroids that fan out, a paper shred button, a metallic analog stick, a charcoal sleeve that pulls a letter out and flips it.
-- **Gives it away:** Descriptions that tell a small story in one line (hover Delete and a page appears above it); items such as `3d-book`, `polaroid-stack`, `analog-stick`, `confidential-folder`, `paper-shred-button`, `tactile-button`, `gooey-navbar`.
+- **Gives it away:** Playful physical objects: a paper shred button, fanning polaroids, a metallic analog stick, a folder that pulls out a letter and flips it.
+- **Not visible in a clip:** Descriptions tell a small story in one line (hover Delete and a page appears above it). Items include `3d-book`, `polaroid-stack`, `analog-stick`, `confidential-folder`, `paper-shred-button`, `tactile-button`, `gooey-navbar`.
 - **From its own demos** (read from its pages, not seen running): https://uselayouts.com
 
 ## What it can do, and what it can't

@@ -22,6 +22,8 @@ Design systems (Andromeda) and standalone animated React components by AI Canvas
 ## How to recognise it
 
 - **On screen:** animated components such as a blind you pull down to toggle, glass and pill toggles, a particle sphere, a corner you peel to reveal, a radial toolbar, a polaroid stack.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** each component has an AI remix prompt; the library also ships an MCP server and agent skills.
 - **From its own demos** (read from its pages, not seen running): https://aicanvas.me
 
 ## What it can do, and what it can't

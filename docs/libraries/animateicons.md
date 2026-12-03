@@ -22,7 +22,8 @@ By Avijit07x (GitHub owner): 1,500 free open-source animated icons. The repo has
 ## How to recognise it
 
 - **On screen:** familiar Lucide or Huge line icons that animate on hover (a bell rings, a heart pulses), replayable with size, colour and duration props.
-- **Gives it away:** items prefixed lu- (Lucide) or hu- (Huge), each icon one file named like activity-icon.tsx with a controllable ref (start and stop), and names ending in Icon in the docs.
+- **Gives it away:** ordinary Lucide or Huge line icons that play a small animation on hover.
+- **Not visible in a clip:** items prefixed lu- (Lucide) or hu- (Huge), each icon one file like activity-icon.tsx with a controllable ref (start and stop).
 - **From its own demos** (read from its pages, not seen running): https://animateicons.in
 
 ## What it can do, and what it can't

@@ -22,6 +22,7 @@ Motion-first React components, charts and blocks by LGLab, built on Vercel's UI 
 ## How to recognise it
 
 - **On screen:** motion-first components with a "feel" setting that retimes them: rolling digits, a throwable deck, a toast deck that spreads on hover, drawers, islands, pills.
+- **Gives it away:** a toast deck that spreads on hover and a throwable card deck; one "feel" setting retimes everything.
 - **From its own demos** (read from its pages, not seen running): https://kinoui.com
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Made by ehsanghaffar (as credited). A set of liquid glass components on Tailwind
 
 ## How to recognise it
 
-- **On screen:** Translucent blurred panels with bright edges over colourful backgrounds: glass buttons, cards, dialogs, a dock, gauges, clock and weather widgets, an orb that follows the cursor and sheds glass particles, an audio visualiser with glass bars.
-- **Gives it away:** Every item is prefixed `glass-` (glass-button, glass-slider, glass-switch), and the widget family (calendar, clock, weather, stock, stats, map) shares a `base-widget`.
+- **On screen:** translucent blurred panels with bright edges over colourful backgrounds: glass buttons, cards, dialogs, a dock, gauges, clock and weather widgets, an orb that follows the cursor and sheds glass particles, an audio visualiser with glass bars.
+- **Gives it away:** translucent glass panels with bright edges over colourful backgrounds, including an orb that follows the cursor and sheds glass particles.
+- **Not visible in a clip:** every item is prefixed glass- (glass-button, glass-slider, glass-switch); the widget family shares a base-widget.
 - **From its own demos** (read from its pages, not seen running): https://ui.eindev.ir
 
 ## What it can do, and what it can't

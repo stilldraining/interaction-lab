@@ -22,7 +22,8 @@ Made by Swapnil Kalambe (Codewithswappy), rebranded from RareUI, with a Sponsor 
 ## How to recognise it
 
 - **On screen:** Playful, attention-grabbing pieces: letters that scatter away from the cursor, words pulled toward the pointer, text that dissolves into vapor, a gooey button that drips on hover, an 8-bit pixel button, a 3D book that tilts on hover and a rippling liquid surface.
-- **Gives it away:** The deliberately cheeky name and tagline ("Somehow, this shit looks good") and component names like `vapor-smoke-text`, `magnetic-scatter-text` and `liquid-wave`. Few standard controls, mostly one-off showpieces.
+- **Gives it away:** Mostly one-off showpieces with few standard controls: scattering letters, vapor text and the dripping gooey button.
+- **Not visible in a clip:** The cheeky name and tagline, and item names like `vapor-smoke-text`, `magnetic-scatter-text` and `liquid-wave`.
 - **From its own demos** (read from its pages, not seen running): https://shitui.in
 
 ## What it can do, and what it can't

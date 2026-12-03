@@ -21,8 +21,9 @@ By isaiahbjork. An archive of interface pieces, shader studies and blocks, with 
 
 ## How to recognise it
 
-- **On screen:** Polished dark and light interface pieces: HUD frames and buttons, a draggable rope, a click wheel, a voice-powered WebGL orb, kinetic text and many data charts and tables.
-- **Gives it away:** Install command `shadcn add @bjork-ui/<name>`, `primitive-*` copies of shadcn controls, and text items such as `glyph-morph`, `weight-wave`, `decode-text`, `ink-bleed-text`.
+- **On screen:** polished dark and light interface pieces: HUD frames and buttons, a draggable rope, a click wheel, a voice-powered WebGL orb, kinetic text and many data charts and tables.
+- **Gives it away:** HUD-style frames and buttons, a draggable rope, a click wheel, kinetic text effects.
+- **Not visible in a clip:** the install command shadcn add @bjork-ui/<name>, primitive-* copies of shadcn controls, and item names glyph-morph, weight-wave, decode-text, ink-bleed-text.
 - **From its own demos** (read from its pages, not seen running): https://ui.isaiahbjork.com
 
 ## What it can do, and what it can't

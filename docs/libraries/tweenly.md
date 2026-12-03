@@ -22,7 +22,8 @@ By the tweenly project (mirukullacode on GitHub). Animated React components for 
 ## How to recognise it
 
 - **On screen:** Springy segmented controls and elastic switches, rolling steppers, hold-to-confirm and slide-to-confirm buttons, a heart like with ring burst, canvas hero backgrounds (dots, warping grid), images rendered as ASCII, charts with hatched or grainy textures that sweep in, and a plane flying down a table of contents.
-- **Gives it away:** Home page counts the components as 58 with Motion and 18 with GSAP and offers an Open the playground link with prop sliders. Charts share a `chart-kit` of textures, halftone sparklines and hatched empty units. Display font `tweenly-font` is Barlow Condensed.
+- **Gives it away:** Charts with hatched or grainy textures and halftone sparklines, images drawn as ASCII, and Barlow Condensed display type.
+- **Not visible in a clip:** The home page counts 58 components with Motion and 18 with GSAP and links a playground with prop sliders. Charts share a `chart-kit`; the display font is `tweenly-font`.
 - **From its own demos** (read from its pages, not seen running): https://trytweenly.vercel.app
 
 ## What it can do, and what it can't

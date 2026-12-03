@@ -22,7 +22,8 @@ React components by NdekoCode, built on Base UI, motion and Tailwind CSS 4, with
 ## How to recognise it
 
 - **On screen:** Standard app UI (buttons, inputs, selects, date pickers, tables, notifications) where entry, exit and layout changes are animated, plus agent chat and operations screens.
-- **Gives it away:** Numbered variants such as button-58, input-43, notification-26 and card-07, hatched and gradient-mesh placeholders, and heavy Base UI plus motion use.
+- **Gives it away:** Hatched and gradient-mesh placeholders.
+- **Not visible in a clip:** Numbered variants such as button-58, input-43, notification-26 and card-07, and heavy Base UI plus motion use.
 - **From its own demos** (read from its pages, not seen running): https://ui.ndekocode.dev
 
 ## What it can do, and what it can't

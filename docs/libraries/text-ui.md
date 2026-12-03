@@ -22,7 +22,8 @@ By joelachance (as shown on GitHub). A single-item shadcn registry holding EchoT
 ## How to recognise it
 
 - **On screen:** A big word drawn as stacked outlines that slide apart as the pointer moves across it, like a trailing echo of the same text.
-- **Gives it away:** The component takes a `text` string only (no children), is a div with `role=img`, and keeps layers as plain text; it needs only the registry `utils`.
+- **Gives it away:** Stacked outline copies of one word sliding apart under the pointer.
+- **Not visible in a clip:** The component takes a `text` string only (no children), is a div with `role=img`, keeps layers as plain text, and needs only the registry `utils`.
 - **From its own demos** (read from its pages, not seen running): https://joelachance.github.io/text-ui/docs
 
 ## What it can do, and what it can't

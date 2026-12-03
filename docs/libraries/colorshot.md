@@ -21,8 +21,9 @@ Colorshot is an open-source colour and gradient picker from Orshot, repo owner r
 
 ## How to recognise it
 
-- **On screen:** A popover picker with a colour area, hue strip, gradient stop bar and type switch (solid, linear, radial, conic), plus swatch groups.
-- **Gives it away:** Conic gradient support and OKLCH, themed from your shadcn tokens. Look-alikes are react-colorful style pickers, which lack gradient stops.
+- **On screen:** a popover picker with a colour area, hue strip, gradient stop bar and type switch (solid, linear, radial, conic), plus swatch groups.
+- **Gives it away:** a gradient stop bar and a conic option in the type switch. Look-alikes are react-colorful style pickers, which lack gradient stops.
+- **Not visible in a clip:** OKLCH support, themed from your shadcn tokens.
 - **From its own demos** (read from its pages, not seen running): https://orshot.com/open-source/colorshot
 
 ## What it can do, and what it can't

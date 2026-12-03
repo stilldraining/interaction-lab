@@ -22,7 +22,8 @@ Neobrutalist React UI by andongmin94, built on Base UI. Repo has 3 stars, last p
 ## How to recognise it
 
 - **On screen:** Thick black outlines, hard offset shadows and flat saturated fills; controls that press down in stages rather than one jump.
-- **Gives it away:** Item names theme-red, theme-lime, theme-mono-warm and similar (18 themes), chart-* items for Recharts and six *-template pages; the whole shadcn set rebuilt on @base-ui/react.
+- **Gives it away:** The staged press with hard shadows. Other neobrutalism kits look similar.
+- **Not visible in a clip:** Item names theme-red, theme-lime, theme-mono-warm and similar (18 themes), chart-* items for Recharts and six *-template pages; the whole shadcn set rebuilt on @base-ui/react.
 - **From its own demos** (read from its pages, not seen running): https://neobrutal-ui.andongmin.com
 
 ## What it can do, and what it can't

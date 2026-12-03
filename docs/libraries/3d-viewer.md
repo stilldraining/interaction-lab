@@ -22,7 +22,8 @@ A source-owned 3D model viewer for shadcn/ui by michidk, built on React Three Fi
 ## How to recognise it
 
 - **On screen:** a model viewport with a toolbar of camera and animation menus, a searchable scene inspector panel and a fullscreen option; an inspector-style tool, not an art piece.
-- **Gives it away:** the item names model-viewer, model-viewer-core, model-viewer-controls and model-viewer-inspector, and the Base UI toolbar menus.
+- **Gives it away:** a 3D model viewport with a toolbar of camera and animation menus and a searchable inspector panel beside it.
+- **Not visible in a clip:** item names model-viewer, model-viewer-core, model-viewer-controls and model-viewer-inspector; Base UI toolbar menus.
 - **From its own demos** (read from its pages, not seen running): https://shadcn-3d-viewer.vercel.app
 
 ## What it can do, and what it can't

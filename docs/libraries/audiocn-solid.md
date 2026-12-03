@@ -21,8 +21,9 @@ A Solid port by jhomra21 of AudioCN (original by fortysevenfx and orcdev), distr
 
 ## How to recognise it
 
-- **On screen:** Studio hardware in a browser: level meters, decibel faders, rotary knobs, a mixer console, sound pads, and a dot-matrix LCD screen in a bezel. Visualisers include bars, a smooth waveform and a spectrum analyser, plus an electric variant drawn as crackling filaments.
-- **Gives it away:** The LCD Display (backlit in light themes, glowing in dark) with LCD-segment meters and spectrum, and the six colour themes (Stone, Ocean, Rose, Forest, Violet, Mono) on its homepage.
+- **On screen:** studio hardware in a browser: level meters, decibel faders, rotary knobs, a mixer console, sound pads, and a dot-matrix LCD screen in a bezel. Visualisers include bars, a smooth waveform and a spectrum analyser, plus an electric variant drawn as crackling filaments.
+- **Gives it away:** a dot-matrix LCD in a bezel (backlit in light themes, glowing in dark) with LCD-segment meters and spectrum; an electric visualiser of crackling filaments; six colour themes (Stone, Ocean, Rose, Forest, Violet, Mono).
+- **Not visible in a clip:** it is a Solid port, so it does not install into a React project as is.
 - **From its own demos** (read from its pages, not seen running): https://audiocn-solid.jhonra121.workers.dev
 
 ## What it can do, and what it can't

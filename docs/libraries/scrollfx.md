@@ -22,7 +22,8 @@ Made by DhruvilChauahan0210; a folio of generative sections for React, Vue and S
 ## How to recognise it
 
 - **On screen:** Thin dark strokes on a paper-coloured sheet that a pen inks in as you scroll: a round flow field of several hundred strokes with a live stroke count, topographic maps, a wireframe globe, a tunnel of turning squares, moire rings, Lissajous knots, hatching under charts, spirals and fingerprints stamped from a name, and handwriting in a single-stroke script.
-- **Gives it away:** Vermilion accent, plate numbers ("Pl. I") and printmaking language; every item depends on svg-scroll-draw and the shared plotter lib; Hershey single-stroke handwriting font.
+- **Gives it away:** Vermilion accent, plate numbers ("Pl. I"), printmaking language, and Hershey single-stroke handwriting.
+- **Not visible in a clip:** Every item depends on svg-scroll-draw and the shared plotter lib.
 - **From its own demos** (read from its pages, not seen running): https://scrollfx-ui.vercel.app
 
 ## What it can do, and what it can't

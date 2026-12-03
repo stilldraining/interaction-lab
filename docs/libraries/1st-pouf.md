@@ -22,7 +22,8 @@ A claymorphism UI kit by moji2002 built with Tailwind CSS v4 and Radix UI. The r
 ## How to recognise it
 
 - **On screen:** soft, inflated, cushion-like pastel surfaces in purple, pink, blue and mint, with chunky buttons, round blobs and a Nunito typeface.
-- **Gives it away:** every surface looks like a cushion, cushion utilities and tone tokens come from a shared base style item, and the demos use a toybox tone (the site calls it soft software, absurdly built).
+- **Gives it away:** every surface looks like a cushion, in a toybox tone.
+- **Not visible in a clip:** cushion utilities and tone tokens come from a shared base style item.
 - **From its own demos** (read from its pages, not seen running): https://1st-pouf.worksonmy.dev
 
 ## What it can do, and what it can't

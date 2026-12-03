@@ -22,7 +22,8 @@ OrganUI: open-source 3D anatomy and clinical components for healthcare and life 
 ## How to recognise it
 
 - **On screen:** A shared organ viewer showing a 3D organ (heart, brain, lungs, kidneys, liver, eye) you can rotate, select and hide parts of; a front and back body map with clickable regions; a live ECG trace with Lead II readout; a medication timeline with interaction warnings.
-- **Gives it away:** Clinical vocabulary everywhere (NEWS2, FHIR, reference-ranges, dermatome-map) and Not for diagnostic use notices. Charts are shadcn-style recharts charts with medical names.
+- **Gives it away:** Clinical content throughout (NEWS2 scores, reference ranges, dermatome maps) and Not for diagnostic use notices. Charts are shadcn-style charts with medical labels.
+- **Not visible in a clip:** FHIR support and the item names.
 - **From its own demos** (read from its pages, not seen running): https://organui.com
 
 ## What it can do, and what it can't

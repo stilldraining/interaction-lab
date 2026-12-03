@@ -21,8 +21,9 @@ Space UI, published under the usespaceui GitHub organisation (no individual cred
 
 ## How to recognise it
 
-- **On screen:** Showpiece parts: volumetric shader cloud surfaces, mesh gradients, draggable blobs that merge into one gooey shape, elastic switches that stretch with velocity, particle orbs with nine "cognitive" states, a WebGL cylindrical dither carousel, liquid-metal borders.
-- **Gives it away:** Squircle corners (`@usespaceui/squircle`), registry names that start with `components-spaceui-` or `block-`, many demo items, and an `isPro` flag on locked items. Its site also hosts side tools for sounds, 3D avatars, plush 3D cushions and a motion-template video studio.
+- **On screen:** Showpiece parts: volumetric shader cloud surfaces, mesh gradients, draggable blobs that merge into one gooey shape, elastic switches that stretch with velocity, particle orbs with nine 'cognitive' states, a WebGL cylindrical dither carousel, liquid-metal borders. Corners are squircles.
+- **Gives it away:** Squircle corners on showpiece parts, and the merging gooey blobs and stretching switches.
+- **Not visible in a clip:** Squircle package `@usespaceui/squircle`, registry names starting `components-spaceui-` or `block-`, an `isPro` flag on locked items. Its site also hosts side tools for sounds, 3D avatars, plush 3D cushions and a motion-template video studio.
 - **From its own demos** (read from its pages, not seen running): https://www.spaceui.one
 
 ## What it can do, and what it can't

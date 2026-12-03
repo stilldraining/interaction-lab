@@ -22,8 +22,7 @@ The whole shadcn set redrawn in ink and screentone, plus manga pieces (speech bu
 ## How to recognise it
 
 - **On screen:** the whole shadcn set redrawn in black ink and screentone, with speech bubbles, panels, speed lines and SFX lettering.
-- **Gives it away:** screentone dot fills and inked panel borders.
-- **Not to confuse with:** frame12 (comic panels with 12 fps stepped motion).
+- **Gives it away:** screentone dot fills and inked panel borders. Not to confuse with frame12 (comic panels with 12 fps stepped motion).
 - **From its own demos** (read from its pages, not seen running): https://mangacn.romain-sonnet.fr
 
 ## What it can do, and what it can't

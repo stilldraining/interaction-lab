@@ -22,7 +22,7 @@ Interaction-first React components where every state change morphs, one file eac
 ## How to recognise it
 
 - **On screen:** thin, hairline-bordered controls where every state change morphs: a Save button that becomes Saving then Saved, rolling digits, bars that spread under a lens, a camera key with seven aperture blades, a wheel picker, a card deck that fans.
-- **Gives it away:** 1px hairline borders everywhere and morphs on every label change.
+- **Gives it away:** 1px hairline borders everywhere and a morph on every label change.
 - **From its own demos** (read from its pages, not seen running): https://hairlineui.com/ui
 
 ## What it can do, and what it can't

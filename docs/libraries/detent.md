@@ -21,8 +21,9 @@ Detent is a registry of components and blocks for AI products that should feel e
 
 ## How to recognise it
 
-- **On screen:** Polished AI-product widgets: a textarea you rewind by dragging, a popup that opens around your finger, a sentence whose words are dials, an avatar whose eyes follow the pointer.
-- **Gives it away:** Items with unusual one-word names (`rewind`, `phrase`, `popup`, `halo`, `slices`, `buddy`) and descriptions that spell out the gesture.
+- **On screen:** polished AI-product widgets: a textarea you rewind by dragging, a popup that opens around your finger, a sentence whose words are dials, an avatar whose eyes follow the pointer.
+- **Gives it away:** a textarea you rewind by dragging; a sentence whose words are dials; strips that fly in to form letters; an avatar whose eyes follow the pointer.
+- **Not visible in a clip:** unusual one-word item names (rewind, phrase, popup, halo, slices, buddy).
 - **From its own demos** (read from its pages, not seen running): https://detentui.com
 
 ## What it can do, and what it can't

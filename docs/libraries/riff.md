@@ -22,7 +22,8 @@ Made by SarthakMishra; the components from his personal site, packaged as one Re
 ## How to recognise it
 
 - **On screen:** A macOS-style dock whose icons magnify with a gliding label and a launch bounce; a robot face that watches the pointer, blinks, dozes and reacts to presses; rows that show a floating image card trailing the cursor; concentric rings of dots that shrink away from the cursor and ease back.
-- **Gives it away:** Native CSS files instead of Tailwind, and a pinned beta dependency on @ui-sdk/core and @ui-sdk/react 0.1.0-beta.19; a Mermaid renderer on a dot-grid board; the licence is saved to licenses/riff-ui.txt on install.
+- **Gives it away:** The pointer-watching robot face; a Mermaid renderer on a dot-grid board.
+- **Not visible in a clip:** Native CSS files instead of Tailwind, a pinned beta dependency on @ui-sdk/core and @ui-sdk/react 0.1.0-beta.19, and the licence saved to licenses/riff-ui.txt on install.
 - **From its own demos** (read from its pages, not seen running): https://sarthakmishra.com/riff-ui
 
 ## What it can do, and what it can't

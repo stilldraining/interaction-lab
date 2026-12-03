@@ -21,8 +21,9 @@ Animated React components and page sections for shadcn/ui, powered by Motion and
 
 ## How to recognise it
 
-- **On screen:** Thousands of small picture tiles forming rings and balls, a symbiote that crawls over your headline, a dotted field that scatters from the pointer, and image walls that curve around you in CSS 3D.
-- **Gives it away:** Many descriptions say raw WebGL 2, no dependencies, drawn in one call and idle when still. Item names like venom, picture-cloud, picture-orbit, dream-cat (a cat whose hand chases the pointer), concave-carousel and scroll-portal.
+- **On screen:** thousands of small picture tiles forming rings and balls, a symbiote that crawls over your headline, a dotted field that scatters from the pointer, and image walls that curve around you in CSS 3D.
+- **Gives it away:** picture tiles forming rings and balls, a symbiote crawling over a headline, and a cat whose hand chases the pointer.
+- **Not visible in a clip:** many descriptions say raw WebGL 2, no dependencies, drawn in one call and idle when still; item names like venom, picture-cloud, picture-orbit, dream-cat, concave-carousel and scroll-portal.
 - **From its own demos** (read from its pages, not seen running): https://www.mewo-ui.com
 
 ## What it can do, and what it can't

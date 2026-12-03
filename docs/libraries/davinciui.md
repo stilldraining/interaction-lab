@@ -21,8 +21,9 @@ By sorkhademanthan (repo owner). 140+ animated React and Tailwind components wit
 
 ## How to recognise it
 
-- **On screen:** Show-off effects: cursors that paint trails or morph into blobs, fluid and chrome WebGL backgrounds, particle text, curved 3D galleries, and a long run of editorial preloaders.
-- **Gives it away:** Install names like `liquid-chrome`, `silk-aurora`, `elastic-blob-cursor`, `electric-vijdi-cursor`, `crumpled-paper-reveal`, plus a group of stock shadcn primitives in the same registry.
+- **On screen:** show-off effects: cursors that paint trails or morph into blobs, fluid and chrome WebGL backgrounds, particle text, curved 3D galleries, and a long run of editorial preloaders.
+- **Gives it away:** cursors that paint trails or morph into blobs; fluid chrome backgrounds; a long run of editorial preloaders.
+- **Not visible in a clip:** install names like liquid-chrome, silk-aurora, elastic-blob-cursor, electric-vijdi-cursor, crumpled-paper-reveal; stock shadcn primitives share the registry.
 - **From its own demos** (read from its pages, not seen running): https://davinciui.com
 
 ## What it can do, and what it can't

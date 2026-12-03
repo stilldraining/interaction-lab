@@ -21,8 +21,9 @@ Made by Hyperblur. It offers copy-paste React and Tailwind effects, components a
 
 ## How to recognise it
 
-- **On screen:** Moody, stylised effects: RGB-split glitch text, CRT scanlines, VHS overlays, plasma, aurora and starfield backgrounds, liquid-metal pools, split-flap boards, cursors that leave ribbons or blobs.
-- **Gives it away:** Items live under `components/hyperblur/` and use short descriptive names such as `bg-ferrofluid`, `cursor-fluid-splash`, `text-ascii-render`, `split-flap-text`. Descriptions read like one sentence of what it looks like. Seven items sampled list no dependencies and say "Canvas, no dependencies".
+- **On screen:** moody, stylised effects: RGB-split glitch text, CRT scanlines, VHS overlays, plasma, aurora and starfield backgrounds, liquid-metal pools, split-flap boards, cursors that leave ribbons or blobs.
+- **Gives it away:** RGB-split glitch text, CRT and VHS overlays, ferrofluid-style liquid metal, and cursors that leave ribbons or blobs.
+- **Not visible in a clip:** items live under `components/hyperblur/` and use names such as `bg-ferrofluid`, `cursor-fluid-splash`, `text-ascii-render`, `split-flap-text`; descriptions read like one sentence of what it looks like; seven items sampled list no dependencies and say "Canvas, no dependencies".
 - **From its own demos** (read from its pages, not seen running): https://hyperblur.dev
 
 ## What it can do, and what it can't

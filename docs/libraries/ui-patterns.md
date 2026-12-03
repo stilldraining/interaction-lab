@@ -22,7 +22,8 @@ By stereobooster (as credited on the site). Components and hooks for small inter
 ## How to recognise it
 
 - **On screen:** Quiet input behaviours rather than showpieces: middle-truncated filenames, a password field with a Caps Lock warning, a card-number field that shows the network, an email field suggesting a fix for gmial.com, a thin top progress bar, shake and pop feedback.
-- **Gives it away:** The home page reads The details component libraries leave out. Items include `feedback-sound` (synthesized with Web Audio, no audio files), `feedback-motion` (Web Animations API: shake, pop, burst, stroke-draw), `feedback-haptics` and opt-in hooks `use-feedback-sound` and `use-feedback-haptics` that start off.
+- **Gives it away:** Small, quiet details such as the middle-truncated filename, the Caps Lock warning and the typo-fix email suggestion. Shake, pop and burst feedback and a stroke-draw tick may appear.
+- **Not visible in a clip:** The home page reads 'The details component libraries leave out'. Items include `feedback-sound` (Web Audio, no audio files), `feedback-motion` (Web Animations API), `feedback-haptics` and opt-in hooks `use-feedback-sound` and `use-feedback-haptics` that start off.
 - **From its own demos** (read from its pages, not seen running): https://ui-patterns.stereobooster.com
 
 ## What it can do, and what it can't

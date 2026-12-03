@@ -22,7 +22,8 @@ Made by sans, a developer's personal site (the registry homepage). Repo has 0 st
 ## How to recognise it
 
 - **On screen:** A small terminal-style line: an animated glyph, a status word, elapsed seconds and a token count, like the Claude Code CLI while it works.
-- **Gives it away:** The only registry item is claude-spinner; the homepage is a portfolio page with a components section of 1 and a blog.
+- **Gives it away:** It reads like the Claude Code CLI spinner line.
+- **Not visible in a clip:** The only registry item is claude-spinner; the homepage is a portfolio page with a components section of 1 and a blog.
 - **From its own demos** (read from its pages, not seen running): https://sans.sansorigin.com
 
 ## What it can do, and what it can't

@@ -21,7 +21,9 @@ The "Motion" section of DesignBookmark, a directory of design tools and sites. A
 
 ## How to recognise it
 
-- **A directory, not one look:** its items come from many authors. The Kokonut UI and SmoothUI items look like those kits (see their entries).
+- **On screen:** not known yet; no demo seen running. It is a directory of about 84 animated components from many authors, so it has no single look.
+- **Gives it away:** no single look. Its Kokonut UI and SmoothUI items look like those kits (see their entries).
+- **Not visible in a clip:** each item has Copy code and copy-for-agent buttons; about 55 are DesignBookmark's own listings.
 - **From its own demos** (read from its pages, not seen running): https://designbookmark.com/motion
 
 ## What it can do, and what it can't

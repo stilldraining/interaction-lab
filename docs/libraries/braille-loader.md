@@ -21,8 +21,8 @@ By Joe (JOEMN96 on GitHub; the registry file points to a different repo path tha
 
 ## How to recognise it
 
-- **On screen:** Short strings of braille cells that animate as spinners: chase, bars, marquee, helix and more, beside labels like Loading.
-- **Gives it away:** Dot-matrix glyphs that stay crisp at any size and take the text colour.
+- **On screen:** short strings of braille cells that animate as spinners: chase, bars, marquee, helix and more, beside labels like Loading.
+- **Gives it away:** dot-matrix glyphs that stay crisp at any size and take the text colour.
 - **From its own demos** (read from its pages, not seen running): https://shadcn-braille-loader.vercel.app
 
 ## What it can do, and what it can't

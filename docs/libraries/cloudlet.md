@@ -22,6 +22,7 @@ A React toaster by Meerzus whose stack collapses to a pill and morphs into an "I
 ## How to recognise it
 
 - **On screen:** toasts that stack, collapse into a small pill, then morph into an "Island" card with actions; an onboarding spotlight that morphs from one target to the next.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
 - **From its own demos** (read from its pages, not seen running): https://cloudlet.dev/toaster
 
 ## What it can do, and what it can't

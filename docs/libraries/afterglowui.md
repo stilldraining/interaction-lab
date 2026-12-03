@@ -22,7 +22,8 @@ Glossy, tactile React components with one shared glow, one set of springs and on
 ## How to recognise it
 
 - **On screen:** dusk-toned surfaces with an ember, rose and violet glow; frosted glass capsules, sliders whose thumb becomes a magnifying lens, and dark chrome or brushed-silver buttons with a moving sheen.
-- **Gives it away:** the liquid-* family (liquid-slider, liquid-tabs, liquid-switch) where the control becomes a glass lens while dragged, the metal-* family on one WebGL shader, border-beam, and a magnetic-dock of glossy tiles.
+- **Gives it away:** a slider, tab or switch that turns into a glass lens while dragged; chrome buttons with a moving sheen; a dock of glossy tiles.
+- **Not visible in a clip:** the liquid-* and metal-* item families, border-beam and magnetic-dock; the metal items run on one WebGL shader.
 - **From its own demos** (read from its pages, not seen running): https://afterglowui.vercel.app
 
 ## What it can do, and what it can't

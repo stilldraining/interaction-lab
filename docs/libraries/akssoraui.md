@@ -21,8 +21,9 @@ Akssora UI, an agent-native React library on shadcn, with the maker named only a
 
 ## How to recognise it
 
-- **On screen:** sculpted dark surfaces with spring motion; every component comes in four looks, silk (rounded) or edge (zero-radius) crossed with void (flat) or obsidian (gradient depth). Liquid blobs fuse into capsules on hover or focus.
-- **Gives it away:** the -silk-void, -silk-obsidian, -edge-void, -edge-obsidian suffixes on item names, the gooey-* family in one fused liquid colour per item, and a Cover Flow style 3D music player with a refractive glass bar.
+- **On screen:** sculpted dark surfaces with spring motion; every component comes in four looks, rounded or zero-radius crossed with flat or gradient depth. Liquid blobs fuse into capsules on hover or focus.
+- **Gives it away:** liquid blobs that fuse into capsules on hover, one fused colour per piece; a Cover Flow style 3D music player with a refractive glass bar.
+- **Not visible in a clip:** the -silk-void, -silk-obsidian, -edge-void, -edge-obsidian suffixes on item names and the gooey-* family names.
 - **From its own demos** (read from its pages, not seen running): https://ui.akssora.com
 
 ## What it can do, and what it can't

@@ -22,7 +22,8 @@ Spark UI by codeweb-dev. Signature React components with expressive motion. 18 r
 ## How to recognise it
 
 - **On screen:** A fluid mist you can stir with the pointer, flowing silk and plasma gradients, a framed image trail that follows the mouse with momentum, a two-tone mechanical keyboard whose keys press in 3D, an iPhone-style island that expands, a draggable cat you feed with a bone.
-- **Gives it away:** A bone-and-cat `interactive-pets` demo, a `ghost-ether` fluid with wandering spirit force trails, and `framer-motion` imports rather than `motion/react`.
+- **Gives it away:** A cat you drag and feed a bone, and a mist fluid with wandering spirit force trails.
+- **Not visible in a clip:** The demos are named `interactive-pets` and `ghost-ether`, and the code imports `framer-motion` rather than `motion/react`.
 - **From its own demos** (read from its pages, not seen running): https://spark-ui-olive.vercel.app
 
 ## What it can do, and what it can't

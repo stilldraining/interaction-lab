@@ -22,7 +22,8 @@ By Williamlp-dev. A Base UI component set (not Radix) with tactile spring motion
 ## How to recognise it
 
 - **On screen:** Buttons that change corner radius on press (round to square), switches whose handle grows when pressed, pill tab indicators, sliders whose thumb swells, toasts that enter with a spring and swipe away. The home page shows a Material-3-expressive style shape language.
-- **Gives it away:** Springs are written as CSS `linear(...)` curves held in a `--taut-spring` variable, with size tokens `--r-full`, `--r-pressed`, `--r-square`; no motion library appears in dependencies. Install is `npx shadcn add @taut-ui/button`.
+- **Gives it away:** Buttons that change corner radius on press, switches whose handle grows, sliders whose thumb swells. Material-3-expressive feel.
+- **Not visible in a clip:** Springs are CSS `linear(...)` curves in a `--taut-spring` variable with size tokens `--r-full`, `--r-pressed`, `--r-square`; no motion library in dependencies. Install is `npx shadcn add @taut-ui/button`.
 - **From its own demos** (read from its pages, not seen running): https://taut-ui.com
 
 ## What it can do, and what it can't

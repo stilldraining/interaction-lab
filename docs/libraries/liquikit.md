@@ -22,7 +22,7 @@ example: null
 ## How to recognise it
 
 - **On screen:** glassy outlined shapes and icons on near-black, with refracting rims that glow (a yellow-rimmed pill, a magnifier, a cursor), plus glass sliders, switches and a draggable segmented pill.
-- **Gives it away:** physically based refraction at the edges only, and glow on the rims.
+- **Gives it away:** refraction at the edges only, and glow on the rims.
 - **From its own demos** (seen in the browser, 2 December 2026): https://liquikit.dev
 
 ## What it can do, and what it can't

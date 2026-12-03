@@ -22,7 +22,8 @@ By Giorgio Liapakis: Mac OS 9 styled React components in pure CSS with no image 
 ## How to recognise it
 
 - **On screen:** Grey platinum bevelled windows with striped title bars, square close boxes, pinstriped menu bar, little arrow scrollbars and Chicago-style system type; desktop icons, a Trash and a Control Strip.
-- **Gives it away:** Items are all named `retro-*` (retro-window, retro-title-bar, retro-menu-bar, retro-control-strip, retro-little-arrows), plus blocks like sad-mac-404, unexpectedly-quit, boot-screen, about-this-computer and copy-progress. Platinum and Graphite themes, and an appearance-sounds toggle.
+- **Gives it away:** The Mac OS 9 look in grey platinum (not 1-bit like s7ui, not Windows 95 like react95-ui), with Mac screens such as a sad Mac 404, an unexpectedly-quit dialog, a boot screen, about-this-computer and a copy-progress window. Platinum and Graphite themes, and optional appearance sounds.
+- **Not visible in a clip:** Items are all named `retro-*` (retro-window, retro-title-bar, retro-menu-bar, retro-control-strip, retro-little-arrows).
 - **From its own demos** (read from its pages, not seen running): https://nostalgia-ui.com
 
 ## What it can do, and what it can't

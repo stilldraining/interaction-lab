@@ -22,6 +22,8 @@ Accessible audio-control UI for React, Vue, Svelte and the web by Cécé Lucien 
 ## How to recognise it
 
 - **On screen:** audio-hardware controls: knobs, faders, XY pads, LED meters, LCD readouts, sequencers, piano rolls, spectrum analysers, in hardware or soft-plastic skins.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** it is controls, not sound effects; item names knob, fader, xypad, meter, led, lcd, sequencer, piano-roll; skins skin-hardware and skin-neu.
 - **From its own demos** (read from its pages, not seen running): https://www.audio-ui.dev
 
 ## What it can do, and what it can't

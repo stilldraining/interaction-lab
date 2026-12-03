@@ -22,7 +22,8 @@ Ombak UI (ombak means wave): a free library of motion components, blocks and tem
 ## How to recognise it
 
 - **On screen:** Rippling and wave-like canvas backgrounds (caustics, aurora, bubbles, plankton, rain ripples), kinetic text, magnetic and ripple buttons, tilt and fan card stacks.
-- **Gives it away:** Many names use water words (tide-text, tide-progress, tide-drawer, wave-card, sonar-button, ripple-grid, caustics, current-lines, bloom-popover, drift-tooltip). Components follow your shadcn theme.
+- **Gives it away:** Water-themed motion: ripples, caustics, waves and tides across backgrounds, text and controls.
+- **Not visible in a clip:** Many names use water words (tide-text, tide-progress, tide-drawer, wave-card, sonar-button, ripple-grid, caustics, current-lines, bloom-popover, drift-tooltip). Components follow your shadcn theme.
 - **From its own demos** (read from its pages, not seen running): https://ombakui.com
 
 ## What it can do, and what it can't

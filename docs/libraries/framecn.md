@@ -21,8 +21,9 @@ By Aniket Pawar, built on Editframe and listed under the shadcn-labs GitHub org 
 
 ## How to recognise it
 
-- **On screen:** Captions over video that animate word by word: kinetic slam, pill karaoke, emoji pop, neon glow, RGB glitch, matrix decode, particle burst, gradient fill.
-- **Gives it away:** Every item is named caption-* and depends on @editframe/react, so it renders in an Editframe composition rather than as an ordinary web page.
+- **On screen:** captions over video that animate word by word: kinetic slam, pill karaoke, emoji pop, neon glow, RGB glitch, matrix decode, particle burst, gradient fill.
+- **Gives it away:** word-by-word caption styles over video, such as the RGB glitch, matrix decode and pill karaoke.
+- **Not visible in a clip:** every item is named caption-* and depends on @editframe/react, so it renders in an Editframe composition rather than as an ordinary web page.
 - **From its own demos** (read from its pages, not seen running): https://framecn.vercel.app
 
 ## What it can do, and what it can't

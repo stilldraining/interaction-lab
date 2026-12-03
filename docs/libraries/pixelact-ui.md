@@ -22,7 +22,8 @@ Pixelact UI: a playful pixel-art style React component library built on shadcn/u
 ## How to recognise it
 
 - **On screen:** Standard controls (buttons, cards, dialogs, selects, menus) drawn with chunky stepped pixel borders and blocky shadows, in a retro-game style.
-- **Gives it away:** Item names are plain shadcn names (button, card, dialog) so the pixel borders are the only tell; the site is a small single-page app.
+- **Gives it away:** The pixel borders are the only tell; the controls themselves are ordinary.
+- **Not visible in a clip:** Item names are plain shadcn names (button, card, dialog); the site is a small single-page app.
 - **From its own demos** (read from its pages, not seen running): https://pixelactui.com
 
 ## What it can do, and what it can't

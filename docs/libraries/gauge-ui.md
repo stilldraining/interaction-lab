@@ -22,6 +22,7 @@ Composable SVG gauge primitives with spring or tween animation, from thordursk o
 ## How to recognise it
 
 - **On screen:** SVG gauges: arcs with coloured zones, tick marks and a needle that springs to its value; linear gauges and nested gauges.
+- **Gives it away:** a needle that springs to its value over coloured arc zones and tick marks.
 - **From its own demos** (read from its pages, not seen running): https://www.gauge-ui.dev
 
 ## What it can do, and what it can't

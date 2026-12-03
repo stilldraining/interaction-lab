@@ -21,8 +21,9 @@ Chamaac UI is a copy-and-paste collection of animated React components credited 
 
 ## How to recognise it
 
-- **On screen:** Full-bleed glowing shader backdrops (lightning, waves, liquid metal, cosmic nebula, warp-speed streaks), plus small animated line icons.
-- **Gives it away:** Space and cosmic palette names (nebula, astral-flow, synthesis); a long run of `-icon` items that each animate on hover; a `gif-text` item that fills type with a GIF.
+- **On screen:** full-bleed glowing shader backdrops (lightning, waves, liquid metal, cosmic nebula, warp-speed streaks), plus small animated line icons.
+- **Gives it away:** space-toned glowing shader backdrops; a long run of line icons that each animate on hover; type filled with a GIF.
+- **Not visible in a clip:** cosmic palette names (nebula, astral-flow, synthesis) and the gif-text item.
 - **From its own demos** (read from its pages, not seen running): https://chamaac.com
 
 ## What it can do, and what it can't

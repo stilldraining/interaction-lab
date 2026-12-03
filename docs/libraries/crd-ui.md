@@ -21,8 +21,9 @@ By JuandaGarcia. A credit and debit card preview for payment forms in React, Vue
 
 ## How to recognise it
 
-- **On screen:** A card face that updates as you type, detects the brand, and flips in 3D to show the CVC on the back.
-- **Gives it away:** A framework switcher on the homepage (React, Vue, Svelte, vanilla) and themeable card variants.
+- **On screen:** a card face that updates as you type, detects the brand, and flips in 3D to show the CVC on the back.
+- **Gives it away:** a payment card preview that updates live as you type and flips to show the CVC.
+- **Not visible in a clip:** a framework switcher on the homepage (React, Vue, Svelte, vanilla).
 - **From its own demos** (read from its pages, not seen running): https://crd-ui.juanda.co
 
 ## What it can do, and what it can't

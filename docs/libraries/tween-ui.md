@@ -22,7 +22,8 @@ By StaticMania (as shown on the site). 34 components and 37 blocks, each a singl
 ## How to recognise it
 
 - **On screen:** Pill buttons with lime and teal accents (label rolls up letter by letter, a dot blooms into a fill, ink flows under the cursor, diagonal shine), logo orbits and waves, 3D drum rows, a phrase wrapped around a ring, card rows that grow on hover, wipes through strips and slats.
-- **Gives it away:** Easing `0.32, 0.72, 0, 1` is shown as the house curve on the home page; each item installs to `components/tweenui/<name>.tsx` and has a matching `<name>-demo` example item. Tags on the site say GSAP or CSS per piece.
+- **Gives it away:** Pill buttons with lime and teal accents, with a letter-by-letter label roll and a dot that blooms into a fill.
+- **Not visible in a clip:** The home page shows easing `0.32, 0.72, 0, 1` as the house curve. Each item installs to `components/tweenui/<name>.tsx` with a matching `<name>-demo` item, and the site tags each piece GSAP or CSS.
 - **From its own demos** (read from its pages, not seen running): https://tween-ui.staticmania.com
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ BoldKit is a neubrutalism UI kit built on shadcn/ui, credited to ANIBIT14 on Git
 
 ## How to recognise it
 
-- **On screen:** Flat bright colour blocks, thick black borders and hard offset drop shadows with no blur; rotated stickers, stamps and marquee tickers.
-- **Gives it away:** Hard offset shadows on every control, 55 bundled SVG shapes (stars and bursts as decoration) and Outfit plus DM Mono type. Look-alikes are other neubrutalist kits; BoldKit is the one with the jelly slider and brutalist toast.
+- **On screen:** flat bright colour blocks, thick black borders and hard offset drop shadows with no blur; rotated stickers, stamps and marquee tickers.
+- **Gives it away:** hard offset shadows on every control, star and burst shapes as decoration, Outfit plus DM Mono type, a jelly slider and a brutalist toast. Look-alikes are other neubrutalist kits.
+- **Not visible in a clip:** 55 bundled SVG shapes.
 - **From its own demos** (read from its pages, not seen running): https://boldkit.dev
 
 ## What it can do, and what it can't

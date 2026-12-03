@@ -22,7 +22,8 @@ Made by Satori UI (repo owner Harit007x); animated React components and complete
 ## How to recognise it
 
 - **On screen:** A full keyboard that lights up as you type and can type out text on a loop, a split-flap clock, text that scrambles then decrypts into place, a dot grid whose dots flee the cursor, a grid whose lines ripple on click, a glossy fluid background, a glowing 3D sphere with bloom.
-- **Gives it away:** Pixel-arrow buttons and a neon cyberpunk button; three "design systems" (cueit, skita, folio) that are scoped stylesheets re-skinning shadcn (Apple-like, monospaced workspace, editorial report).
+- **Gives it away:** Pixel-arrow buttons and a neon cyberpunk button; shadcn re-skinned as Apple-like, monospaced workspace or editorial report looks.
+- **Not visible in a clip:** Three "design systems" (cueit, skita, folio) that are scoped stylesheets.
 - **From its own demos** (read from its pages, not seen running): https://satoriui.site
 
 ## What it can do, and what it can't

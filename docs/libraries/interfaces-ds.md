@@ -21,7 +21,9 @@ An agent-first design system with a matching React component registry. As of 2 D
 
 ## How to recognise it
 
-- **Nothing to see yet:** the site is a waitlist (2 December 2026).
+- **On screen:** not known yet; no demo seen running.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** the site is a waitlist (2 December 2026); there is nothing to see yet.
 
 ## What it can do, and what it can't
 

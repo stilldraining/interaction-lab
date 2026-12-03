@@ -21,7 +21,9 @@ An MCP-first design reference library by Mozaika: about 550 design systems measu
 
 ## How to recognise it
 
-- **Not visual on its own:** colour, type and radius tokens measured from real products (Stripe, Linear, Vercel). A piece using one would look like that product's palette.
+- **On screen:** not a component look. A piece built with one of its themes would take a real product's colour roles, fonts and corner radius (Stripe, Linear, Vercel and so on).
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** Registry themes with no component files, named after products; MCP access with an API key.
 
 ## What it can do, and what it can't
 

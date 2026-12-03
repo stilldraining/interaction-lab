@@ -21,8 +21,9 @@ Made by jyotirmoydas, a solo developer; the registry lives on his portfolio site
 
 ## How to recognise it
 
-- **On screen:** Translucent glass pills that bend what is behind them: a slider with a draggable glass thumb, a searchbox that refracts on focus, a slide-to-unlock switch, a shimmering text line.
-- **Gives it away:** Shared `liquid-glass-lib` utility for displacement and refraction; a blog post on cloning Liquid Glass for the web. Items are numbered blocks such as `slide-to-unlock-block-02`.
+- **On screen:** translucent glass pills that bend what is behind them: a slider with a draggable glass thumb, a searchbox that refracts on focus, a slide-to-unlock switch, a shimmering text line.
+- **Gives it away:** a glass thumb or pill that refracts what is behind it, in a slider, a searchbox and a slide-to-unlock switch.
+- **Not visible in a clip:** a shared `liquid-glass-lib` utility for displacement and refraction; items are numbered blocks such as `slide-to-unlock-block-02`; a blog post on cloning Liquid Glass for the web.
 - **From its own demos** (read from its pages, not seen running): https://jyotimoydas.in/components
 
 ## What it can do, and what it can't

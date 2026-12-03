@@ -22,7 +22,7 @@ The paid tier of [Motion](motion.md), made by Matt Perry and the Motion team. We
 ## How to recognise it
 
 - **On screen:** Motion's premium components: a looping Ticker marquee, a Typewriter, a Carousel, ScrambleText, AnimateNumber, Cursor effects and Motion FX.
-- **Gives it away:** Motion-quality springs on marquee and text effects; hard to tell from custom Motion work.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running. Motion-quality springs are hard to tell from custom Motion work.
 - **From its own demos** (read from its pages, not seen running): https://motion.dev/plus
 
 ## What it can do, and what it can't

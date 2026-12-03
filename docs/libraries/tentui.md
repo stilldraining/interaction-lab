@@ -22,7 +22,8 @@ Credited to TentUI (srbcode on X; repo under sourabhs701). 49 animated component
 ## How to recognise it
 
 - **On screen:** Hardware-like controls: a rotary knob with detents, an iOS wheel picker that coasts, a 24-hour time ring, a ball-chain pull switch, a foil scratch-off card, bubble wrap you can press, a Dynamic Island pill, a stretchy slider; plus thick frosted-glass toggles and menus.
-- **Gives it away:** Dependencies include `@rexa-developer/tiks` (UI click sounds) and `web-haptics` on about 30 items, with `motion`. Item descriptions repeatedly say tick, haptic notch and thunk. Component demos each have a video at `cdn.tentui.com/videos/components/<name>`.
+- **Gives it away:** Hardware-feel controls that tick and thunk: a ball-chain pull switch, a foil scratch-off card, pressable bubble wrap. Click sounds and haptic notches are part of the feel, so the audio may help.
+- **Not visible in a clip:** About 30 items depend on `@rexa-developer/tiks` (UI click sounds) and `web-haptics`, with `motion`. Descriptions repeat tick, haptic notch and thunk. Each component demo has a video at `cdn.tentui.com/videos/components/<name>`.
 - **From its own demos** (read from its pages, not seen running): https://tentui.com/components/rotary-knob
 
 ## What it can do, and what it can't

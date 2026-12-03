@@ -21,8 +21,9 @@ Published by Team of Silicons. 139 registry items (115 components and about 20 b
 
 ## How to recognise it
 
-- **On screen:** Quiet, restrained controls whose motion feels weighted: sliders that stretch like rubber past their ends, labels that morph letter by letter, numbers that spin into place on slot reels, a destructive button that morphs into an inline confirmation.
-- **Gives it away:** A shared `silicon-motion-tokens` preset file (durations, easings, springs and staggers) used by every item, and per-component CSS modules next to each component. The docs call the motion "calm, physical" and show live previews with editable props.
+- **On screen:** Quiet, restrained controls whose motion feels weighted: sliders that stretch like rubber past their ends, labels that morph letter by letter, numbers that spin into place on slot reels, a destructive button that morphs into an inline confirmation. The docs call the motion calm and physical.
+- **Gives it away:** Calm, weighted motion on quiet controls, with the rubber-band slider and the slot-reel numbers. Look-alikes with the same ideas exist, so this is a soft tell.
+- **Not visible in a clip:** A shared `silicon-motion-tokens` preset file (durations, easings, springs, staggers) and per-component CSS modules.
 - **From its own demos** (read from its pages, not seen running): https://ui.teamofsilicons.com
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Made by Léo (leovvx), an independent designer and developer, forked from Animat
 
 ## How to recognise it
 
-- **On screen:** Spring-driven Vercel and Notion-style interface pieces, magnifying docks, tilt cards, blurred per-digit counters, and a dot-matrix display with SVG pixels.
-- **Gives it away:** Items prefixed `primitives-` (effects, texts, buttons) built on a `slot` pattern, plus `demo-` examples in the registry and `animate-ui`-style hover highlights.
+- **On screen:** Spring-driven Vercel and Notion-style interface pieces, magnifying docks, tilt cards, blurred per-digit counters, and a dot-matrix display with SVG pixels. Hover highlights follow animate-ui style.
+- **Gives it away:** Magnifying docks, tilt cards, blurred per-digit counters and a dot-matrix display. Many kits share these, so a soft tell.
+- **Not visible in a clip:** Items prefixed `primitives-` (effects, texts, buttons) built on a `slot` pattern, plus `demo-` examples in the registry.
 - **From its own demos** (read from its pages, not seen running): https://ui.unlumen.com
 
 ## What it can do, and what it can't

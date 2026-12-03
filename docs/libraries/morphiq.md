@@ -21,10 +21,9 @@ example: null
 
 ## How to recognise it
 
-- **On screen:** not seen. We read the source of its glyph and dither items but didn't run them (they need GSAP).
-  - `ascii-field`: a dim grid of one character with a bright scrambling disc that follows the cursor.
-  - `bitmap-noise`: one-colour 1-bit dither islands.
-- **Gives it away:** not known from a clip yet.
+- **On screen:** not seen running. From reading the source of two items: `ascii-field` is a dim grid of one character with a bright scrambling disc that follows the cursor, and `bitmap-noise` is one-colour 1-bit dither islands.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** Item names, and the fact that some items need GSAP.
 
 ## What it can do, and what it can't
 

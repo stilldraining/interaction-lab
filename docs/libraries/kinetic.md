@@ -22,6 +22,7 @@ A Figma-style drag-to-scrub number field for shadcn/ui by Jayant Acharya (jay15g
 ## How to recognise it
 
 - **On screen:** a number field you drag sideways to scrub, like Figma's; its digits roll as the value changes.
+- **Gives it away:** a number field scrubbed by dragging sideways, with rolling digits.
 - **From its own demos** (read from its pages, not seen running): https://kinetic.itsjay.in
 
 ## What it can do, and what it can't

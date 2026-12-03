@@ -22,7 +22,8 @@ Open-source set from the moumen-soliman repo, described as production-ready bloc
 ## How to recognise it
 
 - **On screen:** Glassmorphism cards and tooltips with spring animation; cursor-following labels, magnetic wrappers, liquid fill buttons and a Dynamic Island style notch.
-- **Gives it away:** Many items are repeated per flavour with suffixes `-shadcnui`, `-baseui` and `-carbon` (for example `native-magnetic-shadcnui`), and a `native-` prefix on its smaller primitives.
+- **Gives it away:** Glass cards with spring motion, cursor-following labels and liquid fill buttons. Common effects, so a soft tell.
+- **Not visible in a clip:** Many items repeat per flavour with suffixes `-shadcnui`, `-baseui` and `-carbon` (for example `native-magnetic-shadcnui`), and a `native-` prefix marks smaller primitives.
 - **From its own demos** (read from its pages, not seen running): https://ui.tripled.work
 
 ## What it can do, and what it can't

@@ -22,6 +22,8 @@ Seven hand-tuned interaction components from EaseOut Studio, Darshit Shukla's la
 ## How to recognise it
 
 - **On screen:** a curved wall of images bending away from you, a magnetic dock, a spring slider, flip buttons.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** seven items: curved-wall, pixel-select, otp-input, magnetic-dock, flip-button, spring-slider, send-button.
 - **From its own demos** (read from its pages, not seen running): https://www.easeoutstudio.com
 
 ## What it can do, and what it can't

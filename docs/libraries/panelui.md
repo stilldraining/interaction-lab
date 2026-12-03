@@ -22,7 +22,8 @@ PanelUI is a design system for Expo and the web styled with Tailwind; the web co
 ## How to recognise it
 
 - **On screen:** A wall of polished dashboard parts that all react to one theme switch (Panel, Moon, Grass, Light): KPI tiles with deltas, contribution heatmap, upload progress rows, an OTP entry, pricing choice cards.
-- **Gives it away:** The homepage invites you to press things; the same tokens drive every component, corners included. Unusual items like `thinking-orbs`, `planet`, `soundwave`, `xy-pad`, `hex-chart` and `bump-chart`. Uses tailwind-variants rather than class-variance-authority.
+- **Gives it away:** One theme switch restyles every component at once, corners included. Unusual widgets: thinking orbs, a planet, a soundwave, an XY pad, a hex chart and a bump chart.
+- **Not visible in a clip:** Item names; it uses tailwind-variants rather than class-variance-authority; the homepage invites you to press things.
 - **From its own demos** (read from its pages, not seen running): https://panelui.dev
 
 ## What it can do, and what it can't

@@ -22,7 +22,8 @@ stickies.live, a shadcn registry made after Murmur's notes (repo under getmurmur
 ## How to recognise it
 
 - **On screen:** Coloured sticky notes on a pannable canvas: drag by the header, resize from a corner, double-click to add, select several, copy and paste, with notes saved to the browser.
-- **Gives it away:** A `stickies-format` open clipboard format so notes paste as coloured boxes into other apps and as plain text elsewhere, a tldraw adapter and an agent skill plus MCP server.
+- **Gives it away:** Coloured sticky notes on a pannable canvas, added by double-click. Pasting into another app gives coloured boxes.
+- **Not visible in a clip:** A `stickies-format` open clipboard format, a tldraw adapter, and an agent skill plus MCP server.
 - **From its own demos** (read from its pages, not seen running): https://stickies.live/docs
 
 ## What it can do, and what it can't

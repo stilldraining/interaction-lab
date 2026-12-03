@@ -22,7 +22,8 @@ Built by OrcDev and contributors; a copy-paste retro UI library on shadcn. The r
 ## How to recognise it
 
 - **On screen:** chunky pixelated borders, pixel typeface, health, mana and XP bars, and game menus such as pause, game over, save slots and a character sheet.
-- **Gives it away:** the RPG vocabulary in item names (health-bar, mana-bar, xp-bar, quest-log, leaderboard, victory-screen) and the pixel-stepped borders on every standard control.
+- **Gives it away:** pixel-stepped borders on every standard control, plus game HUD bars and menus.
+- **Not visible in a clip:** RPG vocabulary in item names (health-bar, mana-bar, xp-bar, quest-log, leaderboard, victory-screen).
 - **From its own demos** (read from its pages, not seen running): https://www.8bitcn.com
 
 ## What it can do, and what it can't

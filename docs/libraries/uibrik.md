@@ -21,8 +21,9 @@ Made by Malay146 as an MCP-installable kit for AI agents; the site says 378 comp
 
 ## How to recognise it
 
-- **On screen:** Motion-first pieces: letters that scramble, shatter into particles, spin like reels, or lean toward the cursor; backgrounds such as aurora, silk cloth, caustics and dot grids that move slowly.
-- **Gives it away:** Names like `scatter-text`, `scramble-to-word` (split-flap), `rust-text`, `hover-weight`, `dither-gradient`, `halftone`, `riso-flow`, `grain-gradient`, `tactile-toggle` (knob squishes under the finger).
+- **On screen:** Motion-first pieces: letters that scramble, shatter into particles, spin like reels, or lean toward the cursor; backgrounds such as aurora, silk cloth, caustics and dot grids that move slowly. Also a split-flap word scramble, dither and halftone looks, and a toggle whose knob squishes under the finger.
+- **Gives it away:** Letters that shatter into particles or lean toward the cursor, split-flap word scrambles, and dither or halftone gradients.
+- **Not visible in a clip:** Names like `scatter-text`, `scramble-to-word`, `rust-text`, `hover-weight`, `dither-gradient`, `halftone`, `riso-flow`, `grain-gradient`, `tactile-toggle`.
 - **From its own demos** (read from its pages, not seen running): https://uibrik.com
 
 ## What it can do, and what it can't

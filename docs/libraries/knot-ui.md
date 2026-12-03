@@ -21,8 +21,9 @@ By the site trupal.me (no named author on its pages). A registry of animated Rea
 
 ## How to recognise it
 
-- **On screen:** Dark, cinematic buttons and cards that react to hover: glare sweeps, rising overlays, a button that flips in 3D, folders whose lids open with cards fanning out, a navbar that shrinks to a pill on scroll.
-- **Gives it away:** Folder components (fan-folder, open-folder, lift-folder), a button with canvas snowflakes, orbiting-avatars around a CTA, and a dithered 'hand of god' dark-mode toggle.
+- **On screen:** dark, cinematic buttons and cards that react to hover: glare sweeps, rising overlays, a button that flips in 3D, folders whose lids open with cards fanning out, a navbar that shrinks to a pill on scroll.
+- **Gives it away:** folders whose lids open with cards fanning out, a button with canvas snowflakes, avatars orbiting a CTA, and a dithered "hand of god" dark-mode toggle.
+- **Not visible in a clip:** item names (fan-folder, open-folder, lift-folder, orbiting-avatars).
 - **From its own demos** (read from its pages, not seen running): https://knot-ui.trupal.me
 
 ## What it can do, and what it can't

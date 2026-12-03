@@ -21,8 +21,9 @@ By Alain00. Deterministic geometric avatars from any string, about 3.7 KB with n
 
 ## How to recognise it
 
-- **On screen:** Small geometric faces used as avatars, presence dots with an unread badge, agent lists, and a password field with a face above it that watches the caret and falls asleep.
-- **Gives it away:** Faces derived from a name, and examples like `password-field` and `agent-list`.
+- **On screen:** small geometric faces used as avatars, presence dots with an unread badge, agent lists, and a password field with a face above it that watches the caret and falls asleep.
+- **Gives it away:** small geometric faces made from a name; a face above a password field that watches the caret and falls asleep.
+- **Not visible in a clip:** examples named password-field and agent-list.
 - **From its own demos** (read from its pages, not seen running): https://blobatar.dev
 
 ## What it can do, and what it can't

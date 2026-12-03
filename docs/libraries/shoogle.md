@@ -21,7 +21,9 @@ A search engine for shadcn blocks and components across community registries, wi
 
 ## How to recognise it
 
-- **Not visual:** a search engine for shadcn registry items. Nothing of its own appears in a piece.
+- **On screen:** not known yet; no demo seen running.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** It is a search engine for shadcn registry items. Nothing of its own appears in a piece.
 
 ## What it can do, and what it can't
 

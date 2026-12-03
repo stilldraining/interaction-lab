@@ -22,7 +22,8 @@ By sudo-kw. A shadcn-style library of 175 items that renders through GPUix (GPUI
 ## How to recognise it
 
 - **On screen:** Desktop-app chrome: a fake macOS, Windows or Linux window with a chat list, system-settings style grouped rows, keycap shortcut sheets, dock and split panes. Effects are fire, liquid metal and glass shaders painted between components.
-- **Gives it away:** Item names are prefixed (`primitives-`, `components-`, `fx-`, `data-`, `dock-`) and install into `@ui/gpuixui/...` under `src/components/ui/gpuixui/`, with `@gpuixui/*` runtime lib items pulled in automatically. Nothing is DOM, so look-alike shadcn pages from other registries will not match it.
+- **Gives it away:** Fake native-app windows with fire, liquid metal and glass shader effects painted between parts. Everything is drawn on a canvas, so it does not look like a normal web page.
+- **Not visible in a clip:** Item names are prefixed (`primitives-`, `components-`, `fx-`, `data-`, `dock-`) and install into `@ui/gpuixui/...` under `src/components/ui/gpuixui/`, with `@gpuixui/*` runtime lib items pulled in automatically.
 - **From its own demos** (read from its pages, not seen running): https://gpuixui.sudokw.com/effects/shader-layer
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Published at furin.dev; no named author or source repo found. 92 free components
 
 ## How to recognise it
 
-- **On screen:** Atmospheric effects and tactile materials: aurora, lava-lamp, smoke-field, silk-flow, galaxy, fireflies, topo-lines, halftone-field and dither-wave backgrounds, chrome and gold-foil text, holographic and metal cards, metal knobs and analog gauges.
-- **Gives it away:** The registry items have no npm dependencies at all, so effects are hand-written canvas or CSS. Names like holo-foil, liquid-chrome, ink-bloom, split-flap and slide-to-confirm.
+- **On screen:** atmospheric effects and tactile materials: aurora, lava-lamp, smoke-field, silk-flow, galaxy, fireflies, topo-lines, halftone-field and dither-wave backgrounds, chrome and gold-foil text, holographic and metal cards, metal knobs and analog gauges.
+- **Gives it away:** chrome and gold-foil text, holographic foil, split-flap displays, and ink or goo cursor effects.
+- **Not visible in a clip:** the registry items have no npm dependencies, so effects are hand-written canvas or CSS; item names like holo-foil, liquid-chrome, ink-bloom, split-flap and slide-to-confirm.
 - **From its own demos** (read from its pages, not seen running): https://furin.dev
 
 ## What it can do, and what it can't

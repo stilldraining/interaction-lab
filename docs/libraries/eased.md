@@ -21,8 +21,9 @@ Made by Eased (as credited on the site; the author writes in the first person). 
 
 ## How to recognise it
 
-- **On screen:** Calm, Apple-like UI: concentric nested corner radii, digits that roll on a spring in the direction of change, text that swaps with a lift and blur while width springs to fit, popups that grow from the trigger and reverse mid-flight.
-- **Gives it away:** Everything reads from one `--eased-` token and spring system merged into your global CSS (no stylesheet to import), installs to `components/eased/<name>/`, and uses Base UI rather than Radix for most primitives.
+- **On screen:** calm, Apple-like UI: concentric nested corner radii, digits that roll on a spring in the direction of change, text that swaps with a lift and blur while width springs to fit, popups that grow from the trigger and reverse mid-flight.
+- **Gives it away:** nested corner radii that stay concentric; digits that roll in the direction of change; text that swaps with a lift and blur; popups that can reverse mid-flight.
+- **Not visible in a clip:** everything reads from one --eased- token and spring system, installs to components/eased/<name>/, and uses Base UI for most primitives.
 - **From its own demos** (read from its pages, not seen running): https://eased.dev
 
 ## What it can do, and what it can't

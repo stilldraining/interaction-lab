@@ -21,8 +21,9 @@ By KevinGirelli, as credited in the repo. Copy-and-own React components for Tail
 
 ## How to recognise it
 
-- **On screen:** A chart-and-compass styled site (coordinates, waypoints, N E S W marks) showing clean shadcn-like controls, with motion on scroll and pointer: text that decodes, a departure-board flipper, soft aurora and light-ray backgrounds.
-- **Gives it away:** Sailing language in the demo copy (Hoist sails, Chart course, Port of call), 'WPT 01' waypoints, and unusual items such as split-flap, scramble-text, wave-rating, signature and text-signature.
+- **On screen:** a chart-and-compass styled site (coordinates, waypoints, N E S W marks) showing clean shadcn-like controls, with motion on scroll and pointer: text that decodes, a departure-board flipper, soft aurora and light-ray backgrounds.
+- **Gives it away:** a nautical chart look with coordinates, waypoints and compass marks; sailing language in the copy (Hoist sails, Chart course, Port of call); WPT 01 waypoints; split-flap, scrambling text and signature items.
+- **Not visible in a clip:** item names split-flap, scramble-text, wave-rating, signature and text-signature.
 - **From its own demos** (read from its pages, not seen running): https://corsairui.vercel.app
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ By Aniket-508 (211 stars, last push 2026-09-14). An open-source set of 316 anima
 
 ## How to recognise it
 
-- **On screen:** Familiar Heroicons outline shapes that wiggle, draw, rotate or bounce on hover.
-- **Gives it away:** Item names follow Heroicons exactly (arrow-path, bell-snooze, chat-bubble-left-ellipsis) and every item depends on motion.
+- **On screen:** familiar Heroicons outline shapes that wiggle, draw, rotate or bounce on hover.
+- **Gives it away:** Heroicons outline shapes that move on hover. Hard to tell from other animated icon sets by eye.
+- **Not visible in a clip:** item names follow Heroicons exactly (arrow-path, bell-snooze, chat-bubble-left-ellipsis) and every item depends on motion.
 - **From its own demos** (read from its pages, not seen running): https://www.heroicons-animated.com/
 
 ## What it can do, and what it can't

@@ -22,6 +22,7 @@ World Labs' experimental WebGPU splat renderer (0.0.1).
 ## How to recognise it
 
 - **On screen:** Gaussian splats, like Spark (fuzzy painterly 3D), drawn with WebGPU.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
 - **From its own demos** (read from its pages, not seen running): https://sparkjs.dev/radix/
 
 ## What it can do, and what it can't

@@ -22,7 +22,8 @@ Made by Audrey Klammer, billed as a calm painted layer for shadcn/ui with compon
 ## How to recognise it
 
 - **On screen:** quiet, dark or paper-toned surfaces with soft modelled spheres, crescent rim lights, grain and noise overlays, glowing hairline seams and ring or arc loaders.
-- **Gives it away:** the orb family (painted-orb, bloom-orb, orb-crescent, eclipse-orb, felt-orb, neon-orb, moon-sphere), named scene backgrounds (blue-hour-scene, light-shafts-scene, pour-scene, noise-displaced-scene), several grain items (grain, grain-kit, grain-veil, soft-grain) and glow-seam dividers.
+- **Gives it away:** soft painted orbs with crescent rim lights, grain over calm scenes, and glowing hairline dividers.
+- **Not visible in a clip:** item names: the orb family (painted-orb, bloom-orb, orb-crescent, eclipse-orb, felt-orb, neon-orb, moon-sphere), scene backgrounds (blue-hour-scene, light-shafts-scene, pour-scene, noise-displaced-scene), grain items (grain, grain-kit, grain-veil, soft-grain) and glow-seam.
 - **From its own demos** (read from its pages, not seen running): https://01orbital.dev
 
 ## What it can do, and what it can't

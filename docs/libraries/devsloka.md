@@ -21,8 +21,9 @@ Made by devsloka (as credited). Animated React components, blocks, backgrounds a
 
 ## How to recognise it
 
-- **On screen:** Polished marketing-site widgets: a card that prints a receipt line by line, a music card with a spinning vinyl that morphs to a cover, a dock-style magnifying gallery, plush SVG mascots with eyes that track the cursor, soft drifting blob and particle backgrounds.
-- **Gives it away:** Registry item descriptions are often generic one-liners ("A Morphing Nav component for displaying..."), and roughly a third of the 103 items are hooks and landing or auth blocks (sign-in, not-found, changelog, blog) rather than interactions. Look for the mascot and receipt cards for the distinctive pieces.
+- **On screen:** polished marketing-site widgets: a card that prints a receipt line by line, a music card with a spinning vinyl that morphs to a cover, a dock-style magnifying gallery, plush SVG mascots with eyes that track the cursor, soft drifting blob and particle backgrounds.
+- **Gives it away:** a receipt card that prints line by line, a vinyl that morphs to a cover, and plush mascots whose eyes track the cursor.
+- **Not visible in a clip:** item descriptions are often generic one-liners, and roughly a third of the 103 items are hooks and landing or auth blocks.
 - **From its own demos** (read from its pages, not seen running): https://ui.devsloka.in
 
 ## What it can do, and what it can't

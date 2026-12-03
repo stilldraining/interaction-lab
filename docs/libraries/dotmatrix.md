@@ -22,8 +22,8 @@ Dot-matrix loading animations for React by zzzzshawn: 90 loaders across square, 
 ## How to recognise it
 
 - **On screen:** tiny dot-matrix loaders (5x5 squares, circles, triangles, hexes) in cards: grey dots with a few lit white ones chasing round, with colour presets.
-- **Gives it away:** round dots, very small grids, and named loaders (Neon Drift, Pulse Ladder, Core Spiral).
-- **Not to confuse with:** Soonish (square amber pixels), Doto UI (white plus one red accent).
+- **Gives it away:** round dots in very small grids, with a few lit white dots chasing round. Not to confuse with Soonish (square amber pixels) or Doto UI (white plus one red accent).
+- **Not visible in a clip:** named loaders (Neon Drift, Pulse Ladder, Core Spiral).
 - **From its own demos** (seen in the browser, 2 December 2026): https://dotmatrix.zzzzshawn.cloud
 
 ## What it can do, and what it can't

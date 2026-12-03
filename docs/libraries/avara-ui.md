@@ -21,8 +21,9 @@ Made by AlgorizeTech. A free library of animated React components and website se
 
 ## How to recognise it
 
-- **On screen:** Marketing-site blocks (16 hero variants, 11 carousels, 6 scroll-stack styles, footers, pricing) plus app pieces such as a macOS-style dock, tactile folders that fan out cards, a swipeable photo stack, and split-flap displays.
-- **Gives it away:** Items that ask you to pick one of N variants at install, and a theme customiser with named presets (ocean, forest, nord, dracula and so on).
+- **On screen:** marketing-site blocks (16 hero variants, 11 carousels, 6 scroll-stack styles, footers, pricing) plus app pieces such as a macOS-style dock, tactile folders that fan out cards, a swipeable photo stack, and split-flap displays.
+- **Gives it away:** a macOS-style dock, folders that fan out cards, a swipeable photo stack, split-flap displays; themes with named presets (ocean, forest, nord, dracula).
+- **Not visible in a clip:** items that ask you to pick one of N variants at install.
 - **From its own demos** (read from its pages, not seen running): https://avaraui.com
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Made by karthikmudunuri (as credited). Open-source React components and effects 
 
 ## How to recognise it
 
-- **On screen:** Landing-page effects: text that fades, wavy-ripples, pulls up by letter or varies font weight, a spinning dotted globe, light beams and hacker-style backgrounds, a card with a rainbow holographic gradient that tilts with the mouse, SVG MacBook, iPhone and Safari frames.
-- **Gives it away:** Component names are plain and descriptions say little ("A wavy text component"); each ui item has paired `-demo` example items, and the registry index carries a legacy shape without a schema line. Spelling quirks ("testimonal", "seperate-away-text") are in item names.
+- **On screen:** landing-page effects: text that fades, ripples in waves, pulls up by letter or varies font weight; a spinning dotted globe; light beams and hacker-style backgrounds; a card with a rainbow holographic gradient that tilts with the mouse; MacBook, iPhone and Safari frames drawn in SVG.
+- **Gives it away:** the rainbow holographic card tilting with the mouse, the spinning dotted globe and the SVG device frames.
+- **Not visible in a clip:** component names are plain and descriptions say little; each ui item has paired `-demo` example items; the registry index has a legacy shape without a schema line; spelling quirks in item names ("testimonal", "seperate-away-text").
 - **From its own demos** (read from its pages, not seen running): https://eldoraui.site
 
 ## What it can do, and what it can't

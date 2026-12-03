@@ -21,8 +21,9 @@ Made by Mekai Games: 167 animated React components, of which the 53 free ones ar
 
 ## How to recognise it
 
-- **On screen:** Text that decodes from glyphs or sharpens from blur, soft colour-blob and dot-grid backgrounds that react to the cursor, and chunky 8-bit game bars.
-- **Gives it away:** Item names like scramble-text, blur-text, true-focus, plasma, grainient, magnet-lines, xp-bar and health-bar; the same effect names as ReactBits-style libraries but as small Motion components with a game-UI section.
+- **On screen:** text that decodes from glyphs or sharpens from blur, soft colour-blob and dot-grid backgrounds that react to the cursor, and chunky 8-bit game bars.
+- **Gives it away:** chunky 8-bit XP and health bars next to text-decode and blur-in effects.
+- **Not visible in a clip:** item names like scramble-text, blur-text, true-focus, plasma, grainient, magnet-lines, xp-bar and health-bar; the same effect names as ReactBits-style libraries but as small Motion components.
 - **From its own demos** (read from its pages, not seen running): https://ui.mekaigames.com
 
 ## What it can do, and what it can't

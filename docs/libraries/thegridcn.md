@@ -22,7 +22,8 @@ By educlopez (repo thegridcn-ui). A Tron-inspired shadcn/ui theme system with Gr
 ## How to recognise it
 
 - **On screen:** Neon cyan or orange on near-black, glowing borders, corner-bracket HUD frames, uppercase Orbitron and Rajdhani type, system-status labels, radar sweeps, scanline CRT overlays, a three-dimensional grid floor and tunnel of rings.
-- **Gives it away:** Home page is written as a classified console (`TARGET ACQUIRED`, `SYS` numbering) with theme names tron, ares, clu, athena, aphrodite, poseidon and a glow intensity setting (none, light, medium, heavy). Fonts `font-orbitron`, `font-rajdhani` and `font-geist-mono` ship as registry items.
+- **Gives it away:** Tron-style neon on near-black with corner-bracket HUD frames, a grid floor and uppercase Orbitron type. The home page reads like a classified console (TARGET ACQUIRED, SYS numbering) and offers a glow intensity setting from none to heavy.
+- **Not visible in a clip:** Theme names tron, ares, clu, athena, aphrodite, poseidon, and fonts `font-orbitron`, `font-rajdhani` and `font-geist-mono` shipped as registry items.
 - **From its own demos** (read from its pages, not seen running): https://thegridcn.com
 
 ## What it can do, and what it can't

@@ -22,7 +22,7 @@ Made by ElevenLabs (Eleven Labs Inc.) as a shadcn registry for audio and agent i
 ## How to recognise it
 
 - **On screen:** a soft glowing sphere that changes state as an agent thinks, listens or talks; scrolling or mirrored audio waveforms and frequency bars; a grid of dots that lights up as frames of a tiny display or as a level meter.
-- **Gives it away:** the sphere and waveforms are tied to microphone or playback audio, and the dot grid is used as a small screen showing digits and arrows. Mostly neutral shadcn chat and player chrome around them.
+- **Gives it away:** the sphere and waveforms move with microphone or playback audio, and the dot grid works as a small screen showing digits and arrows. The chat and player chrome around them is mostly neutral shadcn.
 - **From its own demos** (read from its pages, not seen running): https://ui.elevenlabs.io
 
 ## What it can do, and what it can't

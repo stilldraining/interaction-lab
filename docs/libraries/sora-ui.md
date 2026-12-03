@@ -22,7 +22,8 @@ Made by SoraLabs (Alexsandr Senaviev credited in the licence). Motion-first Reac
 ## How to recognise it
 
 - **On screen:** Flowing noise-driven line fields, liquid chrome surfaces, silk waves, text that materialises through turbulent fog or decodes from scrambled characters, particles that trail the cursor, images that sharpen from big pixels.
-- **Gives it away:** Shader backgrounds built on `vgpu` (WebGPU) for `silk-background` and `flow-lines-background`, a hand-written WebGL2 shader for `liquid-metal-background`, and `base-` and `radix-` prefixed twins of standard controls. Shader items install under `registry/primitives/shaders/`.
+- **Gives it away:** Shader backgrounds (flowing line fields, liquid chrome, silk waves) and text that clears out of fog. Other shader kits look similar, so this is a soft tell.
+- **Not visible in a clip:** `silk-background` and `flow-lines-background` use `vgpu` (WebGPU), `liquid-metal-background` is a hand-written WebGL2 shader, and standard controls come as `base-` and `radix-` twins. Shader items install under `registry/primitives/shaders/`.
 - **From its own demos** (read from its pages, not seen running): https://ui.soralabs.studio
 
 ## What it can do, and what it can't

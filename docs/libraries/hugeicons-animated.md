@@ -21,8 +21,9 @@ Made by enesgules (the repo owner; the page credits Hugeicons for the icon set a
 
 ## How to recognise it
 
-- **On screen:** Familiar thin-line Hugeicons glyphs (bell, arrows, clock, cloud, camera and so on) that animate on hover, for example a bell swinging or an arrow nudging.
-- **Gives it away:** Item names follow Hugeicons naming with numeric suffixes (`notification-03`, `arrow-down-01`, `add-circle`). Install command is `npx shadcn add @hugeicons-animated/<icon>`. The site's own tagline is "Beautiful React icons. Now they move."
+- **On screen:** familiar thin-line Hugeicons glyphs (bell, arrows, clock, cloud, camera and so on) that animate on hover, for example a bell swinging or an arrow nudging.
+- **Gives it away:** thin-line Hugeicons glyphs that move on hover. Hard to tell from other animated icon sets by eye.
+- **Not visible in a clip:** item names follow Hugeicons naming with numeric suffixes (`notification-03`, `arrow-down-01`, `add-circle`); the install command is `npx shadcn add @hugeicons-animated/<icon>`; the site tagline is "Beautiful React icons. Now they move."
 - **From its own demos** (read from its pages, not seen running): https://hugeicons-animated.com
 
 ## What it can do, and what it can't

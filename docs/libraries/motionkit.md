@@ -21,8 +21,8 @@ Sold as React MotionKit, animated components for product UI that read your shadc
 
 ## How to recognise it
 
-- **On screen:** not known yet (no demo seen).
-- **Gives it away:** descriptions suggest effects such as a photo that drains to a blueprint where the pointer passes, a photo folded into a round planet that turns under the hand, fine fibres that lean under the pointer, night snow that melts where the cursor reaches, and a key you must hold down against growing resistance.
+- **On screen:** not known yet; no demo seen running. Descriptions suggest a photo that drains to a blueprint where the pointer passes, a photo folded into a round planet that turns under the hand, fine fibres that lean under the pointer, night snow that melts where the cursor reaches, and a key you must hold down against growing resistance.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
 - **From its own demos** (read from its pages, not seen running): https://reactmotionkit.com and https://reactmotionkit.com/components
 
 ## What it can do, and what it can't

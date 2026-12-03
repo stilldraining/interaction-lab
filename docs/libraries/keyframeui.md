@@ -21,8 +21,9 @@ Made by KeyframeUI. Animated React components for shadcn/ui built with Tailwind 
 
 ## How to recognise it
 
-- **On screen:** Whole landing-page sections with a single memorable move: a hero that paints itself in, a counter curtain preloader, a string you pluck, an interface that explodes into layers, a gallery sliced into strips.
-- **Gives it away:** Each component ships with several `-demo` items (for example `pluck-string-changelog-demo`), which inflates the item count. A replay scrubber with a timeline on the homepage. Installs land in `components/ui` with no stylesheet to import.
+- **On screen:** whole landing-page sections with a single memorable move: a hero that paints itself in, a counter curtain preloader, a string you pluck, an interface that explodes into layers, a gallery sliced into strips.
+- **Gives it away:** one big signature move per section, such as the plucked string, the exploding layers and the sliced gallery.
+- **Not visible in a clip:** each component ships with several `-demo` items (for example `pluck-string-changelog-demo`), which inflates the item count; a replay scrubber with a timeline on the homepage; installs land in `components/ui` with no stylesheet to import.
 - **From its own demos** (read from its pages, not seen running): https://keyframeui.com
 
 ## What it can do, and what it can't

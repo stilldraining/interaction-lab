@@ -22,7 +22,8 @@ Made by viberdy.dev. Animated React and Tailwind components grouped in design st
 ## How to recognise it
 
 - **On screen:** Single-idea components with heavy craft: magnetic buttons that squash on press, liquid-glass pills that refract the page, dither and Bayer dissolves, ASCII halftone canvases, CSS-3D detent dials, chrome and mercury pours, aurora rims, kinetic variable-weight headings.
-- **Gives it away:** Items come in themed families that share a prefix: liquid-glass-*, bayer-* and dither-*, aurora-*, axis-*, chrome-*, squish-*, hold-to-ignite. Each has a long evocative description and meta tags (tier, vibe). Pro items are sold as full scenes (for example Monolith Sea Scene).
+- **Gives it away:** Liquid-glass pills that refract the page, Bayer dither dissolves, chrome and mercury pours and squashing magnetic buttons.
+- **Not visible in a clip:** Themed families share a prefix: liquid-glass-*, bayer-* and dither-*, aurora-*, axis-*, chrome-*, squish-*, hold-to-ignite. Each has a long description and meta tags (tier, vibe). Pro items are sold as full scenes (for example Monolith Sea Scene).
 - **From its own demos** (read from its pages, not seen running): https://viberdy.dev/library/magnetic-button
 
 ## What it can do, and what it can't

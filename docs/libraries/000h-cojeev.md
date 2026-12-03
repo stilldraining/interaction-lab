@@ -22,7 +22,8 @@ Made by Cojeev (GitHub luv-jeri) as open-source React and Tailwind components wi
 ## How to recognise it
 
 - **On screen:** warm, slightly hand-made interfaces with organic shapes. The showpieces are 3D forms drawn as ordered dots or halftone, hatched ink, or glyphs, particle clouds that spring back after the pointer passes, and liquid blob fields.
-- **Gives it away:** the item names ending in -sculpture (dither-sculpture, ink-sculpture, glyph-sculpture, glass-sculpture, particle-sculpture, flow-sculpture), a replayable animated-icon library, an adjuster panel for shared motion settings, and a six-palette appearance picker.
+- **Gives it away:** 3D forms made of halftone dots, hatching or glyphs; particle clouds that spring back after the pointer passes; replayable animated icons.
+- **Not visible in a clip:** item names ending in -sculpture (dither-sculpture, ink-sculpture, glyph-sculpture, glass-sculpture, particle-sculpture, flow-sculpture), an adjuster panel for shared motion settings, and a six-palette appearance picker.
 - **From its own demos** (read from its pages, not seen running): https://cojeev.com/ui
 
 ## What it can do, and what it can't

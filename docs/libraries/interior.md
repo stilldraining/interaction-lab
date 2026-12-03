@@ -22,7 +22,8 @@ example: null
 ## How to recognise it
 
 - **On screen:** 63 compact micro-interactions in a calm, neutral style: hold to confirm, a live activity pill, number steppers, quota rings, segment meters, a swipe deck, icon morphs.
-- **Gives it away:** small, single-purpose interactions; each is a hook plus a styled example.
+- **Gives it away:** small, single-purpose interactions in a neutral style.
+- **Not visible in a clip:** each item is a headless hook plus a styled example.
 - **From its own demos** (read from its pages, not seen running): https://www.interior.dev
 
 ## What it can do, and what it can't

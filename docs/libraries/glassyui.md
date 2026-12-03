@@ -21,8 +21,9 @@ By alexburlis (213 stars, last push 2026-12-02). 37 glass components, a CSS glas
 
 ## How to recognise it
 
-- **On screen:** Glass that bends what sits behind it, catches light at its rim and moves on a spring; a draggable magnifier with a glass rim.
-- **Gives it away:** The glass-scene component (a WebGL2 canvas that refracts a backdrop image through glass components inside it), glass-lens, glass-logo-reveal, glass-laptop and glass-phone-duo, plus a glass-provider for theme and accessibility settings.
+- **On screen:** glass that bends what sits behind it, catches light at its rim and moves on a spring; a draggable magnifier with a glass rim.
+- **Gives it away:** glass that truly refracts a backdrop image, with lit rims and spring movement, plus a draggable glass lens, a glass laptop and a glass phone pair.
+- **Not visible in a clip:** the glass-scene component (a WebGL2 canvas that refracts a backdrop image through the glass components inside it), glass-lens, glass-logo-reveal, glass-laptop, glass-phone-duo, and a glass-provider for theme and accessibility settings.
 - **From its own demos** (read from its pages, not seen running): https://glassyui.com
 
 ## What it can do, and what it can't

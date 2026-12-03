@@ -22,7 +22,8 @@ Made by Colorlib. A free MIT library of 101 animated React components and 31 mar
 ## How to recognise it
 
 - **On screen:** Classic marketing-site effects: aurora and beam backgrounds, meteors, shooting stars, shimmer buttons, spotlight and tilt cards, marquees, sparkles and morphing text, dotted canvas globe, parallax scroll heroes.
-- **Gives it away:** Install names follow the Aceternity and Magic UI catalogue (aurora-background, background-beams, lamp, tracing-beam, 3d-card, border-beam, number-ticker), so it reads as a re-implementation of those patterns. Files install to src/components/velora/ and the site stresses size (most under 3 KB) and reduced-motion support.
+- **Gives it away:** It looks like Aceternity and Magic UI: aurora, beams, meteors, shimmer buttons and tilt cards. A re-implementation, so no separate look to spot.
+- **Not visible in a clip:** Install names follow those catalogues (aurora-background, background-beams, lamp, tracing-beam, 3d-card, border-beam, number-ticker). Files install to src/components/velora/, and the site stresses size (most under 3 KB) and reduced-motion support.
 - **From its own demos** (read from its pages, not seen running): https://velora.colorlib.com
 
 ## What it can do, and what it can't

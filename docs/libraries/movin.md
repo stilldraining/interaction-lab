@@ -22,7 +22,8 @@ Made by movin.design, which also runs a curated gallery of motion clips, shader,
 ## How to recognise it
 
 - **On screen:** Each control is a small object: a bat-handle toggle on a brushed plate, a casino chip that flips across a bet circle, a chain fountain of glass beads as a loader, a folder card that tips open.
-- **Gives it away:** Long descriptive item titles (button-ascii, toggle-breaker, loader-cryptex, card-album), nine categories only (buttons, cards, checkboxes, inputs, loaders, radios, sliders, tabs, toggles), about 210 variants each.
+- **Gives it away:** Plain control types (buttons, cards, checkboxes, inputs, loaders, radios, sliders, tabs, toggles) each redrawn as a physical or novelty object.
+- **Not visible in a clip:** Long descriptive item titles (button-ascii, toggle-breaker, loader-cryptex, card-album), nine categories, about 210 variants each.
 - **From its own demos** (read from its pages, not seen running): https://movin.design/components/
 
 ## What it can do, and what it can't

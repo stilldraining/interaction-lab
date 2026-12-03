@@ -22,7 +22,8 @@ By alfiejones (repo theme-toggles; docs at toggles.dev). Animated theme toggles 
 ## How to recognise it
 
 - **On screen:** A single small icon button that turns a sun into a moon in different ways: sweeping, spinning, expanding, an eclipse, a lightbulb, a wall switch, a half sun, nested circles.
-- **Gives it away:** Items are single `.tsx` files named by effect (`around`, `classic`, `dark-inner`, `dark-side`, `eclipse`, `expand`, `spin`, `half-sun`, `horizon`, `inner-moon`, `lightbulb`, `light-switch`, `simple`, `within`) installed to `components/ui/<name>.tsx`.
+- **Gives it away:** A lone sun-to-moon icon button, with a different transition per item (sweep, spin, eclipse, lightbulb, wall switch).
+- **Not visible in a clip:** Items are single `.tsx` files named by effect (`around`, `classic`, `dark-inner`, `dark-side`, `eclipse`, `expand`, `spin`, `half-sun`, `horizon`, `inner-moon`, `lightbulb`, `light-switch`, `simple`, `within`) installed to `components/ui/<name>.tsx`.
 - **From its own demos** (read from its pages, not seen running): https://toggles.dev
 
 ## What it can do, and what it can't

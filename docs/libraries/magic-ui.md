@@ -22,7 +22,7 @@ A Tailwind and Motion library of animated marketing effects (beams, patterns, te
 ## How to recognise it
 
 - **On screen:** landing-page polish: animated beams between icons, border beams running round cards, marquees, number tickers, dotted maps, a canvas grid of shifting glyphs.
-- **Gives it away:** light, airy marketing pages with gradient borders and subtle motion, very common on startup sites.
+- **Gives it away:** light, airy marketing pages with gradient borders and subtle motion, very common on startup sites, so on its own it is weak evidence.
 - **From its own demos** (read from its pages, not seen running): https://magicui.design
 
 ## What it can do, and what it can't

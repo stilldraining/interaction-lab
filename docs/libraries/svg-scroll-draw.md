@@ -22,7 +22,8 @@ By the svg-scroll-draw author (DhruvilChauahan0210 on GitHub, repo named ink-scr
 ## How to recognise it
 
 - **On screen:** A handwritten signature that inks itself in as you scroll, cards fading up in sequence, numbers counting from zero, pinned panels with a progress rail, headlines whose words rise one by one, a sideways case-study strip, a scrubbed product film, a thin reading bar.
-- **Gives it away:** Blocks import from `svg-scroll-draw` (scroll-linked, native CSS fast path) rather than motion or GSAP. Site also hosts 29 small tools such as an SVG path viewer and line-drawing generator.
+- **Gives it away:** The signature that inks itself as you scroll, and motion tied to scroll position throughout.
+- **Not visible in a clip:** Blocks import from `svg-scroll-draw` (scroll-linked, native CSS fast path) rather than motion or GSAP. The site also hosts 29 small tools such as an SVG path viewer and line-drawing generator.
 - **From its own demos** (read from its pages, not seen running): https://svg-scroll-draw.vercel.app/blocks
 
 ## What it can do, and what it can't

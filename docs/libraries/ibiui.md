@@ -21,8 +21,9 @@ Made by ibidi (site is ui.ibidi.dev, titled ibiUI). Motion-first React, Tailwind
 
 ## How to recognise it
 
-- **On screen:** Polished product widgets: a macOS-style dock that magnifies by pointer distance, a pill indicator gliding between tabs, collapsing notification stacks, a hold-to-approve gate, a receipt printer, an airport-style matrix clock.
-- **Gives it away:** Every item depends on `motion` and most on `lucide-react`. The demo page shows each item labelled free or pro, with a "Code & CLI" row. Item names like `ai-tool-approval`, `mcp-connectors`, `dynamic-island`.
+- **On screen:** polished product widgets: a macOS-style dock that magnifies by pointer distance, a pill indicator gliding between tabs, collapsing notification stacks, a hold-to-approve gate, a receipt printer, an airport-style matrix clock.
+- **Gives it away:** a Dynamic-Island-style widget, a receipt printer and a hold-to-approve gate.
+- **Not visible in a clip:** every item depends on `motion` and most on `lucide-react`; the demo page labels each item free or pro, with a "Code & CLI" row; item names like `ai-tool-approval`, `mcp-connectors`, `dynamic-island`.
 - **From its own demos** (read from its pages, not seen running): https://ui.ibidi.dev
 
 ## What it can do, and what it can't

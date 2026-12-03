@@ -21,8 +21,9 @@ Bricked UI, a pixel-art component registry for React and Svelte. Author not cred
 
 ## How to recognise it
 
-- **On screen:** Chunky blocky controls with notched pixel corners: orange and dark brick buttons, sunken 28px checkboxes, octagon radios, segmented HP-style bars, orange table headers.
-- **Gives it away:** The `bk-cut` and `bk-bricks` corner utilities, a peach and orange palette, and toys like `dice`, `coin-flip`, `fortune`, `launch-pad` and `wall-builder`.
+- **On screen:** chunky blocky controls with notched pixel corners: orange and dark brick buttons, sunken 28px checkboxes, octagon radios, segmented HP-style bars, orange table headers.
+- **Gives it away:** notched pixel corners and a peach and orange palette; toys such as dice, a coin flip and a wall builder.
+- **Not visible in a clip:** the bk-cut and bk-bricks corner utilities, and item names fortune and launch-pad.
 - **From its own demos** (read from its pages, not seen running): https://bricked-ui.vercel.app
 
 ## What it can do, and what it can't

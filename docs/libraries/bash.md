@@ -21,8 +21,9 @@ Published as bash-ui; author not credited on the pages read and repo not found. 
 
 ## How to recognise it
 
-- **On screen:** Quiet, editorial UI in a chosen theme: pill buttons that bloom, a two-step delete that ends in a Thanos snap, a text field whose text dissolves into particles, a watercolour GitHub activity chart, and instrument-style gauges and dials.
-- **Gives it away:** Theme names in item titles (180Connect, Ledge, Portfolio, Steeze, Studio, Neutral) and descriptions that name which theme a piece came from.
+- **On screen:** quiet, editorial UI in a chosen theme: pill buttons that bloom, a two-step delete that ends in a Thanos snap, a text field whose text dissolves into particles, a watercolour GitHub activity chart, and instrument-style gauges and dials.
+- **Gives it away:** a delete button that ends in a Thanos snap; text that dissolves into particles; a watercolour activity chart; instrument-style gauges.
+- **Not visible in a clip:** theme names in item titles (180Connect, Ledge, Portfolio, Steeze, Studio, Neutral).
 - **From its own demos** (read from its pages, not seen running): https://bash-ui-registry.vercel.app
 
 ## What it can do, and what it can't

@@ -22,6 +22,8 @@ Small UI behaviour studies by Juan Di Nella. Each has a live demo, timing notes 
 ## How to recognise it
 
 - **On screen:** small behaviour studies, each with a live demo, its timing and easing written out, and an inspector: hold confirm, gooey radio groups, worm dots, tick rails, plucked underlines.
+- **Gives it away:** gooey radio groups, worm-like dot indicators and plucked underlines.
+- **Not visible in a clip:** the timing notes and inspector beside each demo are on the page, not in the clip.
 - **From its own demos** (read from its pages, not seen running): https://microinteractions.dev
 
 ## What it can do, and what it can't

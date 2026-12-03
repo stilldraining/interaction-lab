@@ -22,6 +22,7 @@ A theme and component set with a "star-riveted helmet" look by Chen Chi-Hsiu (as
 ## How to recognise it
 
 - **On screen:** dark lacquer plates joined by rivets along their seams, like a riveted helmet, with stat bands and CJK type.
+- **Gives it away:** Riveted dark lacquer plates with CJK type are unusual, but no other tell is known yet; it would need seeing running.
 - **From its own demos** (read from its pages, not seen running): https://starseam.astroicers.link
 
 ## What it can do, and what it can't

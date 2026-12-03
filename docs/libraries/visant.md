@@ -21,8 +21,9 @@ A brand-aware React kit by Visant Labs (pedrojaques99 on GitHub): components, bl
 
 ## How to recognise it
 
-- **On screen:** a "vintage rig" of hardware-style buttons, knobs, meters and soundboard pads, in Orbitron and Red Hat Mono type.
-- **Sound:** synthesised analog clicks with no audio files.
+- **On screen:** a 'vintage rig' of hardware-style buttons, knobs, meters and soundboard pads, in Orbitron and Red Hat Mono type.
+- **Gives it away:** Vintage hardware rig look in Orbitron and Red Hat Mono type, with analog click sounds that may be audible.
+- **Not visible in a clip:** The clicks are synthesised with no audio files.
 - **From its own demos** (read from its pages, not seen running): https://ui.visantlabs.com
 
 ## What it can do, and what it can't

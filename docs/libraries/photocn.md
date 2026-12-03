@@ -22,7 +22,8 @@ photocn by rbbydotdev: a photo editor for shadcn/ui as typed React components on
 ## How to recognise it
 
 - **On screen:** A dark editor layout with canvas, toolbar, histogram, tool panels for adjustments, curves, blur, crop and blend, a command menu and an export dialog; smaller blocks for before and after sliders and filter pickers.
-- **Gives it away:** Items prefixed `image-editor-*` and a runtime package named photocn. Site offers a Copy prompt for your agent button and an llms.txt.
+- **Gives it away:** A full photo-editor layout with a histogram and curves panel.
+- **Not visible in a clip:** Items prefixed `image-editor-*` and a runtime package named photocn. The site offers a Copy prompt for your agent button and an llms.txt.
 - **From its own demos** (read from its pages, not seen running): https://photocn.dev
 
 ## What it can do, and what it can't

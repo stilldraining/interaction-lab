@@ -22,7 +22,8 @@ A bilingual (English and Chinese) catalogue by Ryan-yang125 under the Motionboar
 ## How to recognise it
 
 - **On screen:** Landing and dashboard blocks, plus components for image trails, pixelated and chromatic image transitions, a grid that bends around the cursor and a refractive glass surface.
-- **Gives it away:** Items named primitive-spring, primitive-anticipation, primitive-easing and so on, each described as a rule ("Tune a physical spring response..."), and descriptions that read as instructions rather than looks.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** Items named primitive-spring, primitive-anticipation, primitive-easing and so on, with descriptions that read as rules ("Tune a physical spring response...") rather than looks.
 - **From its own demos** (read from its pages, not seen running): https://motion-lexicon.pages.dev
 
 ## What it can do, and what it can't

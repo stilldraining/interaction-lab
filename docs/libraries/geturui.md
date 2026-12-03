@@ -21,8 +21,9 @@ Published at geturui.com; the author is not named in what was read and no public
 
 ## How to recognise it
 
-- **On screen:** Tidy app UI with smooth Motion transitions: chat bubbles with delivery states, streaming responses, line and donut charts, stat cards, tilt cards, theme switchers.
-- **Gives it away:** Almost every item imports motion and lucide-react (114 and 99 items), with many items given as variants such as chat-bubbles-attachments or line-charts-gradient-metric.
+- **On screen:** tidy app UI with smooth Motion transitions: chat bubbles with delivery states, streaming responses, line and donut charts, stat cards, tilt cards, theme switchers.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** almost every item imports motion and lucide-react (114 and 99 items); many items are variants such as chat-bubbles-attachments or line-charts-gradient-metric.
 - **From its own demos** (read from its pages, not seen running): https://geturui.com
 
 ## What it can do, and what it can't

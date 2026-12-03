@@ -22,8 +22,8 @@ example: null
 ## How to recognise it
 
 - **On screen:** a dark, minimal page with glass controls: a slide-to-confirm pill with a round white thumb, sliders and switches whose thumbs swell into lenses that bend the page behind them.
-- **Gives it away:** one WebGL lens drawing every glass surface, so the refraction looks the same in every control; clean white-on-black styling.
-- **Not to confuse with:** Liquefy UI (thick bright edges over colourful paint), Liquikit (glowing outlined icons).
+- **Gives it away:** the same refraction look in every control, with clean white-on-black styling. Not to confuse with Liquefy UI (thick bright edges over colourful paint) or Liquikit (glowing outlined icons).
+- **Not visible in a clip:** one WebGL lens draws every glass surface.
 - **From its own demos** (seen in the browser, 2 December 2026): https://liquidglass.onemorethink.dev
 
 ## What it can do, and what it can't

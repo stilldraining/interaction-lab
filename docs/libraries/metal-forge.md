@@ -22,6 +22,8 @@ A gallery and tuning tool for visual effects on SwiftUI, React Native and the we
 ## How to recognise it
 
 - **On screen:** tuned three.js effects: liquid glass, jelly, holographic stickers, ember particles, liquid loaders and 3D scenes, usually on dark backgrounds.
+- **Gives it away:** no on-screen signature known yet; it would need seeing running.
+- **Not visible in a clip:** a gallery of 486 effects with sliders to tune each, then copy the code.
 - **From its own demos** (read from its pages, not seen running): https://metalforge.xyz
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Made by HimanshuTamoli24 (as credited in the repo link). Lightweight CSS-animate
 
 ## How to recognise it
 
-- **On screen:** Small grids of round dots lighting up in patterns: a pulse, orbit, spiral, radar sweep, ripple, matrix rain, checker flip. Monochrome in currentColor with an optional glow.
-- **Gives it away:** Pattern names ending in -loader such as dot-pulse-loader, grid-matrix-rain-loader and diamond-orbit-smooth-loader, grouped by shape family (dot, grid, square, circle, ring, hex, triangle, spiral, wave, orbit). A site playground with Dot size, Gap, Delay and Color controls.
+- **On screen:** small grids of round dots lighting up in patterns: a pulse, orbit, spiral, radar sweep, ripple, matrix rain, checker flip. Monochrome in currentColor with an optional glow.
+- **Gives it away:** small round-dot grids lit in patterns, grouped by outline shape (dot, grid, square, circle, ring, hex, triangle, spiral, wave, orbit).
+- **Not visible in a clip:** pattern names ending in -loader such as dot-pulse-loader, grid-matrix-rain-loader and diamond-orbit-smooth-loader; a site playground with Dot size, Gap, Delay and Color controls.
 - **From its own demos** (read from its pages, not seen running): https://atomloader.roothq.tech
 
 ## What it can do, and what it can't

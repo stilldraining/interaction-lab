@@ -22,7 +22,8 @@ By alamenai. Composable animated map components for React in shadcn style. Repo 
 ## How to recognise it
 
 - **On screen:** A real map with glowing animated arcs and routes, pulsing markers, a radar sweep, targeting brackets locking on, plus particle weather and effects drawn over it: rain, snow, sandstorm, steam, fire, explosion, lightning, a cyclone funnel, a tsunami wave, a spinning music disc.
-- **Gives it away:** Items depend on `mapbox-gl` (39 of 40) and all names are map terms (`marker-animated`, `line-animated`, `arc-animated`, `camera-follow`, `choropleth`). Map tiles and labels are the look-alike giveaway.
+- **Gives it away:** Map tiles and labels under glowing arcs, pulsing markers and weather effects. Other map kits share the base map, so the effects over it are the tell.
+- **Not visible in a clip:** 39 of 40 items depend on `mapbox-gl`, and names are map terms (`marker-animated`, `line-animated`, `arc-animated`, `camera-follow`, `choropleth`).
 - **From its own demos** (read from its pages, not seen running): https://www.terrae.dev
 
 ## What it can do, and what it can't

@@ -21,8 +21,9 @@ Made by RamaHerbin (as credited). 155 animated components for Svelte 5, React an
 
 ## How to recognise it
 
-- **On screen:** Showy effects: a Navier-Stokes fluid that swirls colour under the cursor, a corrupted-video datamosh page wipe, a dot-grid pixel landscape lit by a pointer lens, 3D text with WebGL displacement, GPU fireworks, liquid text, a pixel sun theme switch that spreads a dithered wave.
-- **Gives it away:** Long, precise item descriptions that spell out the technique (WebGPU HDR path with WebGL2 fallback, pretext-based line layout), plus the Claude for Open Source badge in the README and an opt-in sound engine.
+- **On screen:** showy effects: a Navier-Stokes fluid that swirls colour under the cursor, a corrupted-video datamosh page wipe, a dot-grid pixel landscape lit by a pointer lens, 3D text with WebGL displacement, GPU fireworks, liquid text, a pixel sun theme switch that spreads a dithered wave.
+- **Gives it away:** the datamosh wipe, the cursor-driven fluid and the pixel sun theme switch. An opt-in sound engine means some items make noise.
+- **Not visible in a clip:** item descriptions are long and spell out the technique (WebGPU HDR path with WebGL2 fallback, pretext-based line layout); the Claude for Open Source badge in the README.
 - **From its own demos** (read from its pages, not seen running): https://fancy-ui.rama.app
 
 ## What it can do, and what it can't

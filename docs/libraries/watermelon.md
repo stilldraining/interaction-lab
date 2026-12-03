@@ -22,7 +22,8 @@ Made by WatermelonCorp as an open-source React UI platform of animated component
 ## How to recognise it
 
 - **On screen:** Premium-looking rounded cards with spring open and close (expandable activities card, dialog stack, dock, macOS sidebar) in many iOS or macOS styles.
-- **Gives it away:** Pairs of items, each with a `-base` twin described as theme-ready base variant; icons from a mix of lucide, react-icons and hugeicons.
+- **Gives it away:** Rounded iOS and macOS style cards that spring open and close. Many kits share this look, so a soft tell.
+- **Not visible in a clip:** Items come in pairs, each with a `-base` twin described as a theme-ready base variant, and icons come from a mix of lucide, react-icons and hugeicons.
 - **From its own demos** (read from its pages, not seen running): https://ui.watermelon.sh
 
 ## What it can do, and what it can't

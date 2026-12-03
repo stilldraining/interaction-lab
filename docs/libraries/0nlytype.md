@@ -22,7 +22,8 @@ A component library by The Directors agency (same GitHub owner luv-jeri as Cojee
 ## How to recognise it
 
 - **On screen:** editorial pages in a serif and grotesque pair, with hairlines and italic accents instead of boxes, icons or fills. Checkboxes are struck-through words, sliders are rulers, switches are sentences whose last word rolls.
-- **Gives it away:** no icons or filled shapes anywhere; set-in-type ornaments such as a fraction, a fermata spinner and a calendar drawn as huge numerals; and a type-specimen vocabulary (waterfall, calligram, contour, melody).
+- **Gives it away:** no icons or filled shapes anywhere; set-in-type ornaments such as a fraction, a fermata spinner and a calendar drawn as huge numerals.
+- **Not visible in a clip:** a type-specimen vocabulary in item names (waterfall, calligram, contour, melody).
 - **From its own demos** (read from its pages, not seen running): https://thedirectors.agency/ui
 
 ## What it can do, and what it can't

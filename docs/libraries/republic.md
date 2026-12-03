@@ -22,7 +22,8 @@ Made by the team at Republic Marketing (UK); free React components with motion a
 ## How to recognise it
 
 - **On screen:** Photo prints you drag and flick off a stack, cards fanned on an arc, a hero cut into vertical slats that part to reveal the next scene, a status pill that morphs between idle, uploading with a rolling percentage, done and a photo preview.
-- **Gives it away:** Serif headlines on dark panels with a frosted "at a glance" card; items named photo-deck, fan-gallery, torn-portrait-scroll, scroll-fill-headline, sector-wheel, scattered-about; a two-line headline whose words fill from pale to ink as you scroll.
+- **Gives it away:** Serif headlines on dark panels with a frosted "at a glance" card; a two-line headline whose words fill from pale to ink as you scroll.
+- **Not visible in a clip:** Items named photo-deck, fan-gallery, torn-portrait-scroll, scroll-fill-headline, sector-wheel, scattered-about.
 - **From its own demos** (read from its pages, not seen running): https://www.republicmarketing.co.uk/ui/
 
 ## What it can do, and what it can't

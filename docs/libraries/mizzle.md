@@ -22,7 +22,8 @@ Made by mizzle (site by saddy.me): animated components installed as source with 
 ## How to recognise it
 
 - **On screen:** Tactile, raised-inset-flat controls, plus image treatments printed in dither, halftone dots, risograph inks, engraving lines and fluted glass, and text that soaks in like ink or dissolves into smoke or embers.
-- **Gives it away:** Every component comes in three looks (Raised, Inset, Flat) and the registry meta marks items access free or paid; paid installs return 401 without a licence key sent as a Bearer header.
+- **Gives it away:** Every control comes in three looks (Raised, Inset, Flat).
+- **Not visible in a clip:** The registry marks items free or paid; paid installs return 401 without a licence key sent as a Bearer header.
 - **From its own demos** (read from its pages, not seen running): https://mizzle.saddy.me
 
 ## What it can do, and what it can't

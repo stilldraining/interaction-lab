@@ -22,7 +22,8 @@ PaceUI GSAP is the free GSAP collection of the PaceUI component business (credit
 ## How to recognise it
 
 - **On screen:** Playful GSAP micro-interactions: letters that squash, bounce, fall or get drawn as lines, a liquid blob cursor, buttons that fill or spring, stacked cards that fan and flip, number counters.
-- **Gives it away:** Component names like squash-text, bouncing-text, mouse-wave-text, draw-line-text, text-fall-button, fillable-button, layered-stack, profile-peek, and a GSAP AI group (ai-modal-selector, ai-response-writer, ai-token-counter). Docs sidebar is split into GSAP AI, Text, Buttons, Layout and Cards, Scroll and Effects, Utilities.
+- **Gives it away:** Letters that squash, bounce, fall or draw themselves as lines; buttons that fill or spring.
+- **Not visible in a clip:** Component names like squash-text, bouncing-text, mouse-wave-text, draw-line-text, text-fall-button, fillable-button, layered-stack, profile-peek, and a GSAP AI group (ai-modal-selector, ai-response-writer, ai-token-counter). The docs sidebar is split into GSAP AI, Text, Buttons, Layout and Cards, Scroll and Effects, Utilities.
 - **From its own demos** (read from its pages, not seen running): https://gsap.paceui.com
 
 ## What it can do, and what it can't

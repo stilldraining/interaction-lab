@@ -22,8 +22,7 @@ Animated grainy and mesh-gradient backgrounds for React by Hazeglow (Jakub Šalm
 ## How to recognise it
 
 - **On screen:** soft, blurry gradient glows with very heavy film grain: warm creams, blues and oranges over black, slowly drifting.
-- **Gives it away:** the grain is much coarser than Paper's, like a photocopy or film stock; blobs with no hard edges.
-- **Not to confuse with:** Paper's GrainGradient (finer grain, cleaner colour).
+- **Gives it away:** the grain is much coarser than Paper's, like a photocopy or film stock, and the blobs have no hard edges. Not to confuse with Paper's GrainGradient, which has finer grain and cleaner colour.
 - **From its own demos** (seen in the browser, 2 December 2026): https://hazeglow.dev
 
 ## What it can do, and what it can't

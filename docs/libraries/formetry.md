@@ -21,8 +21,9 @@ Published at formetry.dev with no named author or source repo found. Its registr
 
 ## How to recognise it
 
-- **On screen:** Dark, polished marketing site with small self-contained interactions: glass lens tabs that magnify labels as the selection slides, a mechanical keyboard, keycap and tactile click buttons, dock magnify, tilt and flip cards, and dotted globes and starfields.
-- **Gives it away:** Items that make noise (copy-chime-button, sound-switch, typing-sound-textarea with three switch profiles), plus the liquid-glass-* family and cursor items like blob-cursor, snap-cursor and label-cursor. The registry items list no npm dependencies.
+- **On screen:** dark, polished marketing site with small self-contained interactions: glass lens tabs that magnify labels as the selection slides, a mechanical keyboard, keycap and tactile click buttons, dock magnify, tilt and flip cards, and dotted globes and starfields.
+- **Gives it away:** items that make noise (a copy chime, a sound switch, a textarea that clicks as you type with three switch profiles), the liquid glass family, and cursors such as a blob, a snapping cursor and a label cursor.
+- **Not visible in a clip:** item names (copy-chime-button, sound-switch, typing-sound-textarea, liquid-glass-*, blob-cursor, snap-cursor, label-cursor); the registry items list no npm dependencies.
 - **From its own demos** (read from its pages, not seen running): https://formetry.dev
 
 ## What it can do, and what it can't

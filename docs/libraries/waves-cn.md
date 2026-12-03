@@ -22,7 +22,8 @@ Made by Ziane-Badreddine (with MouadSadik listed) as waveform components on wave
 ## How to recognise it
 
 - **On screen:** A standard audio player card with a drawn waveform; click or drag to seek, with extra variants showing a spectrogram, region markers, a timeline ruler or a minimap.
-- **Gives it away:** All items start with `wave-` and share the `wave-cn` hook; waveform, progress and cursor colours come from CSS variables.
+- **Gives it away:** A drawn audio waveform that you click or drag to seek, with spectrogram and region-marker variants.
+- **Not visible in a clip:** All items start with `wave-` and share the `wave-cn` hook; waveform, progress and cursor colours come from CSS variables.
 - **From its own demos** (read from its pages, not seen running): https://waves-cn.vercel.app
 
 ## What it can do, and what it can't

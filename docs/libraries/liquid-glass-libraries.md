@@ -22,7 +22,8 @@ Several small React libraries that fake liquid glass with SVG displacement and `
 ## How to recognise it
 
 - **On screen:** Apple-style liquid glass: rounded pills and panels with refracting edges and a chromatic fringe.
-- **Gives it away:** SVG displacement filters that only work in Chromium; in Safari and Firefox they fall back to a blur.
+- **Gives it away:** refracting edges with a coloured fringe in Chromium; in Safari and Firefox the effect falls back to a plain blur.
+- **Not visible in a clip:** SVG displacement filters plus `backdrop-filter`.
 - **From its own demos** (read from its pages, not seen running): the libraries listed in the entry
 
 ## What it can do, and what it can't

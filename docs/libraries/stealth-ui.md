@@ -22,7 +22,8 @@ Stealth UI, the component library on stealth.pm, a hand-kept index of interface 
 ## How to recognise it
 
 - **On screen:** Everyday controls that feel alive: a rotary knob with a bipolar arc and rolling readout, a slider that resists near named stops and springs into place, a floating button that fans out actions, a card that opens into its own dialog and folds back, a squash-and-stretch like heart, a rubber-band pull-to-refresh.
-- **Gives it away:** Each item has a one-line description of its motion, installs with `@stealth/` names plus shared `tokens`, `cn`, `motion` and `use-controllable-state` items, and a `styles/stealth.css` import. Pages promise full keyboard, screen reader and reduced-motion support.
+- **Gives it away:** Ordinary-looking controls with physical motion: a slider that resists near its stops, a card that opens into a dialog and folds back, a squashing heart.
+- **Not visible in a clip:** Installs use `@stealth/` names plus shared `tokens`, `cn`, `motion` and `use-controllable-state` items and a `styles/stealth.css` import. Each item has a one-line motion description, and pages promise keyboard, screen reader and reduced-motion support.
 - **From its own demos** (read from its pages, not seen running): https://www.stealth.pm/ui
 
 ## What it can do, and what it can't

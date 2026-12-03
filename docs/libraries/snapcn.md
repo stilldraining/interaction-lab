@@ -22,7 +22,8 @@ A Shadcn Labs project; the licence file credits Sri Nath (snap-cn). Remotion com
 ## How to recognise it
 
 - **On screen:** Finished video shots rather than UI: kinetic typography with glass orbs and bouncing letter waves, halftone dot transitions, karaoke captions that fill word by word, iPhone and laptop frames showing screen recordings, terminal sessions, AI chat streams and logo reveals.
-- **Gives it away:** Everything is a Remotion composition driven by frame timelines (`remotion` is a dependency of 147 items), installed into a `components/snap-cn` folder with a shared `snap-cn-ui` item. Names read like video beats (`word-gather`, `hype-reel`, `dot-bloom`).
+- **Gives it away:** Output looks like a produced video beat, not a web component: bouncing letter waves, halftone dot transitions and word-by-word karaoke fills.
+- **Not visible in a clip:** Everything is a Remotion composition (`remotion` is a dependency of 147 items), installed into `components/snap-cn` with a shared `snap-cn-ui` item. Names read like video beats (`word-gather`, `hype-reel`, `dot-bloom`).
 - **From its own demos** (read from its pages, not seen running): https://snapcn.dev (a browser video editor at https://snapcn.dev/docs/video-editor exports MP4)
 
 ## What it can do, and what it can't

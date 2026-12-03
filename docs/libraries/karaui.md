@@ -21,8 +21,9 @@ Made by kamisama-v0. Animated React components, AI agent interfaces and app bloc
 
 ## How to recognise it
 
-- **On screen:** Standard-looking app controls given extra life: sliders that wave or bubble, selects that morph open from their trigger, toasts that stack, numbers that tick, a context meter ring that expands into a bar.
-- **Gives it away:** Ten design styles (minimalism, neobrutalism, swiss, retro, bento and more) each with light and dark tokens. Long, specific item descriptions. Variant names like `range-slider-wave`, `action-swap-roll`, `select-morph`, `popover-morph`.
+- **On screen:** standard-looking app controls given extra life: sliders that wave or bubble, selects that morph open from their trigger, toasts that stack, numbers that tick, a context meter ring that expands into a bar.
+- **Gives it away:** the wavy or bubbling slider and the select that morphs open from its trigger. Ten switchable looks (minimalism, neobrutalism, swiss, retro, bento and more) change the whole set.
+- **Not visible in a clip:** long, specific item descriptions; variant names like `range-slider-wave`, `action-swap-roll`, `select-morph`, `popover-morph`; light and dark tokens per style.
 - **From its own demos** (read from its pages, not seen running): https://karaui.kamisama-v0.my.id
 
 ## What it can do, and what it can't

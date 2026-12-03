@@ -21,8 +21,9 @@ craftUI is a library of shadcn/ui sections, blocks, illustrations and isometric 
 
 ## How to recognise it
 
-- **On screen:** Isometric line or ink illustrations that animate (servers, queues, coins, empty states), dot-matrix voice orbs, SaaS hero sections with live panels.
-- **Gives it away:** Item descriptions open with In isometric ink or In isometric line; `voice-orb` and `voice-membrane` are point fields on springs.
+- **On screen:** isometric line or ink illustrations that animate (servers, queues, coins, empty states), dot-matrix voice orbs, SaaS hero sections with live panels.
+- **Gives it away:** isometric ink or line illustrations that animate; voice orbs made of point fields on springs.
+- **Not visible in a clip:** item descriptions open with In isometric ink or In isometric line; item names voice-orb and voice-membrane.
 - **From its own demos** (read from its pages, not seen running): https://www.craftui.space
 
 ## What it can do, and what it can't
