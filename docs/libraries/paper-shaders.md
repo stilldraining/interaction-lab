@@ -82,11 +82,12 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
   - `film` (the default) is our own GLSL on `ShaderMount`. Everything is in card pixels, so the ring sits exactly on the reveal edge. It's the one to use.
   - `smoke` is the stock `SmokeRing` in a square box centred on the orb, with `radius = px / side × 1.3`. It looks good, more organic and smoky, but its noisy edge wanders off the mask.
 - `?slow=8` plays the wipe eight times slower, for tuning and screenshots.
-- **Not matched to the clip.** Making later measured the reference frame by frame: the real band is wide and soft and crosses the card in about 185 ms, with its radius growing as √t. This lab version's thin stroke and 0.95 s sweep are well off. The matched shader is in the task-toast stack (below).
+- **Not matched to the clip.** Making later measured the reference frame by frame: the real band is wide and soft and crosses the card in about 185 ms (unverified: see below), with its radius growing as √t. This lab version's thin stroke and 0.95 s sweep are well off. The matched shader is in the task-toast stack (below).
 
 **2. Task Toast Stack's soap-film ring** (Making, from a1x45h's clip): `components/task-toast-stack/film-ring-shader.ts` and `film-ring.tsx`.
 - Our own GLSL on `ShaderMount`, measured from the clip: a magenta tail outside the wavefront, a lavender peak on it, and a cool glow inside, pinker at the top and tealer at the lower left. Specks twinkle inside the ring.
-- The radius grows as √t and crosses the card in about 185 ms. One Motion value drives the shader, the two CSS masks and an SVG displacement filter that bends the text ahead of the band.
+- The radius grows as √t and crosses the card in about 185 ms.
+- **Timing unverified** (3 December 2026): X's MP4s have a variable frame rate, so frames extracted without an `fps=` filter make timings about 2.2× too slow. Re-measure from frames made with `npm run frames:ref`, which resamples, before trusting the 185 ms. One Motion value drives the shader, the two CSS masks and an SVG displacement filter that bends the text ahead of the band.
 - It sits under `mix-blend-screen` with opaque output. **Use this one, not the lab wipe, as the reference iridescent ring.**
 
 **3. Study 6 looks with stock shaders only** (art direction by dakshpixelup): `_components/study-six.tsx`.
