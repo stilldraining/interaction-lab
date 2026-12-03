@@ -52,7 +52,8 @@ function who(from = process.cwd()) {
   const rel = path.relative(main, path.resolve(top))
   const where = rel === "" ? "main" : rel.split(path.sep).pop()
   const branch = git(["rev-parse", "--abbrev-ref", "HEAD"], from)
-  return branch ? `${where} (${branch})` : where
+  if (!branch) return where
+  return branch.includes(where) ? branch : `${where} (${branch})`
 }
 
 function paths(from) {

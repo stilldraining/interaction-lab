@@ -28,6 +28,7 @@ if (!["published", "list"].includes(cmd) || !piece) fail("usage: npm run round -
 const loaded = readSheet(root, piece)
 if (!loaded) fail(`no piece called ${piece} (components/${piece}/piece.json)`)
 const recordFile = findRecord(root, piece, loaded.sheet)
+const recordRel = recordFile && path.relative(root, recordFile).split(path.sep).join("/")
 
 // Every saved copy of every round, grouped by number.
 const dirs = roundDirs(root, piece)
@@ -41,7 +42,7 @@ if (cmd === "list") {
     console.log(`round ${n}  ${r.date}  commit ${String(r.commit).slice(0, 7)}  ${r.artifact ? `published ${r.published}: ${r.artifact}` : "not published"}`)
     for (const c of copies) console.log(`  ${path.join(path.dirname(c.file), `round-${n}`)}`)
   }
-  const made = recordFile ? path.relative(root, recordFile) : "no record found"
+  const made = recordFile ? recordRel : "no record found"
   console.log(`next export: round ${nextRound(root, piece, recordFile).round} (record: ${made})`)
   process.exit(0)
 }
@@ -63,7 +64,7 @@ for (const r of copies) {
 }
 const added = addMade(recordFile, link)
 console.log(`round ${wanted} of ${piece} is published: ${link}`)
-console.log(added ? `  added to the made: line of ${path.relative(root, recordFile)} (commit it with your work)` : `  ${path.relative(root, recordFile)} already lists it`)
+console.log(added ? `  added to the made: line of ${recordRel} (commit it with your work)` : `  ${recordRel} already lists it`)
 const sha = copies[0].sha256
 if (sha && existsSync(path.join(path.dirname(copies[0].file), `round-${wanted}`, "index.html"))) {
   const local = readFileSync(path.join(path.dirname(copies[0].file), `round-${wanted}`, "index.html"))

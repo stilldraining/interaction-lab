@@ -108,7 +108,7 @@ if (npmInstall) {
 
 const quote = (a) => (/^[\w@%+=:,./\\-]+$/.test(a) ? a : `"${a.replace(/"/g, '\\"')}"`)
 const line = command.map(quote).join(" ")
-const job = `${here ? "" : "[main folder] "}${line}`
+const job = `${dryRun ? "(dry run) " : ""}${here ? "" : "[main folder] "}${line}`
 
 // The files git sees as changed in the main folder, path -> status line.
 const porcelain = () =>
