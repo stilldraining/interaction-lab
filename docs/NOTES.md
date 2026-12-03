@@ -620,3 +620,27 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - **Before the rewrite:** save the evaluator reports somewhere permanent (they're in a temporary folder); the writer doesn't carry over the old checking instructions or the old lessons list. **After the rewrite, this page is frozen** (so it can't become a second copy). The cold read walks on paper through: a post with several pieces, a "not good enough", a "good, but change X", and a paused thread picking up again; and checks every command the briefs name exists.
 - **The paused threads** are told to use the main folder's new brief, which beats their old handover notes.
 - **Before any thread restarts:** the publishing changes (publish the saved checked page, the stronger freeze check, one heavy job at a time, Main's Chrome check); the deck's licensing line fixed before its publish; Sonar and the butterfly get their own copies of the terrain's code before the export starts refusing borrowed code; a way to mark approved code; the install queue. **Before the first new piece:** the Notion link from a piece's row to its post's row. (The frame tools' re-check did run and passed, 2026-12-03, with one small fix.) One to watch: Notion's library tags are at 99 of 100.
+
+## The rollout order (2026-12-03; evaluator-checked, "put that in the notes")
+**Order:** step 0 (tidy-up) → 1 the must-do tool work (builder in a separate copy, then a checker) → 2 the rewrite → 3 the cold read → 4 restart the paused threads. The rewrite comes after the tools so the documents describe the tools as they really are. (Evaluator report: docs/history/evaluations-2026-12-03/rollout-eval.md.)
+
+**Step 0, before the tool work:**
+- Bring the deployment deck's latest work into the main project (one saved change the main copy doesn't have, plus one unsaved fix), then correct its licensing sentence.
+- **Documenting is paused until the rewrite lands** (its brief still splits posts into pieces and tags them). A paste before then is documented by Main straight from this page.
+- Correct the paused pieces' records: the butterfly's out-of-date handover; the butterfly and deck still saying "Making" and holding slots; Sonar wrongly listing textmode.js and d3; **the particle toggle (the only piece you've approved) marked "Documented"**.
+- Rewrite or delete the four memory notes that contradict the process (planning-by-questions, showcase-artifact-per-component, making-retired-piece-threads, making-worktree-workflow), and fix one line in several others.
+
+**Before the writer starts:**
+- The Notion shape: one row per post, plus one row per piece linked to it (Main sets it up while the tools are built).
+- **Which document wins:** the new briefs become the rules; DEFINITION only says what the lab is and why (today DEFINITION "wins" but is out of date).
+- Only this project's CLAUDE.md gets edited; never the shared rules folder other projects use.
+- The writer: rewrite the briefs, DEFINITION, the references README and templates, and CLAUDE.md's project section; move making.md, the library-fields plan and the Atlas study to docs/history; fold analyse.md into piece.md; reduce reference/README.md to a pointer.
+- The cold read adds two cases: a new paste that's documented, and a new paste that's replicated.
+
+**In the restarts:**
+- Libraries re-reads the new brief too (its old one adds pieces to "made with it" as soon as they're published; six entries already link unapproved pieces).
+- Each paused thread's copy of the project is updated to the latest first, and the restart message says the new brief beats its handover and everything earlier in its conversation.
+
+**Can wait:** old copies of the project left behind, archiving Making (your call), about 357 MB of old build folders, the old frame folders.
+
+**Open questions for you:** (1) the deck's unsaved fix (a failing run firing its timers all at once): included in "as it stands" or left out? (2) which browser Main's check uses: Chrome or Brave? (3) keep the overview page, or let Notion replace it?
