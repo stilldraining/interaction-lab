@@ -1,6 +1,6 @@
 # The reference library
 
-Every reference you paste into the inbox ends up here, analysed so that Claude can understand it, replicate it or remix it. The definition is in [DEFINITION.md](../DEFINITION.md) under "The reference library".
+Every reference you paste (in the main thread, which starts its own thread) ends up here, analysed so that Claude can understand it, replicate it or remix it. The definition is in [DEFINITION.md](../DEFINITION.md) under "The reference library".
 
 ## Layout
 
@@ -27,7 +27,7 @@ docs/references/
 4. **Shortlist, then work out how we should make it** (the recipe). For each part, list 2–3 candidates from the "by need" table in `docs/libraries/by-need.md`, then a search of the entries' `tags` (words in `docs/libraries/TAGS.md`), plus "write it ourselves". If none of them has been tried, search the registry directory for that need first. Note which parts need a comparison (rules in DEFINITION.md, "Choosing which libraries make it 1:1"); for replicate or remix, Libraries runs those before the piece's thread starts. Look at it and match it against the library catalogue (`docs/libraries/`), using the post's text as supporting evidence. "Custom technique" is a valid answer and doesn't wait on anyone. When a library we don't know looks like the best way (the post names one, or the look clearly comes from a library rather than custom code), note it in the recipe as "to learn".
 5. **Describe it to you, and ask: replicate, remix or document only?**
 6. **For document only,** stop there. Any library marked "to learn" goes to the Libraries thread without waiting, and the recipe is updated once it's learned.
-7. **For replicate or remix,** first ask the Libraries thread to learn any library marked "to learn", and wait for it (status: Waiting on Libraries). Then the inbox makes the piece's thread card (one click for you). The thread reads the concept file, so its analysis travels with it.
+7. **For replicate or remix,** first ask the Libraries thread to learn any library marked "to learn", and wait for it (status: Waiting on Libraries). Then the same thread builds it (status: Making) and the user reviews it there.
 
 ## Splitting a post into concepts
 
@@ -83,8 +83,8 @@ The status moves through these in order, and Notion shows it as it changes (agre
 
 | Status | Meaning | Who has it |
 |---|---|---|
-| Analysing | The inbox is breaking it down | Inbox |
-| Waiting on Libraries | The inbox, or a piece thread mid-build, needs a library learned or found first | Libraries |
+| Analysing | The reference's thread is breaking it down | That thread |
+| Waiting on Libraries | The reference's thread needs a library learned or found first | Libraries |
 | Documented | Analysed and saved, nothing more asked | no one |
 | To replicate / To remix | You chose to make it; its thread card is waiting for your click | The piece's thread |
 | Making | The piece's own thread is working on it | The piece's thread |
@@ -92,7 +92,7 @@ The status moves through these in order, and Notion shows it as it changes (agre
 | Replicated / Remixed | You approved it; "Made" links to the artifact | no one |
 
 - **Only you move a piece out of review.** Approved → Replicated or Remixed. Not good enough → the piece's thread keeps working, with your notes written into the concept's "What we made from it" section. The piece's thread makes the change, on your word.
-- **The file comes first.** The inbox writes the concept's file (status Analysing), then creates its Notion row. Whichever thread changes a status updates the file and the Notion row together. Status isn't kept anywhere else.
+- **The file comes first.** The reference's thread writes the concept's file (status Analysing), then creates its Notion row. Whichever thread changes a status updates the file and the Notion row together. Status isn't kept anywhere else.
 - **One status per concept, showing the latest.** If a concept is replicated and also remixed, or remixed again, every piece made from it is listed under "Made" and in "What we made from it".
 
 ## The Notion mirror
