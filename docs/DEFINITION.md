@@ -30,15 +30,15 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 
 ## Moments of use
 
-### You paste a reference into the inbox
-- A reference is a visual starting point: an X post, a video or an image.
-- The inbox analyses it and documents it in the reference library, every time, so nothing you paste goes to waste.
+### You paste a reference
+- A reference is a visual starting point: an X post, a video or an image. **You paste it in the main thread.** *(From 2026-12-03; until then it went to a separate Lab Inbox thread.)*
+- **The main thread puts up a one-click card; you click it, and the reference gets its own thread.** That thread does everything for it from then on. *(Your decision, 2026-12-03: "analyzing the reference should be done by the agent that spawns as a thread".)*
+- The reference's thread analyses it and documents it in the reference library, every time, so nothing you paste goes to waste.
 - It works out how we should make it (see "How it's built" below). If a library we don't know looks like the best way, it's marked "to learn".
-- The inbox describes the piece to you, then asks one question: **replicate, remix or document only?**
-- Replicate or remix: any library marked "to learn" is learned first, and the inbox waits for it. Then it makes the card that opens the piece's own thread.
+- It describes the piece to you, then asks one question: **replicate, remix or document only?**
+- Replicate or remix: any library marked "to learn" is learned first, and it waits for Libraries. Then the same thread builds it, and you review it there.
 - Document only: it stays in the reference library for later, and nothing waits. Any library to learn goes to the Libraries thread, which learns it in its own time, and the recipe is updated afterwards. *(Option A, 2026-12-02.)*
-- The inbox never makes anything itself.
-- *(Option C of Claude's three, picked 2026-12-02.)*
+- *(The first version, Option C of Claude's three, 2026-12-02, had a separate inbox that never made anything. Replaced 2026-12-03.)*
 
 ### You choose to replicate a piece
 - The result is almost an exact copy of the reference.
@@ -61,12 +61,12 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 
 ### Nothing in the catalogue fits
 - If the piece looks like custom code, "custom technique" is a valid answer. It's described well enough to build from, and nothing waits.
-- The inbox asks the Libraries thread to find a library only when one would plausibly do the job better than custom code, and waits for it only if you chose replicate or remix. *(Option A of Claude's two, picked 2026-12-02, narrowed by your answer on how it's built, 2026-12-02.)*
+- The reference's thread asks the Libraries thread to find a library only when one would plausibly do the job better than custom code, and waits for it only if you chose replicate or remix. *(Option A of Claude's two, picked 2026-12-02, narrowed by your answer on how it's built, 2026-12-02.)*
 
 ### Choosing which libraries make it 1:1
 *(Your request, 2026-12-03: "know exactly which libraries are applicable based on a video or image i share and then make the call on which libraries to use to replicate it 1:1". Claude's proposal, adopted with the evaluator's changes, 2026-12-03.)*
 - **What we can know.** Nobody can tell from a clip which library the author used; often it's custom code. What we can find out is which library gets closest to it. That's the call we make.
-- **A shortlist, every time.** The inbox breaks the reference into parts and, for each part, lists 2–3 candidates from the catalogue's "by need" table, plus "write it ourselves". If nothing on the list has been tried, it first searches the registry directory for that need.
+- **A shortlist, every time.** The reference's thread breaks it into parts and, for each part, lists 2–3 candidates from the catalogue's "by need" table, plus "write it ourselves". If nothing on the list has been tried, it first searches the registry directory for that need.
 - **A comparison, only where it matters.** For a piece you chose to make, the Libraries thread compares the candidates. It does this only for parts where the library's look is the whole point: dither, glass, glyph fields, shader fills, 3D, particles. It skips:
   - plain interface motion, where Motion is the answer;
   - parts whose best pick was already confirmed on a reference like this one;
@@ -108,9 +108,8 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 
 ## Areas
 
-### The inbox
-- A thread of its own, just for pasting things into.
-- It analyses, documents and asks, as described above. It never makes anything.
+### Where you paste
+- In the main thread. It starts a thread for each reference, which analyses, documents, asks and, if you choose, makes it. *(2026-12-03; the Lab Inbox thread is retired and stays open until you archive it.)*
 
 ### The reference library
 - Every analysed reference goes in.
@@ -137,17 +136,17 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - **What goes in first:** your hand-picked set ([references/hand-picked.md](references/hand-picked.md)), through the inbox, as the test of the analysis format. Once the format is right, the other references follow, with the pieces already rebuilt linked as what was made from them. *(Option C of Claude's three, picked 2026-12-02.)*
 
 ### Making a piece
-- **Each piece gets its own thread** (from 2026-12-03; the single Making thread is retired, its knowledge written into [briefs/piece.md](briefs/piece.md)). When you choose replicate or remix, the Lab Inbox makes a one-click card; you click it and the piece's thread opens. As many piece threads can run at once as you like. *(Your idea and decisions, 2026-12-03.)*
+- **Each piece gets its own thread** (from 2026-12-03; the single Making thread is retired, its knowledge written into [briefs/piece.md](briefs/piece.md)). It's the same thread that analysed the reference, opened from the main thread's card when you pasted it. As many piece threads can run at once as you like. *(Your idea and decisions, 2026-12-03.)*
 - Interface pieces and generative pieces alike go through the same flow: paste, then replicate, remix or document.
-- The piece's thread works from the reference and its analysis that the inbox wrote.
+- The piece's thread works from the reference and the analysis it wrote itself.
 - Finished pieces are real controls, in artifacts. (Clips are later, not MVP.)
 - **The piece's thread checks its own work before you see it.** It compares the piece frame by frame with the reference, fixes what it can, and says what's still different when it hands the piece over. A replica is compared on everything; a remix only on its structure. *(Option A, 2026-12-02.)*
 
 ### Libraries
 - The Libraries thread explores libraries, tries them, and documents what each can do, what has been made with it, and when to use it, so any thread can choose the right libraries for a piece.
-- Requests come first: when the inbox or a piece thread needs a library learned, that comes before anything else.
+- Requests come first: when a piece thread needs a library learned, that comes before anything else.
 - In between, it explores on its own, choosing what to explore from what the reference library keeps calling for. *(Option C of Claude's three, picked 2026-12-02.)*
-- Every catalogue entry says how to recognise the library by eye: what its output looks like on screen. That's what the inbox matches references against. For a library we haven't used yet, the section describes its own demos and says so. Once we've made something with it, our own frames replace that. **Every entry gets this before the first run.** *(Agreed 2026-12-02.)*
+- Every catalogue entry says how to recognise the library by eye: what its output looks like on screen. That's what piece threads match references against. For a library we haven't used yet, the section describes its own demos and says so. Once we've made something with it, our own frames replace that. **Every entry gets this before the first run.** *(Agreed 2026-12-02.)*
 - **Installs:** any thread can install free packages from the official package registry, pinned to an exact version and recorded in the catalogue. Spending money or creating an account always needs your yes, asked in the main thread. *(Option B, 2026-12-02.)*
 - It explores everything, whatever the licence. Nothing is published as code: the output is clips.
 - The catalogue it has built so far carries on.
@@ -158,16 +157,16 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - **It decides by comparing.** For each need the references keep calling for (dot and pixel fields, toast and card stacks, glyph fields and so on), it tries the look-alikes side by side and records which to use and why, in a "by need" table. Its "how to recognise it" notes only describe what can be seen on screen. *(Your yes to the evaluator's advice, 2026-12-03.)*
 
 ### The threads
-- **Lab Inbox:** new. You paste here. It's called Lab Inbox so it can't be mixed up with your Second Brain "Inbox". *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
-- **Piece threads:** one per piece, opened from the Lab Inbox's card, briefed by [briefs/piece.md](briefs/piece.md). *(2026-12-03.)*
+- **Lab Inbox:** retired 2026-12-03. You paste in the main thread, which starts each reference's own thread. It stays open until you archive it.
+- **Reference threads ("piece threads"):** one per reference you paste, opened from the main thread's card, briefed by [briefs/piece.md](briefs/piece.md). Each analyses its reference and, if you choose, makes it. *(2026-12-03.)*
 - **Making:** retired 2026-12-03 after writing everything it knew into the piece brief, the scripts guide and a handover in each piece's file. It stays open for questions; only you archive it. Its pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) each get their own thread.
 - **Libraries:** the existing thread, re-briefed from this file.
 - **This thread:** where you and Claude talk about direction and planning, and where questions that aren't about one piece come. It keeps the overview page current and, for now, looks after the shared setup files. *(2026-12-02; reviews moved to piece threads 2026-12-03.)*
 - **Approved pieces are never overwritten.** A later change to something you've approved ships as a variant next to it. *(Your rule since 2026-10-11, kept 2026-12-02.)*
 - **Only you decide a piece is finished.** You review it **in its own thread**, which shows "· in review" in its title and in Notion. You approve it, or say what's off and that thread goes back to work with your words, never asking you for specifics. *(2026-12-02; in the piece's thread from 2026-12-03.)*
-- **The threads message each other directly.** That covers the inbox and Libraries, piece threads and Libraries, and every thread and this one. A message wakes a thread that is open but idle. *(Option B, 2026-12-02.)*
+- **The threads message each other directly.** That covers piece threads and Libraries, and every thread and this one. A message wakes a thread that is open but idle. *(Option B, 2026-12-02.)*
 - **The files are the record; Notion is a view of them.** A thread that has been closed checks its queue in the concept files when it's opened again. If a thread is closed, you're the one who opens it and says "check your queue"; the main thread tells you when that's needed. Every hand-off expects a reply. *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
-- **Every thread works in the main project folder,** not in a copy of its own, so all of them see the same files and reference media. Each owns its own files and commits them: the inbox owns `docs/references/`, Libraries owns `docs/libraries/`, and each piece thread owns its own piece. *(Option A, 2026-12-02.)*
+- **Every thread works in the main project folder,** not in a copy of its own, so all of them see the same files and reference media. Each owns its own files and commits them: each reference's thread owns its own reference folder in `docs/references/` and its own piece, Libraries owns `docs/libraries/`, and the main thread owns the shared parts of `docs/references/` (its README, the template). *(Option A, 2026-12-02.)*
 - **You tune and review a piece in its own thread.** It writes your words, verbatim, into the concept's notes. *(2026-12-02; reviews there from 2026-12-03.)*
 - Every thread is briefed from this file and nothing else. *(From: "idk why we are giving it context it doesn't need", 2026-12-02.)*
 

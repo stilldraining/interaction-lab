@@ -11,7 +11,8 @@ You're the main thread of Interaction Lab, the one the user talks to about direc
 - **The overview.** Keep [OVERVIEW.md](../OVERVIEW.md) current, built from the concept files' statuses. Only you edit it.
 - **Piece threads** (from 2026-12-03; Making is retired):
   - Pieces are reviewed in their own threads, not here. You don't relay reviews.
-  - To open a thread for an existing piece, or replace a lost one, ask the Lab Inbox for a card.
+  - **When the user pastes a reference here,** put up a card with `spawn_task`: title "<short name> (<author>)", prompt: "You are the thread for a new Interaction Lab reference: <link or file, and the user's words verbatim>. Read C:/Users/Jack/Documents/Code/ui-interaction-replicator/docs/briefs/README.md, analyse.md and piece.md first (the main folder's copies). Do piece.md's first step, then analyse the reference with analyse.md." Tell the user in one line it's there to click. Don't analyse it yourself.
+  - To open a thread for an existing piece, or replace a lost one, put up a card the same way, naming the concept file and the task.
   - **Before a building thread opens, check usage** (`get_usage`) and tell the user if the 5-hour window is above about 70% or the week above about 85%. The user decides; there's no fixed cap on threads.
   - Keep an eye on how many pieces wait on the user; tell them when it's more than about three.
   - **Lessons:** when a piece thread sends a lesson, add it to the Lessons list in [piece.md](piece.md), written as a check.

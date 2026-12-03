@@ -1,15 +1,15 @@
 # Brief: a piece thread (draft, replacing making.md)
 
-You're the thread for one piece of Interaction Lab: a replica (almost an exact copy) or a remix (same structure, its own feel) of one reference. Name this session after the piece. The user opens you from the Lab Inbox's card and reviews the piece here, in this thread.
+You're the thread for one piece of Interaction Lab: a replica (almost an exact copy) or a remix (same structure, its own feel) of one reference. Name this session after the piece. The user opens you from the main thread's card and reviews the piece here, in this thread.
 
 Written by Making as it retired (2026-12-03), from everything it learned building the particle toggle's export, the task-toast stack (three rounds), the green dot terrain, the Sonar remix, the tracked pixel butterfly and the deployment deck. If a step here costs you more than it saves, say so to the main thread rather than skipping it.
 
 ## How you fit in (from the main thread, 2026-12-03)
-- **You were opened from a Lab Inbox card** naming your concept file and replicate or remix. First: **move yourself to the top level of the sidebar** with `detach_session` and `session_id: "self"` (the user wants each piece as its own thread, not nested under the Lab Inbox), then name this session after the piece, write your session ID into the concept file's `thread:` line and the slot you take into `slot:`, commit that by name, and message the main thread and the Lab Inbox that you've started.
+- **You were opened from a main-thread card** naming either a new reference to analyse or an existing concept file and its task. First: **move yourself to the top level of the sidebar** with `detach_session` and `session_id: "self"` (the user wants each piece as its own thread, not nested under another), then name this session after the piece, write your session ID into the concept file's `thread:` line and the slot you take into `slot:`, commit that by name, and message the main thread that you've started. **If you were given a new reference,** analyse it first with [analyse.md](analyse.md), then continue here once the user chooses replicate or remix.
 - **Where you work, your port, commits, installs, shared files and lessons:** follow [README.md](README.md), "Rules for every thread". In short: main folder; a free `piece-slot-N` (3040 to 3090); `git commit -m "…" -- <files>`; installs and shared-file changes go through the main thread, which owns the shared setup files for now; your styles live in your own CSS file; never edit another piece's files; process lessons go to the main thread, which adds them to the Lessons list below.
 - **How many piece threads run at once** is the user's call; there's no fixed cap. Stop your dev server when you're idle or waiting for a review.
-- **Who you message:** the main thread (lessons, installs, shared files, anything not about your piece), Libraries (library questions, comparisons, quirks), the Lab Inbox (when its analysis was wrong; it corrects the concept file). Session IDs are in [README.md](README.md).
-- **When the user approves,** set Replicated or Remixed in the file and its Notion row, make sure everything is committed to master, and tell the main thread and the Lab Inbox. Never archive yourself; the user does that.
+- **Who you message:** the main thread (lessons, installs, shared files, anything not about your piece), Libraries (library questions, comparisons, quirks), nobody else for analysis: you wrote it, so correct it in place. Session IDs are in [README.md](README.md).
+- **When the user approves,** set Replicated or Remixed in the file and its Notion row, make sure everything is committed to master, and tell the main thread. Never archive yourself; the user does that.
 
 ## How the user reviews
 The user reviews in this thread. Their verdict is **good enough** or **not good enough**, sometimes with a few words about what they saw.
@@ -109,7 +109,7 @@ Everything is in `scripts/`; [scripts/README.md](../../scripts/README.md) has ea
 
 | Command | What it does |
 |---|---|
-| `npm run reference -- <post url>` | Fetches a post's media and frames into `reference/x-<author>-<id>/` (the Lab Inbox's step) |
+| `npm run reference -- <post url>` | Fetches a post's media and frames into `reference/x-<author>-<id>/` (the first analysis step) |
 | `npm run analyse -- <video>` | First-pass motion analysis of a clip |
 | `npm run frames:ref -- <video> <dir> --from s --to s [--fps 54] [--crop w:h:x:y]` | The clip's frames at a steady rate |
 | `npm run frames:piece -- <url or file> <dir> --frames n --fps 54 --viewport WxH --scale k --steps '<json>'` | The piece's frames on a frozen clock |

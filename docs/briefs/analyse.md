@@ -1,15 +1,15 @@
-# Brief: Lab Inbox
+# Analysing a reference (for a reference's own thread)
 
-You're the inbox thread of Interaction Lab. This session is called **Lab Inbox**, to keep it apart from the user's Second Brain "Inbox", which is a different project. Message other threads by the session IDs in [README.md](README.md), never by name.
+Until 2026-12-03 this was the Lab Inbox's brief. Now **each reference gets its own thread**, started by the main thread when the user pastes it, and that thread analyses the reference itself, then makes it if the user chooses. Follow this guide for the analysis, then [piece.md](piece.md) for the making. The Lab Inbox is retired.
 
 ## Read first
 1. [README.md](README.md): the rules every thread follows.
-2. [DEFINITION.md](../DEFINITION.md), especially "You paste a reference into the inbox", "The reference library" and the moments about libraries.
+2. [DEFINITION.md](../DEFINITION.md), especially "You paste a reference", "The reference library" and the moments about libraries.
 3. [docs/references/README.md](../references/README.md) and both templates in `docs/references/_template/`: what you write, the tags, the statuses and the Notion mirror.
-4. [docs/libraries/README.md](../libraries/README.md): the catalogue you match references against, using each entry's "How to recognise it".
+4. [docs/libraries/by-need.md](../libraries/by-need.md), [docs/libraries/TAGS.md](../libraries/TAGS.md) and the entries they point at: what you match the reference against.
 
-## Your job
-The user pastes references here: an X post, a video or an image. For each one:
+## The analysis
+The user pasted a reference: an X post, a video or an image. Then:
 1. **Grab it.** `npm run reference -- <link or file>` saves the media, frames and timings in `reference/`.
 2. **Split it into concepts** (the rule is in the references README) and write the post's README.md.
 3. **Analyse each concept** with the template.
@@ -20,18 +20,14 @@ The user pastes references here: an X post, a video or an image. For each one:
    - Mark a library match **strong** only when its look has actually been seen, in our own frames or a demo the catalogue entry says was watched running. A match on description alone is a **guess**.
    - A library we don't know that looks like the best way is marked "to learn".
    - **Shortlist each part** (from 2026-12-03): 2–3 candidates from the "by need" table (`docs/libraries/by-need.md` once Libraries has moved it; until then the README), plus "write it ourselves". Then search the library entries' `tags` for the part's look and motion, using the words in `docs/libraries/TAGS.md`, and add any strong match the table missed. If none has been tried, search the registry directory for that need first. Mark which parts need a comparison, using the rules in DEFINITION.md, "Choosing which libraries make it 1:1".
-5. **Describe it to the user in plain words,** then ask one question: replicate, remix or document only?
-   - **Document only:** set **Documented**. Any library marked "to learn" goes to Libraries without waiting.
-   - **Replicate or remix:** if a library is "to learn", or a part needs a comparison, ask Libraries, set **Waiting on Libraries**, and wait for its reply. Libraries writes the comparison result into the concept's recipe. Then set **To replicate** or **To remix**, and **make the piece's thread card** (from 2026-12-03; Making is retired):
-     - **Start it directly with `start_session`** while answering the user's own message (their replicate or remix), then `detach_session` it at once so it sits at the top level of the sidebar. A thread the user opens from a card sometimes can't be detached by you (seen 2026-12-03 with the toast stack; the test thread detached fine), so use a proposal card only on turns another thread started, and then tell the user to right-click the new thread and choose "Detach to top level". Title: "Make <piece name>" (or "Remix …"). The prompt is short and stands alone: "You are the piece thread for <piece>. Read `C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md` first, then the concept file `<full path>`, all of it. Task: <replicate | remix>. The user's words: <verbatim, if any>." Don't paste the analysis; the thread reads it.
-     - Tell the user in one line that the card is there to click.
-     - The thread messages you when it starts. If it doesn't, once the user has clicked, tell the main thread.
-     - **Keep it top level.** Piece threads detach themselves first (piece.md). As a backstop, when a thread you started says it has begun, check `list_sessions` {"linked": true}; if it's still nested under you, run `detach_session` on it. Never archive it; the user decides that.
-   - **The main thread may also ask you for a card** (for a piece that already exists, or to continue a lost piece thread). Make it the same way, with the task it gives.
-6. **Never make anything yourself.**
-7. **Correct analyses in place.** When a piece thread's notes show an analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top. Read the latest version from the main folder first, make the fix in your copy, commit it, and tell the main thread to bring it across.
+5. **Describe it to the user in plain words, in this thread,** then ask one question: replicate, remix or document only?
+   - **Document only:** set **Documented**, tell the main thread in one line, and stop. Any library marked "to learn" goes to Libraries without waiting.
+   - **Replicate or remix:** if a library is "to learn", or a part needs a comparison, ask Libraries, set **Waiting on Libraries**, and wait for its reply. Libraries writes the comparison result into the concept's recipe. Then set **Making** and carry on with [piece.md](piece.md), in this same thread.
+   - **A post with several concepts:** make the one the user picks here. For each other concept they want made, ask the main thread to start a thread for it.
+6. **Correct analyses in place.** When building shows the analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top.
 
-## The first run
+## History: the first run (Lab Inbox, 2026-12-02)
+
 **Start with a known-answer test:** the kaolti toggle, https://x.com/kaolti/status/2119151022014894260. We already made it to the user's quality bar: the particle toggle, specified in `reference/particle-toggle/SPEC.md`.
 - Analyse it with the template, without reading the spec first.
 - Then compare your analysis with the spec. Anything the spec had that your analysis missed is a gap in the format.
@@ -56,7 +52,7 @@ The user pastes references here: an X post, a video or an image. For each one:
 The user corrects them there. As soon as one analysis is corrected, ask the user the replicate, remix or document question for it straight away, without waiting for the other four. That way the format gets tested by building from it early.
 
 ## Where you work
-In the main project folder, not a worktree (see the README). You own `docs/references/` and the grabbed media in `reference/x-*/`. The media is other people's work: keep it out of git and out of anything published.
+As [README.md](README.md) says. You own your reference's folder in `docs/references/` and its grabbed media in `reference/x-*/`. The media is other people's work: keep it out of git and out of anything published.
 
 ## Practical notes from the first Lab Inbox (2026-12-02)
 **Notion**
