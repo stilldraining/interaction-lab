@@ -55,6 +55,15 @@ showcase/media/analyse-calibration.mp4
 # Export step output: rebuilt from the code by scripts/export-piece.mjs
 showcase/export/*/
 showcase/export/.bundle/
+# Each round's checked page, kept by the export (in the main folder and the worktree
+# it ran from). Out of git: a page can carry what a piece copied from its clip.
+showcase/rounds/
+
+# The install queue's lock and log (scripts/lab-lock.cjs), in the main folder
+/.lab-queue/
+
+# Never ignored: each piece thread's saved tools (tools/<piece>/, see tools/README.md)
+!tools/
 
 # Side-by-side comparisons that include frames of third-party reference videos
 reference/*-compare.png
