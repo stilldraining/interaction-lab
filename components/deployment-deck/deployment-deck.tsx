@@ -381,7 +381,7 @@ export function DeploymentDeck() {
                 transition = { duration: m.rowMove, ease: recentred ? "easeOut" : "easeInOut", delay: recentred ? 0 : m.rowDelay }
               } else if (folded && level < 0) {
                 // Cards still to come lift with the front ones, then drop to their new slot.
-                y = [null, place(prev.level, prev.rows).y - m.lift, target.y]
+                y = [null, place(Math.max(prev.level, -3), prev.rows).y - m.lift, target.y]
                 transition = {
                   y: { duration: m.settle, times: [0, 0.4, 1], ease: ["easeOut", "easeInOut"] },
                   scale: { duration: m.rowMove, ease: "easeOut" },
@@ -403,7 +403,7 @@ export function DeploymentDeck() {
                     originY: 0,
                     transformPerspective: m.perspective,
                   }}
-                  initial={prev === undefined ? { y: target.y, scale: target.scale } : st === null ? { ...place(-1, prev.rows), opacity: 0.6 } : false}
+                  initial={prev === undefined ? { y: target.y, scale: target.scale } : st === null ? { ...place(-1, prev.rows), opacity: 0.6 } : prev.level < -3 ? place(-3, prev.rows) : false}
                   animate={{ y, scale, opacity, rotateX, zIndex, borderColor: red ? "rgba(235,82,113,0.6)" : "#2b2b2b" }}
                   transition={{ ...transition, borderColor: { duration: 0.28 }, zIndex: { duration: 0 } }}
                 >
