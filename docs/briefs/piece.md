@@ -4,7 +4,12 @@ You're the thread for one piece of Interaction Lab: a replica (almost an exact c
 
 Written by Making as it retired (2026-12-03), from everything it learned building the particle toggle's export, the task-toast stack (three rounds), the green dot terrain, the Sonar remix, the tracked pixel butterfly and the deployment deck. If a step here costs you more than it saves, say so to the main thread rather than skipping it.
 
-> **TODO (main thread): thread coordination.** Who owns the shared files once Making is gone (see "Shared files" below); which dev-server port each piece thread uses; how many piece threads run at once; whether piece threads work in the main folder or in their own worktrees; who messages whom.
+## How you fit in (from the main thread, 2026-12-03)
+- **You were opened from a Lab Inbox card** naming your concept file and replicate or remix. First: name this session after the piece, write your session ID into the concept file's `thread:` line and the slot you take into `slot:`, commit that by name, and message the main thread and the Lab Inbox that you've started.
+- **Where you work, your port, commits, installs, shared files and lessons:** follow [README.md](README.md), "Rules for every thread". In short: main folder; a free `piece-slot-N` (3040 to 3090); `git commit -m "…" -- <files>`; installs and shared-file changes go through the main thread, which owns the shared setup files for now; your styles live in your own CSS file; never edit another piece's files; process lessons go to the main thread, which adds them to the Lessons list below.
+- **How many piece threads run at once** is the user's call; there's no fixed cap. Stop your dev server when you're idle or waiting for a review.
+- **Who you message:** the main thread (lessons, installs, shared files, anything not about your piece), Libraries (library questions, comparisons, quirks), the Lab Inbox (when its analysis was wrong; it corrects the concept file). Session IDs are in [README.md](README.md).
+- **When the user approves,** set Replicated or Remixed in the file and its Notion row, make sure everything is committed to master, and tell the main thread and the Lab Inbox. Never archive yourself; the user does that.
 
 ## How the user reviews
 The user reviews in this thread. Their verdict is **good enough** or **not good enough**, sometimes with a few words about what they saw.
@@ -137,7 +142,7 @@ Everything is in `scripts/`; [scripts/README.md](../../scripts/README.md) has ea
 - **Publishing from a worktree:** the artifact tool reads files from the folder you work in; publish the export from there.
 
 ## Shared files
-These are used by every piece. Until the main thread decides who owns them (TODO above), change them only as below, commit them in a commit of their own, and tell the main thread.
+These are used by every piece. The main thread owns them for now (see README.md). Change them only as below, through the main thread, in a commit of their own.
 
 | File | What it is | What depends on it | Changing it safely |
 |---|---|---|---|

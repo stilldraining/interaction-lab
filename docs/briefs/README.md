@@ -4,49 +4,54 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 
 | Thread | Session name | Session ID (message by this) | Brief | Owns |
 |---|---|---|---|---|
-| Main | Interaction Lab | `local_73eed78f-eb83-484d-a8b0-1dad43f8b7ff` | [main.md](main.md) | `docs/DEFINITION.md`, `docs/NOTES.md`, `docs/briefs/`, `CLAUDE.md` |
+| Main | Interaction Lab | `local_73eed78f-eb83-484d-a8b0-1dad43f8b7ff` | [main.md](main.md) | `docs/DEFINITION.md`, `docs/NOTES.md`, `docs/OVERVIEW.md`, `docs/briefs/`, `CLAUDE.md`, and for now the shared setup files (below) |
 | Libraries | Libraries | `local_f000ed37-f61f-441a-9416-be0d9cb93f3c` | [libraries.md](libraries.md) | `docs/libraries/`, `app/lab/`, `components/lab-vendor/` |
-| Making | Making | `local_d8ef6c0a-66fb-4955-81c2-d106259a716c` | [making.md](making.md) | the pieces (`app/<piece>/`, `components/<piece>/`), `showcase/`, the export step, and the shared setup files (below) |
 | Lab Inbox | Lab Inbox | `local_73004052-1588-4f41-9358-2b7c2a2a1904` | [inbox.md](inbox.md) | `docs/references/`, `reference/x-*/` |
+| A piece thread (one per piece) | the piece's name | in its concept file's `thread:` line | [piece.md](piece.md) | its own piece only: `app/<piece>/`, `components/<piece>/`, its own CSS file, its rows in `showcase/export/README.md` |
+| Making (retired 2026-12-03) | Making | `local_d8ef6c0a-66fb-4955-81c2-d106259a716c` | [making.md](making.md) (history only) | nothing. It stays open for questions about its handover; only the user archives it |
 
-"Inbox" alone is the user's Second Brain inbox, a different project. Never message a thread by name: use the session ID in this table.
+"Inbox" alone is the user's Second Brain inbox, a different project. Never message a thread by name: use the session ID.
+
+## How a piece thread starts
+1. The user says replicate or remix in the Lab Inbox.
+2. The Lab Inbox makes a one-click card (`spawn_task`) whose prompt names the concept file, replicate or remix, and any words the user gave. The user clicks it.
+3. The new session names itself after the piece, writes its session ID into the concept file's `thread:` line and the dev-server slot it took into `slot:`, commits that by name, and tells the main thread and the Lab Inbox it has started.
+4. If a piece thread is lost (closed, crashed, gone), the main thread asks the Lab Inbox for a "continue this piece" card. The new thread rebuilds itself from the concept file and its Handover section.
 
 ## Rules for every thread
 
 **Where you work**
-- **Work in the main project folder,** `C:\Users\Jack\Documents\Code\ui-interaction-replicator`, never in a copy of your own. Everyone sees the same files and reference media. If your session was opened in a worktree, work in the main folder by its full path anyway, run git there with `git -C <main folder>`, and read the main folder's `CLAUDE.md`, not your copy's.
-- **Preview from the main folder,** never from a worktree copy. One dev server per thread, on its own port, each started from its own config in `.claude/launch.json`: `next-dev` (Main, 3000), `next-dev-libraries` (3010), `next-dev-making` (3020), `export-preview` (3021), `next-dev-inbox` (3030). Each port keeps its own build folder, so they can all run at once.
+- **Work in the main project folder,** `C:\Users\Jack\Documents\Code\ui-interaction-replicator`. If your session was opened in a worktree, first try `change_directory` to the main folder. If that isn't possible, work in the main folder by its full path anyway, run git there with `git -C <main folder>`, and read the main folder's `CLAUDE.md`, not your copy's. If the app's guard blocks writes to the main folder, commit in your worktree, rebase on master and fast-forward master (see `making-worktree-workflow` in memory), and tell the main thread.
+- **Preview from the main folder,** from its config in `.claude/launch.json`. Main `next-dev` (3000), Libraries `next-dev-libraries` (3010), Lab Inbox `next-dev-inbox` (3030), the export preview `export-preview` (3021, shared). **Piece threads take a free slot:** `piece-slot-1` to `piece-slot-6` (3040 to 3090). A slot is free when no concept file names it in `slot:` with a status of Making or In review. Each port keeps its own build folder, so they can all run at once.
+- **At most four dev servers at once** (the computer has about 10 GB free). Stop your server when you're waiting for a review or idle. Review-only work needs none.
 
-**Shared files** (three threads share one folder and one git staging area)
-- **Commit only your own files, by name.** Never `git add -A`, `git add .` or `git commit -a`.
+**Shared files** (every thread shares one folder and one git staging area)
+- **Commit only your own files, by name, in one command:** `git commit -m "…" -- <file> <file>`. Never `git add` then `git commit`, and never `git add -A`, `git add .` or `git commit -a`: another thread's staged files would go into your commit. If git says another process is running, wait and retry; never delete the lock file.
 - **Never undo or set aside files you don't own.** No `git stash`, `git reset` or `git checkout -- <file>` on them.
-- **Making owns the shared setup files:** `package.json` and its lockfile, `app/globals.css`, `components/ui/`, `.claude/launch.json`, `next.config.ts`, `tsconfig.json`, `AGENTS.md`.
-  - Libraries may add packages to `package.json` and the lockfile when it installs (pinned), and tells Making afterwards.
-  - Any other change to a shared setup file goes through Making. That includes styles in `globals.css`, because the export step builds `globals.css` into every published piece.
-  - A library's styles stay scoped to its own lab page.
-- **Concept files have two shared parts.** The Lab Inbox owns `docs/references/`, but each concept's **status** and its **"What we made from it"** section are written by whichever thread is moving it on (Making, or Main on the user's word).
+- **The main thread owns the shared setup files for now** (until the user decides otherwise): `package.json` and its lockfile, `app/globals.css`, `components/ui/`, `.claude/launch.json`, `next.config.ts`, `tsconfig.json`, `AGENTS.md`, and `scripts/`. The rules for each are in [piece.md](piece.md), "Shared files", and [scripts/README.md](../../scripts/README.md).
+  - **Installs:** message the main thread first and wait for its go; one install at a time across all threads. Pin exact versions. Libraries may install for its lab pages the same way.
+  - **Styles:** a new piece keeps its styles in its own CSS file, not in `globals.css`. Existing pieces' blocks in `globals.css` may only be edited by that piece's thread, one edit, committed at once.
+  - **Pieces copy each other's code; they never edit it.** If you need a file from another piece's folder, copy it into yours.
+- **Concept files have two shared parts.** The Lab Inbox owns `docs/references/`, but each concept's **status**, its `thread:` and `slot:` lines and its **"What we made from it"** section are written by the piece's own thread.
+- **The library files are being reshaped** (Libraries, from 2026-12-03). Until Libraries says it's done, other threads read `docs/libraries/` but never write to it or to the Libraries Notion database. A library quirk you find goes into your concept file, and you message Libraries.
+- **Heavy jobs one at a time:** exports, recordings and frame captures load the machine. If one fails because another is running, wait and retry.
 
 **Messages and the record**
 - **Talk to other threads by message,** addressed by session ID. A message wakes a thread that's open but idle.
 - **Every hand-off expects a reply.** Acknowledge a hand-off when you take it, and report when it's done. If no acknowledgement comes when one should have, tell the main thread.
-- **The files are the record; Notion is a view of them.** Whoever changes a concept's status updates its file first, then its Notion row. 🎞️ References: `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`.
-- **When you're opened or restarted,** check your queue in the concept files (`docs/references/*/*.md`) for the statuses that are yours: To replicate, To remix and Making for Making; Waiting on Libraries for Libraries.
+- **The files are the record; Notion is a view of them.** Whoever changes a concept's status updates its file first, then its Notion row. 🎞️ References: `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`. Only one thread at a time adds new options to a Notion select or multi-select (adding one means re-listing them all); if you need one, ask the main thread.
+- **When you're opened or restarted,** check your queue in the concept files (`docs/references/*/*.md`): a piece thread reads its own concept file; Libraries looks for Waiting on Libraries.
 - **If a thread is closed, messages can't wake it.** The user opens it and says "check your queue". Tell the main thread when that's needed, and it tells the user.
+- **Never archive, stop or delete a thread,** yours or another's. Only the user does that.
 
 **Where lessons go** (one home for each, so they don't drift)
 - How to measure → `docs/references/README.md`.
-- A quirk of a library → that library's catalogue entry.
-- A process lesson for Making → the Lessons list in `making.md`.
-- The user's words about taste → NOTES.md.
+- A quirk of a library → that library's catalogue entry (during the reshape: your concept file, plus a message to Libraries).
+- A process lesson from a piece → message the main thread; only the main thread adds it to the Lessons list in `piece.md`.
+- The user's words about taste → NOTES.md (message the main thread).
 - Facts about one piece → its concept file.
 
 **Talking to the user**
-- **The user talks in the main thread and the Lab Inbox.** Questions, reviews, and anything that costs money or needs an account go to the main thread.
-- **Making is the exception.** When the user wants quick back-and-forth to tune a piece, they may talk to Making directly. Making writes their words, verbatim, into the concept's "What we made from it".
-- **Probe new WebGL headless first.** Some WebGL shaders take minutes to compile on Windows (Direct3D 11), and that freezes the whole Claude app: Liquid Charts glass crashed it three times on 2026-12-03, confirmed by the evaluator. Before the browser pane (or an artifact) shows any WebGL it hasn't shown before (a new library, a new hand-written shader, a new query flag), run the headless probe under a time limit. It takes about 15 s. Pass: every shader link under 1 s, and the page never blocked for more than 2 s on Direct3D 11. Run it with `npm run probe:gl -- <url or file>` (Direct3D 11 by default; `--angle vulkan|gl`, `--secs 45`). Exit 0 pass, 3 fail, 2 time limit, 1 could not run. It never opens anything in the app, and every export runs it automatically: a failing piece is not published.
-- **Installs:** free packages from the official registry are fine, pinned to an exact version and recorded in the catalogue. Spending money or creating an account always needs the user's yes, asked in the main thread.
-
-## Order for the first run
-
-1. Libraries and Making have finished their first jobs (2026-12-02).
-2. **The Lab Inbox starts now.** Its first reference is the kaolti toggle, as a known-answer test of the format. Then come the user's five.
+- **The user talks in the main thread, the Lab Inbox, and each piece's own thread.** A piece is reviewed in its own thread. Direction, anything that costs money or needs an account, and questions that aren't about one piece go to the main thread.
+- **Probe new WebGL headless first.** Some WebGL shaders take minutes to compile on Windows (Direct3D 11), and that freezes the whole Claude app and every thread in it: Liquid Charts glass crashed it three times on 2026-12-03. Before the browser pane (or an artifact) shows any WebGL it hasn't shown before (a new library, a new hand-written shader, a new query flag), run the headless probe under a time limit. It takes about 15 s. Pass: every shader link under 1 s, and the page never blocked for more than 2 s on Direct3D 11. Run it with `npm run probe:gl -- <url or file>` (Direct3D 11 by default; `--angle vulkan|gl`, `--secs 45`). Exit 0 pass, 3 fail, 2 time limit, 1 could not run. It never opens anything in the app, and every export runs it automatically: a failing piece is not published.
+- **Installs:** free packages from the official registry are fine, pinned to an exact version and recorded in the catalogue, through the main thread as above. Spending money or creating an account always needs the user's yes, asked in the main thread.

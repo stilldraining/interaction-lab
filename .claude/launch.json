@@ -64,6 +64,90 @@
         "3030"
       ],
       "port": 3030
+    },
+    {
+      "name": "piece-slot-1",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3040"
+      ],
+      "port": 3040
+    },
+    {
+      "name": "piece-slot-2",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3050"
+      ],
+      "port": 3050
+    },
+    {
+      "name": "piece-slot-3",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3060"
+      ],
+      "port": 3060
+    },
+    {
+      "name": "piece-slot-4",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3070"
+      ],
+      "port": 3070
+    },
+    {
+      "name": "piece-slot-5",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3080"
+      ],
+      "port": 3080
+    },
+    {
+      "name": "piece-slot-6",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3090"
+      ],
+      "port": 3090
     }
   ]
 }

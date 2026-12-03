@@ -35,7 +35,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - The inbox analyses it and documents it in the reference library, every time, so nothing you paste goes to waste.
 - It works out how we should make it (see "How it's built" below). If a library we don't know looks like the best way, it's marked "to learn".
 - The inbox describes the piece to you, then asks one question: **replicate, remix or document only?**
-- Replicate or remix: any library marked "to learn" is learned first, and the inbox waits for it. Then it passes the reference and its analysis to the making thread.
+- Replicate or remix: any library marked "to learn" is learned first, and the inbox waits for it. Then it makes the card that opens the piece's own thread.
 - Document only: it stays in the reference library for later, and nothing waits. Any library to learn goes to the Libraries thread, which learns it in its own time, and the recipe is updated afterwards. *(Option A, 2026-12-02.)*
 - The inbox never makes anything itself.
 - *(Option C of Claude's three, picked 2026-12-02.)*
@@ -48,7 +48,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - The lab understands everything about the piece (what it is, what it's made of), then changes it until it's its own thing rather than a copy.
 - It keeps the same structure, with its own unique feel.
 - You get one result.
-- **Where the new feel comes from:** Making picks it, bold enough to be its own thing. It draws on the whole reference library (including the feel of another reference) and on your taste as recorded in NOTES.md. The piece's sheet says what feel it went for and what inspired it. When you give a direction ("make it glass"), yours wins. *(Claude's suggestion, which you left to Claude, 2026-12-02.)*
+- **Where the new feel comes from:** the piece's thread picks it, bold enough to be its own thing. It draws on the whole reference library (including the feel of another reference) and on your taste as recorded in NOTES.md. The piece's sheet says what feel it went for and what inspired it. When you give a direction ("make it glass"), yours wins. *(Claude's suggestion, which you left to Claude, 2026-12-02.)*
 - *(Getting remix right is difficult and important. Where structure ends and feel begins is still open.)*
 
 ### You don't like a remix
@@ -82,11 +82,11 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
   - A reviewer agent then sees the candidates unlabelled, in shuffled order.
   - The winners for different parts must run together (one clock, one canvas, the same browser).
 - **The result.**
-  - The winner goes into the recipe as "strong (won comparison)". It becomes "confirmed" only once Making's final frame-by-frame check passes.
+  - The winner goes into the recipe as "strong (won comparison)". It becomes "confirmed" only once the piece thread's final frame-by-frame check passes.
   - The side-by-side stays local, because it holds reference frames.
   - What each loser couldn't do becomes a "Not this" note in its catalogue entry.
-  - Making starts from the winning trial build, rather than building that part twice.
-- **Reopening.** If Making's review flags the same part twice and tuning can't close it, that part goes back for a comparison.
+  - The piece's thread starts from the winning trial build, rather than building that part twice.
+- **Reopening.** If a piece's review flags the same part twice and tuning can't close it, that part goes back for a comparison.
 - **The first comparisons test the method** on pieces we've already built, where we know the answer:
   - dot fields against the green terrain;
   - toast stacks against a1x45h;
@@ -129,45 +129,46 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
   - how it's probably built: technique and libraries, and how sure the analysis is
   - what makes it good: the single idea it hinges on
   - what could be swapped: the properties a remix could change while keeping the rest
-- **How it's used:** it's the reference library the making thread draws on for anything it makes, so one piece can take its motion from one reference and its material from another. Any reference can also be marked as one to make.
+- **How it's used:** it's the reference library every piece thread draws on for anything it makes, so one piece can take its motion from one reference and its material from another. Any reference can also be marked as one to make.
 - **Where it lives:** in this project, with each reference's analysis, frames and media ([references/](references/README.md)). A Notion database mirrors it for you. *(Option B of Claude's two, picked 2026-12-02.)*
 - **The Notion database:** a new library in your Second Brain, under Work, next to Resources and Websites, so other projects can use it too. It shows a row per concept, filtered by kind, drawn with, material, motion feel, libraries, author and status. *(Picked 2026-12-02.)*
 - **You can see where every piece is.** Each concept's status in Notion changes as it moves between threads: Analysing → Waiting on Libraries → Documented → To replicate or To remix → Making → In review → Replicated or Remixed. *(Agreed 2026-12-02.)*
 - **The first five are checked by you.** Each analysis comes to the main thread as a short summary: what the piece is, what makes it good, the recipe, what was marked structure and what feel, and anything guessed. You correct it, and the corrections go back into the format. The format counts as right once your corrections stop being about the format itself. *(Option A, 2026-12-02.)*
 - **What goes in first:** your hand-picked set ([references/hand-picked.md](references/hand-picked.md)), through the inbox, as the test of the analysis format. Once the format is right, the other references follow, with the pieces already rebuilt linked as what was made from them. *(Option C of Claude's three, picked 2026-12-02.)*
 
-### Making
-- One making thread, for interface pieces and generative pieces alike.
-- Both kinds of piece go through the same flow: paste, then replicate, remix or document.
-- It works from the reference and its analysis that the inbox hands over.
+### Making a piece
+- **Each piece gets its own thread** (from 2026-12-03; the single Making thread is retired, its knowledge written into [briefs/piece.md](briefs/piece.md)). When you choose replicate or remix, the Lab Inbox makes a one-click card; you click it and the piece's thread opens. As many piece threads can run at once as you like. *(Your idea and decisions, 2026-12-03.)*
+- Interface pieces and generative pieces alike go through the same flow: paste, then replicate, remix or document.
+- The piece's thread works from the reference and its analysis that the inbox wrote.
 - Finished pieces are real controls, in artifacts. (Clips are later, not MVP.)
-- **Making checks its own work before you see it.** It compares the piece frame by frame with the reference, fixes what it can, and says what's still different when it hands the piece over. A replica is compared on everything; a remix only on its structure. *(Option A, 2026-12-02.)*
+- **The piece's thread checks its own work before you see it.** It compares the piece frame by frame with the reference, fixes what it can, and says what's still different when it hands the piece over. A replica is compared on everything; a remix only on its structure. *(Option A, 2026-12-02.)*
 
 ### Libraries
 - The Libraries thread explores libraries, tries them, and documents what each can do, what has been made with it, and when to use it, so any thread can choose the right libraries for a piece.
-- Requests come first: when the inbox or the making thread needs a library learned, that comes before anything else.
+- Requests come first: when the inbox or a piece thread needs a library learned, that comes before anything else.
 - In between, it explores on its own, choosing what to explore from what the reference library keeps calling for. *(Option C of Claude's three, picked 2026-12-02.)*
 - Every catalogue entry says how to recognise the library by eye: what its output looks like on screen. That's what the inbox matches references against. For a library we haven't used yet, the section describes its own demos and says so. Once we've made something with it, our own frames replace that. **Every entry gets this before the first run.** *(Agreed 2026-12-02.)*
 - **Installs:** any thread can install free packages from the official package registry, pinned to an exact version and recorded in the catalogue. Spending money or creating an account always needs your yes, asked in the main thread. *(Option B, 2026-12-02.)*
 - It explores everything, whatever the licence. Nothing is published as code: the output is clips.
 - The catalogue it has built so far carries on.
 - **You can browse it** in a 📚 Libraries database in your Second Brain, under Work, mirrored from the catalogue (the files stay the master copy). *(Option A, 2026-12-02.)*
-- **It covers the whole shadcn registry directory,** all 631 registries, not only what your references call for. Only the ones relevant to the lab get catalogued, with full entries; the rest are skipped. *(Corrected by you, 2026-12-02.)* Requests from the Lab Inbox and Making still come first. *(Your direction, 2026-12-02.)*
+- **It covers the whole shadcn registry directory,** all 631 registries, not only what your references call for. Only the ones relevant to the lab get catalogued, with full entries; the rest are skipped. *(Corrected by you, 2026-12-02.)* Requests from the Lab Inbox and piece threads still come first. *(Your direction, 2026-12-02.)*
 - **You study the libraries too** (2026-12-03), so the Notion database has a view for each category.
 - **What each library records** (agreed 2026-12-03): eight fields, the same in the files and in Notion: Name, Use it for, Category (one or two types; sets its views), Tags (5 to 12, from a shared tag list; what the agents search), Tried by us, Made with it (links to finished pieces), Link, Price. The written text under them in the file is the page you see when you open the row: what it is, how to recognise it, what it can and can't do (each point marked seen or read), what we tried, and "not this" after a lost comparison. No verdict, still or licence field. Which library to use for each job lives in one "by need" page, pinned beside the database. The files are the master; Notion only copies from them. Plan: [briefs/libraries-fields-plan.md](briefs/libraries-fields-plan.md).
 - **It decides by comparing.** For each need the references keep calling for (dot and pixel fields, toast and card stacks, glyph fields and so on), it tries the look-alikes side by side and records which to use and why, in a "by need" table. Its "how to recognise it" notes only describe what can be seen on screen. *(Your yes to the evaluator's advice, 2026-12-03.)*
 
 ### The threads
 - **Lab Inbox:** new. You paste here. It's called Lab Inbox so it can't be mixed up with your Second Brain "Inbox". *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
-- **Making:** new, briefed only from this file. It takes over the unfinished "Last signal" piece, and the Generative Art thread is retired.
+- **Piece threads:** one per piece, opened from the Lab Inbox's card, briefed by [briefs/piece.md](briefs/piece.md). *(2026-12-03.)*
+- **Making:** retired 2026-12-03 after writing everything it knew into the piece brief, the scripts guide and a handover in each piece's file. It stays open for questions; only you archive it. Its pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) each get their own thread.
 - **Libraries:** the existing thread, re-briefed from this file.
-- **This thread:** where you and Claude talk about direction. It's also the one place, apart from the inbox, where you talk to the lab. Finished pieces come here for your review, and Making's questions come here too. *(2026-12-02.)*
+- **This thread:** where you and Claude talk about direction and planning, and where questions that aren't about one piece come. It keeps the overview page current and, for now, looks after the shared setup files. *(2026-12-02; reviews moved to piece threads 2026-12-03.)*
 - **Approved pieces are never overwritten.** A later change to something you've approved ships as a variant next to it. *(Your rule since 2026-10-11, kept 2026-12-02.)*
-- **Only you decide a piece is finished.** It comes here "In review", next to its reference. You approve it, or say what's off and it goes back to Making with your notes. *(2026-12-02.)*
-- **The threads message each other directly.** That covers the inbox to Making, the inbox and Libraries, and Making to this thread and back. A message wakes a thread that is open but idle. *(Option B, 2026-12-02.)*
+- **Only you decide a piece is finished.** You review it **in its own thread**, which shows "· in review" in its title and in Notion. You approve it, or say what's off and that thread goes back to work with your words, never asking you for specifics. *(2026-12-02; in the piece's thread from 2026-12-03.)*
+- **The threads message each other directly.** That covers the inbox and Libraries, piece threads and Libraries, and every thread and this one. A message wakes a thread that is open but idle. *(Option B, 2026-12-02.)*
 - **The files are the record; Notion is a view of them.** A thread that has been closed checks its queue in the concept files when it's opened again. If a thread is closed, you're the one who opens it and says "check your queue"; the main thread tells you when that's needed. Every hand-off expects a reply. *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
-- **Every thread works in the main project folder,** not in a copy of its own, so all of them see the same files and reference media. Each owns its own files and commits them: the inbox owns `docs/references/`, Libraries owns `docs/libraries/`, and Making owns the pieces. *(Option A, 2026-12-02.)*
-- **You can tune a piece directly with Making** when you want quick back-and-forth. Making writes your words, verbatim, into the concept's notes. Reviews and questions still come to this thread. *(Claude's recommendation from the second review, applied on your instruction, 2026-12-02.)*
+- **Every thread works in the main project folder,** not in a copy of its own, so all of them see the same files and reference media. Each owns its own files and commits them: the inbox owns `docs/references/`, Libraries owns `docs/libraries/`, and each piece thread owns its own piece. *(Option A, 2026-12-02.)*
+- **You tune and review a piece in its own thread.** It writes your words, verbatim, into the concept's notes. *(2026-12-02; reviews there from 2026-12-03.)*
 - Every thread is briefed from this file and nothing else. *(From: "idk why we are giving it context it doesn't need", 2026-12-02.)*
 
 ### Later, not MVP
@@ -181,7 +182,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 ## Open questions
 *(Collected as we go.)*
 - **Structure and feel in a remix:** where the line sits. To settle on a real remix.
-- **Pace:** one piece at a time, or several in parallel?
+- ~~**Pace:**~~ **Answered (2026-12-03):** as many piece threads at once as you like.
 - **What "finished" means:** not defined yet. You'd rather focus on nailing the output.
 - **When the MVP is proven** (Claude's recommendation, applied on your instruction, 2026-12-02; yours to change): one replica and one remix, each made through the whole flow (paste, analyse, make, review) and approved by you.
 - **Structure-or-feel marks on every property:** kept for the first five. Then decide whether "document only" analyses need them. *(From the second review.)*

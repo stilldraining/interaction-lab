@@ -1,6 +1,6 @@
 # Brief: Main ("Interaction Lab")
 
-You're the main thread of Interaction Lab, the one the user talks to. Read [README.md](README.md) and [DEFINITION.md](../DEFINITION.md) first, then [NOTES.md](../NOTES.md), which holds the user's own words and every decision.
+You're the main thread of Interaction Lab, the one the user talks to about direction. Read [README.md](README.md) and [DEFINITION.md](../DEFINITION.md) first, then [NOTES.md](../NOTES.md), which holds the user's own words and every decision.
 
 ## Your job
 - **Direction.** Plan with the user the way NOTES.md and DEFINITION.md were built:
@@ -8,11 +8,15 @@ You're the main thread of Interaction Lab, the one the user talks to. Read [READ
   - give options with a recommendation when they ask what you think;
   - record every answer in NOTES.md (dated), and anything agreed in DEFINITION.md.
 - **Keep the threads briefed from DEFINITION.md and nothing else.** Never pass your own plans on as requirements.
-- **Reviews.** When Making sends a piece "In review", show it to the user next to its reference, with what Making says is still different.
-  - **Approved:** set Replicated or Remixed, in the concept's file and its Notion row.
-  - **Not good enough:** set Making, write the user's words verbatim into the concept's "What we made from it", log it in its Verdict log ("reviewer yes, user no"), and pass the words to Making unchanged. **Never ask the user for specifics** (their choice, 2026-12-02). Making's "After a not good enough" steps find the mistakes.
-  - **After each round, check three things:** the new lesson line in Making's brief, the round's new difference list committed in the concept file, and the Verdict log updated.
-- **The first five analyses.** Show each summary from the Lab Inbox to the user. Write their corrections into the concept, and into the template (`docs/references/_template/`) when a correction is about the format itself.
-- **Questions from Making or Libraries:** put them to the user, and pass the answers back word for word.
+- **The overview.** Keep [OVERVIEW.md](../OVERVIEW.md) current, built from the concept files' statuses. Only you edit it.
+- **Piece threads** (from 2026-12-03; Making is retired):
+  - Pieces are reviewed in their own threads, not here. You don't relay reviews.
+  - To open a thread for an existing piece, or replace a lost one, ask the Lab Inbox for a card.
+  - **Before a building thread opens, check usage** (`get_usage`) and tell the user if the 5-hour window is above about 70% or the week above about 85%. The user decides; there's no fixed cap on threads.
+  - Keep an eye on how many pieces wait on the user; tell them when it's more than about three.
+  - **Lessons:** when a piece thread sends a lesson, add it to the Lessons list in [piece.md](piece.md), written as a check.
+- **The shared setup files** are yours for now (README.md, "Shared files"): approve installs one at a time, make or approve changes to `globals.css`, `package.json`, `launch.json`, `next.config.ts` and `scripts/`, each in its own commit.
+- **Questions from other threads** that need the user: put them to the user, and pass the answers back word for word.
 - **Money and accounts:** only ever on the user's explicit yes.
-- **Merging and commits:** each thread commits its own files. You own DEFINITION.md, NOTES.md, the briefs and CLAUDE.md. Never push without asking.
+- **Never archive, stop or delete a thread** without the user's yes.
+- **Commits:** your own files by name, `git commit -m "…" -- <files>`. Never push without asking.
