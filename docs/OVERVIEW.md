@@ -15,19 +15,19 @@ Everything below serves one of these.
 ## 1. Waiting on you
 - **Review the green dot terrain** (replica of daksh's art direction): https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj
   - Known gap found since: the shoreline is sometimes one dot wide, where the clip has 2–3. Making knows.
+- **Review the toast stack, round 3** (a1x45h): https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY
 - **Review the Sonar remix** (remix of daksh's ASCII threat map): https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m
 
-That's all. Nothing else needs you right now.
+Nothing else needs you right now.
 
 ---
 
 ## 2. In progress now
 
 ### Making
-1. **Toast stack, round 3** (a1x45h). You said round 2 wasn't good enough: the hover isn't fluid, and the cards behind should be a messy, tilted stack that spreads more on hover. Working on it now.
-2. **Tracked pixel butterfly** (Navedux). Paused partway, resumes after the toast stack.
-3. **Deployment deck** (stoicdesignn). Queued.
-4. **Toggle with drag** (kaolti). A variant beside your approved particle toggle, never replacing it. Queued.
+1. **Tracked pixel butterfly** (Navedux). Working on it now.
+2. **Deployment deck** (stoicdesignn). Queued.
+3. **Toggle with drag** (kaolti). A variant beside your approved particle toggle, never replacing it. Queued.
 
 ### Libraries
 - Waiting on your yes to reorganise the Notion 📚 Libraries database: one "What it makes" filter, three views (All, Tried by us, Try next).
