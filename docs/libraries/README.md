@@ -135,8 +135,8 @@ Read from [shadcn's registry index](https://ui.shadcn.com/r/registries.json) on 
 
 | Library | Registry | Layer | Verdict | Use it for |
 |---|---|---|---|---|
-| [dotgrain](dotgrain.md) | `@dotgrain` | field, material | try | Dither and ASCII rendering that keeps real DOM text; dithered backgrounds under live content; live dither or ASCII images and video |
-| [Morphiq](morphiq.md) | `@morphiq` | field, material, motion | try | Cursor-reactive ASCII field; CMYK halftone with a loupe; caustic surface |
+| [dotgrain](dotgrain.md) | `@dotgrain` | field, material | try (tried) | Dither and ASCII rendering that keeps real DOM text; dithered backgrounds under live content; live dither or ASCII images and video |
+| [Morphiq](morphiq.md) | `@morphiq` | field, material, motion | watch | Cursor-reactive ASCII field; CMYK halftone with a loupe; caustic surface |
 | [shaderscn](shaderscn.md) | `@shaderscn` | material, field | try | Ready shadcn sections built on Paper shaders; dithering and halftone heroes; grain gradient cards |
 | [Atelier UI](atelier-ui.md) | `@atelier` | 3D, field, motion | try | Many WebGL effects on one shared R3F canvas; fluid distortion; magnetic dot grid |
 | [Crucible UI](crucible-ui.md) | `@crucible` | field, motion | **adopt** (tried) | Marching-squares contours; sonar sweep with rings; Bayer dither stipple field |
@@ -181,7 +181,11 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 
 **How relevance was decided:** a registry is catalogued if the lab could plausibly make an alive interaction or a generative piece with it: motion, effects, fields, shaders, particles, 3D, sound, or rich or tactile controls. Plain business kits, ordinary charts, forms, auth, billing, editors and AI chat kits fail that bar however well made. Every registry was first judged from its directory description; the ones that passed were then read in full (site, registry index, repo), and 11 more were dropped on that closer read. A second look on 3 December at five borderline ones added @litt and @yiui; @kanpeki, @flightcn and @wick-charts stayed out.
 
-**All registry entries, A to Z** (154). "(tried)" marks the ones we've built with; the rest are read from their pages, not seen running.
+**Registries marked "unavailable"** in shadcn's directory (63 on 2 December) aren't skipped for that alone, because the health check is often wrong. Each gets the same test, from its site or its GitHub copy. If its site, registry index and repo are all unreachable (a lapsed domain, a paused deployment, no DNS), it's left out and noted in the comparison or gap list. If it comes back, it's judged like any other. On 3 December: animbits, loadercn, heyompatil and darx were unreachable. ElevenLabs UI's site refused automated requests, so it was read from its GitHub copy and catalogued.
+
+**Before skipping a registry with a dull description, read its item names** in its `registry.json`. Bland descriptions hid @clover-ui's and @abushaidislam's effect pieces in the first pass.
+
+**All registry entries, A to Z** (162). "(tried)" marks the ones we've built with; the rest are read from their pages, not seen running.
 
 | Library | Registry | Layer | Verdict | Use it for |
 |---|---|---|---|---|
@@ -190,6 +194,7 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [0nlyType](0nlytype.md) | `@0nlytype` | Motion, Behaviour | try | Controls and effects drawn entirely from set type: text wakes, calligrams, word dials and sliders |
 | [1st-Pouf](1st-pouf.md) | `@1st-pouf` | Material | watch | Puffy pastel claymorphism control set; a strong look but standard behaviour |
 | [8bitcn/ui](8bitcn.md) | `@8bitcn` | Material | watch | Retro 8-bit styled controls and game screens; the look is the value, the behaviour is standard |
+| [Abu Shaid (Syed) UI](abushaidislam.md) | `@abushaidislam` | Behaviour, Motion, Material, Sound | try (tried) | Tactile spring widgets, cursor-reactive ASCII and liquid effects, retro hardware widgets with click sounds. |
 | [Afterglow UI](afterglowui.md) | `@afterglowui` | Material, Motion, Field | try | Liquid-glass lens controls, WebGL chrome and a flame field, all on one warm glow and shared springs |
 | [Agentfaces](agentfaces.md) | `@agentfaces` | Motion | try | Expressive animated faces for AI agents with six work states and voice lip sync |
 | [Akoder](akoder.md) | `@akoder` | Motion, Behaviour, Material | try | Small hand-tuned pieces: matter.js pill cloud, dotted maps, press button, rolodex stack and a dot-lattice snake |
@@ -211,8 +216,9 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Bricked UI](bricked-ui.md) | `@bricked` | Material, Behaviour | try | Complete pixel-art control kit in orange and ink bricks, plus playful toys (dice, coin flip, wall builder). |
 | [Chamaac UI](chamaac.md) | `@chamaac` | Field, Motion, 3D | try | Seven three.js shader backgrounds plus animated icons and text effects, all free. |
 | [Chewypixel](chewypixel.md) | `@chewypixel` | Motion, Behaviour | try | Squishy Motion-driven controls with frosted panels; one tidy set of tactile basics. |
+| [Clover UI](clover-ui.md) | `@clover-ui` | Material, Motion, Field | try | Glossy tactile controls plus ready-made gradient fields, physics tokens, particle text and petals. |
 | [Colorshot](colorshot.md) | `@colorshot` | Behaviour | watch | One colour and gradient picker with conic gradients, OKLCH and eyedropper; handy as a tuning control. |
-| [Componentry](componentry.md) | `@componentry` | Motion, Field, Material | try | Dither gradients, ASCII art, WebGL liquid and cursor-driven image trails in one free registry. |
+| [Componentry](componentry.md) | `@componentry` | Motion, Field, Material | try (tried) | Dither gradients, ASCII art, WebGL liquid and cursor-driven image trails in one free registry. |
 | [Corr UI](corr.md) | `@corr` | Motion, Behaviour | watch | Quiet Motion and NumberFlow wrappers plus dnd-kit blocks; useful parts, little spectacle. |
 | [Corsair UI](corsair-ui.md) | `@corsair-ui` | Behaviour, Motion, Field | try | 148 copy-in parts: scramble, split-flap and dissolve text, magnetic, spotlight, WebGL warp-gradient, topography, scroll-scene. |
 | [Crafter UI](crafterui.md) | `@crafterui` | Motion, Field, 3D, Behaviour | try | Eighteen unusual interaction pieces: mercury metaball menus, dither helix, molten ring and glass lens carousels. |
@@ -225,10 +231,12 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Devsloka UI](devsloka.md) | `@devsloka` | Motion, Material | watch | Mixed bag of Motion widgets and landing blocks; mine receipt-printer, fuzzy-mascot and dock-gallery, skip the rest. |
 | [DiMaac UI](dimaac.md) | `@dimaac` | Motion, Behaviour, 3D | try | Awwwards-style GSAP effects from the HankTheTank videos: reveals, trails, preloaders, 3D rails and physics letters. |
 | [Dot](dot.md) | `@dot` | Material, 3D, Motion | watch | Small catalogue of showpiece components; only the free eight install without a token (liquid-metal, particle-logo, dot-clock). |
+| [Dots Engine](dots-engine.md) | `@dots-engine` | Field, Motion | try (tried) | A free dot-matrix engine: 34 generative patterns across 7 layouts and 9 dot shapes. |
 | [Eased](eased.md) | `@eased` | Behaviour, Motion | try | Reference-quality tuned springs, rolling digits, gesture and inertia hooks, plus demo-cursor tools for making product-demo videos. |
-| [easeUI](easeui.md) | `@easeui` | Behaviour, Motion | try | Compact set of well-described motion components: dynamic-island, notification-stack, hold-to-confirm, theme-toggle reveal. |
+| [easeUI](easeui.md) | `@easeui` | Behaviour, Motion | try (tried) | Compact set of well-described motion components: dynamic-island, notification-stack, hold-to-confirm, theme-toggle reveal. |
 | [Ein UI](einui.md) | `@einui` | Material, Behaviour | try | Frosted and liquid glass UI kit; glass-orb, glass-waveform, glass-dock and the widget set give ready glassy scenes. |
 | [Eldora UI](eldora-ui.md) | `@eldoraui` | Motion, Field, Material | try | Large free set of text effects, backgrounds, a cobe globe, holographic card and device frames; popular and long-running. |
+| [ElevenLabs UI](elevenlabs-ui.md) | `@elevenlabs-ui` | 3D, Sound, Motion | try | Audio-reactive orb, waveforms and a dot-matrix display for voice-style pieces. |
 | [Ericts UI](ericts-ui.md) | `@ericts` | Motion, Behaviour | try | Fluid micro-interactions on Motion: expandable controls, like-burst, ring-hud, text-morph, plus scene and deck transitions. |
 | [Fancy UI](fancy-ui.md) | `@fancy-ui` | Motion, Field, Sound | try | Strongest effects pick: fluid-cursor, datamosh-transition, pixel-scene, displacement-text, fireworks-hdr and a synthesised sound engine. |
 | [Formetry](formetry.md) | `@formetry` | Behaviour, Motion, Sound | try | Hand-tuned interactions with sound, cursors and liquid glass; the sound and tactile controls are the draw. |
@@ -263,6 +271,7 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Mise UI](mise-ui.md) | `@miseui` | Behaviour, Motion, Material | watch | Whole screens, themes and AI-state effects (thinking-orb, voice-glow, globe, page-wipe), each with a note on when not to use it. |
 | [Mizzle](mizzle.md) | `@mizzle` | Field, Motion, Material, Sound | try | Animated components for React, Svelte and Solid: shader fields, dither, halftone, riso, dissolve, number-roll. $87 once; a few are free. |
 | [Motion Lexicon](motion-lexicon.md) | `@motion-lexicon` | Motion, Behaviour, 3D, Field | try | 150 copy-ready blocks, components and named motion primitives (spring, hold-to-confirm, morph) with reduced-motion paths. |
+| [MotionKit](motionkit.md) | `@motionkit` | Motion, Material, Field | try | Pointer-reactive photo and field effects (velvet nap, snowfall, folded planet, steamed glass) plus physical press buttons. |
 | [Motiq](motiq.md) | `@motiq` | Field, Motion, Behaviour, Material | try (tried) | Free animated React components: canvas fields (loom, copperplate, riso), spring pointer effects, split-flap board, kinetic type. |
 | [Moumen Lab](moumen-lab.md) | `@moumenlab` | Behaviour, Motion | try | 14 everyday components rethought for feel (wheel picker, FLIP reorder, odometer, morphing checkout) with write-ups of how each was built. |
 | [movin.design](movin.md) | `@movin` | Material, Behaviour, Motion | try | Huge set of heavily themed animated controls and loaders (toggle-bat, loader-fountain, button-keycap); install needs an account token. |
@@ -289,8 +298,11 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [ReactFrame](reactframe.md) | `@reactframe` | Motion, Field, 3D, Material | try | 584 free-to-fetch pieces: cursor effects, plasma and aurora fields, 3D photo galleries, liquid text, glare cards. |
 | [ReactHive](reacthive.md) | `@reacthive` | Motion, Material, Field | try | 25 free, dependency-free WebGL and scroll pieces: arc gallery, warp grid, mercury clock, flap board, sticker trail, kaleido tunnel. |
 | [Remocn](remocn.md) | `@remocn` | Motion, Field, Behaviour | try | 929 Remotion components (text, shader backgrounds, transitions, whole scenes) for making MP4s directly, with a Claude Code plugin and MCP. |
+| [RemotionUI](remotionui.md) | `@remotionui` | Motion, Field, Material | try | Frame-exact Remotion backgrounds, transitions and motion maths for making MP4 pieces. |
 | [Republic](republic.md) | `@republic` | Motion, Behaviour | try | 13 free Motion pieces: photo-deck, fan-gallery, timeline-scrubber, morph-island, slat-shutter-hero, sector-wheel. |
+| [Rhoe UI](rhoe-ui.md) | `@rhoe` | Motion, Behaviour | try | Morph-from-trigger panels plus text scramble, morph and rolling digits, all on motion; good for UI transition pieces. |
 | [Riff UI](riff.md) | `@riff` | Behaviour, Motion | watch | 13 small microinteraction pieces: dock, robot-avatar, hover-preview, dot-rings, file-tree; some need beta UI SDK packages. |
+| [s7ui](s7ui.md) | `@s7ui` | Behaviour, Material, Sound | try | A System 7-style 1-bit desktop kit: windows, zoom rects, dither, screensaver, sounds. |
 | [sans](sans.md) | `@sans` | Motion | watch | One item: a recreation of the Claude Code CLI terminal spinner (glyph, status label, elapsed time, token counter). |
 | [Satori UI](satori-ui.md) | `@satoriui` | Motion, Field, 3D | try | 15 motion pieces: keyboard, flip-clock, encoded-reveal, repelling-grid, kinetic-grid, fluid-shader, sphere-shader (Three.js bloom). |
 | [scrollfx](scrollfx.md) | `@scrollfx` | Motion, Field | try | Scroll sections whose line art draws itself: flow fields, contours, wireframe globes, harmonographs, hatched charts and ink strokes. |
@@ -337,7 +349,7 @@ The relevant registries from a pass over all 631 in [shadcn's registry directory
 | [Watermelon UI](watermelon.md) | `@watermelon` | Motion, Behaviour | watch | 1178 free React items: spring-animated components, blocks, dashboards and templates; wide but mostly generic, with base variants. |
 | [waves-cn](waves-cn.md) | `@waves-cn` | Sound, Behaviour | watch | 11 wavesurfer.js players: recorder, regions, minimap, spectrogram, zoom, hover and volume envelope; for audio UI, not sound design. |
 | [Whiskeyjack](whiskeyjack.md) | `@whiskeyjack` | Behaviour | watch | Thumb-first Tauri parts: pivot nav, frosted bottom bar, confirm button, reorder list, pull-to-refresh hooks. |
-| [Yi UI](yiui.md) | `@yiui` | Motion, Field, 3D | try | Line-grid style kit with a glyph-field canvas, a dot globe, orbit and ripple motifs, a shuffle grid and an XY pad. |
+| [Yi UI](yiui.md) | `@yiui` | Motion, Field, 3D | watch (tried) | Line-grid style kit with a glyph-field canvas, a dot globe, orbit and ripple motifs, a shuffle grid and an XY pad. |
 | [zriz](zriz.md) | `@zriz` | Behaviour, Motion | try | Headless image cropper with the iOS Photos feel: straighten dial, pinch zoom, rubber-band edges and animated rotate and flip. |
 
 ## Authoring tools and references
