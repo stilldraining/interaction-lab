@@ -632,6 +632,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 
 **Before the writer starts:**
 - The Notion shape: one row per post, plus one row per piece linked to it (Main sets it up while the tools are built).
+  - **Set up (Main, 2026-12-03, rollout step 1):** a new database **📮 Posts** on the Work page (collection://42b2b168-f27f-81ba-adcd-000ba36dad38): one row per post with Name ("@author: a few words", the post page title), Post (link), Author, Folder (full media path), Page (post page path), Added, and **Pieces** (two-way link). **🤖 References** stays the piece rows, with a new **Post row** column (the other end of that link) and a new status **Parked**. Documenting adds a Posts row only; a piece thread adds its References row and fills Post row. The six existing posts have rows, linked to their eight pieces. Old columns (Looks, Media, Analysis) and old statuses are left as they are; the writer names only the columns the process uses.
 - **Which document wins:** the new briefs become the rules; DEFINITION only says what the lab is and why (today DEFINITION "wins" but is out of date).
 - Only this project's CLAUDE.md gets edited; never the shared rules folder other projects use.
 - The writer: rewrite the briefs, DEFINITION, the references README and templates, and CLAUDE.md's project section; move making.md, the library-fields plan and the Atlas study to docs/history; fold analyse.md into piece.md; reduce reference/README.md to a pointer.
