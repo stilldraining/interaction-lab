@@ -156,7 +156,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 
 ### The threads
 - **Lab Inbox:** retired 2026-12-03. You paste in the main thread, which starts each reference's own thread. It stays open until you archive it.
-- **Reference threads ("piece threads"):** one per reference you paste, opened from the main thread's card, briefed by [briefs/piece.md](briefs/piece.md). Each analyses its reference and, if you choose, makes it. *(2026-12-03.)*
+- **Reference threads ("piece threads"):** one per reference you choose to replicate or remix, opened from the main thread's card, briefed by [briefs/analyse.md](briefs/analyse.md) and [briefs/piece.md](briefs/piece.md). Each analyses it and makes it. Documented references get no thread. *(2026-12-03.)*
 - **Making:** retired 2026-12-03 after writing everything it knew into the piece brief, the scripts guide and a handover in each piece's file. It stays open for questions; only you archive it. Its pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) each get their own thread.
 - **Libraries:** the existing thread, re-briefed from this file.
 - **This thread:** where you and Claude talk about direction and planning, and where questions that aren't about one piece come. It keeps the overview page current and, for now, looks after the shared setup files. *(2026-12-02; reviews moved to piece threads 2026-12-03.)*

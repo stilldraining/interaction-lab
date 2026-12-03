@@ -1,6 +1,6 @@
 # The reference library
 
-Every reference you paste (in the main thread) ends up here, analysed so that Claude can understand it, replicate it or remix it. The definition is in [DEFINITION.md](../DEFINITION.md) under "The reference library".
+Every reference you paste (in the main thread) ends up here: documented ones as a light record, and ones being made fully analysed, so that Claude can replicate or remix them. The definition is in [DEFINITION.md](../DEFINITION.md) under "The reference library".
 
 ## Layout
 
@@ -85,7 +85,7 @@ The status moves through these in order, and Notion shows it as it changes (agre
 | Analysing | The reference's thread is breaking it down | That thread |
 | Waiting on Libraries | The reference's thread needs a library learned or found first | Libraries |
 | Documented | Saved for later (a light record, or a full one nobody is making) | no one |
-| To replicate / To remix | You chose to make it; its thread is waiting on Libraries or about to start building | The piece's thread |
+| To replicate / To remix | You chose to make it, but its thread hasn't started yet (a queued piece from a post with several) | The main thread, which starts its thread |
 | Making | The piece's own thread is working on it | The piece's thread |
 | In review | The piece's thread thinks it's ready; you're judging it in the piece's own thread | You |
 | Replicated / Remixed | You approved it; "Made" links to the artifact | no one |

@@ -103,9 +103,6 @@ Product and company names get a neutral stand-in of the same length (Haiku/Opus/
   3. POST it: `cd` into the folder and `curl -X POST "<upload_url>" -H "authorization: <token from the result>" -F "file=@<name>.gif;type=image/gif" (or the image's own type)`. A `/c/...` path makes curl fail with exit 26 on this machine; a bare file name works. A 200 means it's uploaded.
   4. Put them all in the row's Media property: `[{"type":"file_upload","file_upload":{"id":"<id 1>"}}, …]`.
 
-### Working from a worktree
-Follow [README.md](README.md), "Where you work": scripts and media in the main folder; file edits via your worktree and the git route.
-
 ### Corrections from the first builds, as checks
 Every correction to the first-run analyses came from a build; each is now a check:
 - Drag, hover and pointer-following missed (toggle drag, toast hover fan). Look for every input in the clip.

@@ -13,7 +13,7 @@ libraries: []
 status: Analysing
 made: []
 added: YYYY-MM-DD
-thread:      # the piece thread's session ID, filled in by that thread when it starts
+thread:      # the piece thread's session ID, filled in by that thread when it writes or takes this file
 slot:        # its dev-server slot, e.g. piece-slot-1, filled in by that thread when building starts (none until then)
 task:        # replicate, remix or document: the user's choice
 ---
@@ -147,7 +147,7 @@ At a glance, from the marks above.
 
 ## What we made from it
 
-*(Empty until something is made.)*
+*(Handover and Verdict log are filled once building starts; the rest is empty until something is made.)*
 
 ### Handover
 <!-- The piece thread's state, what's still different and the exact next step; written when building starts, updated every round. -->
