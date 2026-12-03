@@ -529,14 +529,24 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
    - **Installs:** threads install free packages themselves, as you first decided (2026-12-02), pinned and recorded; the turn-taking (one install at a time, since every thread shares one package list) is made automatic, not routed through Main.
    - **Things you should know (once, not per piece):** pieces are built at one size for desktop Chrome; phones, Safari and Firefox have never been checked.
    - **Hand-off to step 6:** building checks one part at a time and decides how it's made; step 6 only judges, filming the whole piece fresh on every stretch from step 3, with the same saved views, in the live app and the artifact.
-6. Check it against the reference — **being discussed.** Your observation (2026-12-03): "this 'check it against the reference' step seems to repeat itself over and over again… it repeated loads for the deployment deck and also for the tracked pixel butterfly… it's trying to get it absolutely identical, to the point where it's just getting things identical that almost don't even matter. To a certain extent, we need a human involved rather than it just running endless review cycles… These review cycles would run infinitely, potentially." Going to the evaluator.
-7. Get an independent reviewer to agree it's good enough.
+6. **Check it against the reference — agreed with the evaluator's stop rule ("yes to both, put it in the notes", 2026-12-03). Steps 6 and 7 merge:** step 6 gathers the evidence and makes one round of fixes; step 7 gives the only verdict.
+   - **Evidence:** film the whole piece fresh with the saved filming setup (clip's rate and size, frozen clock), every stretch on step 3's list (rest, hover, each action, each arrival); the same views as the reference (clip over piece over difference, same crop, zoom and boost); every key number re-measured against step 3's values; live app and artifact compared.
+   - **Three kinds of difference, judged at normal speed:** **must-fix** (wrong behaviour or mechanism, a bug, wrong at a glance); **worth a look** (only visible side by side); **frame-only** (listed, never chased).
+   - **Tolerances set in advance:** about 0.1 s, about 3 px, colour within the clip's own noise; anything inside them passes.
+   - **A part flagged in opposite directions is frozen** at its measured value.
+   - "Never hand over a known gap" becomes "never hand over a must-fix you haven't tried".
+   - For a remix, only the structure is compared.
+   - Helpers in batches only when there are too many sheets for one reviewer; they report must-fix items only.
+   - Your observation (2026-12-03): "this 'check it against the reference' step seems to repeat itself over and over again… it repeated loads for the deployment deck and also for the tracked pixel butterfly… it's trying to get it absolutely identical, to the point where it's just getting things identical that almost don't even matter. To a certain extent, we need a human involved rather than it just running endless review cycles… These review cycles would run infinitely, potentially."
+   - *What the evaluator found:* the butterfly ran four checks (12, 15, 12, 11 differences; reviewers contradicting each other; ~740,000 tokens); the deck ran about six rounds then a 16-item check where three mattered; the toast ran nine checks and was rejected at a glance on the hover; neither the butterfly nor the deck has reached you since round 1. It loops because the rules require it: "repeat until nothing visible remains" with no limit, fresh strict reviewers who never see the previous list, no tolerances, and you hearing nothing until the end.
+7. **Get an independent reviewer's verdict — agreed (same day):** **at most two checks.** The second only confirms the first's list, looks for anything that got worse, and for new must-fix items. **Then it comes to you, whatever the result,** with what's still different written down. Earlier if the first check finds no must-fix, or if the second's must-fix list isn't shorter than the first's. No re-check after a pass for polish. **You are the real check;** optionally you see a work-in-progress link on a piece's first round (your call).
 8. Publish it as an artifact.
 9. Tell you it's ready for review.
 10. Act on your verdict: finish if approved, go again if not good enough.
     - **For later:** once you approve, delete the frames to save disk space ("That doesn't come yet"). Safe, because they can be remade from the original video; the originals are never deleted.
 
 ## Tool changes for Main (not steps for the thread)
+- **Tool fixes (your yes, 2026-12-03, from the tools check):** rotated (phone) videos; re-running not losing or mixing up earlier work; readable sheets for small areas; the over-size piece-mode page; the frames:pair crash on different-size frames; stack-edges' times. **Plus a brightened change map for every stretch** (and boosted copies of dark stretches), so faint changes in quiet stretches can't be missed. Then checked again.
 - Automatic one-at-a-time installs for threads (a simple lock), so they don't need to ask Main.
 - Try whether Next's live preview can run inside a thread's own copy (a setting in Next's docs; untested).
 - Preview slots: enough for "no cap on threads", or slots only while a server runs.
@@ -568,4 +578,5 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 ## 16. A documented reference made later ("make that one") — to discuss
 ## 17. A thread lost or closed — to discuss
 ## 18. The five paused pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) — to discuss
+- **Agreed (2026-12-03, with the stop rule):** no more checks for the butterfly or the deck. Publish the butterfly as it stands. Fix the deck's three real problems (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture), publish it, and let your verdict decide.
 ## 19. Lessons, tools and shared files between pieces — to discuss
