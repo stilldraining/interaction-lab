@@ -716,7 +716,7 @@ export function batchSheets(groups, size) {
     if (current.length) batches.push(current)
     current = []
   }
-  const lastPage = (g) => g.sheets.filter((s) => s.kind === "stretch" || s.kind === "pair-stretch").at(-1) ?? g.sheets.at(-1)
+  const lastPage = (g) => g.sheets.filter((s) => (s.kind === "stretch" || s.kind === "pair-stretch") && !/-boost/.test(s.view ?? s.file ?? "")).at(-1) ?? g.sheets.at(-1)
   for (const g of groups) {
     const continuing = lastGroup && g.continues && g.continues === lastGroup.key
     if (g.sheets.length > size) {
