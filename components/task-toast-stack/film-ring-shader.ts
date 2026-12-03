@@ -52,7 +52,7 @@ void main() {
   // outside the wavefront (sigma ~30 px), exponential inside (~38 px), peaking just
   // outside it, with a dim peak (lum ~120 in the clip).
   float xc = x - 3.0;
-  float level = xc > 0.0 ? exp(-xc * xc / 882.0) : max(exp(xc / 30.0), exp(-xc * xc / 300.0));
+  float level = xc > 0.0 ? exp(-xc * xc / 882.0) : max(exp(xc / 18.0), exp(-xc * xc / 300.0));
   // A crisp bright inner line, white-lavender, just inside the peak.
   float line = exp(-pow((x + 6.0) / 10.0, 2.0));
   // Its colour slides from the inner glow, through the peak, to the outer tail.

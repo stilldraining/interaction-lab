@@ -34,20 +34,22 @@ const leave: Variants = {
           // see-through, its pills a ghost below the new card until ~0.37 s.
           y: [0, skipFall.slowY, skipFall.y],
           rotate: [0, 0.3, skipFall.rotate],
-          filter: [look(1, 0), look(1, 0), look(0.9, skipFall.blur)],
+          filter: [look(1, 0), look(1, 0), look(1, skipFall.blur)],
           opacity: [1, 1, 0],
           // It stays in front of the new card, see-through as it goes.
           transition: {
             duration: total,
             times: [0, slowShare, 1],
             ease: ["easeIn", "easeOut"],
-            opacity: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.3, 0.3, 0.6, 1]] },
+            opacity: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.2, 0, 0.7, 1]] },
+            // It blurs fast once it drops.
+            filter: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.1, 0.8, 0.3, 1]] },
           },
         }
       : {
           // It dims to about a third, lingers faint, then goes.
-          opacity: [1, 0.3, 0.15, 0],
-          filter: [look(1, 0), look(0.8, 0.5), look(0.7, 1.5), look(0.6, 2)],
+          opacity: [1, 0.55, 0.25, 0],
+          filter: [look(1, 0), look(0.85, 0.5), look(0.75, 1.5), look(0.65, 2)],
           scale: doneExit.scale,
           transition: { duration: doneExit.duration, times: [0, 0.45, 0.8, 1], ease: "linear" },
         },
@@ -67,7 +69,7 @@ export function TaskToastStack() {
     setLastExit(kind)
     setIndex((i) => i + 1)
     // Live (and its Done pill lit) once the new card has settled.
-    const settled = kind === "skip" ? skipFall.slow + skipArrive.duration * 0.6 + 0.05 : doneArrive.delay + 0.06
+    const settled = kind === "skip" ? skipFall.slow + skipArrive.duration * 0.6 + 0.05 : doneArrive.delay + 0.1
     setTimeout(() => setBusy(false), settled * 1000)
   }
 
@@ -121,7 +123,7 @@ export function TaskToastStack() {
                         delay: doneArrive.delay,
                         filter: { delay: doneArrive.delay, duration: doneArrive.brighten, ease: "easeOut" as const },
                         rotate: { delay: doneArrive.delay, duration: doneArrive.duration, ease: "easeOut" as const },
-                        opacity: { delay: doneArrive.delay, duration: 0.05 },
+                        opacity: { delay: doneArrive.delay, duration: doneArrive.fadeIn, ease: "linear" as const },
                       }
                     : settle
               return (

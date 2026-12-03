@@ -53,25 +53,25 @@ export const settle = { type: "tween", duration: 0.18, ease: [0.25, 0.1, 0.25, 1
 // After the slow start the card keeps falling for ~14 more frames (to ~60 CSS px),
 // blurring and fading, BEHIND the new card, whose pills show below it as a ghost.
 // The new card comes in see-through (~0.45) and firms up over ~6 frames.
-export const skipFall = { slow: 0.185, slowY: 21.6, tail: 0.21, y: 72, rotate: 2.6, blur: 5 }
-export const skipArrive = { duration: 0.26, contentDelay: 0.02, contentFade: 0.2, opacity: 0.55, firm: 0.12 }
+export const skipFall = { slow: 0.185, slowY: 26, tail: 0.28, y: 84, rotate: 2.6, blur: 5 }
+export const skipArrive = { duration: 0.26, contentDelay: 0.02, contentFade: 0.2, opacity: 0.4, firm: 0.17 }
 
 // The Done pill: on the click it squeezes like goo (141 → 107 video px across over
 // ~190 ms, its outline wobbling, its label squashed with it) while the whole card's
 // content is pulled toward it (up to ~15 video px). Then a grey beat inside a dotted
 // ring of specks (~2 frames), then a dark "black hole" pill inside ~30 specks with
 // a faint pink halo, at which the ring is born.
-export const squeeze = { duration: 0.155, scaleX: 0.82, scaleY: 1.04, pull: 6 } // 9–11 frames; 126 → 103 video px across its middle row
-export const greyBeat = 0.035
+export const squeeze = { duration: 0.185, scaleX: 0.76, scaleY: 1.03, pull: 6, wobble: 4 } // 9–11 frames; 126 → 103 video px across its middle row
+export const greyBeat = 0.018
 // Then ~2 frames of a round dark orb in a spray of specks with a faint rainbow halo.
-export const orbBeat = 0.012
+export const orbBeat = 0.018
 
 // The ring's radius follows the clip's law: r ≈ 886 · √t CSS px from the burst
 // (r² grows ~40,000 video px² per frame at a true 54 fps, the same on four Dones).
 // It reaches the far corner ~0.19 s in, then fades at the corner over ~0.13 s.
 export const ring = {
   k: 800,
-  fadeAfterCorner: 0.13,
+  fadeAfterCorner: 0.1,
   // The Done state behind the band: blurred near it, sharp further in, the lag
   // closing as the ring finishes.
   blur: 6,
@@ -84,7 +84,7 @@ export const ring = {
 // card fades where it stands in ~2 frames (scale 0.993); burst to fade ≈ 0.62 s on two
 // Dones at a true 54 fps. The next card comes forward over ~0.19 s, swinging level
 // from its own tilt; its Done pill lights ~0.28 s after.
-export const doneHold = 0.24 // after the ring clears
+export const doneHold = 0.31 // after the ring clears
 // The finished card dims away over ~6 frames; only then does the next card appear,
 // dark, and brighten over ~5 frames. Its Done pill lights ~0.24 s later.
 // The finished card fades over ~9 frames while the next card, text and all, rises
@@ -92,7 +92,7 @@ export const doneHold = 0.24 // after the ring clears
 // ~20 frames.
 export const doneExit = { duration: 0.26, scale: 0.993 }
 // The old card leaves first; the next card first shows ~10 frames into the fade.
-export const doneArrive = { duration: 0.3, brightness: 0.4, brighten: 0.2, delay: 0.185, contentDelay: 0.19, tilt: 0.7 }
+export const doneArrive = { duration: 0.3, brightness: 0.75, brighten: 0.22, delay: 0.11, contentDelay: 0.15, fadeIn: 0.1, tilt: 0.7 }
 // The new front card's Done pill is grey until the card is live, then lights.
 export const pillLight = { from: 0.55, duration: 0.1 }
 

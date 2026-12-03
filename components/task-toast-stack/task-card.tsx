@@ -50,6 +50,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
   const ids = useId().replace(/:/g, "")
   const pullId = `pull${ids}`
   const lensId = `lens${ids}`
+  const gooId = `goo${ids}`
   const cardRef = useRef<HTMLDivElement>(null)
   const pillRef = useRef<HTMLButtonElement>(null)
 
@@ -181,7 +182,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
           : { scaleX: 0.5, scaleY: 1.1, opacity: 0 }
   const pillTransition =
     phase === "squeeze"
-      ? { duration: squeeze.duration, ease: "linear" as const }
+      ? { duration: squeeze.duration, ease: [0.3, 0, 0.4, 1] as const }
       : phase === "open"
         ? { duration: pillLight.duration, ease: "easeOut" as const }
         : phase === "ring"
@@ -215,7 +216,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
         transition={pillTransition}
         className="group relative flex h-[33px] w-[85px] items-center justify-center rounded-full text-[15px] font-medium text-toast-done-ink outline-none focus-visible:ring-2 focus-visible:ring-toast-body"
       >
-        <span aria-hidden className="absolute inset-0">
+        <span aria-hidden className="absolute inset-0" style={phase === "squeeze" || phase === "grey" ? { filter: `url(#${gooId})` } : undefined}>
           {/* The pill's face: off-white, white on hover; grey; then the dark hole with a pink halo */}
           <span
             className={
@@ -224,17 +225,19 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
                 : phase === "squeeze"
                   ? "absolute inset-0 rounded-full bg-white"
                   : phase === "grey"
-                  ? "absolute inset-0 rounded-full bg-toast-oval/80"
+                  ? "absolute inset-0 rounded-full bg-[radial-gradient(circle,#2a292c_0%,#7d7c80_55%,#a6a5a9_100%)] blur-[1.5px]"
                   : `absolute inset-0 rounded-full bg-toast-done transition-colors duration-75 ${hoverReady && live ? "group-hover:bg-white" : ""}`
             }
           />
-          <span className={phase === "orb" || phase === "ring" ? "hidden" : "relative flex size-full items-center justify-center gap-[6px]"}>
+          <span className={phase === "orb" || phase === "ring" ? "hidden" : phase === "grey" ? "relative flex size-full items-center justify-center gap-[6px] opacity-60 blur-[1px]" : "relative flex size-full items-center justify-center gap-[6px]"}>
             <CircleCheck
               className={`size-4 transition-colors duration-75 ${phase !== "open" ? "text-toast-check-hover" : hoverReady && live ? "group-hover:text-toast-check-hover" : ""}`}
               strokeWidth={2.2}
             />
             Done
           </span>
+          {/* The specks gather in a dotted circle on the pill, just before the burst. */}
+          {phase === "grey" && <span className="absolute top-1/2 left-1/2 size-[37px] -translate-1/2 rounded-full border border-dotted border-white/60" />}
         </span>
       </motion.button>
     </>
@@ -246,6 +249,15 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
         <>
           <PullFilter id={pullId} size={{ w: size.width, h: size.height }} center={center} strength={pull} />
         </>
+      )}
+      {/* The squeezed pill's outline wobbles like a liquid. */}
+      {(phase === "squeeze" || phase === "grey") && (
+        <svg aria-hidden className="pointer-events-none absolute size-0">
+          <filter id={gooId} x="-20%" y="-40%" width="140%" height="180%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves={1} seed={3} />
+            <feDisplacementMap in="SourceGraphic" scale={squeeze.wobble} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
       )}
       {ringing && !reduced && <LensFilter id={lensId} size={{ w: size.width, h: size.height }} center={center} radius={radius} />}
 
