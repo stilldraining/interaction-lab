@@ -460,7 +460,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 
 *For every step we settle five things: **who** does it, what it **starts from**, what it **produces**, where it's **recorded**, and **who is told, in what words**. You decide what happens and what you see; Claude decides the technical mechanics.*
 
-## 1. You paste a reference — agreed
+## 1. You paste a reference — agreed ("Yes", 2026-12-03)
 - **Who:** you, in the main thread. A link, or a video or image from your computer.
 - **Starts from:** the link or file, and anything you say with it.
 - **Produces:** one question from Main: **document, replicate or remix?** (skipped if you already said).
