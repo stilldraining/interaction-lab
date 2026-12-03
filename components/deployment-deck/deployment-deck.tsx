@@ -423,7 +423,13 @@ export function DeploymentDeck() {
             })}
           </ol>
 
-          <div className="absolute inset-x-0 flex items-center justify-center gap-[12px]" style={{ top: frontTop + deck.front + deck.controlsGap }}>
+          {/* The controls glide with the deck as it grows; a reset snaps them back. */}
+          <motion.div
+            className="absolute inset-x-0 top-0 flex items-center justify-center gap-[12px]"
+            initial={false}
+            animate={{ y: frontTop + deck.front + deck.controlsGap }}
+            transition={step.prev === null ? { duration: 0 } : { duration: m.controlsMove, ease: "easeOut" }}
+          >
             <Button
               variant="outline"
               onClick={redeploy}
@@ -443,7 +449,7 @@ export function DeploymentDeck() {
                 Fail the build next time
               </Label>
             </div>
-          </div>
+          </motion.div>
         </div>
       </main>
     </MotionConfig>

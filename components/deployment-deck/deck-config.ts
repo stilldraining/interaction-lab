@@ -113,6 +113,7 @@ export const motion = {
   perspective: 1000,
   settle: 0.42,
   rowMove: 0.3,
+  controlsMove: 0.33, // the controls ease down with the deck
   rowDelay: 0.1, // rows above wait this long when the deck doesn't re-centre
   enterRise: 6, // px the new front card rises past its slot
   enterIn: 0.3,
