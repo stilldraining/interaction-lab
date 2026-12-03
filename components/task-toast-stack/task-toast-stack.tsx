@@ -1,7 +1,7 @@
 "use client"
 
 import { AnimatePresence, motion, MotionConfig, type Variants } from "motion/react"
-import { useRef, useState } from "react"
+import { useState } from "react"
 
 import { cards } from "@/components/task-toast-stack/cards"
 import { TaskCard } from "@/components/task-toast-stack/task-card"
@@ -30,23 +30,26 @@ const leave: Variants = {
   exit: (kind: Exit) =>
     kind === "skip"
       ? {
+          // Sharp through the slow start, then blurring, tipping clockwise and going
+          // see-through, its pills a ghost below the new card until ~0.37 s.
           y: [0, skipFall.slowY, skipFall.y],
           rotate: [0, 0.3, skipFall.rotate],
-          filter: [look(1, 0), look(1, 1), look(0.85, skipFall.blur)],
+          filter: [look(1, 0), look(1, 0), look(0.9, skipFall.blur)],
           opacity: [1, 1, 0],
           // It stays in front of the new card, see-through as it goes.
           transition: {
             duration: total,
             times: [0, slowShare, 1],
             ease: ["easeIn", "easeOut"],
-            opacity: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.2, 0.6, 0.4, 1]] },
+            opacity: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.3, 0.3, 0.6, 1]] },
           },
         }
       : {
           // It dims to about a third, lingers faint, then goes.
-          opacity: [1, 0.35, 0.28, 0],
+          opacity: [1, 0.45, 0.3, 0],
+          filter: [look(1, 0), look(0.8, 0.5), look(0.7, 1.5), look(0.6, 2)],
           scale: doneExit.scale,
-          transition: { duration: doneExit.duration, times: [0, 0.7, 0.9, 1], ease: "linear" },
+          transition: { duration: doneExit.duration, times: [0, 0.55, 0.85, 1], ease: "linear" },
         },
 }
 
@@ -59,7 +62,6 @@ export function TaskToastStack() {
   const [lastExit, setLastExit] = useState<Exit>("skip")
   const [busy, setBusy] = useState(false)
   const [fanned, setFanned] = useState(false)
-  const rest = useRef<number | undefined>(undefined)
 
   function advance(kind: Exit) {
     setLastExit(kind)
@@ -80,17 +82,9 @@ export function TaskToastStack() {
         <div
           className="relative"
           style={{ width: card.width, height: card.height }}
-          // The pile fans while the pointer moves over the card, and settles level
-          // once it rests or leaves.
-          onPointerMove={() => {
-            setFanned(true)
-            window.clearTimeout(rest.current)
-            rest.current = window.setTimeout(() => setFanned(false), 450)
-          }}
-          onPointerLeave={() => {
-            window.clearTimeout(rest.current)
-            setFanned(false)
-          }}
+          // The pile fans while the pointer is on the card.
+          onPointerEnter={() => setFanned(true)}
+          onPointerLeave={() => setFanned(false)}
         >
           <AnimatePresence custom={lastExit} initial={false}>
             {cards.slice(index, index + visibleBehind + 1).map((task, k) => {
@@ -101,9 +95,13 @@ export function TaskToastStack() {
               // A card coming forward arrives level (only the leaving card tips).
               const target =
                 arriving === "skip"
-                  ? { ...depth(0, fanned, tilt), opacity: [skipArrive.opacity, 1], filter: [look(0.75, 3), look(1, 0)] }
+                  ? { ...depth(0, fanned, tilt), opacity: [skipArrive.opacity, 1], filter: [look(0.8, 1), look(1, 0)] }
                   : arriving === "done"
-                    ? { ...depth(0, fanned, tilt), filter: [look(doneArrive.brightness, 0.8), look(1, 0)] }
+                    ? {
+                        ...depth(0, fanned, tilt),
+                        filter: [look(doneArrive.brightness, 2.5), look(1, 0)],
+                        rotate: [Math.sign(tilt) * doneArrive.tilt, 0],
+                      }
                     : depth(k, fanned, tilt)
               const transition =
                 arriving === "skip"
@@ -121,6 +119,7 @@ export function TaskToastStack() {
                         ease: [0.25, 0.1, 0.25, 1] as const,
                         delay: doneArrive.delay,
                         filter: { delay: doneArrive.delay, duration: doneArrive.brighten, ease: "easeOut" as const },
+                        rotate: { delay: doneArrive.delay, duration: doneArrive.duration, ease: "easeOut" as const },
                       }
                     : settle
               return (

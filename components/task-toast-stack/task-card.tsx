@@ -161,7 +161,8 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
     animate(lag, 0, { delay: sCorner - 0.02, duration: 0.09, ease: "easeOut" })
     // Leftover specks drift out, slowing, and thin.
     animate(spread, specks.spread, { delay: sCorner * 0.6, duration: specks.drift + sCorner * 0.4, ease: "easeOut" })
-    animate(speck, [1, 1, 0.2, 0], { duration: sEnd + specks.linger + doneHold, times: [0, (sCorner * 0.7) / (sEnd + specks.linger + doneHold), sEnd / (sEnd + specks.linger + doneHold), 1] })
+    const speckLife = sEnd + specks.linger + doneHold
+    animate(speck, [1, 1, 0.8, 0], { duration: speckLife, times: [0, sCorner / speckLife, (sEnd + specks.linger * 0.6) / speckLife, 1] })
     await wait(sEnd)
     setPhase("done")
     await wait(doneHold)
@@ -220,8 +221,10 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
             className={
               phase === "orb" || phase === "ring"
                 ? "absolute inset-0 rounded-full bg-[#121114]/80 blur-[4px]"
-                : phase === "grey"
-                  ? "absolute inset-0 rounded-full bg-toast-oval/80 outline-1 outline-offset-4 outline-dotted outline-white/40"
+                : phase === "squeeze"
+                  ? "absolute inset-0 rounded-[50%] bg-toast-done"
+                  : phase === "grey"
+                  ? "absolute inset-0 rounded-[50%] bg-toast-oval/80 outline-1 outline-offset-4 outline-dotted outline-white/40"
                   : `absolute inset-0 rounded-full bg-toast-done transition-colors duration-75 ${hoverReady ? "group-enabled:group-hover:bg-white" : ""}`
             }
           />
@@ -300,7 +303,9 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
         </>
       )}
 
-      {(live || ringing || phase === "orb") && !reduced && (
+      {/* Mounted from the start of the press, so the shader is ready (its mount is
+          async) before the ring needs it. */}
+      {(live || phase !== "open") && !reduced && (
         <FilmRing
           size={{ w: size.width, h: size.height }}
           center={center}
@@ -319,17 +324,17 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
           <svg className="absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${size.width} ${size.height}`}>
             <defs>
               <linearGradient id={`rimA${ids}`} x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#7c7b7f" />
-                <stop offset="0.45" stopColor="#6c6b6f" />
+                <stop offset="0" stopColor="#857f6a" />
+                <stop offset="0.45" stopColor="#6e7570" />
                 <stop offset="1" stopColor="#5d5c60" />
               </linearGradient>
               <linearGradient id={`rimB${ids}`} x1="1" y1="1" x2="0.4" y2="0.2">
-                <stop offset="0" stopColor="#78727e" />
-                <stop offset="0.6" stopColor="#78727e" stopOpacity="0" />
+                <stop offset="0" stopColor="#7d7290" />
+                <stop offset="0.6" stopColor="#7d7290" stopOpacity="0" />
               </linearGradient>
             </defs>
-            <rect x="0.6" y="0.6" width={size.width - 1.2} height={size.height - 1.2} rx={size.radius} fill="none" stroke={`url(#rimA${ids})`} strokeWidth="1.25" />
-            <rect x="0.6" y="0.6" width={size.width - 1.2} height={size.height - 1.2} rx={size.radius} fill="none" stroke={`url(#rimB${ids})`} strokeWidth="1.25" />
+            <rect x="0.5" y="0.5" width={size.width - 1} height={size.height - 1} rx={size.radius} fill="none" stroke={`url(#rimA${ids})`} strokeWidth="0.9" opacity="0.75" />
+            <rect x="0.5" y="0.5" width={size.width - 1} height={size.height - 1} rx={size.radius} fill="none" stroke={`url(#rimB${ids})`} strokeWidth="0.9" opacity="0.75" />
           </svg>
         </motion.div>
       )}

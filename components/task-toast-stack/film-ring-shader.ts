@@ -52,7 +52,7 @@ void main() {
   // outside the wavefront (sigma ~30 px), exponential inside (~38 px), peaking just
   // outside it, with a dim peak (lum ~120 in the clip).
   float xc = x - 3.0;
-  float level = xc > 0.0 ? exp(-xc * xc / 882.0) : max(exp(xc / 20.0), exp(-xc * xc / 260.0));
+  float level = xc > 0.0 ? exp(-xc * xc / 882.0) : max(exp(xc / 30.0), exp(-xc * xc / 300.0));
   // A crisp bright inner line, white-lavender, just inside the peak.
   float line = exp(-pow((x + 6.0) / 10.0, 2.0));
   // Its colour slides from the inner glow, through the peak, to the outer tail.
@@ -81,7 +81,7 @@ void main() {
   float inside = smoothstep(4.0, -6.0, x);
   // Keep specks off the card's edges.
   float edgeGap = smoothstep(2.0, 8.0, min(min(p.x, u_size.x - p.x), min(p.y, u_size.y - p.y)));
-  float spark = edgeGap * step(0.972, h) * spot * twinkle * bright * inside * u_speck;
+  float spark = edgeGap * step(0.955, h) * spot * twinkle * bright * inside * u_speck;
 
   // Opaque on purpose: the layer is screen-blended, and screening black changes
   // nothing. Alpha tied to the colour would un-premultiply into full saturation.
