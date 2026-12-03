@@ -187,7 +187,7 @@ Claude's four suggestions, agreed:
 - **Clips aren't MVP** (2026-12-02): "dont worry about this i told u it was not MVP." *(Claude had asked about recording clips again, after you'd already put them with the Post button for later.)*
 
 ### The first run (2026-12-02)
-The first five references to go through the inbox:
+The first five references to go through the inbox, picked by you to start with (the rest of the hand-picked list is not a queue; you reminded me, 2026-12-03):
 - https://x.com/a1x45h/status/2125954480701329717 (agent task cards stacked in depth)
 - https://x.com/dakshpixelup/status/2122713964056637514 (deep-tech art direction: dot-grid contour fields)
 - https://x.com/dakshpixelup/status/2127364588459200705 ("more ascii": a landing page hero with scanning rings)

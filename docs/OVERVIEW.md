@@ -39,7 +39,7 @@ That's all. Nothing else needs you right now.
 ---
 
 ## 3. Done recently
-- **The first run:** all five of your first references analysed and documented.
+- **The first run:** the five references you picked to start with, all analysed and documented.
 - **Libraries reworked** after the evaluator:
   - three side-by-side comparisons (dot fields, toast stacks, glyph fields);
   - a "by need" table: for each need, the best pick, the runner-up and what to avoid;
@@ -56,8 +56,7 @@ That's all. Nothing else needs you right now.
 
 ### Soon
 - **Share your old artifacts.** Once Making's queue is done, so Making can study them into a quality bar.
-- **The rest of your hand-picked set through the inbox.** 19 more posts and 2 whole profiles (iliazolotukhin, dakshpixelup) are in [references/hand-picked.md](references/hand-picked.md). Only the first five have been done.
-- **Link the ~15 older rebuilt pieces** (pill nav, jelly control, halogen timer and others) to their references as "what we made from it".
+- **The older references follow the five you picked,** once the format is right, with the ~15 pieces already built from them (pill nav, jelly control, halogen timer and others) linked as "what we made from it".
 - **Daksh's other two art directions** (violet glyph web, orange lattice). Documented only; can be made later.
 
 ### Generative art
