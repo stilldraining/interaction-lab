@@ -579,7 +579,13 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 ## 4–15. Covered by the piece thread's brief above (agreed 2026-12-03)
 *(Several pieces in a post, analyse, recipe, waiting on Libraries, measuring, build, self-check, review gate, publish, ready for review, and both verdicts are all in "What the piece's thread has to do".)*
 
-## 16. A documented reference made later ("make that one") — to discuss
+## 16. A documented reference made later — agreed ("yes, put that in the notes", 2026-12-03)
+1. You tell Main which one, and replicate or remix (its Notion link, the post's link, or a name). If Main can't tell which you mean, it asks.
+2. Main finds what documenting saved: the media folder and the post's page. Nothing is downloaded again, so it works even if the original post has been deleted.
+3. The author was already checked when it was documented.
+4. Main puts up the card with the usual handover (task, your words, the link, the media folder, the post's page).
+5. You click it; the thread starts and follows the same brief from step 1, capturing frames from the saved originals.
+- **Judgement calls:** only which reference you mean; if unsure, Main asks. **Told:** just the card.
 ## 17. A thread lost or closed — to discuss
 ## 18. The five paused pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) — to discuss
 - **Agreed (2026-12-03, with the stop rule):** no more checks for the butterfly or the deck. Publish the butterfly as it stands. Fix the deck's three real problems (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture), publish it, and let your verdict decide.
