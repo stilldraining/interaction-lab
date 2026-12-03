@@ -2,7 +2,7 @@
 concept: Task toast stack
 post: a1x45h-2125954480701329717
 author: "@a1x45h"
-what_it_is: A deck of dark task cards in depth; Skip sends the front card back into the blur, Done bursts into a soap-film ring that sweeps the card into a "Done" state.
+what_it_is: A deck of dark task cards in depth; Skip drops the front card away in a blur, Done bursts into a soap-film ring that sweeps the card into a "Done" state.
 kind: Interface
 drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
@@ -15,9 +15,9 @@ analysed: 2026-12-02
 
 # Task toast stack
 
-> A deck of dark task cards in depth; Skip sends the front card back into the blur, Done bursts into a soap-film ring that sweeps the card into a "Done" state.
+> A deck of dark task cards in depth; Skip drops the front card away in a blur, Done bursts into a soap-film ring that sweeps the card into a "Done" state.
 
-**What it's like to watch:** a calm, quiet stack of to-do cards from an AI agent, with the next two peeking over the top. Skip is a shrug: the card sinks and slides away out of focus, and the next one sharpens up. Done is a small celebration: the white button squeezes into a dark orb, pops, and a rainbow ring like the rim of a soap bubble rushes across the card, bending the text as it passes and leaving a quiet "Done · Just now" behind. Then that card steps back too.
+**What it's like to watch:** a calm, quiet stack of to-do cards from an AI agent, with two blank sheets peeking over the top. Point at it and the stack fans out, the sheets behind lifting and tilting this way and that. Skip is a shrug: the card falls away, turning slightly and blurring out, and the next one swings level. Done is a small celebration: the white button squeezes like goo, pulling the card's text toward it, collapses into a dark orb in a cloud of specks, and a rainbow ring like the rim of a soap bubble rolls across the card, bending the text as it passes and leaving a quiet "Done · Just now" behind. Then that card fades where it is.
 
 **Frames:** `reference/x-a1x45h-2125954480701329717/` (`states/`, `transitions/`, `overview.png`) (local only)
 
@@ -25,34 +25,35 @@ analysed: 2026-12-02
 
 ## What makes it good
 
-**Two exits with two different weights.** Skip is cheap and soft (a blur back into the pile); Done is earned and bright (a ring that sweeps the whole card). Because the stack is so dark and still, the one burst of colour lands hard, and you want to press Done again.
+**Two exits with two different weights.** Skip is cheap and soft (the card just falls away, blurring out); Done is earned and bright (a ring that sweeps the whole card). Because the stack is so dark and still, the one burst of colour lands hard, and you want to press Done again.
 
 ## What happens
 
-Timings from the Skip at 12.8 s and the Done at 15.36 s, counted from 40–54 fps frames. The other actions look the same by eye.
+Timings from Making's frame-by-frame study (two blind tables and its own, in "What we made from it"), at the clip's 54 fps. Video px are converted at × 0.6.
 
 | # | State or move | What you see | Time | How known |
 |---|---|---|---|---|
-| 1 | Resting | Front card sharp, two thinner card edges peeking above it | holds | measured (frames) |
-| 2 | → hover Done | The tick icon in the Done pill turns from black to green | instant | measured (frames) |
-| 3 | → press Skip | The front card sinks a little: ~10 px down and ~1.5% larger, as if pushed under the finger | ~75 ms | estimated (from frames) |
-| 4 | → Skip released | Front card drops further down, blurs and fades out; the card behind rises into its place, starting blurred and dim | outgoing ~150 ms, incoming ~200 ms | measured (frames) |
-| 5 | → new card settles | Incoming card sharpens and brightens; its Done pill starts grey and turns white | done ~250 ms after release | measured (frames) |
-| 6 | → press Done | The Done pill squeezes in from the sides into an oval | ~40 ms | measured (frames) |
-| 7 | → orb | The pill collapses into a small grey-to-dark blurred orb | ~40 ms | measured (frames) |
-| 8 | → burst | The orb vanishes in a spray of white specks and a ring is born at its centre | ~20 ms | measured (frames) |
-| 9 | → sweep | The ring expands across the card, slightly decelerating. Inside it the card is dark with white specks; outside it the old content stays. Text near the ring's edge bends outward | ~200 ms to clear the far (top-left) corner | measured (frames) |
-| 10 | → Done state resolves | A blurred green glow in the badge sharpens into a green check; "Done" (green) and "Just now" (grey) fade in; the card's edge stays lit | ~100 ms | measured (frames) |
-| 11 | Done, holding | Card shows the Done state | ~450 ms | measured |
-| 12 | → Done card leaves | It dims to ~40%, then tips back with a slight tilt and fades | ~200 ms | measured (frames), tilt estimated |
-| 13 | → next card arrives | Comes forward dim and slightly tilted, straightens and brightens | ~250 ms | measured (frames), tilt estimated |
+| 1 | Resting | Front card sharp, two blank, darker sheets peeking above it | holds | measured (frames) |
+| 2 | → hover the stack | The stack fans out: the sheets behind rise and tilt ±1–3°, alternating left and right, and a fourth sheet appears | eases in | measured (Making's study) |
+| 3 | → hover Done | The tick icon in the Done pill turns from black to green | instant | measured (frames) |
+| 4 | → click Skip | No press state. From the click the front card falls with an ease-in (~69 px), turns ~−1.5° and blurs out; it stays on top while it drops | ~330 ms | measured (Making's study) |
+| 5 | → next card | The sheet behind comes forward and swings level from its own tilt, sharpening and brightening; cards behind darken rather than fade; its Done pill starts grey and turns white | ~250 ms | measured (frames, Making's study) |
+| 6 | → press Done | The Done pill squeezes like goo, 85 → 64 px wide, and the whole card's content is pulled ~9 px toward it, bending the text | ~190 ms | measured (Making's study) |
+| 7 | → orb, first beat | A grey pill wrapped in dotted specks | ~1 frame | measured (Making's study) |
+| 8 | → orb, second beat | A dark pill inside ~30 specks with a pink halo | ~1 frame | measured (Making's study) |
+| 9 | → sweep | A ring is born at the orb and rolls across the card. Its radius follows r ≈ 590·√t px (t in seconds), so it's fast at first and slows. Inside it the card is dark with white specks; outside it the old content stays. Text near the ring's edge bends outward | ~0.39 s from first visible to the far (top-left) corner | measured (Making's study) |
+| 10 | → Done state resolves | A blurred green glow in the badge sharpens into a green check; "Done" (green) and "Just now" (grey) fade in; the card's border stays lit with an iridescent tint | ~100 ms | measured (frames) |
+| 11 | Done, holding | Card shows the Done state, border still lit | ~330–450 ms | measured (Making's study) |
+| 12 | → Done card leaves | Fades in place, shrinking very slightly (scale ~0.993); no tip | — | measured (Making's study) |
+| 13 | → next card arrives | Swings level from its own tilt and brightens | ~250 ms | measured (Making's study) |
 
 **Always moving or following the pointer.**
 
 | What moves | How it moves | Speed, period or range | How known |
 |---|---|---|---|
 | Specks inside the ring | Tiny white dots scattered over the dark interior, twinkling | 1–2 px, fade within ~150 ms of the Done state forming; a few linger | estimated |
-| Nothing at rest | No idle motion and no hover tilt on the card (checked through the 4 s hover at 6.6–10.8 s) | — | measured (frames) |
+| The stack on hover | Fans out while the pointer is over it: the sheets behind rise and tilt ±1–3°, alternating, and a fourth sheet appears; settles back when the pointer leaves | ±1–3° | measured (Making's study) |
+| Nothing at rest | No idle motion when the pointer is away | — | measured (frames) |
 
 **Not shown in the clip.**
 
@@ -61,7 +62,7 @@ Timings from the Skip at 12.8 s and the Done at 15.36 s, counted from 40–54 fp
 | After the last card | The stack empties to a quiet "All caught up" line in the body colour, centred where the card was | The clip never runs out |
 | Keyboard | Tab to Skip and Done; Enter or Space activates; focus ring in the body text colour | A real control needs it |
 | Screen readers | The front card is announced when it arrives (polite live region) | Cards change without a page change |
-| Press and drag off | Releasing off the button cancels; the card springs back up | Standard button behaviour |
+| Press and drag off | Releasing off the button cancels; nothing moves before release, since Skip has no press state | Standard button behaviour |
 | Clicking during a transition | Ignored until the next card has settled | Avoids two cards leaving at once |
 | Reduced motion | No ring and no blur: Done cross-fades to the Done state; cards cross-fade | Standard practice |
 | Hover Skip | Skip's label brightens slightly | Matches the Done pill's hover response |
@@ -107,10 +108,11 @@ The cards in the order shown. Each has a coloured status dot, a model name, a ti
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| A queue worked one card at a time | S | Only the front card is live; the rest wait behind | 2 cards visible behind | measured (frames) |
-| Two actions | S | Skip (send back, no fanfare) and Done (celebrate, then send back) | — | measured |
-| Done shows a result before leaving | S | The card turns into its Done state and holds before going | ~450 ms hold | measured |
-| Press feedback | F | The card gives under a press | ~10 px down, ~1.5% up in size | estimated |
+| A queue worked one card at a time | S | Only the front card is live; the sheets behind are blank | 2 sheets visible behind, a 3rd on hover | measured (frames, Making's study) |
+| Two actions | S | Skip (falls away, no fanfare) and Done (celebrate, then fade) | — | measured |
+| Done shows a result before leaving | S | The card turns into its Done state and holds before going | ~330–450 ms hold | measured (Making's study) |
+| Stack fans on hover | F | The sheets behind lift and tilt when you point at the stack | ±1–3°, alternating | measured (Making's study) |
+| Done press pulls the card | F | Squeezing the Done pill drags the card's content toward it | ~9 px | measured (Making's study) |
 | Hover feedback | F | Done's tick turns green | black → #3bbc51 | measured (frames, sampled) |
 
 ### Layout
@@ -122,25 +124,26 @@ The cards in the order shown. Each has a coloured status dot, a model name, a ti
 | Header row | S | Badge top-left, model name top-right, centred on the badge | badge 38×38, radius ~9; dot 8 px | measured × 0.6 |
 | Title and body | S | Title under the badge, body directly below | title top at y 83; body lines at ~117 and ~137 (20 px line height) | measured × 0.6 |
 | Buttons | S | Skip bottom-left, Done bottom-right, both pills | Skip 56×33, Done 85×33 | measured × 0.6 |
-| Stack behind | S | Two card edges above the front card, each a little narrower and higher | card 2: 95% width, 8 px higher; card 3: 91% width, 17 px higher | measured × 0.6 |
+| Stack behind | S | Two blank sheets above the front card, each a little narrower and higher | sheet 2: ~13 px higher, ~11 px narrower per side; sheet 3: ~26 px higher, ~22 px narrower per side | measured (Making's study: 21 and 43 video px up, 18 and 36 narrower) × 0.6 |
 | Ring origin | S | The ring is born where the Done button was | centre of the Done pill | measured (frames) |
-| Ring band | F | A thick, soft band | peak ~60 px wide, fading both sides | estimated |
+| Ring band | F | A wide, soft band with a dim peak | ~120 px wide (~200 video px), fading both sides | measured (Making's study) |
 | Stage | F | Card alone, centred, on near-black | — | measured |
 
 ### Motion
 
-- **What drives what:** each action is its own sequence. Skip: press sink → release → swap. Done: squeeze → orb → ring radius (one value that drives both the ring and the reveal behind it) → Done state → hold → swap.
+- **What drives what:** hover drives the fan. Each action is its own sequence. Skip: click → fall → next card swings level. Done: gooey squeeze (pulling the content) → orb in two beats → ring radius (one value that drives both the ring and the reveal behind it) → Done state → hold → fade in place → next card swings level.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Stack swap | S | The front card goes back and down out of focus while the next card rises and sharpens; the cards behind each move up one place | ~200 ms; try a Motion spring with `visualDuration: 0.25, bounce: 0` on y, scale, blur and opacity per depth | measured (timing), estimated (spring) |
-| Depth per place | F | Each place back is smaller, higher, blurrier and dimmer | per place: scale −4.5%, y −8.5 px; leaving card: blur to ~8 px, opacity to 0 | measured (scale, y), estimated (blur) |
-| Press sink | F | Soft, quick | ~75 ms ease-out | estimated |
-| Done pill squeeze | F | Squeezes from the sides, then collapses | 40 ms to an oval, 40 ms to an orb ~30 px across | measured (frames) |
-| Ring sweep | S | Fast and slightly decelerating, so the end feels like it lands | ~200 ms to cover ~420 px; try ease-out `[0.2, 0.6, 0.35, 1]` | measured (timing), estimated (curve) |
+| Hover fan | F | Sheets behind lift and tilt, alternating | ±1–3°; a 4th sheet appears | measured (Making's study) |
+| Skip fall | S | The card drops away, accelerating, turning slightly and blurring out, staying on top | ease-in, ~69 px down, ~−1.5°, ~330 ms | measured (Making's study) |
+| Next card | S | Comes forward from its tilted place and swings level, sharpening | ~250 ms | measured (Making's study) |
+| Depth per place | F | Each place back is narrower, higher and darker (darkened, not faded) | per place: ~13 px up, ~11 px narrower per side | measured (Making's study) × 0.6 |
+| Done pill squeeze | F | Gooey, pulling the card's content toward it | 85 → 64 px wide over ~190 ms; content pulled ~9 px | measured (Making's study) |
+| Orb | F | Two beats: grey pill in dotted specks, then a dark pill inside ~30 specks with a pink halo | ~1 frame each | measured (Making's study) |
+| Ring sweep | S | Fast at first, slowing as it grows, so the end feels like it lands | r ≈ 590·√t px (t in s; 984·√t video px); ~0.39 s from first visible to the far corner | measured (Making's study) |
 | Done state reveal | F | Content inside the ring is the Done state; it sharpens from a blur just after the ring passes | ~100 ms blur 6 → 0 | estimated |
-| Done exit | F | Slower than Skip: dims first, then tips back | dim 100 ms, tip and fade 100 ms, slight tilt (~2°) | measured (timing), estimated (tilt) |
-| Incoming after Done | F | Arrives tilted, dim, then straightens | ~250 ms | estimated |
+| Done exit | F | A quiet fade where it stands, not a fall | after a ~330–450 ms hold; scale ~0.993 | measured (Making's study) |
 
 ### Material
 
@@ -149,17 +152,17 @@ The cards in the order shown. Each has a coloured status dot, a model name, a ti
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
 | Stage | F | Flat near-black | #0f0f0f | measured (sampled) |
-| Card | F | Dark charcoal with a faint violet cast, no visible border at rest | #161518; behind cards #141316 and #171617 | measured (sampled) |
-| Card edge, Done | F | After the sweep, a thin light border with a faint violet tint on the right | ~1 px, ~#5a5a5e | estimated |
+| Card | F | Dark charcoal with a faint violet cast, no visible border at rest | #161518; sheets behind #141316 and #131215 | measured (sampled, Making's study) |
+| Card edge, Done | F | After the sweep a thin light border, iridescent in tint, that stays lit through the hold | ~1 px, ~#5a5a5e | measured (Making's study: lit through the hold), colour estimated |
 | Badge | F | A rounded square tinted by the status colour, with a soft border in the same tint and a bright dot | red: bg #2d1b1c, dot #e0495e; Done: bg #1d2b1e, check #3bbc51 | measured (sampled) |
 | Title | F | Off-white, medium weight | ~14 px, weight 500, ~#ececf0 | estimated |
-| Body | F | Muted grey | ~13 px, ~#8b8a90 | estimated |
-| Code chips | F | Small mono text on a slightly lighter inset | bg #222126, radius ~4, ~12 px | measured (bg), estimated (size) |
-| Model name | F | Dim grey, small | ~12 px, ~#5d5c62 | estimated |
+| Body | F | Muted grey | ~13 px, #858488 | measured (Making's study), size estimated |
+| Code chips | F | Small mono text on a slightly lighter inset with a faint border | text #cdcdcf on #212023, border #2b2a2d, radius ~4, ~12 px | measured (Making's study), size estimated |
+| Model name and "Just now" | F | Dim grey, small | ~12 px, #515054 | measured (Making's study), size estimated |
 | Skip pill | F | Dark, barely-there | bg #201f22, text ~#8a8a8e | measured (bg) |
 | Done pill | F | Bright, near-white, dark text | bg #ebeaed, text ~#111 | measured (bg) |
 | "Done" label | F | Green | ~#3bbc51 (sampled #267232 through anti-aliasing) | estimated |
-| Ring colour | S | Thin-film iridescence: hue changes round the ring and across it, magenta and violet at the top, pale lavender-white at the lower left, teal-green on the inner edge | gradient across the band (inside → out): teal #2a4a4a → lavender-white #c8c0e0 → magenta #c04a9a → transparent; at the top the band peaks around #614c67 to #563359 | measured (top ray), estimated (the rest) |
+| Ring colour | S | Thin-film iridescence: hue changes round the ring and across it, magenta and violet at the top, pale lavender-white at the lower left, teal-green on the inner edge | gradient across the band (inside → out): teal → pale lavender → magenta → transparent, all dim: the band's peak only reaches luminance ~120 (it adds ~0.4 to the card); at the top it peaks around #614c67 to #563359 | measured (top ray; peak luminance by Making), hues estimated |
 | Ring interior | F | Dark with a slight blue cast | #191b1f | measured (sampled) |
 | Lensing | S | Text near the ring's inner edge is pushed outward and slanted, like seeing it through the edge of a bubble | displacement a few px, radial | measured (frames), size estimated |
 
@@ -169,13 +172,15 @@ The cards in the order shown. Each has a coloured status dot, a model name, a ti
 |---|---|---|---|---|
 | Card UI | S | Plain DOM: text, pills, badge | — | estimated |
 | Ring | S | A shader band: soft, blurred, colour shifting with angle and radius | — | estimated |
-| Specks | F | White dots inside the ring | 1–2 px, ~30–50 on the card | estimated |
+| Specks | F | White dots: first round the orb (~30), then inside the ring | 1–2 px | measured (count by Making), size estimated |
+| Text bending | S | The card's content is displaced twice: pulled toward the squeezing pill, then pushed outward at the ring's edge | ~9 px pull | measured (Making's study) |
 
 **How the marks move.**
 
 | Phase | What the marks do | Values | How known |
 |---|---|---|---|
-| Burst | Specks spray out of the orb as it vanishes | within ~20 ms | measured (frames) |
+| Gather | ~30 dotted specks surround the grey, then dark, orb (with a pink halo on the second beat) | ~1 frame per beat | measured (Making's study) |
+| Burst | The specks spread with the ring as it is born | at once | measured (frames) |
 | Travel | Specks sit inside the expanding ring, mostly still, scattered over the dark interior | — | measured (frames) |
 | Settle | Specks fade; a few linger in the Done state | most gone within ~150 ms | estimated |
 
@@ -186,10 +191,10 @@ No audio track.
 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
-| Depth stack and swaps | **Motion**: per-depth y, scale, blur and opacity on springs; `AnimatePresence` for the leaving card | strong | The look matches SmoothUI's Time Machine stack in our frames (`/lab/smoothui`: panels pushed back and down, blurred behind). Build it on Motion rather than install Time Machine: that one is scroll-driven, and Aceternity's entry says to build a real-state stack ourselves |
+| Depth stack, hover fan and swaps | **Motion**: per-depth y, width and darkness on springs, with an alternating tilt on hover; `AnimatePresence` for the leaving card (an ease-in fall with a slight turn for Skip, a fade in place for Done) | strong | The look matches SmoothUI's Time Machine stack in our frames (`/lab/smoothui`: panels pushed back and down, blurred behind). Build it on Motion rather than install Time Machine: that one is scroll-driven, and Aceternity's entry says to build a real-state stack ourselves |
 | Ring sweep and reveal | **Paper shaders**: our own `film` GLSL on `ShaderMount`, with one Motion value driving both the shader's radius and a `radial-gradient` mask on the Done layer | strong | Already built from this very post in `/lab/paper-shaders` ("Iridescent wipe"); seen running there, not yet compared frame by frame with the reference |
 | Lensing of the text | **Custom: SVG `feDisplacementMap`** on the card's content layer, with a radial displacement map whose ring follows the same Motion value. Or canvas-ui's Live HTML (real refraction of the page) where HTML-in-canvas exists | guess | The lab ring doesn't bend text. canvas-ui bends live text (seen in `/lab/canvas-ui`), but only in current Chromium, not in our built-in browser |
-| Done pill squeeze and orb | **Motion**: scaleX/scaleY keyframes, then a blurred dark circle | strong | The lab's done card has a collapsing orb (`/lab/paper-shaders`) |
+| Done pill squeeze and orb | **Motion** for the squeeze and the two orb beats, with a **custom SVG goo filter** (`feGaussianBlur` + `feColorMatrix`) for the gooey edge; the content pull is the same displacement layer as the lensing | strong (squeeze), guess (pull) | The lab's done card has a collapsing orb (`/lab/paper-shaders`); the catalogue's goo join (Action Split) is this filter |
 | Specks | Inside the same shader (the lab's `film` shader already twinkles specks) | strong | Seen in `/lab/paper-shaders` |
 | Done state | **Motion**: blur-in of the check badge and labels; Lucide icons | guess | Plain fades |
 | Semantics and focus | Real `button`s (shadcn `Button`) for Skip and Done; the front card in a polite live region | | |
@@ -199,8 +204,8 @@ No audio track.
 
 ## What a remix keeps and changes
 
-- **Keeps (structure):** a queue of cards in a depth stack; only the front one live; two exits with different weights (a soft swap for Skip, a celebration for Done); a ring born at the Done button that sweeps the card and reveals its result behind its wavefront, bending what it passes; the result held, then the swap.
-- **Changes (feel):** the palette and type, the card content, the ring's colours and thickness, the specks, the press sink, the button squeeze, the depth spacing, the timings and the tilt on exit.
+- **Keeps (structure):** a queue of cards in a depth stack with blank sheets behind; only the front one live; two exits with different weights (a fall for Skip, a celebration then a quiet fade for Done); a ring born at the Done button that grows like √t, sweeps the card and reveals its result behind its wavefront, bending what it passes; the result held, then the next card swings level.
+- **Changes (feel):** the palette and type, the card content, the ring's colours and thickness, the specks and orb beats, the gooey squeeze and its pull, the hover fan, the depth spacing, the timings and the tilt.
 
 ## What we made from it
 
