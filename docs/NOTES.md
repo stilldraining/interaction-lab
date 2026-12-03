@@ -497,9 +497,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
    - Capture **every single frame** of each video of the chosen pieces, the **whole clip**, at **full size**, as **PNG**.
    - Resample to a **steady rate at the clip's real frame rate**, worked out from the video (not a fixed number: the toast clip is really 60, and the old fixed 54 lost 11% of its frames).
    - The thread's tools read every frame; the thread itself looks at sheets and close-ups made from them.
-   - **Drop** the automatic "moments" and movement sheets; keep the overview sheet and rough timeline as the map.
    - **Note when a clip has sound** (frames don't capture it).
-   - Frames live in the media folder (kept out of git), apart from the piece's own captures, so they're easy to delete later.
    - *Your words:* "I think that we should capture every single frame." Evaluator: right, with the real-rate, look-via-sheets and ask-first corrections. Cost about 0.1–4 GB a clip; takes seconds.
 3. Understand the reference: what it is, what happens and when, how it moves, what it's made of.
 4. Decide how to make it, including which libraries or our own code (may mean waiting for Libraries).
@@ -510,6 +508,11 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 9. Tell you it's ready for review.
 10. Act on your verdict: finish if approved, go again if not good enough.
     - **For later:** once you approve, delete the frames to save disk space ("That doesn't come yet"). Safe, because they can be remade from the original video; the originals are never deleted.
+
+## Tool changes for Main (not steps for the thread)
+- The grab tool stops making the automatic "moments" and movement sheets; the overview sheet and rough timeline stay as the map.
+- The frame tool works out each clip's real frame rate, does the whole clip by default, and records how the frames were made.
+- Frames are kept in the media folder (out of git), apart from the piece's own captures, so they're easy to delete after approval.
 
 ## 4. A post with several pieces — agreed in principle
 - The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
