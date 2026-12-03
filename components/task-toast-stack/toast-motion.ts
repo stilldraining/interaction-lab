@@ -12,17 +12,17 @@ export const look = (brightness: number, blur: number) => `brightness(${brightne
 // and #131215, the third blurred). A fourth hides behind the third until the pile fans.
 const rest = [
   { y: 0, scale: 1, brightness: 1, blur: 0 },
-  { y: -12.6, scale: 0.94, brightness: 0.91, blur: 0.6 },
-  { y: -25.8, scale: 0.88, brightness: 0.86, blur: 1.6 },
-  { y: -25.8, scale: 0.88, brightness: 0.82, blur: 2.4 },
+  { y: -12.6, scale: 0.94, brightness: 0.86, blur: 1 },
+  { y: -25.8, scale: 0.88, brightness: 0.76, blur: 2.4 },
+  { y: -25.8, scale: 0.88, brightness: 0.7, blur: 3.4 },
 ]
 // With the pointer on the card the pile fans: the front lifts ~4 video px, the sheets
 // behind rise and take their own tilt, and the fourth shows (measured at 7.2–10.2 s).
 const fan = [
-  { y: -2.4, scale: 1, brightness: 1, blur: 0 },
-  { y: -16.2, scale: 0.94, brightness: 0.91, blur: 0.6 },
-  { y: -36, scale: 0.88, brightness: 0.86, blur: 1.6 },
-  { y: -48, scale: 0.83, brightness: 0.8, blur: 3 },
+  { y: -0.6, scale: 1, brightness: 1, blur: 0 },
+  { y: -17, scale: 0.94, brightness: 0.86, blur: 1 },
+  { y: -40, scale: 0.88, brightness: 0.74, blur: 2.6 },
+  { y: -60, scale: 0.83, brightness: 0.64, blur: 4.2 },
 ]
 export const visibleBehind = 3
 
@@ -50,22 +50,27 @@ export const settle = { type: "tween", duration: 0.18, ease: [0.25, 0.1, 0.25, 1
 // blur) in ~2 frames, staying on top. The next card eases down from its place behind
 // into the front over ~14 frames (0.26 s), its content fading in. Measured on three
 // Skips at a true 54 fps.
-export const skipFall = { slow: 0.185, slowY: 21.6, fast: 0.05, y: 69, rotate: -1.5, blur: 12 }
-export const skipArrive = { duration: 0.26, contentDelay: 0.02, contentFade: 0.2 }
+// After the slow start the card keeps falling for ~14 more frames (to ~60 CSS px),
+// blurring and fading, BEHIND the new card, whose pills show below it as a ghost.
+// The new card comes in see-through (~0.45) and firms up over ~6 frames.
+export const skipFall = { slow: 0.185, slowY: 21.6, tail: 0.26, y: 60, rotate: 1.2, blur: 12 }
+export const skipArrive = { duration: 0.26, contentDelay: 0.02, contentFade: 0.2, opacity: 0.45, firm: 0.11 }
 
 // The Done pill: on the click it squeezes like goo (141 → 107 video px across over
 // ~190 ms, its outline wobbling, its label squashed with it) while the whole card's
 // content is pulled toward it (up to ~15 video px). Then a grey beat inside a dotted
 // ring of specks (~2 frames), then a dark "black hole" pill inside ~30 specks with
 // a faint pink halo, at which the ring is born.
-export const squeeze = { duration: 0.19, scaleX: 0.76, scaleY: 0.94, wobble: 5, pull: 9 }
-export const greyBeat = 0.037
+export const squeeze = { duration: 0.17, scaleX: 0.82, scaleY: 0.94, wobble: 3, pull: 6 } // 9–11 frames; 126 → 103 video px across its middle row
+export const greyBeat = 0.02
+// Then ~2 frames of a round dark orb in a spray of specks with a faint rainbow halo.
+export const orbBeat = 0.025
 
 // The ring's radius follows the clip's law: r ≈ 886 · √t CSS px from the burst
 // (r² grows ~40,000 video px² per frame at a true 54 fps, the same on four Dones).
 // It reaches the far corner ~0.19 s in, then fades at the corner over ~0.13 s.
 export const ring = {
-  k: 886,
+  k: 850,
   fadeAfterCorner: 0.13,
   // The Done state behind the band: blurred near it, sharp further in, the lag
   // closing as the ring finishes.
@@ -75,11 +80,17 @@ export const ring = {
   pull: { release: 0.2 },
 }
 
-// Done: the result holds, then the card fades where it stands (scale 0.993, ~0.15 s);
-// the next card comes forward over ~0.19 s, swinging level from its own tilt.
-export const doneHold = 0.33 // after the ring clears
+// Done: the result is fully sharp ~0.40 s after the burst, holds ~0.22 s, then the
+// card fades where it stands in ~2 frames (scale 0.993); burst to fade ≈ 0.62 s on two
+// Dones at a true 54 fps. The next card comes forward over ~0.19 s, swinging level
+// from its own tilt; its Done pill lights ~0.28 s after.
+export const doneHold = 0.31 // after the ring clears
+// The finished card dims away over ~6 frames; only then does the next card appear,
+// dark, and brighten over ~5 frames. Its Done pill lights ~0.24 s later.
 export const doneExit = { duration: 0.15, scale: 0.993 }
-export const doneArrive = { duration: 0.19 }
+export const doneArrive = { duration: 0.1, brightness: 0.35 }
+// The new front card's Done pill is grey until the card is live, then lights.
+export const pillLight = { from: 0.55, duration: 0.1 }
 
 // Leftover specks drift away from the button, slowing and twinkling, ~0.4 s.
-export const specks = { spread: 1.35, drift: 0.5, linger: 0.4 }
+export const specks = { spread: 1.35, drift: 0.6, linger: 0.6 }

@@ -5,6 +5,7 @@ import { useState } from "react"
 
 import { cards } from "@/components/task-toast-stack/cards"
 import { TaskCard } from "@/components/task-toast-stack/task-card"
+import { cn } from "@/lib/utils"
 import {
   card,
   depth,
@@ -20,25 +21,33 @@ import {
 
 type Exit = "skip" | "done"
 
-const total = skipFall.slow + skipFall.fast
+const total = skipFall.slow + skipFall.tail
 const slowShare = skipFall.slow / total
 
-// How a card leaves. Skip: a fall from the click, slow then fast, tipping a little
-// and dissolving on top of the next card. Done: a quiet fade where it stands.
+// How a card leaves. Skip: a fall from the click, slow at first, then on down behind
+// the new card, tipping a little, blurring and fading. Done: a quiet fade where it stands.
 const leave: Variants = {
   exit: (kind: Exit) =>
     kind === "skip"
       ? {
           y: [0, skipFall.slowY, skipFall.y],
-          rotate: [0, 0, skipFall.rotate],
-          filter: [look(1, 0), look(1, 0.5), look(0.9, skipFall.blur)],
+          rotate: [0, 0.3, skipFall.rotate],
+          filter: [look(1, 0), look(1, 1), look(0.85, skipFall.blur)],
           opacity: [1, 1, 0],
-          transition: { duration: total, times: [0, slowShare, 1], ease: ["easeIn", "easeIn"] },
+          // Behind the new card once the fall speeds up.
+          zIndex: 0,
+          transition: {
+            duration: total,
+            times: [0, slowShare, 1],
+            ease: ["easeIn", "easeOut"],
+            opacity: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.2, 0.6, 0.4, 1]] },
+            zIndex: { delay: skipFall.slow * 0.8, duration: 0 },
+          },
         }
       : {
           opacity: 0,
           scale: doneExit.scale,
-          transition: { duration: doneExit.duration, ease: "easeOut" },
+          transition: { duration: doneExit.duration, ease: [0.4, 0, 0.8, 0.6] },
         },
 }
 
@@ -55,7 +64,8 @@ export function TaskToastStack() {
   function advance(kind: Exit) {
     setLastExit(kind)
     setIndex((i) => i + 1)
-    const settled = kind === "skip" ? skipFall.slow + skipArrive.duration * 0.6 : doneArrive.duration + 0.05
+    // Live (and its Done pill lit) once the new card has settled.
+    const settled = kind === "skip" ? skipFall.slow + skipArrive.duration * 0.6 : doneExit.duration + doneArrive.duration + 0.1
     setTimeout(() => setBusy(false), settled * 1000)
   }
 
@@ -79,11 +89,25 @@ export function TaskToastStack() {
               const tilt = tilts[i % tilts.length]
               // The card just promoted to the front, while the stack settles.
               const arriving = k === 0 && busy && index > 0 ? lastExit : null
+              // A card coming forward arrives level (only the leaving card tips).
+              const target =
+                arriving === "skip"
+                  ? { ...depth(0, fanned, tilt), opacity: [skipArrive.opacity, 1], filter: [look(0.75, 3), look(1, 0)] }
+                  : arriving === "done"
+                    ? { ...depth(0, fanned, tilt), filter: [look(doneArrive.brightness, 1), look(1, 0)] }
+                    : depth(k, fanned, tilt)
               const transition =
                 arriving === "skip"
-                  ? { duration: skipArrive.duration, ease: "easeOut" as const, delay: skipFall.slow }
+                  ? {
+                      duration: skipArrive.duration,
+                      ease: "easeOut" as const,
+                      delay: skipFall.slow * 0.8,
+                      rotate: { duration: 0 },
+                      opacity: { delay: skipFall.slow * 0.8, duration: skipArrive.firm },
+                      filter: { delay: skipFall.slow + 0.03, duration: 0.08, ease: "easeOut" as const },
+                    }
                   : arriving === "done"
-                    ? { duration: doneArrive.duration, ease: "easeOut" as const }
+                    ? { duration: doneArrive.duration, ease: "easeOut" as const, delay: doneExit.duration + 0.03 }
                     : settle
               return (
                 <motion.div
@@ -91,19 +115,19 @@ export function TaskToastStack() {
                   custom={lastExit}
                   variants={leave}
                   initial={{ ...depth(k + 1, fanned, tilt), opacity: 0 }}
-                  animate={depth(k, fanned, tilt)}
+                  animate={target}
                   exit="exit"
                   transition={transition}
                   // Earlier cards in the queue sit above later ones, so a leaving card is
                   // always on top of the one replacing it, from its first frame.
                   style={{ zIndex: cards.length - i, transformOrigin: "50% 30%" }}
-                  className="absolute inset-0 overflow-clip rounded-[17px] border border-white/[0.04] bg-toast-card shadow-toast-card"
+                  className={cn("absolute inset-0 overflow-clip rounded-[17px] border bg-toast-card shadow-toast-card", k === 0 ? "border-white/[0.045]" : "border-white/[0.015]")}
                 >
                   <TaskCard
                     task={task}
                     front={k === 0}
                     live={k === 0 && !busy}
-                    contentDelay={arriving === "skip" ? skipFall.slow + skipArrive.contentDelay : 0.03}
+                    contentDelay={arriving === "skip" ? skipFall.slow + 0.03 : arriving === "done" ? doneExit.duration + 0.03 : 0.03}
                     onSkip={() => {
                       setBusy(true)
                       advance("skip")
