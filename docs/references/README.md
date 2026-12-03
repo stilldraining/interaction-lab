@@ -1,6 +1,6 @@
 # The reference library
 
-Every reference you paste (in the main thread, which starts its own thread) ends up here, analysed so that Claude can understand it, replicate it or remix it. The definition is in [DEFINITION.md](../DEFINITION.md) under "The reference library".
+Every reference you paste (in the main thread) ends up here, analysed so that Claude can understand it, replicate it or remix it. The definition is in [DEFINITION.md](../DEFINITION.md) under "The reference library".
 
 ## Layout
 
@@ -21,13 +21,12 @@ docs/references/
 
 ## How a reference goes in
 
-1. **Grab it.** `npm run reference -- <link or file>` saves the media, frames and timings in `reference/`.
-2. **Split it into concepts** and write the post's README.md.
-3. **Analyse each concept** with [_template/concept.md](_template/concept.md).
-4. **Shortlist, then work out how we should make it** (the recipe). For each part, list 2–3 candidates from the "by need" table in `docs/libraries/by-need.md`, then a search of the entries' `tags` (words in `docs/libraries/TAGS.md`), plus "write it ourselves". If none of them has been tried, search the registry directory for that need first. Note which parts need a comparison (rules in DEFINITION.md, "Choosing which libraries make it 1:1"); for replicate or remix, Libraries runs those before the piece's thread starts. Look at it and match it against the library catalogue (`docs/libraries/`), using the post's text as supporting evidence. "Custom technique" is a valid answer and doesn't wait on anyone. When a library we don't know looks like the best way (the post names one, or the look clearly comes from a library rather than custom code), note it in the recipe as "to learn".
-5. **Describe it to you, and ask: replicate, remix or document only?**
-6. **For document only,** stop there. Any library marked "to learn" goes to the Libraries thread without waiting, and the recipe is updated once it's learned.
-7. **For replicate or remix,** first ask the Libraries thread to learn any library marked "to learn", and wait for it (status: Waiting on Libraries). Then the same thread builds it (status: Making) and the user reviews it there.
+1. **You paste it in the main thread, which asks: document, replicate or remix?**
+2. **Document:** a background helper saves it as a light record ([briefs/document.md](../briefs/document.md)): all its media, the post's page, one short file per piece and a Notion row. No measuring, no recipe. Stop there.
+3. **Replicate or remix:** the main thread grabs it (`npm run reference -- <link or file>` saves the media, frames and timings in `reference/`) and starts the reference's own thread, which does the rest ([briefs/analyse.md](../briefs/analyse.md)). It **splits it into concepts** and writes the post's README.md; for several concepts it asks you straight away whether to make all of them or only some.
+4. **Analyse the concept being made** with [_template/concept.md](_template/concept.md) (a full record).
+5. **Shortlist, then work out how we should make it** (the recipe). For each part, list 2–3 candidates from the "by need" table in `docs/libraries/by-need.md`, then a search of the entries' `tags` (words in `docs/libraries/TAGS.md`), plus "write it ourselves". If none of them has been tried, search the registry directory for that need first. Note which parts need a comparison (rules in DEFINITION.md, "Choosing which libraries make it 1:1"); Libraries runs those before building starts. Look at it and match it against the library catalogue (`docs/libraries/`), using the post's text as supporting evidence. "Custom technique" is a valid answer and doesn't wait on anyone. When a library we don't know looks like the best way (the post names one, or the look clearly comes from a library rather than custom code), note it in the recipe as "to learn".
+6. **Ask the Libraries thread** to learn any library marked "to learn", or run any comparison, and wait for it (status: Waiting on Libraries). Then the same thread builds it (status: Making) and you review it there.
 
 ## Splitting a post into concepts
 

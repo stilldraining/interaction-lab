@@ -1,69 +1,49 @@
 # Analysing a reference (for a reference's own thread)
 
-Until 2026-12-03 this was the Lab Inbox's brief. Now **each reference gets its own thread**, started by the main thread when the user pastes it, and that thread analyses the reference itself, then makes it if the user chooses. Follow this guide for the analysis, then [piece.md](piece.md) for the making. The Lab Inbox is retired.
+Until 2026-12-03 this was the Lab Inbox's brief. Now **each reference the user chooses to replicate or remix gets its own thread**, started by the main thread, and that thread analyses the reference itself, then makes it. Document jobs follow [document.md](document.md), not this guide. Follow this guide for the analysis, then [piece.md](piece.md) for the making. The Lab Inbox is retired.
 
 ## Read first
 0. **Run every script from the main folder** (`cd C:/Users/Jack/Documents/Code/ui-interaction-replicator && npm run …`), so grabbed media lands in the main folder's `reference/`, not your worktree (README, "Where you work").
 1. [README.md](README.md): the rules every thread follows.
 2. [DEFINITION.md](../DEFINITION.md), especially "You paste a reference", "The reference library" and the moments about libraries.
 3. [docs/references/README.md](../references/README.md) and both templates in `docs/references/_template/`: what you write, the tags, the statuses and the Notion mirror.
-4. One finished analysis as a model, e.g. `docs/references/kaolti-2119151022014894260/pixel-day-night-toggle.md`.
+4. One finished analysis as a model for the body only, e.g. `docs/references/kaolti-2119151022014894260/pixel-day-night-toggle.md`. Its front matter is the old shape: copy the template's instead.
 5. [docs/libraries/by-need.md](../libraries/by-need.md), [docs/libraries/TAGS.md](../libraries/TAGS.md) and the entries they point at: what you match the reference against.
 
 ## The analysis
-The user pasted a reference: an X post, a video or an image. A video, GIF or image from their computer arrives as a file path: grab it the same way, from the main folder, with a name: `npm run reference -- "<file path>" --name local-<short-name>`. It copies the file into `reference/local-<short-name>/source/` and makes the frames as usual. The "original reference" in your review message is then that file path. Then:
-1. **The media is already downloaded:** the main thread grabbed it before starting you, and your card names the folder (`reference/<folder>/`: `source/` holds every image and video, plus `post.json`, `overview.png` and `MOTION.md`). If it's missing, grab it yourself from the main folder: `npm run reference -- <link or file>`.
-2. **Split it into concepts** (the rule is in the references README) and write the post's README.md.
-3. **Analyse each concept** with the template.
-   - Write the concept's file first (status **Analysing**), then its Notion row.
-   - Put the reference's media on the Notion row's "Media" property: images as they are, each video as a GIF (`npm run media:gif -- <video> <out.gif>`). If the reference was documented first, its row and media are already there: turn its light record into a full one in the same file (`record: full`). The Notion database is private, and the still is only ever there and in `reference/`.
+The user pasted a reference (an X post, or a video or image from their computer) in the main thread and chose replicate or remix. Then:
+1. **The media is already downloaded,** at the folder on your card: `reference/<folder>/`. In it: `post.json` (the post's text) and `MOTION.md` at the root, and `source/` with every image and video. For one video, `overview.png`, `states/` and `transitions/` sit at the root; for several, they're in `media-1/`, `media-2/` …. If the folder is missing, grab it yourself from the main folder: `npm run reference -- <link>`, or for a file from the user's computer `npm run reference -- "<file path>" --name local-<short-name>` (it copies the file into `reference/local-<short-name>/source/`). For a file, the "original reference" in your review message is that file path.
+2. **Split it into concepts** (the rule is in the references README) and write the post's README.md. If it was documented first, the post's page and split already exist: reuse them. Name this session after the piece.
+   - **A post with several concepts** (the user's rule, 2026-12-03): list the pieces in a line each and ask the user straight away whether to make **all of them or only some**. This thread makes the first one they choose; only that one gets the full analysis (steps 3–5).
+   - Each other piece gets a light record ([document.md](document.md) steps 4–6: its fields, `record: light`, status **Documented**, a Notion row with its media). If the user wants it made too, set `task:` and status **To replicate** or **To remix** instead of Documented, and ask the main thread to start a thread for it, pointing at its concept file.
+3. **Analyse the concept** with the template.
+   - Write the concept's file first, then its Notion row. Copy the template's front matter, not the model's: `task:` (from your card), `record: full`, `looks:` (1–4 words from `docs/libraries/TAGS.md`, "What you'd see"), `added:` (today), `thread:` (your session ID), status **Analysing**; leave `slot:` empty until building starts. In Notion, fill Looks with the other fields.
+   - Put the reference's media on the Notion row's "Media" property: images as they are, each video as a GIF (`npm run media:gif -- <video> <out.gif>`). The Notion database is private, and the media is only ever there and in `reference/`.
+   - **If it was documented first,** turn its light file into a full one in the same file (`record: full`, plus `task:` and `thread:`), and update its existing row (its media is already there) rather than making a new one. Move its status from Documented to **Analysing**.
 4. **Write the recipe.** Work out how we should make it by looking at it and matching it against the catalogue, with the post's text as supporting evidence.
    - "Custom technique" is a valid answer.
    - Mark a library match **strong** only when its look has actually been seen, in our own frames or a demo the catalogue entry says was watched running. A match on description alone is a **guess**.
    - A library we don't know that looks like the best way is marked "to learn".
    - **Shortlist each part** (from 2026-12-03): 2–3 candidates from the "by need" table (`docs/libraries/by-need.md`), plus "write it ourselves". Then search the library entries' `tags` for the part's look and motion, using the words in `docs/libraries/TAGS.md`, and add any strong match the table missed. If none has been tried, search the registry directory for that need first. Mark which parts need a comparison, using the rules in DEFINITION.md, "Choosing which libraries make it 1:1".
-5. **The user has already chosen** (the main thread asks when they paste). If you're a background helper on a **document** job: set **Documented**, report a five-line summary to the main thread, and stop. If you're a reference's thread on **replicate or remix**: describe the piece to the user in plain words here, then carry on.
-   - (If no choice was given, ask: replicate, remix or document only?)
-   - **Document only:** set **Documented**, tell the main thread in one line, and stop. Any library marked "to learn" goes to Libraries without waiting.
-   - **Replicate or remix:** if a library is "to learn", or a part needs a comparison, ask Libraries, set **Waiting on Libraries**, and wait for its reply. Libraries writes the comparison result into the concept's recipe. Then set **Making** and carry on with [piece.md](piece.md), in this same thread.
-   - **A post with several concepts** (the user's rule, 2026-12-03): once you've split it, list the pieces in a line each and ask the user whether to make **all of them or only some**. Make the first one they choose here. For each other one, ask the main thread to start a thread for it, pointing at its concept file.
+5. **Then on to making.** Your card's task says replicate or remix: the main thread asked the user before starting you. If your card has no task, ask the main thread.
+   - Describe the piece to the user here in two or three plain lines.
+   - If a library is "to learn", or a part needs a comparison, ask Libraries, set **Waiting on Libraries**, and wait for its reply. Libraries writes the comparison result into the concept's recipe.
+   - Then carry on with [piece.md](piece.md), step 1, in this same thread.
 6. **Correct analyses in place.** When building shows the analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top.
 
 ## History: the first run (Lab Inbox, 2026-12-02)
-*History only, not instructions for you.*
-
-**Start with a known-answer test:** the kaolti toggle, https://x.com/kaolti/status/2119151022014894260. We already made it to the user's quality bar: the particle toggle, specified in `reference/particle-toggle/SPEC.md`.
-- Analyse it with the template, without reading the spec first.
-- Then compare your analysis with the spec. Anything the spec had that your analysis missed is a gap in the format.
-- Report the gaps to the main thread.
-- Mark it Documented and link the existing piece under "Made". It doesn't go to Making.
-
-**Then the user's five references, one at a time:**
-- https://x.com/a1x45h/status/2125954480701329717
-- https://x.com/dakshpixelup/status/2122713964056637514
-- https://x.com/dakshpixelup/status/2127364588459200705
-- https://x.com/Navedux/status/2119808000768741439
-- https://x.com/stoicdesignn/status/2127646050039267684
-
-**Earlier study notes exist for some of them.** The retired Atlas (`docs/studies/interaction-atlas.md`) studied a1x45h, stoicdesignn and both dakshpixelup posts frame by frame. Use those notes as a starting point, and re-check anything you take from them against the frames.
-
-**Report each one to the main thread.** For each of the five, send it a short summary in plain words:
-- what the piece is, and what makes it good;
-- the recipe;
-- what you marked structure and what feel;
-- anything you had to guess or invent.
-
-The user corrects them there. As soon as one analysis is corrected, ask the user the replicate, remix or document question for it straight away, without waiting for the other four. That way the format gets tested by building from it early.
+*History only, not instructions for you.* The Lab Inbox first analysed the kaolti toggle as a known-answer test against `reference/particle-toggle/SPEC.md`, then the user's five first-run posts, each summarised in the main thread and corrected there.
+The record is in [NOTES.md](../NOTES.md) ("The kaolti known-answer test") and in those posts' folders in `docs/references/`.
 
 ## Where you work
-As [README.md](README.md) says. You own your reference's folder in `docs/references/` and its grabbed media in `reference/x-*/`. The media is other people's work: keep it out of git and out of anything published.
+As [README.md](README.md) says. You own your reference's folder in `docs/references/` and its grabbed media in `reference/<folder>/`. The media is other people's work: keep it out of git and out of anything published.
 
 
 ## What the Lab Inbox learned (2026-12-02 to 12-03)
 Written by the Lab Inbox as it retired. It analysed the kaolti toggle and the five first-run posts (eight concepts), then corrected them from Making's builds. The measuring lessons themselves are rules in [docs/references/README.md](../references/README.md), "Measuring lessons"; this section is the method around them, and the traps.
 
 ### Grabbing
-- **Look before you grab.** Most posts the user has listed are already in `reference/x-<author>-<id>/` (`ls reference/`). `npm run reference` only re-fetches what's missing.
+- **The main thread has already grabbed it.** If you run `npm run reference` on a folder that exists, it refuses. Never delete a reference folder; use the one that's there.
 - **What the grab gives:** `source/media-N.mp4` (one per video in the post), `states/`, `transitions/`, `overview.png` (the whole clip at 4 fps), `MOTION.md` (its own rough segmentation) and `post.json` (the post's text, no date). Multi-video posts get `media-1/`, `media-2/` … folders. The states and transitions are a rough guide; your own sheets are better.
 - **Probe every clip first:** `node_modules/ffmpeg-static/ffmpeg.exe -hide_banner -i <clip>` gives the size, `fps`, `tbr` and whether there's an audio stream. None of the first six posts had audio.
 - **Quoted posts aren't grabbed.** A post that says "my take on this" (Navedux) is itself a remix of another post; say so in the post's README.
@@ -112,8 +92,8 @@ The user hasn't corrected an S/F mark yet; the main thread decided the first fiv
 Product and company names get a neutral stand-in of the same length (Haiku/Opus/Sonnet 5.5 → Ember/Nova/Cirrus 5.5). A brand the author invented for a poster ("Hypen") is still a wordmark, so it gets one too (Nexil). Tool names in body text (`bun install`, `next build`, github.com/acme) stay as written.
 
 ### Notion
-- **🤖 References** (the docs call it 🎞️; its icon is 🤖): database https://app.notion.com/p/42a2b168f27f8168aaf4cd762d3ffdbe, data source `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`. Fetch the data source first for the current properties and options.
-- **Options before rows.** Author and Libraries only accept existing options. **Don't add options yourself:** two threads editing an option list at once wipe each other's. The main thread adds the post's Author when it starts your thread; for anything else (a Libraries option), ask the main thread. For the record, it's done with `notion-update-data-source`, `ALTER COLUMN "Libraries" SET MULTI_SELECT('Motion':blue, …)` (or `SELECT` for Author), listing **every** existing option too, because omitted ones are deleted. As of 2026-12-03, Libraries holds Motion, Paper shaders, SmoothUI, textmode.js, d3 modules and Skecher UI; Author holds @kaolti, @a1x45h, @dakshpixelup, @Navedux and @stoicdesignn.
+- **🎞️ References** (in Notion its icon shows as 🤖; it's the same database): database https://app.notion.com/p/42a2b168f27f8168aaf4cd762d3ffdbe, data source `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`. Fetch the data source first for the current properties and options.
+- **Options before rows.** Author, Libraries and Looks only accept existing options. **Only the main thread edits option lists:** two threads editing one at once wipe each other's. The main thread adds the post's Author before it starts your thread; for anything else (a Libraries option), ask it. Fetch the data source for the current options.
 - **Creating a row:** `notion-create-pages` with parent `{"type":"data_source_id","data_source_id":"42a2b168-f27f-81a7-b6c2-000b394e6a29"}` and `allow_async: false`, so you get the page ID back. Multi-selects are JSON strings (`"[\"Dots\"]"`); the date is `date:Added:start` plus `date:Added:is_datetime: 0`.
 - **Keep it in step.** When a concept's one-liner, status or Libraries change in the file, update the row's "What it is", Status or Libraries too (`notion-update-page`, `update_properties`).
 - **Row IDs from the first run:** kaolti toggle `42a2b168-f27f-81e7-8b37-f332610ae8d1` · toast stack `42a2b168-f27f-8121-a152-f0931449d38a` · green terrain `42a2b168-f27f-8147-b7a9-f28d69bb0b37` · violet web `42a2b168-f27f-8162-8004-fd4467dcbf29` · orange lattice `42a2b168-f27f-8140-a621-e47bee986b04` · threat-map hero `42a2b168-f27f-8166-9019-cb8274cbb024` · butterfly `42a2b168-f27f-818c-ba8c-db281a6aab2c` · deployment deck `42a2b168-f27f-8117-85b9-f613be9e8fca`.
@@ -124,10 +104,10 @@ Product and company names get a neutral stand-in of the same length (Haiku/Opus/
   4. Put them all in the row's Media property: `[{"type":"file_upload","file_upload":{"id":"<id 1>"}}, …]`.
 
 ### Working from a worktree
-Follow [README.md](README.md), "Where you work": scripts and media in the main folder; file edits via your worktree (rebase on master first, commit by name, rebase again, fast-forward master).
+Follow [README.md](README.md), "Where you work": scripts and media in the main folder; file edits via your worktree and the git route.
 
-### The user's corrections, as checks
-Every correction to the first-run analyses came from a build, not from the user directly; each is now a check:
+### Corrections from the first builds, as checks
+Every correction to the first-run analyses came from a build; each is now a check:
 - Drag, hover and pointer-following missed (toggle drag, toast hover fan). Look for every input in the clip.
 - Invented motion (toast press sink) where the tool couldn't measure. Write "not measured".
 - Timings from low-rate sheets (terrain flashes) or unresampled frames (toast ring, ~2.2× slow). Count on resampled full-rate frames.

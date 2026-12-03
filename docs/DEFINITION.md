@@ -10,7 +10,7 @@ The definition of what Interaction Lab needs to do, built up from two angles:
 
 **Grows as we go.** You don't yet know everything this lab will make (2026-12-02), so new moments get added as they happen, and the first runs through the flow will change this file.
 
-**Status:** first version, 2026-12-02.
+**Status:** first version 2026-12-02, last changed 2026-12-03.
 
 ---
 
@@ -107,7 +107,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 ## Areas
 
 ### Where you paste
-- In the main thread. It starts a thread for each reference, which analyses, documents, asks and, if you choose, makes it. *(2026-12-03; the Lab Inbox thread is retired and stays open until you archive it.)*
+- In the main thread. It asks document, replicate or remix. A reference to document is saved by a background helper, with no thread; one to replicate or remix gets its own thread, which analyses it and makes it. *(2026-12-03; the Lab Inbox thread is retired and stays open until you archive it.)*
 
 ### The reference library
 - Every analysed reference goes in.
@@ -130,8 +130,8 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - **Where it lives:** in this project, with each reference's analysis, frames and media ([references/](references/README.md)). A Notion database mirrors it for you. *(Option B of Claude's two, picked 2026-12-02.)*
 - **The Notion database:** a new library in your Second Brain, under Work, next to Resources and Websites, so other projects can use it too. It shows a row per concept, filtered by kind, drawn with, material, motion feel, libraries, author and status. *(Picked 2026-12-02.)*
 - **You can see where every piece is.** Each concept's status in Notion changes as it moves between threads: Analysing → Waiting on Libraries → Documented → To replicate or To remix → Making → In review → Replicated or Remixed. *(Agreed 2026-12-02.)*
-- **The first five are checked by you.** Each analysis comes to the main thread as a short summary: what the piece is, what makes it good, the recipe, what was marked structure and what feel, and anything guessed. You correct it, and the corrections go back into the format. The format counts as right once your corrections stop being about the format itself. *(Option A, 2026-12-02.)*
-- **What goes in first:** your hand-picked set ([references/hand-picked.md](references/hand-picked.md)), through the inbox, as the test of the analysis format. Once the format is right, the other references follow, with the pieces already rebuilt linked as what was made from them. *(Option C of Claude's three, picked 2026-12-02.)*
+- *(History.)* **The first five were checked by you.** Each analysis came to the main thread as a short summary, and your corrections went back into the format. *(Option A, 2026-12-02.)*
+- *(History.)* **What went in first:** your hand-picked set ([references/hand-picked.md](references/hand-picked.md)), through the Lab Inbox, as the test of the analysis format. The other references follow, with the pieces already rebuilt linked as what was made from them. *(Option C of Claude's three, picked 2026-12-02.)*
 
 ### Making a piece
 - **Each piece gets its own thread** (from 2026-12-03; the single Making thread is retired, its knowledge written into [briefs/piece.md](briefs/piece.md)). It's the same thread that analysed the reference, opened from the main thread's card when you pasted it. As many piece threads can run at once as you like. *(Your idea and decisions, 2026-12-03.)*
@@ -149,7 +149,7 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - It explores everything, whatever the licence. Nothing is published as code: the output is clips.
 - The catalogue it has built so far carries on.
 - **You can browse it** in a 📚 Libraries database in your Second Brain, under Work, mirrored from the catalogue (the files stay the master copy). *(Option A, 2026-12-02.)*
-- **It covers the whole shadcn registry directory,** all 631 registries, not only what your references call for. Only the ones relevant to the lab get catalogued, with full entries; the rest are skipped. *(Corrected by you, 2026-12-02.)* Requests from the Lab Inbox and piece threads still come first. *(Your direction, 2026-12-02.)*
+- **It covers the whole shadcn registry directory,** all 631 registries, not only what your references call for. Only the ones relevant to the lab get catalogued, with full entries; the rest are skipped. *(Corrected by you, 2026-12-02.)* Requests from piece threads still come first. *(Your direction, 2026-12-02.)*
 - **You study the libraries too** (2026-12-03), so the Notion database has a view for each category.
 - **What each library records** (agreed 2026-12-03): eight fields, the same in the files and in Notion: Name, Use it for, Category (one or two types; sets its views), Tags (5 to 12, from a shared tag list; what the agents search), Tried by us, Made with it (links to finished pieces), Link, Price. The written text under them in the file is the page you see when you open the row: what it is, how to recognise it, what it can and can't do (each point marked seen or read), what we tried, and "not this" after a lost comparison. No verdict, still or licence field. Which library to use for each job lives in one "by need" page, pinned beside the database. The files are the master; Notion only copies from them. Plan: [briefs/libraries-fields-plan.md](briefs/libraries-fields-plan.md).
 - **It decides by comparing.** For each need the references keep calling for (dot and pixel fields, toast and card stacks, glyph fields and so on), it tries the look-alikes side by side and records which to use and why, in a "by need" table. Its "how to recognise it" notes only describe what can be seen on screen. *(Your yes to the evaluator's advice, 2026-12-03.)*

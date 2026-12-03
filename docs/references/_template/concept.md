@@ -149,6 +149,12 @@ At a glance, from the marks above.
 
 *(Empty until something is made.)*
 
+### Handover
+<!-- The piece thread's state, what's still different and the exact next step; written when building starts, updated every round. -->
+
+### Verdict log
+<!-- Every gate's verdict and every user verdict, dated, newest last. -->
+
 ### <YYYY-MM-DD>: <replica or remix>, <link to the artifact>
 - **Matched:** <what came out as it should>
 - **Fell short:** <what didn't, and how far off>
