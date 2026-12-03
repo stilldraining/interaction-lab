@@ -60,6 +60,12 @@ Tried on 3 December 2026 in Next 16.4 and React 19.3. We fetched seven items fro
 
 `app/lab/ns-ui/`, at http://localhost:3010/lab/ns-ui: the seven items in a grid at their defaults, with seven days of sample data in the chart and the hero full width below.
 
+A comparison build, 3 December 2026: `app/lab/compare/glyph/ns-ui/`, three `AsciiDitherMedia` layers fed a per-cell mask.
+
+## Not this
+
+- **For a glyph field of geometric marks** ([glyph-field comparison](comparisons/glyph-fields.md), 4th of 5, 3/10). `background-ascii-dither` draws only its ASCII ramp (`.:-=+*#%@`), in one colour per instance with alpha tied to brightness. There are no squares or brackets, and pink and teal come out dim and off-hue.
+
 ## When to reach for it
 
 - **A text-mode or print-texture field behind something:** background-ascii-caustics, or background-ascii-dither for a pointer-reveal. Compare with [textmode.js](textmode-js.md), which gives glyph-level control, and [Paper shaders](paper-shaders.md), which give GPU dither.

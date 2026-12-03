@@ -6,10 +6,10 @@ licence: MIT
 cost: free
 layers: [motion, field, 3d]
 install: null
-status: candidate
-verdict: try
+status: tried
+verdict: watch
 good_for: [character field backgrounds, dot-matrix WebGL globe, orbit and ripple graphics, scramble text decode]
-tried_on: null
+tried_on: 2026-12-03
 example: null
 ---
 
@@ -21,9 +21,13 @@ Yi UI by Travins (as the repo owner), a Chinese-first line-grid React component 
 
 ## How to recognise it
 
-- **On screen:** Hairline borders, full-width grid lines, rulers and cross marks at intersections; square bar-style controls; concentric orbits and ripples; a dotted globe.
-- **Gives it away:** The line-grid layout primitive with tick-ruler bands, the `bar-` control family, and Chinese-language item descriptions and number or region components.
-- **From its own demos** (read from its pages, not seen running): https://yiui.dev
+- **On screen** (glyph-field, seen in a comparison build on 3 December 2026): small, thin geometric font glyphs (■ □ ⌜ ╱ ·) scattered evenly at random across a non-square cell grid. Each glyph has its own random dimness, so the field reads as faint confetti or digital rain, with a few bright squares.
+- **Gives it away:**
+  - A uniform random scatter with no strands or shapes.
+  - Every mark at a different brightness.
+  - Cells taller than they are wide.
+- **Not seen yet:** its globe, orbit, ripple and scramble-text items.
+- **Our frames:** `app/lab/compare/glyph/yiui/` (comparison build).
 
 ## What it can do, and what it can't
 
@@ -36,7 +40,11 @@ From its site, repo and registry index, Second look (3 December 2026). **Not tri
 
 ## What we made with it
 
-Nothing yet. Found in the shadcn registry directory pass (`@yiui`).
+A comparison build, 3 December 2026: `app/lab/compare/glyph/yiui/` (`glyph-field` with `flow-tone`).
+
+## Not this
+
+- **For a glyph field with structure** ([glyph-field comparison](comparisons/glyph-fields.md), last of 5, 2/10). Its `glyph-field` picks lit cells uniformly at random (a seeded LCG) with no mask or noise input. It gives each glyph a random 18–73% opacity, fixes cells at 1.2 × 1.65 of the font size, and runs on its own clock.
 
 ## When to reach for it
 

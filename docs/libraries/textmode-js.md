@@ -95,6 +95,10 @@ HUD tags and labels are DOM overlays. Convert a cell to pixels with `(gx + cols 
 - **Knobs:** `?font=bundled` compares UrsaFont, and `?size=44` makes glyphs big enough to check by eye.
 - **How close:** the structure reads like the reference, but Departure Mono's glyphs are thinner and smaller in their cells than the reference's chunky 16 px squares. A bolder pixel font, or drawing the shapes in GLSL, would get closer.
 
+## Not this
+
+- **For a glyph field whose marks are geometric shapes** (squares, outlined squares, brackets, hatching), as in [the glyph-field comparison](comparisons/glyph-fields.md) against the violet glyph web, 3 December 2026. It came 2nd (5/10) to our own Canvas 2D. It had the best web and shimmer, but its marks are font glyphs: the bundled font draws ■ □ ┌ ▒ as cut-corner blocks, so brackets became the letters r, 7, L and J and hatching became checker tiles. It wins only with a font whose glyphs are exactly those shapes.
+
 ## When to reach for it
 
 - **Any glyph or ASCII field** beyond a few thousand cells, or one that needs per-cell logic every frame. Use the material shader path once it gets big.

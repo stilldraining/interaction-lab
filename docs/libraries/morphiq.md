@@ -7,7 +7,7 @@ cost: 22 items free; Pro $74 lifetime or $45 a year
 layers: [field, material, motion]
 install: null
 status: candidate
-verdict: try
+verdict: watch
 good_for: [cursor-reactive ASCII field, CMYK halftone with a loupe, caustic surface, error-diffusion bitmap dither, CRT channel switch over live DOM, focus peaking and brushed metal]
 tried_on: null
 example: null
@@ -21,9 +21,10 @@ example: null
 
 ## How to recognise it
 
-- **On screen:** print and optics effects: black-and-white halftone dot fields of varying dot size, CMYK halftone with a magnifying loupe, caustic light, ASCII that scrambles around the cursor, CRT channel switches.
-- **Gives it away:** newsprint-style halftone (round dots that grow and shrink with tone), and physical-optics language (focus peaking, brushed metal).
-- **From its own demos** (seen in the browser, 2 December 2026): https://morphiq.prathampatel.design
+- **On screen:** not seen. We read the source of its glyph and dither items but didn't run them (they need GSAP).
+  - `ascii-field`: a dim grid of one character with a bright scrambling disc that follows the cursor.
+  - `bitmap-noise`: one-colour 1-bit dither islands.
+- **Gives it away:** not known from a clip yet.
 
 ## What it can do, and what it can't
 
@@ -37,6 +38,10 @@ From its site, repo and registry index, 2 December 2026. **Not tried yet.**
 ## What we made with it
 
 Nothing yet. Candidate from the shadcn registry index (`@morphiq`), passed on by the main thread.
+
+## Not this
+
+- **For a glyph or dither field driven by data** ([glyph-field comparison](comparisons/glyph-fields.md), ruled out at screening, 3 December 2026). `ascii-field` and `bitmap-noise` need GSAP, which isn't in the project and which we rejected. Neither takes per-cell input: one draws one-colour ASCII that scrambles only under the cursor, the other one-colour 1-bit noise.
 
 ## When to reach for it
 
