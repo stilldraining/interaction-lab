@@ -44,7 +44,7 @@ A **concept** is one thing someone could make and use on its own: a component, a
   - **measured:** from the analyser, picked from a frame, or counted from frames;
   - **estimated:** judged by eye;
   - **invented:** the clip doesn't show it, so it was made up (behaviour a real control needs, for example).
-- **Sizes are at 1×.** Note the clip's scale first (most are 2×), then give every size as CSS pixels at 1×.
+- **Sizes are at 1×.** Note the clip's scale first (don't assume 2×: most clips are zoomed screen recordings; see analyse.md, "Choosing the scale"), then give every size as CSS pixels at 1×.
 - **Measuring lessons from the first replica** (a1x45h, 2026-12-02):
   - **Count short events in frames.** Count them at the clip's full frame rate, never as a guess in milliseconds. A one-frame pop is one frame.
   - **Measure displacements, don't eyeball them.** If the tools can't track something (a low-contrast edge, for example), write "not measured" rather than an estimate.
@@ -86,7 +86,7 @@ The status moves through these in order, and Notion shows it as it changes (agre
 | Analysing | The reference's thread is breaking it down | That thread |
 | Waiting on Libraries | The reference's thread needs a library learned or found first | Libraries |
 | Documented | Analysed and saved, nothing more asked | no one |
-| To replicate / To remix | You chose to make it; its thread card is waiting for your click | The piece's thread |
+| To replicate / To remix | You chose to make it; its thread is waiting on Libraries or about to start building | The piece's thread |
 | Making | The piece's own thread is working on it | The piece's thread |
 | In review | The piece's thread thinks it's ready; you're judging it in the piece's own thread | You |
 | Replicated / Remixed | You approved it; "Made" links to the artifact | no one |

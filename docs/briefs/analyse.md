@@ -3,10 +3,12 @@
 Until 2026-12-03 this was the Lab Inbox's brief. Now **each reference gets its own thread**, started by the main thread when the user pastes it, and that thread analyses the reference itself, then makes it if the user chooses. Follow this guide for the analysis, then [piece.md](piece.md) for the making. The Lab Inbox is retired.
 
 ## Read first
+0. **Run every script from the main folder** (`cd C:/Users/Jack/Documents/Code/ui-interaction-replicator && npm run …`), so grabbed media lands in the main folder's `reference/`, not your worktree (README, "Where you work").
 1. [README.md](README.md): the rules every thread follows.
 2. [DEFINITION.md](../DEFINITION.md), especially "You paste a reference", "The reference library" and the moments about libraries.
 3. [docs/references/README.md](../references/README.md) and both templates in `docs/references/_template/`: what you write, the tags, the statuses and the Notion mirror.
-4. [docs/libraries/by-need.md](../libraries/by-need.md), [docs/libraries/TAGS.md](../libraries/TAGS.md) and the entries they point at: what you match the reference against.
+4. One finished analysis as a model, e.g. `docs/references/kaolti-2119151022014894260/pixel-day-night-toggle.md`.
+5. [docs/libraries/by-need.md](../libraries/by-need.md), [docs/libraries/TAGS.md](../libraries/TAGS.md) and the entries they point at: what you match the reference against.
 
 ## The analysis
 The user pasted a reference: an X post, a video or an image. Then:
@@ -19,7 +21,7 @@ The user pasted a reference: an X post, a video or an image. Then:
    - "Custom technique" is a valid answer.
    - Mark a library match **strong** only when its look has actually been seen, in our own frames or a demo the catalogue entry says was watched running. A match on description alone is a **guess**.
    - A library we don't know that looks like the best way is marked "to learn".
-   - **Shortlist each part** (from 2026-12-03): 2–3 candidates from the "by need" table (`docs/libraries/by-need.md` once Libraries has moved it; until then the README), plus "write it ourselves". Then search the library entries' `tags` for the part's look and motion, using the words in `docs/libraries/TAGS.md`, and add any strong match the table missed. If none has been tried, search the registry directory for that need first. Mark which parts need a comparison, using the rules in DEFINITION.md, "Choosing which libraries make it 1:1".
+   - **Shortlist each part** (from 2026-12-03): 2–3 candidates from the "by need" table (`docs/libraries/by-need.md`), plus "write it ourselves". Then search the library entries' `tags` for the part's look and motion, using the words in `docs/libraries/TAGS.md`, and add any strong match the table missed. If none has been tried, search the registry directory for that need first. Mark which parts need a comparison, using the rules in DEFINITION.md, "Choosing which libraries make it 1:1".
 5. **The user has already chosen** (the main thread asks when they paste). If you're a background helper on a **document** job: set **Documented**, report a five-line summary to the main thread, and stop. If you're a reference's thread on **replicate or remix**: describe the piece to the user in plain words here, then carry on.
    - (If no choice was given, ask: replicate, remix or document only?)
    - **Document only:** set **Documented**, tell the main thread in one line, and stop. Any library marked "to learn" goes to Libraries without waiting.
@@ -28,6 +30,7 @@ The user pasted a reference: an X post, a video or an image. Then:
 6. **Correct analyses in place.** When building shows the analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top.
 
 ## History: the first run (Lab Inbox, 2026-12-02)
+*History only, not instructions for you.*
 
 **Start with a known-answer test:** the kaolti toggle, https://x.com/kaolti/status/2119151022014894260. We already made it to the user's quality bar: the particle toggle, specified in `reference/particle-toggle/SPEC.md`.
 - Analyse it with the template, without reading the spec first.
@@ -110,7 +113,7 @@ Product and company names get a neutral stand-in of the same length (Haiku/Opus/
 
 ### Notion
 - **🤖 References** (the docs call it 🎞️; its icon is 🤖): database https://app.notion.com/p/42a2b168f27f8168aaf4cd762d3ffdbe, data source `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`. Fetch the data source first for the current properties and options.
-- **Options before rows.** Author and Libraries only accept existing options. Add a new one with `notion-update-data-source`, `ALTER COLUMN "Libraries" SET MULTI_SELECT('Motion':blue, …)` (or `SELECT` for Author), listing **every** existing option too, because omitted ones are deleted. As of 2026-12-03, Libraries holds Motion, Paper shaders, SmoothUI, textmode.js, d3 modules and Skecher UI; Author holds @kaolti, @a1x45h, @dakshpixelup, @Navedux and @stoicdesignn.
+- **Options before rows.** Author and Libraries only accept existing options. **Don't add options yourself:** two threads editing an option list at once wipe each other's. The main thread adds the post's Author when it starts your thread; for anything else (a Libraries option), ask the main thread. For the record, it's done with `notion-update-data-source`, `ALTER COLUMN "Libraries" SET MULTI_SELECT('Motion':blue, …)` (or `SELECT` for Author), listing **every** existing option too, because omitted ones are deleted. As of 2026-12-03, Libraries holds Motion, Paper shaders, SmoothUI, textmode.js, d3 modules and Skecher UI; Author holds @kaolti, @a1x45h, @dakshpixelup, @Navedux and @stoicdesignn.
 - **Creating a row:** `notion-create-pages` with parent `{"type":"data_source_id","data_source_id":"42a2b168-f27f-81a7-b6c2-000b394e6a29"}` and `allow_async: false`, so you get the page ID back. Multi-selects are JSON strings (`"[\"Dots\"]"`); the date is `date:Analysed:start` plus `date:Analysed:is_datetime: 0`.
 - **Keep it in step.** When a concept's one-liner, status or Libraries change in the file, update the row's "What it is", Status or Libraries too (`notion-update-page`, `update_properties`).
 - **Row IDs from the first run:** kaolti toggle `42a2b168-f27f-81e7-8b37-f332610ae8d1` · toast stack `42a2b168-f27f-8121-a152-f0931449d38a` · green terrain `42a2b168-f27f-8147-b7a9-f28d69bb0b37` · violet web `42a2b168-f27f-8162-8004-fd4467dcbf29` · orange lattice `42a2b168-f27f-8140-a621-e47bee986b04` · threat-map hero `42a2b168-f27f-8166-9019-cb8274cbb024` · butterfly `42a2b168-f27f-818c-ba8c-db281a6aab2c` · deployment deck `42a2b168-f27f-8117-85b9-f613be9e8fca`.
@@ -121,7 +124,7 @@ Product and company names get a neutral stand-in of the same length (Haiku/Opus/
   4. Put it in the row's Still property: `[{"type":"file_upload","file_upload":{"id":"<file_upload_id>"}}]`.
 
 ### Working from a worktree
-If your session opened in a worktree, the app's Write hook refuses writes to the main folder, even after folder access is granted, and `change_directory` is refused. Absolute paths through other tools may work (the piece-thread test found they did). If writes are blocked, write in your worktree, starting from the main folder's latest copy of each file (copy it over first, so you don't overwrite newer work), commit by name, and ask the main thread to bring the commit across.
+Follow [README.md](README.md), "Where you work": scripts and media in the main folder; file edits via your worktree (rebase on master first, commit by name, rebase again, fast-forward master).
 
 ### The user's corrections, as checks
 Every correction to the first-run analyses came from a build, not from the user directly; each is now a check:

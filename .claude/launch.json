@@ -30,40 +30,12 @@
       "port": 3010
     },
     {
-      "name": "next-dev-making",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
-        "run",
-        "dev",
-        "--",
-        "-p",
-        "3020"
-      ],
-      "port": 3020
-    },
-    {
       "name": "export-preview",
       "runtimeExecutable": "node",
       "runtimeArgs": [
         "C:/Users/Jack/Documents/Code/ui-interaction-replicator/scripts/serve-export.mjs"
       ],
       "port": 3021
-    },
-    {
-      "name": "next-dev-inbox",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "C:/Users/Jack/Documents/Code/ui-interaction-replicator",
-        "run",
-        "dev",
-        "--",
-        "-p",
-        "3030"
-      ],
-      "port": 3030
     },
     {
       "name": "piece-slot-1",

@@ -8,11 +8,12 @@ drawn_with: []
 material: []
 motion_feel: []
 libraries: []
-status: Documented
+status: Analysing
 made: []
 analysed: YYYY-MM-DD
 thread:      # the piece thread's session ID, filled in by that thread when it starts
-slot:        # its dev-server slot, e.g. piece-slot-1, filled in by that thread
+slot:        # its dev-server slot, e.g. piece-slot-1, filled in by that thread when building starts (none until then)
+task:        # replicate, remix or document: the user's choice
 ---
 
 # <Concept name>
