@@ -59,7 +59,9 @@ void main() {
   vec3 inTop = vec3(0.52, 0.34, 0.56), pkTop = vec3(0.46, 0.32, 0.39), outTop = vec3(0.48, 0.14, 0.34);
   vec3 cin = mix(inLow, inTop, up), cpk = mix(pkLow, pkTop, up), cout = mix(outLow, outTop, up);
   vec3 tint = x < 0.0 ? mix(cin, cpk, smoothstep(-36.0, 0.0, x)) : mix(cpk, cout, smoothstep(0.0, 26.0, x));
-  vec3 band = tint * level;
+  // Born small and dark: the band only emerges as the ring grows (the clip shows a
+  // dark speckled haze for its first few frames).
+  vec3 band = tint * level * smoothstep(40.0, 170.0, u_radius);
   // The interior keeps a faint cool cast.
   band += vec3(0.008, 0.014, 0.022) * step(x, 0.0);
   band *= u_fade;

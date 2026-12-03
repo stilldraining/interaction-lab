@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from "react"
 // push sits relative to the wavefront (in units of the radius). In the clip the
 // content just outside the band is pushed outward and sheared along it: the title's
 // end curves up, the badge turns ~−8°. So the push is partly tangential.
-const push = 8
-const shear = 0.55 // tangential share of the push
+const push = 5
+const shear = 0.35 // tangential share of the push
 const profile = { start: 0.98, peak: 1.1, end: 1.45 }
 
 // The displacement map, drawn once: a ring at radius 64 in a 256 px square, each

@@ -5,6 +5,10 @@
 //
 // Frame 1 is the first frame at or after --from. Use the same --fps for the piece
 // (npm run frames:piece) so frame N on both sides is the same moment.
+//
+// Frames are always resampled to a steady --fps (default 54). Without that, ffmpeg
+// pads a variable-frame-rate clip up to its timebase (120 for X's MP4s), writing
+// ~2.2 files per real frame, and every frame count comes out ~2.2× too slow.
 
 import { execFileSync } from "node:child_process"
 import { mkdirSync } from "node:fs"
@@ -21,7 +25,7 @@ if (!video || !out || !args.includes("--from")) {
 }
 const from = Number(opt("--from"))
 const to = Number(opt("--to", from + 1))
-const fps = opt("--fps")
+const fps = opt("--fps", "54")
 const crop = opt("--crop")
 mkdirSync(out, { recursive: true })
 const filters = [fps && `fps=${fps}`, crop && `crop=${crop}`].filter(Boolean).join(",")

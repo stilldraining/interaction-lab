@@ -46,11 +46,12 @@ export const depth = (d: number, fanned: boolean, tilt: number) => {
 export const settle = { type: "tween", duration: 0.18, ease: [0.25, 0.1, 0.25, 1] } as const
 
 // Skip: no press state. From the click the card falls with an ease-in (36 video px
-// in ~0.37 s), then drops fast and dissolves (to ~115 px, −1.5°, heavy blur) in
-// ~0.11 s, staying on top. The next card eases down from its place behind into the
-// front over ~0.35 s, its content fading in. Measured on three Skips.
-export const skipFall = { slow: 0.37, slowY: 21.6, fast: 0.11, y: 69, rotate: -1.5, blur: 12 }
-export const skipArrive = { duration: 0.35, contentDelay: 0.05, contentFade: 0.2 }
+// in ~10 frames, 0.185 s), then drops fast and dissolves (to ~115 px, −1.5°, heavy
+// blur) in ~2 frames, staying on top. The next card eases down from its place behind
+// into the front over ~14 frames (0.26 s), its content fading in. Measured on three
+// Skips at a true 54 fps.
+export const skipFall = { slow: 0.185, slowY: 21.6, fast: 0.05, y: 69, rotate: -1.5, blur: 12 }
+export const skipArrive = { duration: 0.26, contentDelay: 0.02, contentFade: 0.2 }
 
 // The Done pill: on the click it squeezes like goo (141 → 107 video px across over
 // ~190 ms, its outline wobbling, its label squashed with it) while the whole card's
@@ -60,11 +61,11 @@ export const skipArrive = { duration: 0.35, contentDelay: 0.05, contentFade: 0.2
 export const squeeze = { duration: 0.19, scaleX: 0.76, scaleY: 0.94, wobble: 5, pull: 9 }
 export const greyBeat = 0.037
 
-// The ring's radius follows the clip's law exactly: r ≈ 590 · √t CSS px from the
-// burst (r² = 248² + 17,939 · frame in video px, the same on four Dones). It reaches
-// the far corner ~0.4 s in, then fades at the corner over ~0.13 s.
+// The ring's radius follows the clip's law: r ≈ 886 · √t CSS px from the burst
+// (r² grows ~40,000 video px² per frame at a true 54 fps, the same on four Dones).
+// It reaches the far corner ~0.19 s in, then fades at the corner over ~0.13 s.
 export const ring = {
-  k: 590,
+  k: 886,
   fadeAfterCorner: 0.13,
   // The Done state behind the band: blurred near it, sharp further in, the lag
   // closing as the ring finishes.
