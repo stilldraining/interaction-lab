@@ -124,6 +124,9 @@ export function DeploymentDeck() {
     if (first) timers.push(setTimeout(() => setPhase("running"), timing.pending * 1000))
     let at = 0
     stages.forEach((st, i) => {
+      // A failing run stops at Building: schedule nothing after it (a delay of
+      // Infinity overflows and fires at once).
+      if (!Number.isFinite(at)) return
       const seconds = st.seconds + (first && i === 0 ? timing.lead : 0)
       const startAt = at
       timers.push(
