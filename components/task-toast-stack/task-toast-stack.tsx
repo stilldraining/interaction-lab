@@ -70,7 +70,7 @@ export function TaskToastStack() {
     setLastExit(kind)
     setIndex((i) => i + 1)
     // Live (and its Done pill lit) once the new card has settled.
-    const settled = kind === "skip" ? skipFall.slow + 0.09 : doneArrive.move + 0.1
+    const settled = kind === "skip" ? skipFall.slow + 0.06 : doneArrive.move + 0.05
     setTimeout(() => setBusy(false), settled * 1000)
   }
 

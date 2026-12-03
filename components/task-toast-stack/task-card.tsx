@@ -168,9 +168,9 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
     animate(settleIn, 1, { delay: sCorner, duration: ring.settleIn, ease: "easeOut" })
     // The badge blooms in once the band has passed it.
     const sBadge = (Math.hypot(x - 39, y - 39) / ring.k) ** 2
-    animate(badgeBlur, 0, { delay: Math.max(sBadge, sCorner), duration: 0.08, ease: "easeOut" })
+    animate(badgeBlur, 0, { delay: Math.max(sBadge, sCorner) - 0.03, duration: 0.08, ease: "easeOut" })
     // The sharp layer catches up with the band only as the ring clears the card.
-    animate(lag, 0, { delay: sCorner - 0.02, duration: 0.09, ease: "easeOut" })
+    animate(lag, 0, { delay: sCorner - 0.045, duration: 0.09, ease: "easeOut" })
     // Leftover specks drift out, slowing, and thin.
     animate(spread, specks.spread, { delay: sCorner * 0.6, duration: specks.drift + sCorner * 0.4, ease: "easeOut" })
     const speckLife = sEnd + specks.linger + doneHold
@@ -229,15 +229,19 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
       >
         <span aria-hidden className="absolute inset-0" style={phase === "squeeze" || phase === "grey" ? { filter: `url(#${gooId})` } : undefined}>
           {/* The pill's face: off-white, white on hover; grey; then the dark hole with a pink halo */}
-          <span
+          {/* Squeezed, the capsule rounds out into an ellipse. */}
+          <motion.span
+            initial={false}
+            animate={{ borderRadius: phase === "open" ? squeeze.capsule : squeeze.ellipse }}
+            transition={phase === "squeeze" ? { duration: squeeze.duration * 0.6, ease: "easeOut" } : { duration: 0 }}
             className={
               phase === "orb" || phase === "ring"
-                ? "absolute inset-0 rounded-full bg-[#121114]/80 blur-[6px]"
+                ? "absolute inset-0 bg-[#121114]/80 blur-[6px]"
                 : phase === "squeeze"
-                  ? "absolute inset-0 rounded-full bg-white"
+                  ? "absolute inset-0 bg-white"
                   : phase === "grey"
-                  ? "absolute inset-0 rounded-full bg-[radial-gradient(circle,#2a292c_0%,#7d7c80_55%,#a6a5a9_100%)] blur-[1.5px]"
-                  : `absolute inset-0 rounded-full bg-toast-done transition-colors duration-75 ${hoverReady && live ? "group-hover:bg-white" : ""}`
+                  ? "absolute inset-0 bg-[radial-gradient(circle,#2a292c_0%,#7d7c80_55%,#a6a5a9_100%)] blur-[1.5px]"
+                  : `absolute inset-0 bg-toast-done transition-colors duration-75 ${hoverReady && live ? "group-hover:bg-white" : ""}`
             }
           />
           <span className={phase === "orb" || phase === "ring" ? "hidden" : phase === "grey" ? "relative flex size-full items-center justify-center gap-[6px] opacity-60 blur-[1px]" : "relative flex size-full items-center justify-center gap-[6px]"}>

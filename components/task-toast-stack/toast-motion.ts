@@ -61,7 +61,16 @@ export const skipArrive = { duration: 0.26, contentDelay: 0.02, contentFade: 0.2
 // content is pulled toward it (up to ~15 video px). Then a grey beat inside a dotted
 // ring of specks (~2 frames), then a dark "black hole" pill inside ~30 specks with
 // a faint pink halo, at which the ring is born.
-export const squeeze = { duration: 0.185, scaleX: 0.76, scaleY: 1.03, pull: 6, wobble: 4 } // 9–11 frames; 126 → 103 video px across its middle row
+export const squeeze = {
+  duration: 0.185,
+  scaleX: 0.76,
+  scaleY: 0.9,
+  pull: 6,
+  wobble: 4,
+  // The face's corners: a capsule at rest, a full ellipse squeezed (pill 85 × 33).
+  capsule: "16.5px / 16.5px",
+  ellipse: "42.5px / 16.5px",
+} // 9–11 frames; 126 → 103 video px across its middle row
 export const greyBeat = 0.018
 // Then ~2 frames of a round dark orb in a spray of specks with a faint rainbow halo.
 export const orbBeat = 0.018
