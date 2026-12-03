@@ -548,7 +548,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
    - **The description is checked** against a short list before publishing (what it is, how it's built, which libraries, the link to the original post; nothing about licences), and the round number is added automatically. No reference videos or images on the page.
    - **"What's still different"** goes in a short section at the bottom of the artifact page (settles the step 7 / step 9 question: the message to you stays one line plus two links).
    - **Every publish is a new artifact, titled "<Piece> (round N)"; nothing is ever republished.** Every published version counts as a round, pulled-back ones included; the numbers just keep going up. Artifacts start private.
-   - **Before telling you it's ready, Main opens the new page in your Chrome** to check it works in the real viewer, so a broken page never reaches you. If your Chrome can't be reached, it still comes to you, marked "not checked in the viewer".
+   - **Before telling you it's ready, Main opens the new page in the built-in browser (or your Brave, when the piece doesn't preview well there)** to check it works in the real viewer, so a broken page never reaches you. If your Chrome can't be reached, it still comes to you, marked "not checked in the viewer".
    - **If publishing fails:** you get one line, "Couldn't publish <piece>: <reason>", and the piece goes back to building.
    - **Links live in one place,** the piece's record, mirrored to Notion with every round.
    - **Not done at this step (told once):** pieces are only built and checked in desktop Chrome at one size; 3D/splat pieces (Last Signal) can't be published yet; the MP4 for X isn't made here; the butterfly's wing and the terrain's map, copied from the original clips, appear on their published pages (only matters if you share an artifact).
@@ -643,4 +643,4 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 
 **Can wait:** old copies of the project left behind, archiving Making (your call), about 357 MB of old build folders, the old frame folders.
 
-**Open questions for you:** (1) ~~the deck's unsaved fix~~ **included** ("include it. I don't even know why you need me to ask"; a bug fix is Main's call); (2) which browser Main's check uses: Chrome or Brave? (3) keep the overview page, or let Notion replace it?
+**Open questions for you:** (1) ~~the deck's unsaved fix~~ **included** ("include it. I don't even know why you need me to ask"; a bug fix is Main's call); (2) ~~which browser~~ **the browser built into the Claude app when it can; your Brave (with the Claude in Chrome extension, added and connected 2026-12-03) when a piece doesn't preview well in the built-in one** ("we want to use the browser built in when we can. It's just that some of the libraries don't preview well in the inside Claude app browser"); (3) keep the overview page, or let Notion replace it?
