@@ -11,6 +11,8 @@ libraries: []
 status: Documented
 made: []
 analysed: YYYY-MM-DD
+thread:      # the piece thread's session ID, filled in by that thread when it starts
+slot:        # its dev-server slot, e.g. piece-slot-1, filled in by that thread
 ---
 
 # <Concept name>
