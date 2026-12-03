@@ -316,7 +316,13 @@ const out = path.resolve("showcase/media", `${name}.mp4`)
 const workDir = await mkdtemp(path.join(tmpdir(), "record-"))
 
 // Edge ships with Windows, so no Playwright browser download is needed. Override with RECORD_BROWSER.
-const browser = await chromium.launch({ channel: process.env.RECORD_BROWSER ?? "msedge" })
+// RECORD_ANGLE=vulkan renders on the GPU through Vulkan. Headless Edge otherwise uses
+// Direct3D 11, where a heavy shader can take minutes to compile, so it never records.
+const angle = process.env.RECORD_ANGLE
+const browser = await chromium.launch({
+  channel: process.env.RECORD_BROWSER ?? "msedge",
+  args: angle ? [`--use-angle=${angle}`, "--enable-gpu", "--ignore-gpu-blocklist"] : [],
+})
 try {
   const page = await browser.newPage({
     viewport: recipe.viewport ?? { width: 480, height: 480 },

@@ -38,7 +38,13 @@ const frameMs = 1000 / fps
 const url = /^https?:|^file:/.test(target) ? target : pathToFileURL(path.resolve(target)).href
 
 mkdirSync(out, { recursive: true })
-const browser = await chromium.launch({ channel: process.env.RECORD_BROWSER ?? "msedge" })
+// RECORD_ANGLE=vulkan renders on the GPU through Vulkan. Headless Edge otherwise uses
+// Direct3D 11, where a heavy shader can take minutes to compile, so it never records.
+const angle = process.env.RECORD_ANGLE
+const browser = await chromium.launch({
+  channel: process.env.RECORD_BROWSER ?? "msedge",
+  args: angle ? [`--use-angle=${angle}`, "--enable-gpu", "--ignore-gpu-blocklist"] : [],
+})
 const page = await browser.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: scale })
 await page.clock.install()
 await page.addInitScript(() => {

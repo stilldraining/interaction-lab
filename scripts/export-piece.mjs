@@ -9,8 +9,8 @@
 // components/<piece>/piece.json. Output: showcase/export/<piece>/index.html.
 // Publishing that file is a separate step: see showcase/export/README.md.
 
-import { execSync } from "node:child_process"
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { execSync, spawnSync } from "node:child_process"
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -247,3 +247,14 @@ console.log(
 console.log(`  files: ${ownFiles.map(rel).join(", ")}`)
 console.log(`  libraries: ${libraries.map(([n, v]) => `${n}@${v}`).join(", ")}`)
 if (changed) console.log("  note: some of these files have uncommitted changes")
+
+// The WebGL probe: a page whose shaders could freeze the Claude app on Direct3D 11
+// must never be published. On a fail the page is removed, so it can't be.
+const probe = spawnSync(process.execPath, [path.join(root, "scripts", "probe-gl.cjs"), outFile], { encoding: "utf8" })
+const probeLine = (probe.stdout || "").split(/\r?\n/).find((l) => l.startsWith("probe:gl")) ?? `probe:gl could not run (exit ${probe.status})`
+console.log(`  ${probeLine}`)
+if (probe.status !== 0) {
+  rmSync(outFile)
+  console.error(`export refused: the WebGL probe didn't pass, so ${rel(outFile)} was removed. Run npm run probe:gl -- <page> for details.`)
+  process.exit(1)
+}

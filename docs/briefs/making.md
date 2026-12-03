@@ -21,6 +21,7 @@ Claude doesn't remember between sessions; only what's written here carries over.
 1. **The frames beat the analysis.** Measure before trusting any number from the analysis. *(The toast stack and the green terrain, 2026-12-02. Missed by: the analysis.)*
 2. **Watch with the pointer on.** Include the idle stretches between actions in the table: the toast stack fans out on hover, and looking only at the clicks missed it. *(The toast stack, 2026-12-03. Missed by: the observation table.)*
 3. **Frame counts need a steady clock.** X clips are variable frame rate, so always resample (`npm run frames:ref` does). The full rule is in the measuring lessons in `docs/references/README.md`. *(The toast stack, 2026-12-03. Missed by: the observation table.)*
+4. **Review what the user will look at, not just the clicks.** Nine review gates passed the toast stack on Done and Skip sheets alone; the user rejected it on the resting and hovered stack (sheets behind too neat, too little spread, not fluid). The gate's sheets now include rest, hover and every arrival. *(The toast stack, 2026-12-03. Missed by: the reviewer.)*
 
 ## Read first
 1. [README.md](README.md): the rules every thread follows.
@@ -57,6 +58,8 @@ For each piece the Lab Inbox or the main thread hands you:
 5. **Self-check.** Compare the piece with the reference frame by frame, with the committed compare script: frozen clock, paired frames, at the clip's frame rate and scale. Also check it in the Next app, not only the export: the export doesn't run StrictMode, so a double-run effect bug can hide there.
 
 6. **The review gate.** Start a fresh reviewer subagent that gets only a local side-by-side (reference, piece, and the difference between them) and none of your notes.
+   - **First, probe the export:** `npm run probe:gl -- showcase/export/<piece>/index.html`. If it fails, nothing goes to review (the export step refuses it too).
+   - **The sheets cover every state the user will see, not only the actions:** the rest state, the pointer resting on the piece (hover, fan, drift), every arrival and settle, as well as each action. Each comes from a stretch of the clip timed from its event map. The reviewer is told to judge these as hard as the actions.
    - It lists every difference it sees, biggest first, in plain words like "the cards behind look flat", not "2 px".
    - It gives a verdict: "would the user call this good enough?"
    - Fix or rethink, and repeat until the reviewer says yes **and** nothing visible at normal speed remains, for a replica. For a remix, the structure must match and the feel must hold together.
