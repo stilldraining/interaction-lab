@@ -8,7 +8,7 @@ drawn_with: [Pixels, Dots, Vector]
 material: [Glow, Gradient]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
-status: In review
+status: Making
 made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev]
 analysed: 2026-12-02
 ---

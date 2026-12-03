@@ -8,7 +8,7 @@ drawn_with: [Plain UI, Dots]
 material: [Matte, Glow]
 motion_feel: [Smooth]
 libraries: [Motion]
-status: In review
+status: Making
 made: [https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy]
 analysed: 2026-12-02
 ---
