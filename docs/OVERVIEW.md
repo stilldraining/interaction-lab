@@ -30,7 +30,7 @@ Nothing else needs you right now.
 3. **Toggle with drag** (kaolti). A variant beside your approved particle toggle, never replacing it. Queued.
 
 ### Libraries
-- Waiting on your yes to reorganise the Notion 📚 Libraries database: one "What it makes" filter, three views (All, Tried by us, Try next).
+- Waiting on your yes to reorganise the Notion Libraries database: a category (1–2 per library) and open tags, one view per category, in the files as well as Notion.
 
 ### Lab Inbox
 - Idle. Ready for your next paste.
