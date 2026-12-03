@@ -16,15 +16,15 @@ Everything below serves one of these.
 
 ### A. One thread per piece (replacing Making)
 - **Done:** Making wrote its handover and retired. Lab Inbox retired too. Both stay open until you archive them. The rules now say: you paste a reference in the main thread, it puts up a card, and that reference's own thread analyses it, asks replicate, remix or document, builds it, and is reviewed there.
-- **Now:** the Toast stack thread is open and waiting for your review. Four cards are up in the main thread for the rest.
+- **Now:** all five piece threads are open. Each is nested under the main thread until you right-click it and choose "Detach to top level".
 
-| Piece | When you open its thread |
+| Piece | State |
 |---|---|
-| Toast stack (a1x45h) | Ready to review, round 3 |
-| Sonar remix (dakshpixelup) | Ready to review |
-| Green dot terrain (dakshpixelup) | Fixes the shoreline and runs the review gate first |
-| Tracked pixel butterfly (Navedux) | Finishes round 2 first |
-| Deployment deck (stoicdesignn) | Builds round 2 first |
+| Toast stack (a1x45h) | **Waiting for your review** (round 3), in its thread |
+| Sonar remix (dakshpixelup) | **Waiting for your review** (round 1), in its thread |
+| Green dot terrain (dakshpixelup) | Building round 2: shoreline fix and review gate |
+| Tracked pixel butterfly (Navedux) | Building round 2 |
+| Deployment deck (stoicdesignn) | Building round 2, from the blind study |
 
 - You review inside each piece's thread. It shows "· in review" in its title and in Notion when it's ready.
 - From now on, paste new references in the main thread.
