@@ -12,7 +12,7 @@ Until 2026-12-03 this was the Lab Inbox's brief. Now **each reference gets its o
 
 ## The analysis
 The user pasted a reference: an X post, a video or an image. A video, GIF or image from their computer arrives as a file path: grab it the same way, from the main folder, with a name: `npm run reference -- "<file path>" --name local-<short-name>`. It copies the file into `reference/local-<short-name>/source/` and makes the frames as usual. The "original reference" in your review message is then that file path. Then:
-1. **Grab it.** `npm run reference -- <link or file>` saves the media, frames and timings in `reference/`.
+1. **The media is already downloaded:** the main thread grabbed it before starting you, and your card names the folder (`reference/<folder>/`: `source/` holds every image and video, plus `post.json`, `overview.png` and `MOTION.md`). If it's missing, grab it yourself from the main folder: `npm run reference -- <link or file>`.
 2. **Split it into concepts** (the rule is in the references README) and write the post's README.md.
 3. **Analyse each concept** with the template.
    - Write the concept's file first (status **Analysing**), then its Notion row.
