@@ -40,7 +40,19 @@
     ".next-3020/types/**/*.ts",
     ".next-3020/dev/types/**/*.ts",
     ".next-3030/types/**/*.ts",
-    ".next-3030/dev/types/**/*.ts"
+    ".next-3030/dev/types/**/*.ts",
+    ".next-3040/types/**/*.ts",
+    ".next-3040/dev/types/**/*.ts",
+    ".next-3050/types/**/*.ts",
+    ".next-3050/dev/types/**/*.ts",
+    ".next-3060/types/**/*.ts",
+    ".next-3060/dev/types/**/*.ts",
+    ".next-3070/types/**/*.ts",
+    ".next-3070/dev/types/**/*.ts",
+    ".next-3080/types/**/*.ts",
+    ".next-3080/dev/types/**/*.ts",
+    ".next-3090/types/**/*.ts",
+    ".next-3090/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
