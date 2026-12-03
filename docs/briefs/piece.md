@@ -115,6 +115,7 @@ Everything is in `scripts/`; [scripts/README.md](../../scripts/README.md) has ea
 | `npm run frames:piece -- <url or file> <dir> --frames n --fps 54 --viewport WxH --scale k --steps '<json>'` | The piece's frames on a frozen clock |
 | `npm run frames:pair -- <ref dir> <piece dir> <out.png> --start n --count 6 --crop w:h:x:y --width 250 [--no-diff]` | A side-by-side sheet: clip over piece over difference |
 | `npm run measure:ring -- <dir> ox oy tx ty` | A ring's radius per frame (the toast stack's) |
+| `npm run measure:stack -- <dir> <first> <last> [step]` | Each card's top edge per frame in a stack: spread and tilt (the toast stack's; adapt the thresholds for another piece) |
 | `npm run probe:gl -- <url or file> [--angle d3d11\|vulkan]` | The WebGL safety probe |
 | `node scripts/export-piece.mjs <piece>` | The export step (probes too) |
 | `npm run record -- <piece>` | An MP4 of the piece, the lab's output |
