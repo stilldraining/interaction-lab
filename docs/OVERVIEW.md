@@ -16,7 +16,7 @@ Everything below serves one of these.
 
 ### A. One thread per piece (replacing Making)
 - **Done:** Making wrote its handover and retired. Lab Inbox retired too. Both stay open until you archive them. The rules now say: you paste a reference in the main thread, it puts up a card, and that reference's own thread analyses it, asks replicate, remix or document, builds it, and is reviewed there.
-- **Now:** all five piece threads are open. Each is nested under the main thread until you right-click it and choose "Detach to top level".
+- **Now:** all five piece threads are open, nested under the main thread in the sidebar.
 
 | Piece | State |
 |---|---|
