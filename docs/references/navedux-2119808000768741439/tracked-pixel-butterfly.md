@@ -9,6 +9,8 @@ material: [Glow, Gradient]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
 status: Making
+thread: local_577f87b4-14f1-41b4-be38-668c2124b2b3
+slot: piece-slot-2
 made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev]
 analysed: 2026-12-02
 ---
