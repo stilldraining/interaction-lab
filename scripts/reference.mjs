@@ -157,10 +157,13 @@ function probe(file) {
   const duration = info.match(/Duration: (\d+):(\d+):([\d.]+)/)
   const video = info.match(/Video:.*?(\d{2,5})x(\d{2,5})/)
   const fps = info.match(/([\d.]+) fps/)
+  // A rotated video (a display matrix, as phones write) is shown, and decoded, upright.
+  const rotation = Number(info.match(/displaymatrix: rotation of (-?[\d.]+) degrees/)?.[1] ?? info.match(/\brotate\s*:\s*(-?\d+)/)?.[1] ?? 0)
+  const turned = Math.round(Math.abs(rotation) / 90) % 2 === 1
   return {
     seconds: duration ? Number(duration[1]) * 3600 + Number(duration[2]) * 60 + Number(duration[3]) : 0,
-    width: video ? Number(video[1]) : 0,
-    height: video ? Number(video[2]) : 0,
+    width: video ? Number(video[turned ? 2 : 1]) : 0,
+    height: video ? Number(video[turned ? 1 : 2]) : 0,
     fps: fps ? Number(fps[1]) : 30,
   }
 }
@@ -276,6 +279,12 @@ if (complete) {
   if (!saved) {
     console.error(`reference/${name}/post.json not found. Either the folder name is wrong (it's the folder in reference/, e.g. --complete --name x-author-123), or the grab never finished: run it again first (npm run reference -- <link>), then --complete.`)
     process.exit(1)
+  }
+  // A post with only images has nothing to extract: say so and finish cleanly.
+  const sourceFiles = await readdir(path.join(root, "source")).catch(() => [])
+  if (!sourceFiles.some((f) => /^media-\d+\.(mp4|mov|m4v|webm|mkv|gif|avi)$/i.test(f))) {
+    console.log(`reference/${name} has only images (${sourceFiles.join(", ") || "no media"}): nothing to do. Images need no frames: they're the material.`)
+    process.exit(0)
   }
   const media = option("--media")
   const frameArgs = [fileURLToPath(new URL("./ref-frames.mjs", import.meta.url)), root, ...(media ? ["--media", media] : [])]

@@ -2,7 +2,7 @@
 // steady clock at the clip's REAL frame rate (worked out from the video's own frame
 // timings), with a record of how they were made.
 //
-//   npm run frames:ref -- <reference folder> [--media N|N,M|all] [--from s] [--to s] [--fps n]
+//   npm run frames:ref -- <reference folder> [--media N|N,M|all] [--from s] [--to s] [--fps n] [--replace]
 //   npm run frames:ref -- reference/<folder>/source/media-N.mp4 [--from s] [--to s] [--fps n]
 //
 // Writes reference/<folder>/frames/media-N/f0001.png … plus frames.json. The whole clip
@@ -10,14 +10,23 @@
 // (n − 1) / rate s, in every folder and every later step. Names are padded to at least
 // 4 digits (more for very long clips) so they sort in order as text too. The folder is
 // emptied of old frames first: it's made only by this tool, and can be remade exactly.
+// One exception: a --from/--to run refuses a folder that holds the whole clip (it would
+// replace every frame with the range) and changes nothing. Use the window form for a
+// range in its own folder, or add --replace to swap the whole clip for the range.
 // A folder whose post has several videos needs --media (only the chosen pieces' videos).
+//
+// Rotated videos (phone and camera files with a rotation in their display matrix) are
+// written upright, as players show them; frames.json's width and height are the frames'
+// own (read from the first PNG written).
 //
 // The rate: the most common gap between the video's frame timestamps, snapped to a
 // standard rate (24, 25, 30, 50, 60 …). X's clips are often variable frame rate: the
 // toast stack is 60 fps with frames dropped and jittered, averaging 54. Resampling at
 // 60 keeps all but the dropped frames (where the frame before is repeated, and listed
 // in frames.json as a repeat); resampling at the 54 average lost 11% of real frames.
-// --fps forces a rate. The record also notes whether the picture itself only changes
+// The exact rate is the mean of every gap within 1.5 ms of the most common one, so
+// containers that store whole-millisecond times (MKV, WebM: 16 and 17 ms gaps at 60 fps)
+// still come out at 60. --fps forces a rate. The record also notes whether the picture itself only changes
 // every 2nd or 3rd frame (an app animating slower than the recorder), and whether the
 // clip has a sound track and how loud it is (frames don't capture sound).
 //
@@ -38,13 +47,13 @@ import path from "node:path"
 
 import ffmpeg from "ffmpeg-static"
 
-import { listFrames } from "./frame-files.mjs"
+import { listFrames, readRecord } from "./frame-files.mjs"
 
 const args = process.argv.slice(2)
 const VALUE_FLAGS = new Set(["--from", "--to", "--fps", "--crop", "--media"])
 const opt = (flag, fallback) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback)
 const positional = args.filter((a, i) => !a.startsWith("--") && !VALUE_FLAGS.has(args[i - 1]))
-const usage = `Usage: npm run frames:ref -- <reference folder | video> [--media N|all] [--from s] [--to s] [--fps n]
+const usage = `Usage: npm run frames:ref -- <reference folder | video> [--media N|all] [--from s] [--to s] [--fps n] [--replace]
        npm run frames:ref -- <video> <out dir> --from <s> --to <s> [--fps n] [--crop w:h:x:y]   (window form)`
 if (!positional[0]) {
   console.error(usage)
@@ -108,10 +117,18 @@ function probe(file) {
   const d = info.match(/Duration: (\d+):(\d+):([\d.]+)/)
   const v = info.match(/Stream #\d+:\d+.*?: Video: .*?(\d{2,5})x(\d{2,5})/)
   const tags = info.match(/Video: .*?([\d.]+) fps, ([\d.k]+) tbr/)
+  // A display matrix (or an old rotate tag) turns the picture on output: ffmpeg writes
+  // the frames upright, so a quarter turn swaps width and height.
+  const rot = Number(info.match(/displaymatrix: rotation of (-?[\d.]+) degrees/)?.[1] ?? info.match(/\brotate\s*:\s*(-?\d+)/)?.[1] ?? 0)
+  const turned = Math.round(Math.abs(rot) / 90) % 2 === 1
+  const cw = v ? Number(v[1]) : 0
+  const ch = v ? Number(v[2]) : 0
   return {
     seconds: d ? Number(d[1]) * 3600 + Number(d[2]) * 60 + Number(d[3]) : 0,
-    width: v ? Number(v[1]) : 0,
-    height: v ? Number(v[2]) : 0,
+    width: turned ? ch : cw,
+    height: turned ? cw : ch,
+    rotation: rot,
+    coded: [cw, ch],
     headerFps: tags ? Number(tags[1]) : null,
     tbr: tags ? tags[2] : null,
     audio: /Stream #\d+:\d+.*?: Audio:/.test(info),
@@ -151,8 +168,12 @@ function detectRate(times) {
   const sorted = [...buckets.entries()].sort((a, b) => b[1].count - a[1].count)
   const mode = sorted[0]?.[1] ?? { count: 0, sum: 0 }
   const modeCount = mode.count
-  // The exact interval: the mean of the gaps in the most common bucket.
-  const raw = modeCount > 0 ? modeCount / mode.sum : 0
+  // The exact interval: the mean of every gap within 1.5 ms of the most common bucket's
+  // (whole-millisecond containers alternate 16 and 17 ms at 60 fps; one bucket alone
+  // says 58.8 and snaps to 59.94).
+  const centre = modeCount > 0 ? mode.sum / modeCount : 0
+  const close = gaps.filter((g) => Math.abs(g - centre) <= 0.0015)
+  const raw = close.length ? close.length / close.reduce((a, b) => a + b, 0) : 0
   const near = STANDARD_RATES.map((r) => [r, Math.abs(r - raw) / r]).sort((a, b) => a[1] - b[1])[0]
   const rate = near && near[1] < 0.03 ? near[0] : Math.round(raw)
   const span = times.length > 1 ? times.at(-1) - times[0] : 0
@@ -170,9 +191,11 @@ function detectRate(times) {
 // are copies of the one before. 2 means the content updates every 2nd recorded frame.
 function contentSteps(file) {
   const W = 96
-  const raw = execFileSync(ffmpeg, ["-v", "error", "-i", file, "-map", "0:v:0", "-fps_mode", "passthrough", "-vf", `scale=${W}:-2:flags=area,format=gray`, "-f", "rawvideo", "-"], { maxBuffer: 1 << 30 })
+  // The upright size (a rotated video is turned before scaling) and an explicit height,
+  // so the raw buffer is read at exactly the size ffmpeg wrote.
   const { width, height } = probe(file)
-  const H = 2 * Math.round((W * height) / width / 2)
+  const H = Math.max(2, 2 * Math.round((W * height) / Math.max(1, width) / 2))
+  const raw = execFileSync(ffmpeg, ["-v", "error", "-i", file, "-map", "0:v:0", "-fps_mode", "passthrough", "-vf", `scale=${W}:${H}:flags=area,format=gray`, "-f", "rawvideo", "-"], { maxBuffer: 1 << 30 })
   const size = W * H
   const n = Math.floor(raw.length / size)
   const changed = [0]
@@ -219,6 +242,11 @@ function resampleSlots(times, rate, count) {
 }
 
 const sortedGap = (d) => (d.raw ? (1000 / d.raw).toFixed(2) : "?")
+// A PNG's own size, from its header.
+const pngSize = (file) => {
+  const b = readFileSync(file).subarray(16, 24)
+  return [b.readUInt32BE(0), b.readUInt32BE(4)]
+}
 const fileHash = (file) => createHash("md5").update(readFileSync(file)).digest("hex")
 
 // JSON with arrays of plain values on one line.
@@ -242,6 +270,25 @@ for (const job of jobs) {
   const to = args.includes("--to") ? Number(opt("--to")) : null
   const crop = opt("--crop")
   if (crop && job.layout === "standard") fail("--crop isn't for reference/<folder>/frames/: those stay full size. Crop in npm run frames:sheets, or give an <out dir>.")
+
+  // A range must never silently replace a whole clip's frames.
+  const before = existsSync(job.out) ? readRecord(job.out) : null
+  const beforeFrames = existsSync(job.out) ? listFrames(job.out) : []
+  const ranged = from != null || to != null
+  const beforeWhole = Boolean(before && beforeFrames.length && before.numbering === "clip" && before.range == null && before.first === 1)
+  const relOut = path.relative(process.cwd(), job.out)
+  if (job.layout === "standard" && ranged && beforeWhole && !args.includes("--replace"))
+    fail(
+      `${relOut} holds the whole clip (${beforeFrames.length} frames at ${before.rate} fps). A --from/--to run would replace all of it with the range, so nothing was changed.\n` +
+        `  The whole clip already has every frame of that range, with the same numbers. For the range on its own, use the window form (its own folder):\n` +
+        `    npm run frames:ref -- ${path.relative(process.cwd(), job.video)} <out dir> --from ${from ?? 0}${to != null ? ` --to ${to}` : ""}\n` +
+        `  or add --replace to swap the whole clip for the range on purpose.`
+    )
+  if (job.layout === "standard" && beforeFrames.length) {
+    const held = beforeWhole ? "the whole clip" : before?.range ? `the range ${before.range.from ?? 0}–${before.range.to ?? "end"} s` : "frames"
+    const sheets = job.root && existsSync(path.join(job.root, "sheets", `media-${job.media}`))
+    console.log(`Replacing ${relOut}: it held ${held} (${beforeFrames.length} frames${before ? ` at ${before.rate} fps` : ""}).${sheets ? " Its sheets/ were made from those frames; frames:sheets checks them against the new frames and says what changed." : ""}`)
+  }
 
   mkdirSync(job.out, { recursive: true })
   let first, last, pattern, pad
@@ -268,6 +315,8 @@ for (const job of jobs) {
   const written = listFrames(job.out)
   first = written[0]?.n ?? 0
   last = written.at(-1)?.n ?? 0
+  // The frames' real size: upright for a rotated video, the crop's for a cropped window.
+  const [frameW, frameH] = written.length ? pngSize(written[0].file) : [info.width, info.height]
   // Frames whose picture is identical to the one before (a repeat, or a truly still picture).
   const identical = []
   let previous = null
@@ -297,9 +346,11 @@ for (const job of jobs) {
     made: new Date().toISOString(),
     source: path.relative(process.cwd(), job.video).replaceAll("\\", "/"),
     media: job.media ?? null,
-    width: crop ? Number(crop.split(":")[0]) : info.width,
-    height: crop ? Number(crop.split(":")[1]) : info.height,
+    width: frameW,
+    height: frameH,
+    rotation: info.rotation ? `the video carries a ${info.rotation}° display rotation; frames are written upright (coded ${info.coded.join("×")})` : null,
     crop: crop ?? null,
+    range: job.layout !== "window" && ranged ? { from, to } : null,
     seconds: info.seconds,
     rate,
     rateHow: forced
@@ -326,7 +377,7 @@ for (const job of jobs) {
       note:
         steps.ratio >= 1.6
           ? `while things move, the picture only changes every ~${Math.round(steps.ratio)} recorded frames: the content animates at about ${(detected.rate / Math.round(steps.ratio)).toFixed(0)} fps inside a ${detected.rate} fps recording. The frames keep the recording's rate; time motion in steps of ${Math.round(steps.ratio)} frames`
-          : "the picture changes on every recorded frame while things move",
+          : "the picture changes on every recorded frame while things move (only exact copies count, so compression noise on repeated pictures can hide a slower content rate)",
     },
     audio: info.audio
       ? { track: true, stream: info.audioLine, ...sound, sound: audible ? "audible" : "silent (track present, nothing above −50 dB)" }
@@ -339,7 +390,7 @@ for (const job of jobs) {
   const inRepo = !path.relative(process.cwd(), job.out).startsWith("..")
   const ignored = !inRepo || spawnSync("git", ["check-ignore", "-q", path.join(job.out, "frames.json")]).status === 0
   console.log(
-    `frames:ref → ${rel}: ${written.length} frames (f${first}–f${last}) at ${rate} fps, ${info.width}×${info.height}, ${record.megabytes} MB, ${((Date.now() - t0) / 1000).toFixed(1)} s\n` +
+    `frames:ref → ${rel}: ${written.length} frames (f${String(first).padStart(pad, "0")}–f${String(last).padStart(pad, "0")}) at ${rate} fps, ${frameW}×${frameH}${info.rotation ? ` (upright: the video is turned ${info.rotation}°)` : ""}, ${record.megabytes} MB, ${((Date.now() - t0) / 1000).toFixed(1)} s\n` +
       `  rate: ${forced ? `forced ${forced}` : `${detected.rate} from frame timings`} (average ${detected.average.toFixed(2)}); ${times.length} real frames in the video, ${record.realFramesKept} kept${dropped != null ? `, ${dropped} skipped` : ""}, ${repeats.length} repeats where the recorder dropped a frame; ${identical.length} frames identical to the one before\n` +
       `  content: ${record.contentSteps.note}\n` +
       `  sound: ${info.audio ? `${record.audio.sound}, mean ${sound.meanDb} dB, peak ${sound.maxDb} dB` : "no audio track"}` +

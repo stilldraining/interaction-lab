@@ -49,6 +49,9 @@ await pairRows({
   tileH,
   cols: count,
   diff,
+  // Piece frames of another size are scaled to the clip's frame size before cropping, as
+  // the old ffmpeg version did (it scaled each side to --width).
+  frameSize: [first.width, first.height],
   out: path.resolve(out),
   maxH: Infinity,
 })

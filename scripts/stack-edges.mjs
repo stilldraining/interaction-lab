@@ -2,7 +2,10 @@
 // frame, so the pile's spread and each sheet's tilt can be compared with the clip.
 // Written by the round 3 blind look (2026-12-03) and kept here for reuse.
 //
-//   npm run measure:stack -- <frames dir> <first frame> <last frame> [step] [--fps 54]
+//   npm run measure:stack -- <frames dir> <first frame> <last frame> [step] [--fps n]
+//
+// Times are frame n at (n − 1) / rate s, the rate read from the folder's frames.json
+// (npm run frames:ref); --fps overrides it; 54 only for a folder without one.
 //
 // Frames are PNGs named f001.png… at the clip's 1200 × 920 (npm run frames:ref, or
 // npm run frames:piece with --viewport 720x552 --scale 1.6667). For each frame it
@@ -19,19 +22,24 @@ import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { frameIndex } from "./frame-files.mjs"
+import { frameIndex, readRecord } from "./frame-files.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const sharp = createRequire(path.join(root, "package.json"))("sharp")
 
 const args = process.argv.slice(2)
 const fpsAt = args.indexOf("--fps")
-const fps = fpsAt >= 0 ? Number(args[fpsAt + 1]) : 54
 const [dir, f0, f1, step = "1"] = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"))
 if (!dir || !f0 || !f1) {
-  console.error("Usage: npm run measure:stack -- <frames dir> <first frame> <last frame> [step] [--fps 54]")
+  console.error("Usage: npm run measure:stack -- <frames dir> <first frame> <last frame> [step] [--fps n]")
   process.exit(1)
 }
+// The rate (and a window's start) from the frame tool's record; --fps wins; 54, the old
+// default, only for folders without a record (and it says so).
+const record = readRecord(dir)
+const fps = fpsAt >= 0 ? Number(args[fpsAt + 1]) : record?.rate ?? 54
+const start = record?.numbering === "window" ? record.windowStart ?? 0 : 0
+if (fpsAt < 0 && !record?.rate) console.warn(`Note: ${dir} has no frames.json, so times assume 54 fps (the old default). Give --fps for the frames' real rate.`)
 
 const columns = []
 for (let x = 360; x <= 840; x += 20) columns.push(x)
@@ -100,7 +108,7 @@ for (let frame = Number(f0); frame <= Number(f1); frame += Number(step)) {
   const f = fit(layers.front)
   console.log(
     frame,
-    ((frame - 1) / fps).toFixed(3),
+    (start + (frame - 1) / fps).toFixed(3),
     "| F",
     f ? `${(f.a + f.b * 600).toFixed(1)} ${deg(f)}°` : "--",
     "| S1",

@@ -7,7 +7,7 @@
 //
 // --ref reference/<folder>/frames/media-N takes the rate from the clip's frames.json (the
 // clip's real rate), so frame n here is the same moment as frame n there. --fps wins
-// over it; without either the old default, 54, stays.
+// over it; without either the old default, 54, stays, with a warning.
 //
 // --scale is the device pixel ratio: a piece laid out at video px × 0.6 uses 1/0.6.
 // --steps is a list run before and during capture, e.g.
@@ -38,6 +38,8 @@ if (!target || !out) {
 const total = Number(opt("--frames", 30))
 const refRate = opt("--ref") ? readRecord(opt("--ref"))?.rate : undefined
 if (opt("--ref") && !refRate) console.warn(`No frames.json in ${opt("--ref")}: using --fps or 54.`)
+if (!opt("--ref") && !opt("--fps"))
+  console.warn("Note: no --ref or --fps, so frames are stepped at 54 fps (the old default). Clips from npm run frames:ref are at their real rate (often 60 or 30): pass --ref reference/<folder>/frames/media-N so frame n here is the same moment as frame n there.")
 const fps = Number(opt("--fps", refRate ?? 54))
 const [vw, vh] = opt("--viewport", "1200x920").split("x").map(Number)
 const scale = Number(opt("--scale", 1))
