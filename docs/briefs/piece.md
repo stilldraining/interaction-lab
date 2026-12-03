@@ -85,11 +85,9 @@ If something visible can't be closed with the current technique, change the tech
 `node scripts/export-piece.mjs <piece>` builds `showcase/export/<piece>/index.html` (it probes it, and deletes it on a fail). Publish it as a **new** artifact with the artifact tools (`publish_files`, from the folder you're working in), titled "<Piece> (round N)". Never overwrite an artifact the user has reviewed, and never make one by hand. Add a row to `showcase/export/README.md`'s table.
 
 ### 8. Hand off
-Set **In review** in the concept file and in Notion (add the link to "Made"). Log every gate's verdict in the concept's verdict log. Then tell the user (in this thread) and the main thread:
-- the artifact link and the reference;
-- one line per lesson, saying how it was applied;
-- the last reviewer's verdict, and the gates before it;
-- what's still different, which should be nothing visible.
+Set **In review** in the concept file and in Notion (add the link to "Made"). Log every gate's verdict in the concept's verdict log. Then:
+- **Tell the user, in this thread, only** the one line, the artifact link and the reference link (see "How the user reviews").
+- **Tell the main thread** the detail: one line per lesson and how it was applied, the last reviewer's verdict and the gates before it, and what's still different (which should be nothing visible). The same detail goes in the concept file.
 
 ## After a "not good enough"
 1. Write the user's words verbatim into the concept file; set the status back to **Making**; add "reviewer yes, user no" to the verdict log.
