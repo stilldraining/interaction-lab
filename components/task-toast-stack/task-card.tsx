@@ -6,7 +6,6 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useMotionValueEvent,
   useReducedMotion,
   useTransform,
 } from "motion/react"
@@ -51,27 +50,24 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
   const ids = useId().replace(/:/g, "")
   const pullId = `pull${ids}`
   const lensId = `lens${ids}`
-  const gooId = `goo${ids}`
   const cardRef = useRef<HTMLDivElement>(null)
   const pillRef = useRef<HTMLButtonElement>(null)
-  const turbulence = useRef<SVGFEDisplacementMapElement>(null)
 
   const radius = useMotionValue(0)
   const fade = useMotionValue(0)
   const speck = useMotionValue(0)
   const spread = useMotionValue(1)
   const pull = useMotionValue(0)
-  const wobble = useMotionValue(0)
   const lag = useMotionValue(ring.sharpLag)
   const badgeBlur = useMotionValue(8)
   const rim = useMotionValue(0)
   const doneOpacity = useMotionValue(0)
   const cx = useMotionValue(0)
   const cy = useMotionValue(0)
-  useMotionValueEvent(wobble, "change", (w) => turbulence.current?.setAttribute("scale", String(w)))
 
-  // The old face disappears under the band; the Done state shows behind it.
-  const openMask = useMotionTemplate`radial-gradient(circle at ${cx}px ${cy}px, transparent calc(${radius}px - 10px), #000 calc(${radius}px + 14px))`
+  // The Done state shows behind the band.
+  // The old face dissolves into the glow as the band reaches it.
+  const openMaskSoft = useMotionTemplate`radial-gradient(circle at ${cx}px ${cy}px, transparent calc(${radius}px - 6px), #000 calc(${radius}px + 42px))`
   const doneMask = useMotionTemplate`radial-gradient(circle at ${cx}px ${cy}px, #000 calc(${radius}px - 56px), transparent calc(${radius}px - 22px))`
   const sharpRadius = useTransform(() => radius.get() - lag.get())
   const sharpMask = useMotionTemplate`radial-gradient(circle at ${cx}px ${cy}px, #000 calc(${sharpRadius}px - 50px), transparent ${sharpRadius}px)`
@@ -83,6 +79,8 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
 
   const ringing = phase === "ring" || phase === "done"
   const squeezeStart = useRef<number | null>(null)
+  // A card arriving under a resting pointer shows no hover until the pointer moves.
+  const [hoverReady, setHoverReady] = useState(false)
 
   // The squeeze starts under the press; the burst follows the release.
   function pressDone() {
@@ -90,14 +88,12 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
     squeezeStart.current = performance.now()
     setPhase("squeeze")
     animate(pull, squeeze.pull, { duration: squeeze.duration, ease: "easeIn" })
-    animate(wobble, [0, squeeze.wobble, squeeze.wobble * 0.7], { duration: squeeze.duration })
   }
   function cancelPress() {
     if (phase !== "squeeze" || squeezeStart.current === null) return
     squeezeStart.current = null
     setPhase("open")
     animate(pull, 0, { duration: 0.15 })
-    animate(wobble, 0, { duration: 0.15 })
   }
 
   async function done() {
@@ -162,7 +158,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
     const sBadge = (Math.hypot(x - 39, y - 39) / ring.k) ** 2
     animate(badgeBlur, 0, { delay: Math.max(sBadge + 0.02, sCorner + 0.03), duration: 0.09, ease: "easeOut" })
     // The sharp layer catches up with the band only as the ring clears the card.
-    animate(lag, 0, { delay: sCorner + 0.04, duration: 0.09, ease: "easeOut" })
+    animate(lag, 0, { delay: sCorner - 0.02, duration: 0.09, ease: "easeOut" })
     // Leftover specks drift out, slowing, and thin.
     animate(spread, specks.spread, { delay: sCorner * 0.6, duration: specks.drift + sCorner * 0.4, ease: "easeOut" })
     animate(speck, [1, 1, 0.2, 0], { duration: sEnd + specks.linger + doneHold, times: [0, (sCorner * 0.7) / (sEnd + specks.linger + doneHold), sEnd / (sEnd + specks.linger + doneHold), 1] })
@@ -180,8 +176,8 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
       : phase === "squeeze" || phase === "grey"
         ? { scaleX: squeeze.scaleX, scaleY: squeeze.scaleY, opacity: 1 }
         : phase === "orb"
-          ? { scaleX: 0.46, scaleY: 1.05, opacity: 1 }
-          : { scaleX: 0.46, scaleY: 1.05, opacity: 0 }
+          ? { scaleX: 0.5, scaleY: 1.1, opacity: 0.9 }
+          : { scaleX: 0.5, scaleY: 1.1, opacity: 0 }
   const pillTransition =
     phase === "squeeze"
       ? { duration: squeeze.duration, ease: "linear" as const }
@@ -198,7 +194,8 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
         tabIndex={live ? 0 : -1}
         disabled={!live || phase !== "open"}
         onClick={() => live && phase === "open" && onSkip()}
-        className="flex h-[33px] w-[56px] items-center justify-center rounded-full border border-white/[0.06] bg-toast-skip text-[14px] font-medium text-toast-skip-ink outline-none transition-colors duration-100 enabled:hover:bg-toast-skip-hover enabled:hover:text-[#ececee] focus-visible:ring-2 focus-visible:ring-toast-body"
+        onPointerMove={() => live && setHoverReady(true)}
+        className={`flex h-[33px] w-[56px] items-center justify-center rounded-full border border-white/[0.06] bg-toast-skip text-[14px] font-medium text-toast-skip-ink outline-none transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-toast-body ${hoverReady ? "enabled:hover:bg-toast-skip-hover enabled:hover:text-[#ececee]" : ""}`}
       >
         Skip
       </button>
@@ -210,29 +207,26 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
         disabled={!live || (phase !== "open" && phase !== "squeeze")}
         onPointerDown={pressDone}
         onPointerLeave={cancelPress}
+        onPointerMove={() => live && setHoverReady(true)}
         onClick={done}
         initial={false}
         animate={pillTarget}
         transition={pillTransition}
         className="group relative flex h-[33px] w-[85px] items-center justify-center rounded-full text-[15px] font-medium text-toast-done-ink outline-none focus-visible:ring-2 focus-visible:ring-toast-body"
       >
-        {/* The orb's faint rainbow halo */}
-        {phase === "orb" && (
-          <span aria-hidden className="absolute -inset-[7px] rounded-full bg-[conic-gradient(#ff7ac8,#7ad8ff,#c8ff9a,#ff7ac8)] opacity-25 blur-[5px]" />
-        )}
-        <span aria-hidden className="absolute inset-0" style={phase === "squeeze" || phase === "grey" ? { filter: `url(#${gooId})` } : undefined}>
+        <span aria-hidden className="absolute inset-0">
           {/* The pill's face: off-white, white on hover; grey; then the dark hole with a pink halo */}
           <span
             className={
               phase === "orb" || phase === "ring"
-                ? "absolute inset-0 rounded-full bg-[#121114] blur-[1.5px]"
+                ? "absolute inset-0 rounded-full bg-[#121114]/80 blur-[4px]"
                 : phase === "grey"
-                  ? "absolute inset-0 rounded-full bg-toast-oval/80"
-                  : "absolute inset-0 rounded-full bg-toast-done transition-colors duration-75 group-enabled:group-hover:bg-white"
+                  ? "absolute inset-0 rounded-full bg-toast-oval/80 outline-1 outline-offset-4 outline-dotted outline-white/40"
+                  : `absolute inset-0 rounded-full bg-toast-done transition-colors duration-75 ${hoverReady ? "group-enabled:group-hover:bg-white" : ""}`
             }
           />
           <span className={phase === "orb" || phase === "ring" ? "hidden" : "relative flex size-full items-center justify-center gap-[6px]"}>
-            <CircleCheck className="size-4 transition-colors duration-75 group-enabled:group-hover:text-toast-check-hover" strokeWidth={2.2} />
+            <CircleCheck className={`size-4 transition-colors duration-75 ${hoverReady ? "group-enabled:group-hover:text-toast-check-hover" : ""}`} strokeWidth={2.2} />
             Done
           </span>
         </span>
@@ -245,12 +239,6 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
       {(phase === "squeeze" || phase === "grey" || phase === "orb" || phase === "ring") && (
         <>
           <PullFilter id={pullId} size={{ w: size.width, h: size.height }} center={center} strength={pull} />
-          <svg aria-hidden className="pointer-events-none absolute size-0">
-            <filter id={gooId} x="-20%" y="-40%" width="140%" height="180%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.035 0.06" numOctaves="2" seed="4" />
-              <feDisplacementMap ref={turbulence} in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-          </svg>
         </>
       )}
       {ringing && !reduced && <LensFilter id={lensId} size={{ w: size.width, h: size.height }} center={center} radius={radius} />}
@@ -267,8 +255,8 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
             ? reduced
               ? { opacity: 0 }
               : {
-                  maskImage: openMask,
-                  WebkitMaskImage: openMask,
+                  maskImage: openMaskSoft,
+                  WebkitMaskImage: openMaskSoft,
                   filter: phase === "ring" ? `url(#${pullId}) url(#${lensId})` : undefined,
                 }
             : phase === "squeeze" || phase === "grey" || phase === "orb"

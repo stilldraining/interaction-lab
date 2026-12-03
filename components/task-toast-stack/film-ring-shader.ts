@@ -52,18 +52,18 @@ void main() {
   // outside the wavefront (sigma ~30 px), exponential inside (~38 px), peaking just
   // outside it, with a dim peak (lum ~120 in the clip).
   float xc = x - 3.0;
-  float level = xc > 0.0 ? exp(-xc * xc / 1300.0) : max(exp(xc / 26.0), exp(-xc * xc / 200.0));
+  float level = xc > 0.0 ? exp(-xc * xc / 882.0) : max(exp(xc / 20.0), exp(-xc * xc / 260.0));
   // A crisp bright inner line, white-lavender, just inside the peak.
-  float line = exp(-pow((x + 5.0) / 7.0, 2.0));
+  float line = exp(-pow((x + 6.0) / 10.0, 2.0));
   // Its colour slides from the inner glow, through the peak, to the outer tail.
   // Measured at the lower left (low) and straight up (top), at full strength.
-  vec3 inLow = vec3(0.40, 0.54, 0.63), pkLow = vec3(0.38, 0.37, 0.44), outLow = vec3(0.46, 0.20, 0.46);
-  vec3 inTop = vec3(0.52, 0.34, 0.56), pkTop = vec3(0.46, 0.32, 0.39), outTop = vec3(0.58, 0.16, 0.44);
+  vec3 inLow = vec3(0.40, 0.54, 0.63), pkLow = vec3(0.38, 0.37, 0.44), outLow = vec3(0.38, 0.20, 0.40);
+  vec3 inTop = vec3(0.52, 0.34, 0.56), pkTop = vec3(0.46, 0.32, 0.39), outTop = vec3(0.48, 0.14, 0.34);
   vec3 cin = mix(inLow, inTop, up), cpk = mix(pkLow, pkTop, up), cout = mix(outLow, outTop, up);
   vec3 tint = x < 0.0 ? mix(cin, cpk, smoothstep(-24.0, 0.0, x)) : mix(cpk, cout, smoothstep(0.0, 18.0, x));
   // Born small and dark: the band only emerges as the ring grows (the clip shows a
   // dark speckled haze for its first few frames).
-  vec3 band = (tint * level + vec3(0.26, 0.24, 0.32) * line) * smoothstep(40.0, 170.0, u_radius);
+  vec3 band = (tint * level + vec3(0.1, 0.09, 0.14) * line) * smoothstep(8.0, 70.0, u_radius);
   // The interior is dark blue-teal.
   band += vec3(0.004, 0.014, 0.024) * smoothstep(0.0, -20.0, x);
   band *= u_fade;
@@ -71,9 +71,9 @@ void main() {
   // Specks sit in a field that expands from the centre, so after the ring they
   // drift outward, slowing as u_spread eases out.
   vec2 q = u_center + (p - u_center) / u_spread;
-  vec2 cell = floor(q / 6.0);
+  vec2 cell = floor(q / 9.0);
   float h = hash(cell);
-  vec2 at = (cell + 0.2 + 0.6 * vec2(hash(cell + 7.1), hash(cell + 3.3))) * 6.0;
+  vec2 at = (cell + 0.2 + 0.6 * vec2(hash(cell + 7.1), hash(cell + 3.3))) * 9.0;
   float size = mix(0.25, 0.55, hash(cell + 1.7));
   float spot = smoothstep(size + 0.6, size - 0.2, length(q - at) * u_spread);
   float twinkle = 0.55 + 0.45 * sin(u_time * 11.0 + h * 40.0);
@@ -81,7 +81,7 @@ void main() {
   float inside = smoothstep(4.0, -6.0, x);
   // Keep specks off the card's edges.
   float edgeGap = smoothstep(2.0, 8.0, min(min(p.x, u_size.x - p.x), min(p.y, u_size.y - p.y)));
-  float spark = edgeGap * step(0.95, h) * spot * twinkle * bright * inside * u_speck;
+  float spark = edgeGap * step(0.972, h) * spot * twinkle * bright * inside * u_speck;
 
   // Opaque on purpose: the layer is screen-blended, and screening black changes
   // nothing. Alpha tied to the colour would un-premultiply into full saturation.

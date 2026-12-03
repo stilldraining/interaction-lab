@@ -38,7 +38,8 @@ export function PullFilter({ id, size, center, strength }: Props) {
   const map = useRef<SVGFEDisplacementMapElement>(null)
   // Drawn once per card, in the browser, when the squeeze starts.
   const [href] = useState(() => drawMap(Math.round(size.w), Math.round(size.h), center.x, center.y))
-  useMotionValueEvent(strength, "change", (s) => map.current?.setAttribute("scale", String(s * 2)))
+  // Negative: sampling from nearer the pill would push content away from it.
+  useMotionValueEvent(strength, "change", (s) => map.current?.setAttribute("scale", String(-s * 2)))
 
   return (
     <svg aria-hidden className="pointer-events-none absolute size-0">
