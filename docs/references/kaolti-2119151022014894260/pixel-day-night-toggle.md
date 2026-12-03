@@ -9,7 +9,7 @@ material: [Glass, Glow]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
 status: Replicated
-made: [https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR]
+made: [https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR, https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H]
 analysed: 2026-12-02
 ---
 

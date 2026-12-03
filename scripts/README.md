@@ -1,13 +1,13 @@
 # scripts/
 
-The lab's tools: getting a reference, measuring it, checking a piece against it, and exporting and recording pieces. Each script's header has its full usage; this page is the map. Written by Making as it retired (2026-12-03).
+The lab's shared tools: getting a reference, measuring it, checking a piece against it, exporting, publishing and recording pieces, and the queue every install and heavy job goes through. Each script's header has its full usage; this page is the map. Main owns these: they're changed and tested in a separate copy, then brought in all at once. A piece thread's own tools live in `tools/<piece>/` (see `tools/README.md`).
 
 ## The tools
 
 | Script | npm command | What it does | Used by |
 |---|---|---|---|
 | `reference.mjs` | `npm run reference -- <post url or file>` · `npm run reference -- --complete --name <folder> [--media N\|all]` | Fetches an X post's media into `reference/x-<author>-<id>/`: `source/`, `overview.png` (per video: in `media-N/` for several), `post.json`, `MOTION.md` (the rough timeline). That's the map. Since 2026-12-03 it **no longer makes `states/` or `transitions/`** (every grab is what `--light` used to be; `--light` is still accepted and changes nothing; older folders keep theirs, nothing reads them). `--complete` now runs the frame tool (`frames:ref`) on the folder's videos, writing `frames/media-N/`; give `--media` for only the chosen pieces' videos. It refuses a finished folder (one with `MOTION.md`) and carries on into a half-made one; on a post with only images it says there's nothing to do and exits cleanly. Never delete its `source/`, `post.json` or `MOTION.md` | documenting, pieces |
-| `analyse.mjs` (+ `analyse-presets.mjs`, `analyse-calibration.html`) | `npm run analyse -- <video> --row <y>` | Tracks an element along one pixel row and fits each move as a spring and as eases, against known library presets. Validated on the calibration page | Lab Inbox, pieces |
+| `analyse.mjs` (+ `analyse-presets.mjs`, `analyse-calibration.html`) | `npm run analyse -- <video> --row <y>` | Tracks an element along one pixel row and fits each move as a spring and as eases, against known library presets. Validated on the calibration page | analysing, pieces |
 | `edge-track.mjs` | `node scripts/edge-track.mjs <video> --row <y>` (or `--col <x>`) | An element's two edges along one line, frame by frame | analysing, pieces |
 | `sample-colours.mjs` | `node scripts/sample-colours.mjs <video> <time> name:x:y …` | Average colour of small patches in one frame, as hex | analysing, pieces |
 | `coverage.mjs` | `node scripts/coverage.mjs <video> [--fps 60] [--crop w:h:x:y] [--min 170] [--event 1.0]` | How much of each frame is lit (white-ish by default), frame by frame on resampled frames, plus a list of events with start, end and peak. For timing flashes, sweeps and bursts | analysing |
@@ -22,9 +22,12 @@ The lab's tools: getting a reference, measuring it, checking a piece against it,
 | `cell-timeline.mjs` | `npm run measure:cells -- <frames dir> [--out t.bin] [--grid 80x100] [--pitch 13.5] [--first 6.25,6.25] [--origin x,y] [--event 60]` | Every grid cell's state (base, white or yellow) in every frame, then: permanent white and yellow cells, lit-cell events with their peaks, twinkle run lengths and tick frames, and with `--origin` a fit of onset against distance per event (a ring's speed and start) with the hold by radius. Run it on the clip and on the piece's frames to compare | green dot terrain; dot-grid pieces |
 | `cell-map.mjs` | `npm run measure:cellmap -- <frames dir> --frames a-b,c-d [--step 2] [--out map.json] [--grid 80x100] [--pitch 13.5] [--first 6.25,6.25] [--tones D:95,M:150,L:215,W]` | A dot grid's still layout, sampled from quiet frames (each cell's median, so twinkles drop out): empty, or a large or small dot with a tone letter from its luma (yellow from red minus blue). Prints the count of each kind. The green dot terrain's `clip-map.ts` came from this | green dot terrain; dot-grid pieces |
 | `butterfly-mask.mjs` | `npm run butterfly:mask -- <frame.png> [--y0 406.4] [--dy 9.45]` | The butterfly's wing mask, sampled from the clip's rest frame onto its cell grid; writes `components/tracked-butterfly/wing-mask.ts` | butterfly |
-| `export-piece.mjs` | `node scripts/export-piece.mjs <piece>` | The export step: one self-contained page per piece in `showcase/export/<piece>/index.html`, from the project's own code, with the sheet underneath (from `components/<piece>/piece.json`). Runs the probe and deletes the page on a fail | every piece |
-| `serve-export.mjs` | `node scripts/serve-export.mjs` | Serves `showcase/export/` on http://localhost:3021/<piece>/ | checking exports |
-| `probe-gl.cjs` | `npm run probe:gl -- <url or file> [--angle d3d11\|vulkan\|gl] [--secs 45]` | The WebGL safety probe (below) | export step, review gates, anyone opening new WebGL |
+| `export-piece.mjs` (+ `piece-rules.mjs`) | `npm run export -- <piece> [--preview]` (same as `node scripts/export-piece.mjs <piece>`) | The export step (below): one self-contained page per piece, from the project's own code, with the sheet underneath (from `components/<piece>/piece.json`) and the round number on it. Checks the description, refuses borrowed code and changed approved code, runs the probe, and keeps a passing page as the piece's next round in `showcase/rounds/<piece>/round-<N>/`. Prints the folder to publish | every piece |
+| `round.mjs` | `npm run round -- published <piece> <artifact link> [--round N]` · `npm run round -- list <piece>` | After publishing a round's folder: marks it published and adds the link to the record's `made:` line. `list` shows every saved round and the next number | every piece |
+| `approve.mjs` | `npm run approve -- <piece> [--round N] [--commit ref] [--artifact link]` · `npm run approve -- --check [piece]` | Marks the approved code with the tag `approved/<piece>/round-<N>`; `--check` warns when an approved piece's code has changed (below) | a piece's thread on "good enough" |
+| `queue.mjs` (+ `lab-lock.cjs`) | `npm run queue -- <command…>` · `npm run queue -- npm install <pkg>@<exact>` · `npm run queue -- npx shadcn@latest add <name>` · `--here`, `--dry-run`, `--status` | The install queue and the one lock for installs and heavy jobs (below) | every thread, Libraries |
+| `serve-export.mjs` | `node scripts/serve-export.mjs` | Serves `showcase/export/` on http://localhost:3021/<piece>/ (the latest export of each piece, round or preview) | checking exports |
+| `probe-gl.cjs` | `npm run probe:gl -- <url or file> [--angle d3d11\|vulkan\|gl] [--secs 45]` | The probe (below): fails a page that would freeze the app, throws, misses a file or draws nothing | export step, review gates, anyone opening new WebGL |
 | `record.mjs` | `npm run record -- <piece> [--url …]` | An MP4 of the piece for X (H.264, yuv420p), from a frozen-clock capture at 60 fps | the lab's output |
 | `libraries/check.cjs` | `node scripts/libraries/check.cjs [file.md …]` | Checks library entries against "How an entry is written" in `docs/libraries/README.md`: the 8 fields, categories (read from `by-need.md`), tags from `TAGS.md`, sections, seen/read marks. Prints `N/M pass` | Libraries thread |
 | `libraries/to-notion.cjs` (+ `notion-pages.json`, `SYNC.md`) | `node scripts/libraries/to-notion.cjs <out folder> [file.md … | --since <git ref>]` | One JSON file per library entry, ready to send to its row in Notion 📚 Libraries. `notion-pages.json` maps each entry to its row; `SYNC.md` has the steps and an agent brief | Libraries thread |
@@ -42,18 +45,75 @@ The agreed method (docs/NOTES.md, "Get the media ready" and "Looking at the fram
 - **Measuring scripts** (`cell-timeline`, `cell-map`, `ring-radius`, `stack-edges`) read frames in number order, so folders past 999 frames work. `cell-map --frames` now means the numbers in the file names.
 
 ## How the export step works
-- **Bundle:** esbuild bundles `app/<piece>/page.tsx` (or `entry` in `piece.json`), mounted with nuqs' testing adapter so URL state works without Next. It lists only the packages the piece's own files import, with their installed versions, for the sheet.
-- **CSS:** Tailwind v4 compiles `app/globals.css` with `source(none)` plus an `@source` on exactly the bundled files, so each page carries only its own classes. CSS imported from JS is collected too.
-- **Fonts:** fonts are inlined (Latin subset, only the families the piece uses); the layout's Inter comes along when the piece uses it.
-- **Probe:** it runs `probe-gl.cjs` on the page and refuses the export (deleting the page) if it fails.
-- **Can't handle yet:** files a piece fetches at runtime from `public/` (models, textures, video, audio, JSON) aren't copied. Heavy 3D is untried, and pages are capped at 16 MiB. The list is kept in `showcase/export/README.md`.
+Every piece's artifact is produced from the project's own code by this step, never re-made by hand. Run it from the piece thread's own copy (worktree) or the main folder: `npm run export -- <piece>`. It holds the lab's lock for the whole run (one heavy job at a time).
 
-## The WebGL probe
-Some shaders take minutes to compile on Windows' Direct3D 11, and that froze the whole Claude app three times on 2026-12-03 (Liquid Charts' glass). The probe opens a page in headless Chrome under a hard time limit and times every shader compile and link.
-- **Pass:** every compile and link under 1 s, and the page never blocked for more than 2 s. A page with no WebGL passes.
-- **Exit codes:** 0 pass, 3 fail, 2 time limit hit, 1 couldn't run.
+In order:
+1. **Description checklist** (printed every run; any FAIL refuses the export): the title is set and carries no round number (the export adds it); kind is Replica or Remix; what and how are written; no licensing reasons (licence, license, copyright); no internal names (Making, Main, Lab Inbox, threads, review gates, handovers, worktrees, slots); the original post is linked (`reference.url`, `reference.author` as the @handle); no local paths or reference media (`reference/`, `frames/`, video files, drive paths); a remix names its feel (the word "feel"); after bundling, written library notes only for libraries the page actually uses.
+2. **The record:** found from `reference.url` (the post's folder in `docs/references/`, then its only concept, the one named like the piece, or the one naming `components/<piece>/`), or from `record` in piece.json. No record, no export.
+3. **Approved code:** if the piece has an `approved/<piece>/round-<N>` tag and any file in its folders differs from it (committed or not), the export refuses and says how to put it back. An unchanged approved piece exports as a preview only.
+4. **Bundle:** esbuild bundles `app/<piece>/page.tsx` (or `entry` in piece.json), mounted with nuqs' testing adapter so URL state works without Next. It lists only the packages the piece's own files import, with their installed versions (from this copy's package.json and the main folder's), for the sheet.
+5. **Pieces never use each other's code:** the export refuses a piece whose files import from outside its own folders. Allowed: `components/<piece>/`, its route's folder (`app/<piece>/`, or the folder of `entry`), `components/ui/` (shadcn), `lib/`, `hooks/`, `components/theme-provider.tsx`, and packages. Everything else under `components/` or `app/` (another piece's folder, `components/lab-vendor/`, Libraries' lab pages) is refused: copy what the piece needs into its own folder. `components/deployment-deck/hash.ts` is such a copy (it names the terrain's `noise.ts` in a comment, it doesn't import it); Sonar and the butterfly got their own `noise.ts` the same way on 2026-12-03.
+6. **CSS:** Tailwind v4 compiles `app/globals.css` with `source(none)` plus an `@source` on exactly the bundled files, so each page carries only its own classes. CSS imported from JS is collected too.
+7. **Fonts:** inlined (Latin subset, only the families the piece uses); the layout's Inter comes along when the piece uses it.
+8. **The round number:** the next one after the last published round: the number of links in the record's `made:` line, or the highest round saved as published, whichever is higher. Every published page is a round, pulled-back ones included; numbers only go up. It's on the sheet ("Round 3 · Replica of …") and in the page's title ("Green Dot Terrain (round 3)", the artifact's title too). Never type a round into piece.json.
+9. **The probe** (below) runs on the page. A freeze fail is retried once (alone, since the export holds the lock); any fail removes the page and refuses the export with the probe's one-line reason.
+10. **Keeping the round:** a page that passed, built from **committed** code, is saved byte for byte as `showcase/rounds/<piece>/round-<N>/index.html` (the folder holds only that file: it's what gets published) with `round-<N>.json` beside it (commit, files, libraries, checks, sha256, and later the artifact link). Two copies: in the **main folder** (`<main>/showcase/rounds/…`, which survives the worktree being cleaned up) and in the copy the export ran from. Both are out of git (a page can carry what a piece copied from its clip). An unpublished earlier build of the same round is replaced; a published round never is.
+   - Uncommitted changes in the piece's files, `--preview`, or an approved piece: the page is built and probed as usual and written to `showcase/export/<piece>/index.html` for the preview server, titled "(preview)", but **not** kept as a round.
+
+**Publishing** is done by Claude with the artifact tools, not by the script. The export prints the exact folder to publish (the copy in the folder it ran from), the title to give the artifact, and the sha256 of its `index.html`:
+- publish that folder as a **new** artifact (every publish is a new artifact; none is ever republished, and an approved piece's page never is);
+- check that the published `index.html`'s sha256 matches;
+- then `npm run round -- published <piece> <artifact link>`, which marks the round published and adds the link to the record's `made:` line (the one home for a piece's links; commit it with the piece's work).
+
+**piece.json** (the sheet's words, in the piece's folder):
+
+| Field | What it holds |
+|---|---|
+| `title` | The piece's name: the sheet's heading. No round number |
+| `kind` | Replica or Remix |
+| `entry` | Optional. The route to bundle, if it isn't `app/<piece>/page.tsx` |
+| `what` | What it is, one or more short paragraphs |
+| `how` | How it's built, one or more short paragraphs. `backticks` become code |
+| `libraryNotes` | Optional. A few words per library on what it does in the piece |
+| `reference` | `url` and `author` of the post |
+| `record` | Optional. `docs/references/<post>/<concept>.md`, when the export can't find it from the post |
+
+**What the export can't handle yet.** Proven on the particle toggle (React, Motion, a shadcn Radix control, nuqs, a 2D canvas, Tailwind theme values) and the task-toast stack (a WebGL shader on Paper's `ShaderMount`, an SVG filter drawn from a canvas, a stylesheet the piece imports itself with its fonts inlined, lucide icons), and since on canvas pieces (terrain, Sonar, butterfly, deck).
+- **Heavy 3D pieces are unproven.** A single 2D shader works, but three, React Three Fiber and OGL haven't been tried, and their assets are the problem (next point). The page cap is 16 MiB.
+- **Files loaded by URL don't come along.** Anything a piece fetches from `public/` at runtime (models, splats, textures, HDRs, video, audio, JSON) isn't copied, so it 404s, and the probe now fails the page for it. Images, SVGs and fonts *imported* in code are inlined. The fix is to publish those files beside the page (the artifact tools can publish several files), but the step doesn't collect them yet.
+- **Only client-side React.** A route that's an async server component, uses server actions or fetches data on the server won't work. Neither will `next/image`, `next/link`, `next/dynamic` or `next/font` inside a piece: none of those are stood in for.
+- **Only part of the layout is stood in for.** nuqs gets an in-memory adapter and the font variables are set. `next-themes` and the sonner `Toaster` aren't mounted, so a piece that uses toasts or `useTheme` won't behave, and the `.dark` theme never switches on.
+- **URL state lives in memory.** The artifact can't keep a query string, so a piece opens in its default state (`?theme=day` can't be linked).
+- **The artifact runs a production build, with no StrictMode or dev checks.** A bug that only shows in the Next app (an effect that breaks when StrictMode runs it twice, as the green dot terrain's did) won't show in the export. Check pieces in the app too.
+- **Web workers and WASM** aren't handled.
+- **Sound** is untried. The artifact frame only allows audio after a click.
+- **Fonts:** only the Latin subset of a used family is inlined. The layout's Geist Mono isn't installed as a package, so the page falls back to the system monospace.
+- **Size:** about 550 KB for the toggle. React and Motion are inlined into every page, and `globals.css` carries every piece's theme values. That's fine for now.
+- **Not checked yet:** reduced motion, phones and narrow panes, Safari, and the artifact viewer's dark mode around the sheet (which is hard-coded white).
+
+## Approved pieces
+When the user says a round is good enough, the piece's thread runs `npm run approve -- <piece>`: an annotated tag `approved/<piece>/round-<N>` on the commit that round was exported from (from its `round-<N>.json`), with the artifact link and the piece's folders (`components/<piece>/`, `app/<piece>/`) in its message. A round from before rounds were kept takes `--round`, `--commit` and `--artifact`. Tags are shared by every worktree.
+- **Approved work is never overwritten.** `npm run approve -- --check` lists every approved piece and any file changed since its tag (committed or not), and exits 1 with a warning; run it before committing to a piece's folder. The export refuses a changed approved piece and says how to put it back (`git checkout <tag> -- <folders>`).
+- **A change after approval ("good, but change X") ships as a new version beside it:** a new piece folder (e.g. `components/<piece>-v2/`, its own route and piece.json), exported and published as its own rounds.
+- The first approval tagged: the particle toggle, `approved/particle-toggle/round-1` (its artifact HzhJZry9tB1okrcBdzbcJR, by hand; its code is unchanged since the export check the user saw as the same).
+
+## The install queue and the lock
+All worktrees share the main folder's `node_modules` (a junction), and one machine: an install run from a worktree's own, older `package.json` would remove packages other threads installed, and two Chromium jobs at once have frozen the machine. So:
+- **One lock** (`scripts/lab-lock.cjs`): the file `.lab-queue/lock.json` in the **main** folder (found through git, so every worktree uses the same one), with a log of who ran what in `.lab-queue/log.txt` (time, start/wait/end/stale-taken-over, folder and branch, pid, command, exit). Both are out of git. A job waits its turn and says who it's waiting for every 30 s. The lock is released when the job ends, fails, throws or is stopped with Ctrl+C; a lock whose process is gone (a crash, a killed job), or that wasn't refreshed for 10 minutes, is taken over by the next job and logged. A job's child processes share its lock (the export's probe).
+- **Taken automatically by** the export and the probe. Other heavy jobs (`frames:piece`, `frames:canvas`, `record`, a long ffmpeg run, a thread's own capture tool) go through it with `npm run queue -- --here <command…>`.
+- **Installs: `npm run queue -- npm install <pkg>@<exact version> [-D]`.** Runs in the main folder, on master, under the lock. Exact versions only (no `^`, `~`, ranges or `latest`; find one with `npm view <pkg> version`). **Add, never bump or remove:** a package already listed at another version is refused; a second version goes in under an alias (`<pkg>-v2@npm:<pkg>@2.0.0`). On success it commits `package.json` and `package-lock.json` on master by name (or says why it couldn't). Then merge master into your copy before exporting, so your `package.json` lists it (the export also reads the main folder's).
+- **shadcn: `npm run queue -- npx shadcn@latest add <component…>`.** The same, in the main folder; `--yes` is added; `--overwrite` is refused (editing an existing shared component is Main's). The files it created or changed (`components/ui/`, `lib/utils.ts`, `package.json`, the lockfile, `app/globals.css`, `components.json`) are committed on master; anything else is reported for Main. shadcn writes its dependencies as `^` ranges; the lockfile pins what was installed.
+- **Refused, Main's job:** `npm uninstall`, `update`, `ci`, `npm install` with no package, pnpm, yarn, bun.
+- **Any other command** runs in the main folder under the lock: `npm run queue -- <command…>`. `--dry-run` takes the lock, checks, and prints what it would run and commit without running it. `--status` shows who holds the lock and the log's last lines.
+
+## The WebGL probe (the "loads and draws" check)
+Some shaders take minutes to compile on Windows' Direct3D 11, and that froze the whole Claude app three times on 2026-12-03 (Liquid Charts' glass). The probe opens a page in headless Chrome under a hard time limit, times every shader compile and link, and checks the page loads and draws. It takes the lab's lock.
+- **Freeze fails** (exit 3): a shader compile or link took 1 s or more, the page blocked for more than 2 s, the renderer crashed, or it never answered. Exit 2: the 45 s time limit was hit.
+- **Broken or blank fails** (exit 4): the page threw an uncaught error; logged a console error; a file it asked for failed to load (a 404, a missing file, a blocked request); or the stage is blank: `#piece` on an exported page (else the window) has no size, or is one flat colour once the page has settled (fewer than 0.02% of its pixels differ from its corner by more than 10 levels).
+- **Pass** (exit 0) prints the WebGL summary and how much of the stage is drawn. A page with no WebGL can pass. Exit 1: it couldn't run.
 - **Defaults:** Direct3D 11, the slow case. Set `PROBE_BROWSER=msedge` to use Edge.
 - **When to run it:** before the browser pane or an artifact shows any WebGL it hasn't shown before. The export step and the review gate run it every time.
+- **Its limits:** it watches the first seconds (until 6 s of calm), at 1280 × 900; WebGL created later (on a click) isn't probed, and a stage that only draws after a click looks blank.
 
 ## Capture traps these scripts already handle
 - **Whole-millisecond steps:** `piece-frames` steps its frozen clock in whole ms against a running total, because Playwright rounds `runFor(16.667)` up to 17 ms (every 60 fps capture ran ~2% fast until 2026-12-03). `PIECE_FROM_MOUNT=1` pauses the clock before the page loads, so frame n is a fixed time from mount.
@@ -64,9 +124,10 @@ Some shaders take minutes to compile on Windows' Direct3D 11, and that froze the
 
 ## Changing a script safely
 - **Keep flags and outputs stable.** Briefs, concept files and review-gate scripts cite them. Add a flag rather than changing one.
+- **Change shared tools in a separate copy** (a worktree), test them there, then bring them in all at once, so no thread runs half-finished tools.
 - **Test on an existing piece before committing:**
-  - the export: `node scripts/export-piece.mjs task-toast-stack`, which has WebGL, fonts and an SVG filter;
+  - the export: `npm run export -- task-toast-stack --preview`, which has WebGL, fonts and an SVG filter (`--preview`, so a test doesn't leave a round behind);
   - the captures: `frames:piece` on it, then `frames:pair` against the clip's frames.
 - **Paths:** resolve packages through the project (`createRequire` on `package.json`, or a plain `require` from `scripts/`), never by absolute path.
 - **Lint:** `.cjs` scripts need the `no-require-imports` lint rule switched off in their first line (see `probe-gl.cjs`).
-- **New tools:** a measuring script you'll reuse belongs here with an npm command, not in a scratch folder.
+- **New tools:** a piece's own tool goes in `tools/<piece>/` (in git), not a scratch folder; once a second piece needs it, it moves here with an npm command.
