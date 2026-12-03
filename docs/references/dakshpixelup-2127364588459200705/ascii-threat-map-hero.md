@@ -11,6 +11,8 @@ libraries: [textmode.js, d3 modules, Motion]
 status: In review
 made: [https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m]
 analysed: 2026-12-02
+thread: local_bb2d0501-6d62-4bb2-9c3d-ad6bf6ff8b09
+slot: none (round 1 is review only; a slot is taken if a round 2 is needed)
 ---
 
 # ASCII threat map hero
