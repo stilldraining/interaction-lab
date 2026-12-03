@@ -9,6 +9,8 @@ material: [Matte, Glow]
 motion_feel: [Smooth]
 libraries: [Motion]
 status: Making
+thread: local_a9ac9fd7-cfdb-416d-84b1-388a5fc76a73
+slot: piece-slot-1
 made: [https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy]
 analysed: 2026-12-02
 ---
