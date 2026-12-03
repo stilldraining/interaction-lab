@@ -19,9 +19,10 @@ The user pastes references here: an X post, a video or an image. For each one:
    - "Custom technique" is a valid answer.
    - Mark a library match **strong** only when its look has actually been seen, in our own frames or a demo the catalogue entry says was watched running. A match on description alone is a **guess**.
    - A library we don't know that looks like the best way is marked "to learn".
+   - **Shortlist each part** (from 2026-12-03): 2–3 candidates from the "by need" table in `docs/libraries/README.md`, plus "write it ourselves". If none has been tried, search the registry directory for that need first. Mark which parts need a comparison, using the rules in DEFINITION.md, "Choosing which libraries make it 1:1".
 5. **Describe it to the user in plain words,** then ask one question: replicate, remix or document only?
    - **Document only:** set **Documented**. Any library marked "to learn" goes to Libraries without waiting.
-   - **Replicate or remix:** if a library is "to learn", ask Libraries, set **Waiting on Libraries**, and wait for its reply. Then set **To replicate** or **To remix**, and message Making with the concept's path. Its analysis travels with it. Expect Making to reply that it has taken it; if it doesn't, tell the main thread.
+   - **Replicate or remix:** if a library is "to learn", or a part needs a comparison, ask Libraries, set **Waiting on Libraries**, and wait for its reply. Libraries writes the comparison result into the concept's recipe. Then set **To replicate** or **To remix**, and message Making with the concept's path. Its analysis travels with it. Expect Making to reply that it has taken it; if it doesn't, tell the main thread.
 6. **Never make anything yourself.**
 7. **Correct analyses in place.** When Making's notes show an analysis was wrong, fix the wrong text itself: every row, the recipe and "What a remix keeps". Don't add a note on top. Read the latest version from the main folder first, make the fix in your copy, commit it, and tell the main thread to bring it across.
 

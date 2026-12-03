@@ -49,6 +49,8 @@ For each piece the Lab Inbox or the main thread hands you:
    - **Commit first.** Commit both tables and the diff, in the concept's "What we made from it", before the first code commit. Git order shows it was done.
 
 3. **Build it in the project.** The recipe is a starting suggestion, not a requirement. If it can't reach the look, change it, and record what and why.
+   - **When a part won a comparison,** start from Libraries' winning trial build rather than building that part again. Its recipe row says "strong (won comparison)"; change it to "confirmed" once your final frame-by-frame check passes.
+   - **If your review gate flags the same part twice and tuning can't close it,** send that part to Libraries for a comparison (DEFINITION.md, "Choosing which libraries make it 1:1") and set **Waiting on Libraries**.
 
 4. **If you need a library learned,** ask Libraries and set **Waiting on Libraries** while you wait. **If you have a question,** ask the main thread. When the user wants quick back-and-forth to tune a piece, they may talk to you directly; write their words verbatim into "What we made from it".
 

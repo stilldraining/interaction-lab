@@ -123,13 +123,15 @@ Claude can't listen to audio. Write "no audio track" or "has an audio track", an
 
 The recipe: what we should use to make it, not a guess at what the author used. Matched mainly by looking at the piece against the library catalogue (`docs/libraries/`), with the post's text as supporting evidence. "Custom technique" is a valid answer: describe it well enough to build from.
 
-| Part | Library or technique | How sure | What gave it away |
-|---|---|---|---|
-| <which part of the piece> | <library name from the catalogue, or "custom: <technique>"> | confirmed, strong or guess | <the visual signature that matched, or what the post says> |
-| Semantics and focus | <the real control underneath: role, keyboard, focus (for example an invisible shadcn Switch)> | | |
-| Where state lives | <for example local state, or nuqs in the URL> | | |
+| Part | Library or technique | Shortlist | Compare? | How sure | What gave it away |
+|---|---|---|---|---|---|
+| <which part of the piece> | <library name from the catalogue, or "custom: <technique>"> | <2–3 candidates from the "by need" table, plus "write it ourselves"> | <yes, or why not: plain motion, already confirmed on a reference like this, one candidate> | confirmed, strong (won comparison), strong or guess | <the visual signature that matched, or what the post says> |
+| Semantics and focus | <the real control underneath: role, keyboard, focus (for example an invisible shadcn Switch)> | | | | |
+| Where state lives | <for example local state, or nuqs in the URL> | | | | |
 
-**Sent to the Libraries thread:** <date and what was asked, or "nothing needed">
+**Sent to the Libraries thread:** <date and what was asked (libraries to learn, parts to compare), or "nothing needed">
+
+**Comparisons:** <per compared part: the moment and time allowed (fixed before building), the candidates, the measured property, the reviewer's pick, and what each loser couldn't do. The side-by-side's local path. Or "none">
 
 ## What a remix keeps and changes
 

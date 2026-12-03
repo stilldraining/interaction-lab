@@ -63,6 +63,35 @@ Interaction Lab is for Claude to produce with. You imagine things and Claude mak
 - If the piece looks like custom code, "custom technique" is a valid answer. It's described well enough to build from, and nothing waits.
 - The inbox asks the Libraries thread to find a library only when one would plausibly do the job better than custom code, and waits for it only if you chose replicate or remix. *(Option A of Claude's two, picked 2026-12-02, narrowed by your answer on how it's built, 2026-12-02.)*
 
+### Choosing which libraries make it 1:1
+*(Your request, 2026-12-03: "know exactly which libraries are applicable based on a video or image i share and then make the call on which libraries to use to replicate it 1:1". Claude's proposal, adopted with the evaluator's changes, 2026-12-03.)*
+- **What we can know.** Nobody can tell from a clip which library the author used; often it's custom code. What we can find out is which library gets closest to it. That's the call we make.
+- **A shortlist, every time.** The inbox breaks the reference into parts and, for each part, lists 2–3 candidates from the catalogue's "by need" table, plus "write it ourselves". If nothing on the list has been tried, it first searches the registry directory for that need.
+- **A comparison, only where it matters.** For a piece you chose to make, the Libraries thread compares the candidates. It does this only for parts where the library's look is the whole point: dither, glass, glyph fields, shader fills, 3D, particles. It skips:
+  - plain interface motion, where Motion is the answer;
+  - parts whose best pick was already confirmed on a reference like this one;
+  - parts with only one plausible candidate.
+
+  Before building anything, obvious misfits are ruled out by putting the reference next to each library's own demos. Most pieces need no comparison, or one.
+- **How a comparison is judged.**
+  - The moment and the time allowed are fixed before anything is built.
+  - Every candidate, "write it ourselves" included, gets the same time to tune.
+  - The question is how close each candidate can get once tuned, not how its defaults look.
+  - It's judged on a short stretch of motion (10–30 paired frames on a frozen clock), not a single still.
+  - The part's defining property is measured first, with our scripts.
+  - A reviewer agent then sees the candidates unlabelled, in shuffled order.
+  - The winners for different parts must run together (one clock, one canvas, the same browser).
+- **The result.**
+  - The winner goes into the recipe as "strong (won comparison)". It becomes "confirmed" only once Making's final frame-by-frame check passes.
+  - The side-by-side stays local, because it holds reference frames.
+  - What each loser couldn't do becomes a "Not this" note in its catalogue entry.
+  - Making starts from the winning trial build, rather than building that part twice.
+- **Reopening.** If Making's review flags the same part twice and tuning can't close it, that part goes back for a comparison.
+- **The first comparisons test the method** on pieces we've already built, where we know the answer:
+  - dot fields against the green terrain;
+  - toast stacks against a1x45h;
+  - glyph fields against the violet glyph web.
+
 ### You play with a finished piece
 - It's in an artifact, as the particle toggle is today.
 - It works as a real control you can click, not just as a picture.
