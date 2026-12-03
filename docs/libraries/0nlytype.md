@@ -42,4 +42,4 @@ Nothing yet. Found in the shadcn registry directory pass (`@0nlytype`).
 
 Reach for it for text-led pieces where the typography is the interaction. Try wake first, then gather and calligram.
 
-**Shortlist #12** (3 December 2026), for "Kinetic type" in the [By need](README.md#by-need) table. The trial should answer: Do its text wakes and calligrams work as interactions, not just demos?
+**Shortlist #12** (3 December 2026), for "Kinetic type" in the [by-need.md](by-need.md) table. The trial should answer: Do its text wakes and calligrams work as interactions, not just demos?

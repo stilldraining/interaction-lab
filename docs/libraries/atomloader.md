@@ -42,4 +42,4 @@ Nothing yet. Found in the shadcn registry directory pass (`@atomloader`).
 
 When a piece needs a dot-matrix texture or a loading beat that reads as pixel-grid. Try grid-matrix-rain-loader or the universal atom-loader with a pattern prop.
 
-**Shortlist #9** (3 December 2026), for "Dot-matrix display or loader" in the [By need](README.md#by-need) table. The trial should answer: Do its CSS loaders match our DOM dots (Halogen Timer) closely enough to save writing patterns?
+**Shortlist #9** (3 December 2026), for "Dot-matrix display or loader" in the [by-need.md](by-need.md) table. The trial should answer: Do its CSS loaders match our DOM dots (Halogen Timer) closely enough to save writing patterns?

@@ -44,4 +44,4 @@ Nothing yet. Candidate from the shadcn registry index (`@fancy`), passed on by t
 
 Physics and cursor-reactive type. Try `gravity`, `pixel-trail` and `variable-font-cursor-proximity` first.
 
-**Shortlist #4** (3 December 2026), for "Physics" in the [By need](README.md#by-need) table. The trial should answer: Is its matter-js `gravity` item good enough for draggable bodies in a piece, against writing the physics ourselves?
+**Shortlist #4** (3 December 2026), for "Physics" in the [by-need.md](by-need.md) table. The trial should answer: Is its matter-js `gravity` item good enough for draggable bodies in a piece, against writing the physics ourselves?

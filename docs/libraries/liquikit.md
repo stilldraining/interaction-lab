@@ -40,4 +40,4 @@ Nothing yet. Candidate from the shadcn registry index (`@liquikit`), passed on b
 
 Glass that should look the same in every browser. Try `slider` and `switch`.
 
-**Shortlist #3** (3 December 2026), for "Glass" in the [By need](README.md#by-need) table. The trial should answer: Does its Snell's-law refraction beat our layered-CSS rims frame by frame, and does it really work in Chrome on Windows?
+**Shortlist #3** (3 December 2026), for "Glass" in the [by-need.md](by-need.md) table. The trial should answer: Does its Snell's-law refraction beat our layered-CSS rims frame by frame, and does it really work in Chrome on Windows?

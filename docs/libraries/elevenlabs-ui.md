@@ -41,4 +41,4 @@ Nothing yet. Found in the shadcn registry directory pass (`@elevenlabs-ui`).
 
 Reach for it when a piece needs audio-reactive visuals or a dot-matrix readout. Try `orb` and `matrix` first, with `bar-visualizer` fed by a looping audio file.
 
-**Shortlist #6** (3 December 2026), for "Sound-reactive visual" in the [By need](README.md#by-need) table. The trial should answer: Do `orb` and `bar-visualizer` react well to a looping audio file with no microphone, against audiocn's waveform?
+**Shortlist #6** (3 December 2026), for "Sound-reactive visual" in the [by-need.md](by-need.md) table. The trial should answer: Do `orb` and `bar-visualizer` react well to a looping audio file with no microphone, against audiocn's waveform?

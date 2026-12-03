@@ -43,4 +43,4 @@ Nothing yet. Found in the shadcn registry directory pass (`@remocn`).
 
 Reach for it when the output is an MP4 and the piece can be authored as Remotion frames. Try the shader-mesh-gradient and kinetic text items first.
 
-**Shortlist #1** (3 December 2026), for "Video (MP4 compositions)" in the [By need](README.md#by-need) table. The trial should answer: Can a lab piece go straight to MP4 through Remotion, with no screen recording, and do its shader and kinetic-text items hold up frame by frame?
+**Shortlist #1** (3 December 2026), for "Video (MP4 compositions)" in the [by-need.md](by-need.md) table. The trial should answer: Can a lab piece go straight to MP4 through Remotion, with no screen recording, and do its shader and kinetic-text items hold up frame by frame?

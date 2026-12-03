@@ -41,4 +41,4 @@ Nothing yet. Candidate from the shadcn registry index (`@relic-ui`), passed on b
 
 Novelty physical objects that sound real. Try `dial-number-input`, `ticket-toast` and `crumple-trash`.
 
-**Shortlist #7** (3 December 2026), for "Hardware controls and instrument panels" in the [By need](README.md#by-need) table. The trial should answer: Is its procedural WebAudio sound convincing enough to use instead of sound files?
+**Shortlist #7** (3 December 2026), for "Hardware controls and instrument panels" in the [by-need.md](by-need.md) table. The trial should answer: Is its procedural WebAudio sound convincing enough to use instead of sound files?

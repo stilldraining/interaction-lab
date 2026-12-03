@@ -41,4 +41,4 @@ Nothing yet. Found in the shadcn registry directory pass (`@silicon-ui`).
 
 Reach for it when a piece needs refined spring-driven controls or text transitions. Try `elastic-slider` and `confirm-morph` first.
 
-**Shortlist #10** (3 December 2026), for "Hold to confirm" in the [By need](README.md#by-need) table. The trial should answer: Does its hold-to-confirm (and `confirm-morph`) feel right, against one written with Motion?
+**Shortlist #10** (3 December 2026), for "Hold to confirm" in the [by-need.md](by-need.md) table. The trial should answer: Does its hold-to-confirm (and `confirm-morph`) feel right, against one written with Motion?
