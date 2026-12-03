@@ -529,7 +529,7 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
    - **Installs:** threads install free packages themselves, as you first decided (2026-12-02), pinned and recorded; the turn-taking (one install at a time, since every thread shares one package list) is made automatic, not routed through Main.
    - **Things you should know (once, not per piece):** pieces are built at one size for desktop Chrome; phones, Safari and Firefox have never been checked.
    - **Hand-off to step 6:** building checks one part at a time and decides how it's made; step 6 only judges, filming the whole piece fresh on every stretch from step 3, with the same saved views, in the live app and the artifact.
-6. Check it against the reference.
+6. Check it against the reference — **being discussed.** Your observation (2026-12-03): "this 'check it against the reference' step seems to repeat itself over and over again… it repeated loads for the deployment deck and also for the tracked pixel butterfly… it's trying to get it absolutely identical, to the point where it's just getting things identical that almost don't even matter. To a certain extent, we need a human involved rather than it just running endless review cycles… These review cycles would run infinitely, potentially." Going to the evaluator.
 7. Get an independent reviewer to agree it's good enough.
 8. Publish it as an artifact.
 9. Tell you it's ready for review.
