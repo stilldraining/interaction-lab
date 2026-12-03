@@ -16,7 +16,8 @@
     "analyse": "node scripts/analyse.mjs",
     "frames:ref": "node scripts/ref-frames.mjs",
     "frames:piece": "node scripts/piece-frames.mjs",
-    "frames:pair": "node scripts/pair-frames.mjs"
+    "frames:pair": "node scripts/pair-frames.mjs",
+    "measure:ring": "node scripts/ring-radius.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
