@@ -441,3 +441,4 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
   - A video or image from your computer: "We should ensure that it works for those two."
   - A post with several pieces: "that one's important... when it gets sent to the agent, the thread that gets spawned asks if we want to create all the pieces that are within it or just some of them."
   - Starting threads without a click: you're sure the main session can; Claude is researching why this session's tools don't include it.
+  - Main can't start threads directly (this session has the card tool, every other session has the direct-start tool; why is unclear). A fresh main session would fix it: "No, it's fine. It's not a deal breaker." Cards stay.
