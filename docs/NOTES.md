@@ -643,4 +643,4 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 
 **Can wait:** old copies of the project left behind, archiving Making (your call), about 357 MB of old build folders, the old frame folders.
 
-**Open questions for you:** (1) the deck's unsaved fix (a failing run firing its timers all at once): included in "as it stands" or left out? (2) which browser Main's check uses: Chrome or Brave? (3) keep the overview page, or let Notion replace it?
+**Open questions for you:** (1) ~~the deck's unsaved fix~~ **included** ("include it. I don't even know why you need me to ask"; a bug fix is Main's call); (2) which browser Main's check uses: Chrome or Brave? (3) keep the overview page, or let Notion replace it?
