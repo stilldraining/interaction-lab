@@ -13,6 +13,7 @@ libraries: []
 status: Analysing
 made: []
 added: YYYY-MM-DD
+notion:          # the Notion row's link, filled in once the row exists
 thread:      # the piece thread's session ID, filled in by that thread when it writes or takes this file
 slot:        # its dev-server slot, e.g. piece-slot-1, filled in by that thread when building starts (none until then)
 task:        # replicate, remix or document: the user's choice

@@ -20,7 +20,7 @@ The user pasted a reference (an X post, or a video or image from their computer)
    - Each other piece gets a light record ([document.md](document.md) steps 4–6: its fields, `record: light`, status **Documented**, a Notion row with its media). If the user wants it made too, set `task:` and status **To replicate** or **To remix** instead of Documented, and ask the main thread to start a thread for it, pointing at its concept file.
 3. **Analyse the concept** with the template.
    - Write the concept's file first, then its Notion row. Copy the template's front matter, not the model's: `task:` (from your card), `record: full`, `looks:` (1–4 words from `docs/libraries/TAGS.md`, "What you'd see"), `added:` (today), `thread:` (your session ID), status **Analysing**; leave `slot:` empty until building starts. In Notion, fill Looks with the other fields.
-   - Put the reference's media on the Notion row's "Media" property: images as they are, each video as a GIF (`npm run media:gif -- <video> <out.gif>`). The Notion database is private, and the media is only ever there and in `reference/`.
+   - Put the media folder's full path in the Notion row's "Folder" column (nothing goes in Media: the media stays on this computer, linked, the user's decision 2026-12-03).
    - **If it was documented first,** turn its light file into a full one in the same file (`record: full`, plus `task:` and `thread:`), and update its existing row (its media is already there) rather than making a new one. Move its status from Documented to **Analysing**.
 4. **Write the recipe.** Work out how we should make it by looking at it and matching it against the catalogue, with the post's text as supporting evidence.
    - "Custom technique" is a valid answer.
@@ -99,11 +99,7 @@ Product and company names get a neutral stand-in of the same length (Haiku/Opus/
 - **Creating a row:** `notion-create-pages` with parent `{"type":"data_source_id","data_source_id":"42a2b168-f27f-81a7-b6c2-000b394e6a29"}` and `allow_async: false`, so you get the page ID back. Multi-selects are JSON strings (`"[\"Dots\"]"`); the date is `date:Added:start` plus `date:Added:is_datetime: 0`.
 - **Keep it in step.** When a concept's one-liner, status or Libraries change in the file, update the row's "What it is", Status or Libraries too (`notion-update-page`, `update_properties`).
 - **Row IDs from the first run:** kaolti toggle `42a2b168-f27f-81e7-8b37-f332610ae8d1` · toast stack `42a2b168-f27f-8121-a152-f0931449d38a` · green terrain `42a2b168-f27f-8147-b7a9-f28d69bb0b37` · violet web `42a2b168-f27f-8162-8004-fd4467dcbf29` · orange lattice `42a2b168-f27f-8140-a621-e47bee986b04` · threat-map hero `42a2b168-f27f-8166-9019-cb8274cbb024` · butterfly `42a2b168-f27f-818c-ba8c-db281a6aab2c` · deployment deck `42a2b168-f27f-8117-85b9-f613be9e8fca`.
-- **Uploading media** (images, and GIFs made with `npm run media:gif`; up to 20 MB through this route, and the GIFs are kept under 10 MB; if Notion refuses a file over 5 MB, the plan caps files at 5 MB: use `--max-mb 5`):
-  1. Keep the files in your scratch folder, never in git.
-  2. `notion-create-file-upload` with the file name. Its upload URL and token expire in about 10 minutes, so upload straight away.
-  3. POST it: `cd` into the folder and `curl -X POST "<upload_url>" -H "authorization: <token from the result>" -F "file=@<name>.gif;type=image/gif" (or the image's own type)`. A `/c/...` path makes curl fail with exit 26 on this machine; a bare file name works. A 200 means it's uploaded.
-  4. Put them all in the row's Media property: `[{"type":"file_upload","file_upload":{"id":"<id 1>"}}, …]`.
+- **Media isn't uploaded.** Rows link to the media's folder on this computer in the "Folder" column (full path). Rows from before 2026-12-03 have one still in "Media"; leave them.
 
 ### Corrections from the first builds, as checks
 Every correction to the first-run analyses came from a build; each is now a check:

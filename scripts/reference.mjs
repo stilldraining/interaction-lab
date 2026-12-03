@@ -343,10 +343,13 @@ if (isFile) {
 
 const root = path.resolve("reference", name)
 const existing = await readdir(root).catch(() => [])
-if (existing.length > 0) {
-  console.error(`reference/${name} already exists. To add the full frames to a light folder: --complete --name ${name}. Never delete a reference folder.`)
+// A folder with MOTION.md is finished: refuse it. One without MOTION.md is a run that
+// failed partway: carry on into it (files are overwritten), so a retry just works.
+if (existing.includes("MOTION.md")) {
+  console.error(`reference/${name} already exists (it's finished). Use it as it is; to add the full frames to a light folder: --complete --name ${name}. Never delete a reference folder.`)
   process.exit(1)
 }
+if (existing.length > 0) console.log(`reference/${name} was left unfinished by an earlier run: retrying into it.`)
 
 // Downloads go in their own folder and are only ever read by ffmpeg.
 const sourceDir = path.join(root, "source")
