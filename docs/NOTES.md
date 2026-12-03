@@ -587,6 +587,11 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 5. You click it; the thread starts and follows the same brief from step 1, capturing frames from the saved originals.
 - **Judgement calls:** only which reference you mean; if unsure, Main asks. **Told:** just the card.
 ## 17. A thread lost or closed — dropped ("Do we really need to think about this? I don't think we do.", 2026-12-03)
-## 18. The five paused pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) — to discuss
-- **Agreed (2026-12-03, with the stop rule):** no more checks for the butterfly or the deck. Publish the butterfly as it stands. Fix the deck's three real problems (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture), publish it, and let your verdict decide.
+## 18. The five paused pieces — agreed ("Yeah, I essentially think everything gets published for human review that is paused.", 2026-12-03)
+- **Everything paused goes to you for review.** After the brief is rewritten from this page, each open thread re-reads it first.
+  - **Butterfly:** round 2 published as it stands, for your review.
+  - **Deployment deck:** published for your review (whether its three real problems are fixed first: to confirm).
+  - **Green terrain** (round 2) and **Sonar** (round 1): already published; you review them in their threads.
+  - **Toast stack:** its thread is gone; Main puts up a card for a new thread that only shows you round 3 for your verdict.
+
 ## 19. Lessons, tools and shared files between pieces — to discuss
