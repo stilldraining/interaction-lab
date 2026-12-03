@@ -503,6 +503,9 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 9. Tell you it's ready for review.
 10. Act on your verdict: finish if approved, go again if not good enough.
 
+- **Item 1 (being decided):** capture every single frame, at a steady rate, full size ("I think that we should capture every single frame"); with the evaluator.
+- **For later (item 10, approved):** "Once we are happy with the replication or the remix, we can delete these frames to save disk space also. That doesn't come yet."
+
 ## 4. A post with several pieces — agreed in principle
 - The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
 - *Your words:* "the thread that gets spawned asks if we want to create all the pieces that are within it or just some of them." *Details to settle in the walkthrough.*
