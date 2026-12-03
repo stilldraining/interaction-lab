@@ -19,6 +19,8 @@ Claude doesn't remember between sessions; only what's written here carries over.
   Only process lessons for Making live here.
 
 1. **The frames beat the analysis.** Measure before trusting any number from the analysis. *(The toast stack and the green terrain, 2026-12-02. Missed by: the analysis.)*
+2. **Watch with the pointer on.** Include the idle stretches between actions in the table: the toast stack fans out on hover, and looking only at the clicks missed it. *(The toast stack, 2026-12-03. Missed by: the observation table.)*
+3. **Frame counts need a steady clock.** X clips are variable frame rate, so always resample (`npm run frames:ref` does). The full rule is in the measuring lessons in `docs/references/README.md`. *(The toast stack, 2026-12-03. Missed by: the observation table.)*
 
 ## Read first
 1. [README.md](README.md): the rules every thread follows.
