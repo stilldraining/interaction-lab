@@ -1,8 +1,8 @@
 ---
 name: Motion+
-use_it_for: "Paid ($399 one-off): premium components (Ticker, Carousel, ScrambleText, FX), sections, example source. Not bought; researched from public info"
+use_it_for: A specific paid Motion part with no good free route, such as a Ticker marquee, ScrambleText or a Motion FX motion blur
 category: [Interface motion, Kinetic type]
-tags: []
+tags: [plain ui, springy, marquee, carousel, text scramble, text reveal, rolling digits, blur]
 tried: no
 made_with: []
 link: "https://motion.dev/plus"
@@ -19,11 +19,15 @@ Source: no public repo · mostly MIT once added to a site; FX and a few APIs und
 
 ## How to recognise it
 
-- **On screen:** Motion's premium components: a looping Ticker marquee, a Typewriter, a Carousel, ScrambleText, AnimateNumber, Cursor effects and Motion FX.
-- **Gives it away:** no on-screen signature known yet; it would need seeing running. Motion-quality springs are hard to tell from custom Motion work.
+All read from its pages; none of it seen running.
+
+- **On screen** (read): Motion's premium components: a looping Ticker marquee, a Typewriter, a Carousel, ScrambleText, AnimateNumber, Cursor effects and Motion FX.
+- **Gives it away** (read): no on-screen signature known yet; it would need seeing running. Motion-quality springs are hard to tell from custom Motion work.
 - **From its own demos** (read from its pages, not seen running): https://motion.dev/plus
 
 ## What it can do, and what it can't
+
+All points are read, from the Motion+ page and the free `motion` MCP.
 
 **What the page lists:**
 - **Motion UI components:**
@@ -45,16 +49,12 @@ Source: no public repo · mostly MIT once added to a site; FX and a few APIs und
 
 **Free without it:** Motion itself (MIT), Studio's basic editor, basic examples and tutorials, docs search, and Motion's agent skill (`npx motion-ai`, MIT).
 
-**Can't (for us, today):** be evaluated hands-on. Claude doesn't make purchases, and the `motion-plus` MCP needs the user to sign in through `/mcp`.
+**Paid matches in the free MCP:** some searches in the free `motion` MCP return paid matches. For example, "motion blur rotation" returned two Motion+ examples (Loading ripple, Fill text) and one section (Feature expand bento), with free alternatives listed beside them. Before buying, search the free MCP first: it names the paid match and its free alternatives.
 
-## What we tried
+**Likely candidates:** a marquee Ticker, a physics Carousel, ScrambleText, or Motion FX for a rotational motion blur.
+
+**Can't (for us, today):** be evaluated hands-on. Claude doesn't make purchases, and the `motion-plus` MCP needs the user to sign in through `/mcp`. If the user owns it or buys it, sign in to the `motion-plus` MCP via `/mcp`, then try the component on a lab route and update this entry.
 
 *Install, from its docs (not run):* `buy, link GitHub for the private repo, then npx motion-ai --plus for the Motion+ MCP (sign in via /mcp)`
 
-Nothing. The free `motion` MCP did show that some searches return paid matches. For example, "motion blur rotation" returned two Motion+ examples (Loading ripple, Fill text) and one section (Feature expand bento), with free alternatives listed beside them.
-
-## When to reach for it
-
-- **Only for a specific paid part with no good free route.** Likely candidates are a marquee Ticker, a physics Carousel, ScrambleText, or Motion FX for a rotational motion blur.
-- **Before buying,** search the free `motion` MCP first: it names the paid match and its free alternatives.
-- **If the user owns it** or buys it, sign in to the `motion-plus` MCP via `/mcp`, then try the component on a lab route and update this entry.
+## What we tried
