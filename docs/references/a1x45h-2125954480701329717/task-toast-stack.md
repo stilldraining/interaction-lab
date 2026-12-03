@@ -8,8 +8,8 @@ drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
 libraries: [Motion, Paper shaders]
-status: Making
-made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz, https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw]
+status: In review
+made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz, https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw, https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY]
 analysed: 2026-12-02
 ---
 
@@ -387,6 +387,37 @@ Two new subagents, told "The user rejected this. The previous checks missed some
 4. Hover in 0.24 s `ease`; out 0.19 s ease-in-out; arrivals 0.23 s steep ease-out, all slots together, no stagger.
 5. Arrivals: the sheets behind wait for the front's move (Skip ~0.13 s, Done after the fade); the new back sheet fades in in place.
 6. The review gate gets rest, hover-in, hover-out and arrival-under-the-pointer sheets, and the reviewer judges them as hard as the clicks.
+
+### 2026-12-03: replica, round 3, https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY
+
+A new artifact beside rounds 1 and 2, which stay as the user reviewed them. Only the stack changed: the Done ring, the Skip fall and the exits are round 2's.
+
+**What changed, from the round 3 study:**
+- **Tilts:** flat at rest. On every hover each card behind takes a new random tilt, 1.2–3.4° either way, seeded per page load. It keeps that tilt as it moves forward and straightens only at the front.
+- **The fan:** three sheets; uneven spread (the back sheet rises most); front lift 2.4 CSS px. Edge fits put every sheet within ~1–2 video px of the clip at rest and held, in the export and in the Next app alike.
+- **Motion:** in over 0.26 s (CSS `ease`); out over 0.28 s, snapping a third shut in the first frame with a soft tail; arrivals 0.23 s, every slot together, once the front starts to move.
+- **Look:** softer sheets with no shadow line; top-edge lines as bright as the clip's (nearest sheet +5 over its face, the back one none); the stack 2.7 px lower, where the clip's card sits.
+
+**Still different (gate 3, all frame-only):**
+- After Done, the next card comes forward about 2 frames quicker and starts ~5 px higher.
+- After Skip, the new card settles 3–5 frames sooner and misses the clip's ~1.7 px overshoot.
+- The orb shows a frame late; the content sharpens 1–2 frames early.
+- The Done-state border is a uniform ~50 grey; the clip's keeps an uneven soap-film glint.
+- The residual tilt on leave settles by frame 9, against the clip's frame 18.
+
+**Verdict log (review gates on round 3):** each gate now also had rest, hover-in and hover-out sheets, plus contrast-boosted copies so the dark sheets show.
+
+| Gate | Verdict | What it found that mattered |
+|---|---|---|
+| 1 | not good enough | the fan eased shut slowly on leave, then dropped; the clip's snaps shut with a soft tail |
+| 2 | good enough | nearest to visible: the sheets' top-edge lines fainter than the clip's (+2–3 against +5) |
+| 3 | **good enough**, after brightening those lines | nothing at normal speed; nearest: the Done arrival ~2 frames quick, the Done-state border's glint |
+
+**Lessons:**
+- **The reviewer only judges what it's shown.** The nine round-2 gates saw only Done and Skip sheets, and the user looked at the resting and hovered stack. The gate now includes rest, hover-in, hover-out and arrivals (brief, step 6; Lessons #4).
+- **Dark details need boosted copies.** The sheets sit 1–7 grey levels above the background, so a plain side-by-side hides them from the reviewer and from me.
+- **A random effect needs its range measured, not one sample.** Round 2 copied one hover's tilts. The clip re-rolls them on every hover, which took ~35 measured samples to see.
+
 
 
 <details><summary>Blind table A: at normal speed, overall impression (as written)</summary>
