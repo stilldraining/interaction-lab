@@ -15,8 +15,8 @@ Everything below serves one of these.
 ## 1. The plan right now
 
 ### A. One thread per piece (replacing Making)
-- **Done:** Making wrote its handover and retired (it stays open until you archive it). The rules, briefs and plan describe one thread per piece. The test thread passed.
-- **Now:** Lab Inbox is putting up five cards, one per piece. Click each to open its thread.
+- **Done:** Making wrote its handover and retired. Lab Inbox retired too. Both stay open until you archive them. The rules now say: you paste a reference in the main thread, it puts up a card, and that reference's own thread analyses it, asks replicate, remix or document, builds it, and is reviewed there.
+- **Now:** the Toast stack thread is open and waiting for your review. Four cards are up in the main thread for the rest.
 
 | Piece | When you open its thread |
 |---|---|
@@ -27,7 +27,7 @@ Everything below serves one of these.
 | Deployment deck (stoicdesignn) | Builds round 2 first |
 
 - You review inside each piece's thread. It shows "· in review" in its title and in Notion when it's ready.
-- From now on, Lab Inbox makes a card for every replicate or remix.
+- From now on, paste new references in the main thread.
 - **Shared files:** Main looks after them for now, until you decide otherwise.
 
 ### B. The libraries database (Libraries, working now)
@@ -81,10 +81,10 @@ Everything below serves one of these.
 ---
 
 ## How the lab runs (from now on)
-- **You paste** a post, video or image into **Lab Inbox**.
-- **Lab Inbox** analyses it, then asks: replicate, remix or document only.
-- **Libraries** picks or tests the libraries for it.
-- **On replicate or remix,** Lab Inbox makes a card; you click it, and the piece gets **its own thread**, which builds it, checks it frame by frame, and gets an independent reviewer's yes.
+- **You paste** a post, video or image **in the main thread.**
+- **The main thread puts up a card;** you click it, and the reference gets **its own thread.**
+- **That thread** analyses it, asks replicate, remix or document only, and on replicate or remix builds it, checks it frame by frame and gets an independent reviewer's yes.
+- **Libraries** picks or tests the libraries it needs.
 - **You review in that thread.** Only you say it's finished.
-- **Main** (this thread) handles direction, planning and this page.
+- **The main thread** handles direction, planning, this page and the shared files.
 - **Notion** shows where every piece is: 🎞️ References and 📚 Libraries.
