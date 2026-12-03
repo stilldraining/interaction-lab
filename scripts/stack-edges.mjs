@@ -19,6 +19,8 @@ import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { frameIndex } from "./frame-files.mjs"
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const sharp = createRequire(path.join(root, "package.json"))("sharp")
 
@@ -51,8 +53,14 @@ function fit(points, retry = true) {
 const deg = (f) => ((Math.atan(f.b) * 180) / Math.PI).toFixed(2)
 const show = (f) => (f ? `${(f.a + f.b * 340).toFixed(1)}>${(f.a + f.b * 860).toFixed(1)} ${deg(f)}° n${f.n}` : "  --  ")
 
+// Frames by the number in their name, so f001.png and f0001.png both work.
+const index = frameIndex(dir)
 for (let frame = Number(f0); frame <= Number(f1); frame += Number(step)) {
-  const file = path.join(dir, `f${String(frame).padStart(3, "0")}.png`)
+  const file = index.get(frame)
+  if (!file) {
+    console.error(`No frame ${frame} in ${dir}`)
+    continue
+  }
   const { data, info } = await sharp(file).removeAlpha().greyscale().raw().toBuffer({ resolveWithObject: true })
   const W = info.width
   const layers = { front: [], s1: [], s2: [], top: [] }

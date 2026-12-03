@@ -19,6 +19,8 @@ import path from "node:path"
 
 import sharp from "sharp"
 
+import { byFrameNumber } from "./frame-files.mjs"
+
 const args = process.argv.slice(2)
 const opt = (flag, fallback) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback)
 const [dir] = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"))
@@ -34,7 +36,8 @@ const eventMin = Number(opt("--event", 60))
 const out = opt("--out")
 const N = cols * rows
 
-const files = fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort()
+// In frame-number order (text order puts f1000 between f100 and f101).
+const files = fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort(byFrameNumber)
 const F = files.length
 const tl = Buffer.alloc(F * N)
 for (let fi = 0; fi < F; fi++) {

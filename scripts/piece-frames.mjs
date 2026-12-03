@@ -3,7 +3,11 @@
 // npm run frames:ref frame for frame.
 //
 //   npm run frames:piece -- <url or file> <out dir> --frames <n> [--fps 54]
-//        [--viewport 720x552] [--scale 1.6667] [--steps '<json>']
+//        [--viewport 720x552] [--scale 1.6667] [--steps '<json>'] [--ref <clip frames dir>]
+//
+// --ref reference/<folder>/frames/media-N takes the rate from the clip's frames.json (the
+// clip's real rate), so frame n here is the same moment as frame n there. --fps wins
+// over it; without either the old default, 54, stays.
 //
 // --scale is the device pixel ratio: a piece laid out at video px × 0.6 uses 1/0.6.
 // --steps is a list run before and during capture, e.g.
@@ -20,17 +24,21 @@ import { mkdirSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
+import { readRecord } from "./frame-files.mjs"
+
 import { chromium } from "playwright"
 
 const args = process.argv.slice(2)
 const opt = (flag, fallback) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback)
 const [target, out] = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"))
 if (!target || !out) {
-  console.error("Usage: npm run frames:piece -- <url or file> <out dir> --frames <n> [--fps 54] [--viewport WxH] [--scale n] [--steps json]")
+  console.error("Usage: npm run frames:piece -- <url or file> <out dir> --frames <n> [--fps 54] [--viewport WxH] [--scale n] [--steps json] [--ref clip frames dir]")
   process.exit(1)
 }
 const total = Number(opt("--frames", 30))
-const fps = Number(opt("--fps", 54))
+const refRate = opt("--ref") ? readRecord(opt("--ref"))?.rate : undefined
+if (opt("--ref") && !refRate) console.warn(`No frames.json in ${opt("--ref")}: using --fps or 54.`)
+const fps = Number(opt("--fps", refRate ?? 54))
 const [vw, vh] = opt("--viewport", "1200x920").split("x").map(Number)
 const scale = Number(opt("--scale", 1))
 const steps = JSON.parse(opt("--steps", "[]"))

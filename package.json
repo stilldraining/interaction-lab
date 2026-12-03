@@ -17,6 +17,7 @@
     "frames:ref": "node scripts/ref-frames.mjs",
     "frames:piece": "node scripts/piece-frames.mjs",
     "frames:pair": "node scripts/pair-frames.mjs",
+    "frames:sheets": "node scripts/frame-sheets.mjs",
     "measure:ring": "node scripts/ring-radius.mjs",
     "probe:gl": "node scripts/probe-gl.cjs",
     "butterfly:mask": "node scripts/butterfly-mask.mjs",

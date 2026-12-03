@@ -7,16 +7,18 @@
 //        [--out map.json] [--grid 80x100] [--pitch 13.5] [--first 6.25,6.25]
 //        [--tones D:95,M:150,L:215,W] [--empty 40] [--large 50] [--yellow 80]
 //
-// --frames: the quiet frames to use (1-based, ranges allowed); --step takes every nth.
+// --frames: the quiet frames to use, by the number in their file names (f0373.png is 373;
+// ranges allowed); --step takes every nth.
 // --tones: luma cut-offs, low to high: "D:95" means luma below 95 is D; the last letter
 // takes the rest. Upper case is a large dot, lower case a small one; "." is empty
 // (centre luma below --empty). --large: lit pixels (of 13 × 13) above which a dot is large.
 // Prints the counts of each code and writes {rows, counts} to --out (one string per row).
 
 import fs from "node:fs"
-import path from "node:path"
 
 import sharp from "sharp"
+
+import { frameIndex } from "./frame-files.mjs"
 
 const args = process.argv.slice(2)
 const opt = (flag, fallback) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback)
@@ -44,13 +46,14 @@ for (const part of opt("--frames").split(",")) {
 const N = cols * rows
 const lum = (p) => 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]
 const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1]
-const files = fs.readdirSync(dir).filter((f) => f.endsWith(".png")).sort()
+// Looked up by the number in the name (f0601.png is frame 601), whatever the padding.
+const index = frameIndex(dir)
 const samples = Array.from({ length: N }, () => ({ l: [], rb: [], a: [] }))
 let ground = null
 for (const f of frames) {
-  const file = files[f - 1]
+  const file = index.get(f)
   if (!file) continue
-  const { data, info } = await sharp(path.join(dir, file)).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true })
   const px = (x, y) => {
     const i = (y * info.width + x) * 3
     return [data[i], data[i + 1], data[i + 2]]
