@@ -8,7 +8,9 @@ drawn_with: [Dots]
 material: [Flat]
 motion_feel: [Smooth]
 libraries: []
-status: In review
+status: Making
+thread: local_d8f1f06a-bc8d-468b-9ea9-d1d9dcbc1a72
+slot: piece-slot-3
 made: [https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj]
 analysed: 2026-12-02
 ---
