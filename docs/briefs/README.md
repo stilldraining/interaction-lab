@@ -14,7 +14,7 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 
 ## How a piece thread starts
 1. The user says replicate or remix in the Lab Inbox.
-2. The Lab Inbox makes a one-click card (`spawn_task`) whose prompt names the concept file, replicate or remix, and any words the user gave. The user clicks it.
+2. The Lab Inbox makes a one-click proposal card (`start_session`) whose prompt names the concept file, replicate or remix, and any words the user gave. The user clicks it.
 3. The new session names itself after the piece, writes its session ID into the concept file's `thread:` line and the dev-server slot it took into `slot:`, commits that by name, and tells the main thread and the Lab Inbox it has started.
 4. If a piece thread is lost (closed, crashed, gone), the main thread asks the Lab Inbox for a "continue this piece" card. The new thread rebuilds itself from the concept file and its Handover section.
 
