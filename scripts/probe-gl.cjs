@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS script, run by node directly */
 // Probe a page's WebGL headless, under a hard time limit, before anything in the
 // Claude app (the browser pane, an artifact) opens it. Some shaders take minutes to
 // compile on Windows' Direct3D 11, and that freezes the whole app (Liquid Charts'
