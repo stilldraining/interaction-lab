@@ -36,12 +36,12 @@ Timings from Making's frame-by-frame study (two blind tables and its own, in "Wh
 | 1 | Resting | Front card sharp, two blank, darker sheets peeking above it | holds | measured (frames) |
 | 2 | → hover the stack | The stack fans out: the sheets behind rise and tilt ±1–3°, alternating left and right, and a fourth sheet appears | eases in | measured (Making's study) |
 | 3 | → hover Done | The tick icon in the Done pill turns from black to green | instant | measured (frames) |
-| 4 | → click Skip | No press state. From the click the front card falls with an ease-in (~69 px), turns ~−1.5° and blurs out; it stays on top while it drops | ~330 ms | measured (Making's study) |
+| 4 | → click Skip | No press state. From the click the front card falls with an ease-in (~69 px), turns ~−1.5° and blurs out; it stays on top while it drops | ~190 ms | measured (Making's study, re-timed at a steady 54 fps) |
 | 5 | → next card | The sheet behind comes forward and swings level from its own tilt, sharpening and brightening; cards behind darken rather than fade; its Done pill starts grey and turns white | ~250 ms | measured (frames, Making's study) |
 | 6 | → press Done | The Done pill squeezes like goo, 85 → 64 px wide, and the whole card's content is pulled ~9 px toward it, bending the text | ~190 ms | measured (Making's study) |
 | 7 | → orb, first beat | A grey pill wrapped in dotted specks | ~1 frame | measured (Making's study) |
 | 8 | → orb, second beat | A dark pill inside ~30 specks with a pink halo | ~1 frame | measured (Making's study) |
-| 9 | → sweep | A ring is born at the orb and rolls across the card. Its radius follows r ≈ 590·√t px (t in seconds), so it's fast at first and slows. Inside it the card is dark with white specks; outside it the old content stays. Text near the ring's edge bends outward | ~0.39 s from first visible to the far (top-left) corner | measured (Making's study) |
+| 9 | → sweep | A ring is born at the orb and rolls across the card. Its radius follows r ≈ 886·√t px (t in seconds), so it's fast at first and slows. Inside it the card is dark with white specks; outside it the old content stays. Text near the ring's edge bends outward | ~0.19 s from first visible to the far (top-left) corner | measured (Making's study, re-timed at a steady 54 fps) |
 | 10 | → Done state resolves | A blurred green glow in the badge sharpens into a green check; "Done" (green) and "Just now" (grey) fade in; the card's border stays lit with an iridescent tint | ~100 ms | measured (frames) |
 | 11 | Done, holding | Card shows the Done state, border still lit | ~330–450 ms | measured (Making's study) |
 | 12 | → Done card leaves | Fades in place, shrinking very slightly (scale ~0.993); no tip | — | measured (Making's study) |
@@ -136,12 +136,12 @@ The cards in the order shown. Each has a coloured status dot, a model name, a ti
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
 | Hover fan | F | Sheets behind lift and tilt, alternating | ±1–3°; a 4th sheet appears | measured (Making's study) |
-| Skip fall | S | The card drops away, accelerating, turning slightly and blurring out, staying on top | ease-in, ~69 px down, ~−1.5°, ~330 ms | measured (Making's study) |
+| Skip fall | S | The card drops away, accelerating, turning slightly and blurring out, staying on top | ease-in, ~69 px down, ~−1.5°, ~190 ms | measured (Making's study, re-timed at a steady 54 fps) |
 | Next card | S | Comes forward from its tilted place and swings level, sharpening | ~250 ms | measured (Making's study) |
 | Depth per place | F | Each place back is narrower, higher and darker (darkened, not faded) | per place: ~13 px up, ~11 px narrower per side | measured (Making's study) × 0.6 |
 | Done pill squeeze | F | Gooey, pulling the card's content toward it | 85 → 64 px wide over ~190 ms; content pulled ~9 px | measured (Making's study) |
 | Orb | F | Two beats: grey pill in dotted specks, then a dark pill inside ~30 specks with a pink halo | ~1 frame each | measured (Making's study) |
-| Ring sweep | S | Fast at first, slowing as it grows, so the end feels like it lands | r ≈ 590·√t px (t in s; 984·√t video px); ~0.39 s from first visible to the far corner | measured (Making's study) |
+| Ring sweep | S | Fast at first, slowing as it grows, so the end feels like it lands | r ≈ 886·√t px (t in s, at the working size); ~0.19 s from first visible to the far corner | measured (Making's study, re-timed at a steady 54 fps) |
 | Done state reveal | F | Content inside the ring is the Done state; it sharpens from a blur just after the ring passes | ~100 ms blur 6 → 0 | estimated |
 | Done exit | F | A quiet fade where it stands, not a fall | after a ~330–450 ms hold; scale ~0.993 | measured (Making's study) |
 
