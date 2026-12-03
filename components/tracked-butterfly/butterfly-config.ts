@@ -31,11 +31,14 @@ export const flap = {
     [0, 1], [2, 0.975], [6, 0.89], [10, 0.79], [14, 0.655], [18, 0.57], [22, 0.49], [26, 0.45],
     [30, 0.51], [34, 0.59], [38, 0.71], [42, 0.85], [46, 0.945], [50, 1.005], [52, 1.02], [58, 1],
   ] as [number, number][],
-  every: 1.15, // flap starts ~69 frames apart (f12, 84, 153, 215)
+  every: 1.15,
+  // The gaps between flap starts vary: 72, 69 and 62 frames (f12, 84, 153, 215); the
+  // next would come after the first click (f284), so the clicks hold it off.
+  gaps: [72 / 60, 69 / 60, 62 / 60, 75 / 60],
   first: f(11),
-  afterWave: 1.35, // none while a wave runs, and for ~82 frames after it ends
-  lift: 28,
-  light: 0.8, // how far a fully folded wing mixes toward `ink.lit`
+  afterWave: 1.37, // none while a wave runs, and for ~82 frames after its front leaves the wing (W3: f575 → f657)
+  lift: 18,
+  light: 0.25, // how far a fully folded wing mixes toward `ink.lit` (mean colour 71,70,154 → 98,97,168 at full fold)
   boxSqueeze: 0.85, // the hindwing boxes narrow a little less than the wings (53% at full fold)
 }
 
@@ -87,9 +90,9 @@ export const ink = {
 // soft glow. The scan's cells are softer and dimmer, 5 px wide.
 export const cells = {
   core: { w: 2, h: 7 },
-  block: { w: 7, h: 8, alpha: 0.28 },
-  scan: { w: 5, h: 8, alpha: 0.55 },
-  glow: { blur: 2, alpha: 0.45 },
+  block: { w: 7, h: 8, alpha: 0.24 },
+  scan: { w: 4, h: 8, alpha: 0.45 },
+  glow: { blur: 2, alpha: 0.35 },
   // Sparkles: random scan cells switch hard to mint for 4–8 frames, sometimes 2–3
   // along a row; others switch off for a while.
   sparkle: { share: 0.035, off: 0.03, frames: [4, 8] as [number, number] },
@@ -102,16 +105,16 @@ export const cells = {
 // (scan cells off, rendered cells at ~65%) that recovers. Only cells inside the
 // butterfly's outline light.
 export const wave = {
-  r0: 50,
-  speed: 390,
-  front: 10,
-  core: 38,
-  back: 54,
-  wake: 120,
-  recover: 172,
-  wakeDim: 0.65,
-  rendered: { front: [150, 230, 236], core: [242, 192, 242], back: [156, 115, 236] },
-  scan: { front: [70, 238, 236], core: [238, 160, 234], back: [27, 184, 180] },
+  r0: 58, // the press frame already shows a disc ~115 px across
+  speed: 380,
+  recover: 176, // the furthest any band reaches behind the front
+  fadeRendered: 1.2, // the band on the rendered half softens as it goes (to half by ~1.2 s)
+  // Each half's band, from the front inward (px): where each colour ends, then the
+  // dark wake (cells at `dim`) and where they're back to full.
+  rendered: { front: 12, core: 44, back: 64, wake: 120, recover: 176, dim: 0.65, strength: 0.85,
+    colours: { front: [222, 190, 250], core: [242, 164, 232], back: [156, 115, 236] } },
+  scan: { front: 12, core: 44, back: 84, wake: 104, recover: 150, dim: 0.05, strength: 1,
+    colours: { front: [70, 238, 236], core: [238, 160, 234], back: [27, 184, 180] } },
 }
 
 // Pings: one tracked point at a time lights up, 1–3 at once, each ~27 frames.

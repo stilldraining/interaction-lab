@@ -9,7 +9,7 @@ import { hash } from "@/components/green-dot-terrain/noise"
 import "./butterfly-fonts.css"
 
 type Rgb = number[]
-type Wave = { x: number; y: number; born: number; end: number }
+type Wave = { x: number; y: number; born: number; quiet: number; end: number }
 type Ping = { i: number; born: number }
 
 const mix = (a: Rgb, b: Rgb, k: number) => a.map((v, i) => v + (b[i] - v) * k)
@@ -20,7 +20,6 @@ const smooth = (a: number, b: number, v: number) => {
   const k = clamp01((v - a) / (b - a))
   return k * k * (3 - 2 * k)
 }
-const WHITE = [255, 255, 255]
 const BLACK = [0, 0, 0]
 const rows = rightMask.length
 
@@ -88,7 +87,6 @@ function flapWidth(s: number) {
     }
   return 1
 }
-const flapLength = flap.width[flap.width.length - 1][0] / 60
 
 // Navedux's tracked pixel butterfly: the right half rendered in glowing cells, the
 // left half its scan, and a HUD that ties 25 tracked points to your pointer. The
@@ -113,6 +111,7 @@ export function TrackedButterfly() {
     // The flaps: starts so far (one before the clip's first, to set the bob going).
     const flapStarts = [flap.first - flap.every]
     let nextFlap = flap.first
+    let flapCount = 0
     let quietUntil = 0
     let raf = 0
     const layer = document.createElement("canvas")
@@ -128,9 +127,10 @@ export function TrackedButterfly() {
       const p = toStage(e)
       pointer = p
       if (reduced) return
-      // The wave ends once its wake has left the furthest cell of the outline.
+      // The wave runs until its front leaves the furthest cell of the outline (the
+      // flaps wait for that); it's dropped once its wake has left too.
       const far = Math.max(...[[198, 358], [893, 348], [210, 823], [893, 824], [540, 824], [540, 340]].map(([x, y]) => Math.hypot(x - p.x, y - p.y)))
-      waves.push({ ...p, born: t, end: t + (far + wave.recover - wave.r0) / wave.speed })
+      waves.push({ ...p, born: t, quiet: t + (far - wave.r0) / wave.speed, end: t + (far + wave.recover - wave.r0) / wave.speed })
     }
     canvas.addEventListener("pointermove", move)
     canvas.addEventListener("pointerleave", leave)
@@ -163,17 +163,21 @@ export function TrackedButterfly() {
 
       // Waves still running.
       for (let i = waves.length - 1; i >= 0; i--) if (t > waves[i].end) waves.splice(i, 1)
-      for (const w of waves) quietUntil = Math.max(quietUntil, w.end + flap.afterWave)
+      for (const w of waves) quietUntil = Math.max(quietUntil, w.quiet + flap.afterWave)
 
       // The flap: every ~1.15 s, never while a wave runs or just after.
-      if (!reduced && t >= nextFlap && t >= quietUntil && !waves.length) {
+      if (!reduced && t >= nextFlap && t >= quietUntil) {
         flapStarts.push(t)
         if (flapStarts.length > 4) flapStarts.shift()
-        nextFlap = t + flap.every
+        nextFlap = t + flap.gaps[flapCount++ % flap.gaps.length]
+      } else if (t < quietUntil) {
+        nextFlap = Math.max(nextFlap, quietUntil)
       }
       const s = t - flapStarts[flapStarts.length - 1]
       const widthNow = reduced ? 1 : flapWidth(s)
       const fold = clamp01((1 - widthNow) / 0.55)
+      // The scan wing folds a little deeper and opens ~3 frames behind the rendered one.
+      const widthL = reduced ? 1 : 1 - (1 - flapWidth(s > 26 / 60 ? s - 3 / 60 : s)) * 1.05
       // The bob, tied to the flap rhythm; it settles when the flaps stop.
       const gap = flapStarts.length > 1 ? flapStarts[flapStarts.length - 1] - flapStarts[flapStarts.length - 2] : flap.every
       const ease = gap > flap.every * 1.3 ? clamp01(s / bob.low) : 1
@@ -188,12 +192,13 @@ export function TrackedButterfly() {
       const ox = shift.x
       const oy = shift.y + bobY
       const bx = body.x + ox
-      // The fold lifts the wing, the outer parts most.
-      const lift = (u: number) => fold * flap.lift * Math.min(1, 0.35 + (0.65 * Math.abs(u)) / 354)
+      // The fold lifts the wing: the top most (the forewing tip ~22 px), the bottom
+      // hardly at all, and nothing at the body.
+      const lift = (u: number, y: number) => fold * flap.lift * clamp01((830 - y) / 480) * Math.min(1, Math.abs(u) / 120)
       // Where a wing point (at rest) is on screen now.
       const project = (x: number, y: number) => {
         const u = x - body.x
-        return { x: bx + u * widthNow, y: y + oy - lift(u) }
+        return { x: bx + u * (u < 0 ? widthL : widthNow), y: y + oy - lift(u, y) }
       }
 
       // Pings on tracked points.
@@ -208,7 +213,7 @@ export function TrackedButterfly() {
       const pingNow = pings.map((p) => {
         const [px, py] = points[p.i]
         const at = project(px, py)
-        return { ...at, a: (t - p.born) * 60, left: px < body.x }
+        return { ...at, i: p.i, a: (t - p.born) * 60, left: px < body.x }
       })
 
       if (layer.width !== size) layer.width = layer.height = size
@@ -237,9 +242,9 @@ export function TrackedButterfly() {
           const x = grid.x0 + grid.dx * kk
           const us = x - bx
           // Back onto the wing at rest: the column and row this screen cell shows.
-          const u = us / widthNow
+          const u = us / (us < 0 ? widthL : widthNow)
           const kw = Math.round((body.x + u - grid.x0) / grid.dx)
-          const jw = Math.round((y - oy + lift(u) - grid.y0) / grid.dy)
+          const jw = Math.round((y - oy + lift(u, y) - grid.y0) / grid.dy)
           const right = kw >= 76
           const bodyCol = isBodyRow(jw) && kw >= 75 && kw <= 78
           let lv = 0
@@ -271,25 +276,26 @@ export function TrackedButterfly() {
             for (const wv of waves) {
               const r = wave.r0 + wave.speed * (t - wv.born)
               const d = r - Math.hypot(x - wv.x, y - wv.y)
-              if (d < -2 || d > wave.recover) continue
               const pal = scanSide ? wave.scan : wave.rendered
+              if (d < -2 || d > pal.recover) continue
+              const soft = scanSide ? 1 : Math.max(0.5, 1 - (t - wv.born) / (2 * wave.fadeRendered))
               let a = 0
-              let col: Rgb = pal.core
-              if (d < wave.front) {
+              let col: Rgb = pal.colours.core
+              if (d < pal.front) {
                 a = clamp01((d + 2) / 4)
-                col = pal.front
-              } else if (d < wave.core) {
+                col = pal.colours.front
+              } else if (d < pal.core) {
                 a = 1
-                col = pal.core
-              } else if (d < wave.back) {
-                a = 1 - 0.35 * ((d - wave.core) / (wave.back - wave.core))
-                col = pal.back
-              } else if (d < wave.wake) {
-                dim = Math.min(dim, scanSide ? 0.05 : wave.wakeDim)
+              } else if (d < pal.back) {
+                a = 1 - 0.6 * ((d - pal.core) / (pal.back - pal.core))
+                col = pal.colours.back
+              } else if (d < pal.wake) {
+                dim = Math.min(dim, pal.dim)
               } else {
-                const rec = (d - wave.wake) / (wave.recover - wave.wake)
-                dim = Math.min(dim, scanSide ? 0.05 + 0.95 * rec : wave.wakeDim + (1 - wave.wakeDim) * rec)
+                const rec = (d - pal.wake) / (pal.recover - pal.wake)
+                dim = Math.min(dim, pal.dim + (1 - pal.dim) * rec)
               }
+              a *= soft * pal.strength
               if (a > hot) {
                 hot = a
                 hotCol = col
@@ -371,7 +377,7 @@ export function TrackedButterfly() {
       ctx.lineWidth = 1.5
       for (const sd of [-1, 1]) {
         const root = { x: bx + (sd < 0 ? -3 : 6), y: body.top + oy }
-        const tip = { x: bx + (sd < 0 ? -56 + 12 * fold : 59 - 5 * fold), y: 381 + oy - 0.4 * lift(80) }
+        const tip = { x: bx + (sd < 0 ? -56 + 12 * fold : 59 - 5 * fold), y: 381 + oy - 0.4 * lift(120, 381) }
         ctx.beginPath()
         ctx.moveTo(root.x, root.y)
         ctx.quadraticCurveTo(root.x - sd * 2, tip.y + 40, tip.x, tip.y)
@@ -387,7 +393,7 @@ export function TrackedButterfly() {
       const hub = lock ? { x: bx + body.lock.x - body.x, y: body.lock.y + oy } : pointer!
 
       const font = (px: number, spacing: number) => {
-        ctx.font = `300 ${px}px "Fly Mono", ui-monospace, monospace`
+        ctx.font = `250 ${px}px "Fly Mono", ui-monospace, monospace`
         ctx.letterSpacing = `${spacing}px`
       }
       ctx.textBaseline = "alphabetic"
@@ -402,13 +408,13 @@ export function TrackedButterfly() {
       ctx.stroke()
       // The points' squares; a pinged one turns teal and grows, then shrinks back.
       at.forEach((p, i) => {
-        const pg = pingNow.find((q) => points[q.i] === points[i])
+        const pg = pingNow.find((q) => q.i === i)
         const grow = pg ? 1 - smooth(2, 17, pg.a) : 0
         const half = 7 + ((ping.box - 14) / 2) * grow
         ctx.strokeStyle = grow > 0.02 ? rgb(mix([176, 176, 198], [106, 228, 192], grow)) : ink.point
         ctx.strokeRect(Math.round(p.x - half) + 0.5, Math.round(p.y - half) + 0.5, half * 2 - 1, half * 2 - 1)
       })
-      font(11, 1.4)
+      font(12, 0.7)
       ctx.fillStyle = ink.text.coords
       at.forEach((p, i) => {
         if (points[i][2]) ctx.fillText(`X ${Math.round(p.x)} Y ${Math.round(p.y)}`, p.x + 11.5, p.y - 12.5)
@@ -426,14 +432,14 @@ export function TrackedButterfly() {
       }
 
       // The hindwing boxes follow their wings and narrow as they fold.
-      font(13, 1.5)
+      font(14, 1)
       for (const rg of regions) {
-        const w = 1 - (1 - widthNow) * flap.boxSqueeze
+        const w = 1 - (1 - (rg.x0 < body.x ? widthL : widthNow)) * flap.boxSqueeze
         const xa = bx + (rg.x0 - body.x) * w
         const xb = bx + (rg.x1 - body.x) * w
         const outer = Math.max(Math.abs(rg.x0 - body.x), Math.abs(rg.x1 - body.x))
-        const ya = rg.y0 + oy - lift(outer)
-        const yb = rg.y1 + oy - lift(outer) * 0.7
+        const ya = rg.y0 + oy - lift(outer, rg.y0)
+        const yb = rg.y1 + oy - lift(outer, rg.y1)
         ctx.strokeStyle = ink.rect
         ctx.strokeRect(Math.round(xa) + 0.5, Math.round(ya) + 0.5, Math.round(xb - xa), Math.round(yb - ya))
         tab(Math.round(xa) + 1, Math.round(ya) - 26, rg.label, ink.text.region, ink.tab)
@@ -456,13 +462,13 @@ export function TrackedButterfly() {
       tab(Math.round(hub.x + hud.tab.dx), Math.round(hub.y + hud.tab.dy), lock ? "LOCK" : "TARGET", ink.text.lock, ink.tab)
 
       // The corner label.
-      font(13, 1.6)
+      font(14, 1.2)
       const corner = `TRACKING ${points.length} POINTS`
       const cw = 183
       ctx.strokeStyle = ink.corner
       ctx.strokeRect(65.5, 108.5, cw, 20)
       ctx.fillStyle = ink.text.corner
-      ctx.fillText(corner, 71, 123)
+      ctx.fillText(corner, 71, 122.5)
       ctx.letterSpacing = "0px"
 
       raf = requestAnimationFrame(draw)
