@@ -6,10 +6,11 @@ The lab's tools: getting a reference, measuring it, checking a piece against it,
 
 | Script | npm command | What it does | Used by |
 |---|---|---|---|
-| `reference.mjs` | `npm run reference -- <post url or file>` | Fetches an X post's media into `reference/x-<author>-<id>/`: `source/`, `states/`, `transitions/`, `overview.png`, `post.json` | Lab Inbox |
+| `reference.mjs` | `npm run reference -- <post url or file>` | Fetches an X post's media into `reference/x-<author>-<id>/`: `source/`, `states/`, `transitions/`, `overview.png`, `post.json` | analysing |
 | `analyse.mjs` (+ `analyse-presets.mjs`, `analyse-calibration.html`) | `npm run analyse -- <video> --row <y>` | Tracks an element along one pixel row and fits each move as a spring and as eases, against known library presets. Validated on the calibration page | Lab Inbox, pieces |
-| `edge-track.mjs` | `node scripts/edge-track.mjs <video> --row <y>` (or `--col <x>`) | An element's two edges along one line, frame by frame | pieces |
-| `sample-colours.mjs` | `node scripts/sample-colours.mjs <video> <time> name:x:y …` | Average colour of small patches in one frame, as hex | pieces |
+| `edge-track.mjs` | `node scripts/edge-track.mjs <video> --row <y>` (or `--col <x>`) | An element's two edges along one line, frame by frame | analysing, pieces |
+| `sample-colours.mjs` | `node scripts/sample-colours.mjs <video> <time> name:x:y …` | Average colour of small patches in one frame, as hex | analysing, pieces |
+| `coverage.mjs` | `node scripts/coverage.mjs <video> [--fps 60] [--crop w:h:x:y] [--min 170] [--event 1.0]` | How much of each frame is lit (white-ish by default), frame by frame on resampled frames, plus a list of events with start, end and peak. For timing flashes, sweeps and bursts | analysing |
 | `ref-frames.mjs` | `npm run frames:ref -- <video> <dir> --from s --to s [--fps 54] [--crop w:h:x:y]` | The clip's frames, **always resampled to a steady rate** (X clips are often variable frame rate) | pieces |
 | `piece-frames.mjs` | `npm run frames:piece -- <url or file> <dir> --frames n --fps 54 --viewport WxH --scale k --steps '<json>'` | The piece's frames in headless Edge on a frozen clock, stepped at the clip's rate. Steps: `at`, `move`, `click`, `down`, `up`, `wait`, `capture` | pieces, review gates |
 | `pair-frames.mjs` | `npm run frames:pair -- <ref dir> <piece dir> <out.png> --start n --count 6 --crop w:h:x:y --width 250 [--no-diff]` | A sheet: the clip's frames over the piece's over their difference | pieces, review gates |

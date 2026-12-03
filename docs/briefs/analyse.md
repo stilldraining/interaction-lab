@@ -54,22 +54,79 @@ The user corrects them there. As soon as one analysis is corrected, ask the user
 ## Where you work
 As [README.md](README.md) says. You own your reference's folder in `docs/references/` and its grabbed media in `reference/x-*/`. The media is other people's work: keep it out of git and out of anything published.
 
-## Practical notes from the first Lab Inbox (2026-12-02)
-**Notion**
-- Before a row can use a new Author or Libraries value, add it to the data source: `notion-update-data-source` with `ALTER COLUMN ... SET MULTI_SELECT(...)` (or `SELECT` for Author), listing every existing option as well, because omitted options are removed. Without that, the row fails to save.
-- Existing Author options: @kaolti, @a1x45h, @dakshpixelup, @Navedux, @stoicdesignn. Existing Libraries option: Motion.
-- The kaolti row is page `42a2b168-f27f-81e7-8b37-f332610ae8d1`.
 
-**Uploading a still**
-1. Call `notion-create-file-upload`.
-2. POST the file with curl, using `-F "file=@<name>.png;type=image/png"`. On this Windows setup curl fails (exit 26) with a `/c/...` path, so `cd` into the folder and use a bare filename.
-3. Put the returned id in the row's Still property: `{"type":"file_upload","file_upload":{"id":...}}`.
-4. Crop the still to the piece and scale it to about 750 px wide.
+## What the Lab Inbox learned (2026-12-02 to 12-03)
+Written by the Lab Inbox as it retired. It analysed the kaolti toggle and the five first-run posts (eight concepts), then corrected them from Making's builds. The measuring lessons themselves are rules in [docs/references/README.md](../references/README.md), "Measuring lessons"; this section is the method around them, and the traps.
 
-**Measuring** (this worked better than the grabber's default sheets)
-- **Contact sheets:** `ffmpeg -ss A -to B -vf "fps=10,crop=...,scale=...,tile=6x5"`, plus a 60fps sheet over a single move. With `-ss` before `-i`, drawtext timestamps restart at 0, so add the start time yourself.
-- **Edge tracking:** a short node script that reads one pixel row per frame (`crop=W:1:x:y,format=gray`, rawvideo) and finds the strongest rising and falling gradient. It tracked the toggle knob's lead and trail edges where `analyse.mjs` couldn't. Pick a row clear of the icon.
-- **Colour sampling:** the same idea, with a 7×7 average. Keep both scripts in `scripts/` this time, so they survive.
+### Grabbing
+- **Look before you grab.** Most posts the user has listed are already in `reference/x-<author>-<id>/` (`ls reference/`). `npm run reference` only re-fetches what's missing.
+- **What the grab gives:** `source/media-N.mp4` (one per video in the post), `states/`, `transitions/`, `overview.png` (the whole clip at 4 fps), `MOTION.md` (its own rough segmentation) and `post.json` (the post's text, no date). Multi-video posts get `media-1/`, `media-2/` … folders. The states and transitions are a rough guide; your own sheets are better.
+- **Probe every clip first:** `node_modules/ffmpeg-static/ffmpeg.exe -hide_banner -i <clip>` gives the size, `fps`, `tbr` and whether there's an audio stream. None of the first six posts had audio.
+- **Quoted posts aren't grabbed.** A post that says "my take on this" (Navedux) is itself a remix of another post; say so in the post's README.
+- **Windows and Git Bash:** `bc` isn't installed, so do arithmetic in node or the shell. ffmpeg's `drawtext` prints "Fontconfig error" lines that are harmless. "LF will be replaced by CRLF" warnings on commit are harmless.
 
-**Gaps**
-- `post.json` has no posting date, so `posted` can stay empty.
+### Choosing the scale
+- **Most clips are zoomed screen recordings** (Screen Studio or similar: an enlarged, motion-smoothed cursor gives it away), so "2×" is usually wrong. Pick a practical working size and state the factor: toast stack × 0.6 (a 361 px card, about a standard toast), threat-map hero and butterfly × 0.5, deployment deck × 0.33 (a 560 px card). Generative posters (1080×1350) stay at their own size.
+- **Proportions are what you can trust.** The kaolti test gave a toggle 2.5× too big at "2×", but every ratio matched the spec.
+
+### The measuring routine
+1. **Find the piece in `overview.png`** and turn its tile position into a crop in video pixels.
+2. **Sheets across the whole clip** at 5–10 fps, cropped to the piece, 6×5 tiles (about 6 s a sheet), to find every event and every action (`ffmpeg -ss A -to B -i clip -vf "fps=10,crop=…,scale=…,tile=6x5"`). With `-ss` before `-i`, timestamps restart at 0, so add the start time yourself.
+3. **Strips over each move** at the clip's full rate (40–60 fps), for timings and the order things happen in. Every frame count comes from these, never from step 2.
+4. **Full-resolution crops** for text, icons and small marks. To read pixel art cell by cell, crop tight and scale 3× with `flags=neighbor`, then transcribe the bitmap as ASCII (the kaolti sun and moon).
+5. **A 1 fps sheet of any text that changes** (log lines, labels, tags), to catch every message. The deployment deck's log lines all came from one.
+6. **Measure, then write.** Edges: `scripts/edge-track.mjs`. Colours: `scripts/sample-colours.mjs`. Recurring events: `scripts/coverage.mjs`. Frames for counting: `npm run frames:ref` (always resampled). All are in [scripts/README.md](../../scripts/README.md).
+
+### Measuring traps
+- **Low-contrast edges don't track.** A dark card on a near-black page (#161518 on #0f0f0f) defeated the edge tracker, and the eyeballed "~10 px press sink" that replaced it didn't exist. Write "not measured" instead.
+- **Samples land between marks.** On dot, LED and cell fields a patch average hits the gaps (the butterfly and deck colours came out as background). Sample at the centres of marks, or take each tone's brightest cells.
+- **Layouts move.** Fixed coordinates go stale when the element moves (the deck grows downwards as stages stack up). Re-find the element in each frame before sampling.
+- **Count grids at full resolution.** Counted on a scaled frame, the deck's LED grid came out as 122 × 10 instead of ~178 × 16; the terrain as ~77 × 96 instead of 80 × 100; the butterfly's grid as square when it's 7 × 9.5 px.
+- **Estimates run saturated and bright.** Every estimated colour in the deck was more saturated than the clip, and the toast ring's "lavender-white" peak is really dim. Sample or say "estimated".
+- **Low-frame-rate strips give wrong events.** A 5 fps sheet gave the terrain four flashes at the wrong times; `coverage.mjs` found three identical ones.
+- **Watch for behaviour, not just states.** Hover the whole thing in your head: the toast stack fans out on hover, and the analysis said "no hover response" after watching a 4 s hover. The kaolti toggle is dragged four times, which even the original spec missed. Look for drag, hover, press and what follows the pointer in every clip.
+
+### Splitting into concepts
+- Three different clips in one post are three concepts (dakshpixelup's green, violet and orange art direction).
+- One piece shown in several colourways is one concept with variants (dakshpixelup's threat-map hero: violet, orange and grey, each with its own headline).
+- A moment inside a piece stays in the piece (a1x45h's Done squeeze and ring belong to the toast stack).
+
+### Structure and feel
+How the marks were set in the first run, as a pattern to follow:
+- **Structure:** the idea a remix must keep. What drives what (the toggle's knob position drives theme, icon and light), the sequence of states, the layout skeleton, what the marks are (pixels, glyph cells, LED cells), and the one behaviour that makes it good (the ring born at the Done button, stages folding into history rows).
+- **Feel:** colours, type, timings, springs, tilt, glow, grain, and the exact copy.
+The user hasn't corrected an S/F mark yet; the main thread decided the first five's fates.
+
+### The recipe
+- **Check what we've already built from the same post.** Libraries built the toast ring (`/lab/paper-shaders`) and the violet web (`/lab/glyph-web`) before the analyses; the catalogue's "What we made with it" sections say so. That makes a match "strong", not "confirmed", until the piece is built and matched.
+- **A matching structure isn't a matching look.** Skecher UI's `deployment-process` has the deck's exact structure, but the build found its outlined, overlapping cards and coarse grid further from the clip than a fresh build. Judge by the lab frames, not the description.
+- **The post's text is evidence, not the answer.** Navedux said "mostly webgl"; Canvas 2D matched it with no shader. Kaolti's catalogue lines named the very piece being tested, so that recipe wasn't blind.
+- **Custom Canvas 2D won every generative part in the first run** (terrain, butterfly, deck LEDs). Motion won every piece of interface motion. Shaders were needed only where light bends or glows (the toast ring).
+- **Libraries tags:** the names must match `docs/libraries/` exactly, and the Notion row's Libraries must match the file.
+
+### Brand names
+Product and company names get a neutral stand-in of the same length (Haiku/Opus/Sonnet 5.5 → Ember/Nova/Cirrus 5.5). A brand the author invented for a poster ("Hypen") is still a wordmark, so it gets one too (Nexil). Tool names in body text (`bun install`, `next build`, github.com/acme) stay as written.
+
+### Notion
+- **🤖 References** (the docs call it 🎞️; its icon is 🤖): database https://app.notion.com/p/42a2b168f27f8168aaf4cd762d3ffdbe, data source `collection://42a2b168-f27f-81a7-b6c2-000b394e6a29`. Fetch the data source first for the current properties and options.
+- **Options before rows.** Author and Libraries only accept existing options. Add a new one with `notion-update-data-source`, `ALTER COLUMN "Libraries" SET MULTI_SELECT('Motion':blue, …)` (or `SELECT` for Author), listing **every** existing option too, because omitted ones are deleted. As of 2026-12-03, Libraries holds Motion, Paper shaders, SmoothUI, textmode.js, d3 modules and Skecher UI; Author holds @kaolti, @a1x45h, @dakshpixelup, @Navedux and @stoicdesignn.
+- **Creating a row:** `notion-create-pages` with parent `{"type":"data_source_id","data_source_id":"42a2b168-f27f-81a7-b6c2-000b394e6a29"}` and `allow_async: false`, so you get the page ID back. Multi-selects are JSON strings (`"[\"Dots\"]"`); the date is `date:Analysed:start` plus `date:Analysed:is_datetime: 0`.
+- **Keep it in step.** When a concept's one-liner, status or Libraries change in the file, update the row's "What it is", Status or Libraries too (`notion-update-page`, `update_properties`).
+- **Row IDs from the first run:** kaolti toggle `42a2b168-f27f-81e7-8b37-f332610ae8d1` · toast stack `42a2b168-f27f-8121-a152-f0931449d38a` · green terrain `42a2b168-f27f-8147-b7a9-f28d69bb0b37` · violet web `42a2b168-f27f-8162-8004-fd4467dcbf29` · orange lattice `42a2b168-f27f-8140-a621-e47bee986b04` · threat-map hero `42a2b168-f27f-8166-9019-cb8274cbb024` · butterfly `42a2b168-f27f-818c-ba8c-db281a6aab2c` · deployment deck `42a2b168-f27f-8117-85b9-f613be9e8fca`.
+- **Uploading a still:**
+  1. Make the still: one frame at the piece's signature moment (the ring mid-sweep, the flash, the bar half full), cropped to the piece, scaled to 600–750 px wide.
+  2. `notion-create-file-upload` with the file name. Its upload URL and token expire in about 10 minutes, so upload straight away.
+  3. POST it: `cd` into the folder and `curl -X POST "<upload_url>" -H "authorization: <token from the result>" -F "file=@<name>.png;type=image/png"`. A `/c/...` path makes curl fail with exit 26 on this machine; a bare file name works. A 200 means it's uploaded.
+  4. Put it in the row's Still property: `[{"type":"file_upload","file_upload":{"id":"<file_upload_id>"}}]`.
+
+### Working from a worktree
+If your session opened in a worktree, the app's Write hook refuses writes to the main folder, even after folder access is granted, and `change_directory` is refused. Absolute paths through other tools may work (the piece-thread test found they did). If writes are blocked, write in your worktree, starting from the main folder's latest copy of each file (copy it over first, so you don't overwrite newer work), commit by name, and ask the main thread to bring the commit across.
+
+### The user's corrections, as checks
+Every correction to the first-run analyses came from a build, not from the user directly; each is now a check:
+- Drag, hover and pointer-following missed (toggle drag, toast hover fan). Look for every input in the clip.
+- Invented motion (toast press sink) where the tool couldn't measure. Write "not measured".
+- Timings from low-rate sheets (terrain flashes) or unresampled frames (toast ring, ~2.2× slow). Count on resampled full-rate frames.
+- Grids and sizes off when counted on scaled frames (deck, terrain, butterfly). Count at full resolution.
+- Colours too saturated or too bright (deck, toast ring). Sample at mark centres.
+- Shapes simplified (terrain shoreline 2–3 cells, not 1; flash a sweeping band, not a growing patch). Describe what's on screen, not the algorithm you imagine behind it.
