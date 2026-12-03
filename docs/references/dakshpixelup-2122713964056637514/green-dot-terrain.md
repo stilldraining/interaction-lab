@@ -161,6 +161,42 @@ No audio track.
 2. Fix the shoreline's thickness first.
 3. Ask whether a traced map (the clip's own land shapes, sampled like the butterfly's wing) is wanted. It would close the biggest gap.
 
+### Handover, round 2 (piece thread, 2026-12-03, stopped at the usage limit)
+
+**Where it stopped:** the measuring is done; there's no code change yet. Status is Making, slot piece-slot-3. Two blind studies were started. Their tables, if they finished, are in `C:\Users\Jack\AppData\Local\Temp\claude\s\049343877986\scratchpad\blind-a\table.md` and `...\blind-b\table.md`, which are temporary. If they're gone, run them again (piece.md step 2). The clip's frames at a true 60 fps are in `reference/x-dakshpixelup-2122713964056637514/frames60/` (360 frames; the clip has no duplicate frames).
+
+**Shoreline, measured.** The same classifier was run on the clip's f020 and on round 1's render. It reads dot size from lit area and tone from the brightest 5 px. Water means empty regions of 20 cells or more; the clip also has about 0.7% single empty cells inside the land.
+
+| Euclidean distance to water (cells) | 1 | √2 | 2 | √5 | 2.8–3.2 | further |
+|---|---|---|---|---|---|---|
+| Clip: share that's mint | 46% | 91% | 78% | 51% | 16% | 3–5% |
+| Round 1: share that's mint | 92% | 63% | 44% | 23% | 6–15% | 2–7% |
+
+- **Round 1's mint is a quantile band of elevation.** So it's one cell wide where the slope is steep (diagonal coasts become single diagonal chains of dots) and blobby where it's flat: 19% of coast edges have 4 or more mint cells, against the clip's 8%.
+- **The clip's band sits one cell further inland and is about two cells thick,** a staircase on diagonals.
+- **The cells touching the water are a ragged fringe** in about half the places: mint 46%, small 26%, tiny 15%, mid or dark 13%. The more water around a cell, the likelier it's small or tiny: with 5 of its 8 neighbours water, 83% are small or tiny. It reads like anti-aliasing: the lowest land at the edge gets smaller dots.
+- **Round 1's "small-dot belt" just inside the shore doesn't exist in the clip.** There, the 1.5–3 cells inland are mint and full-size mid or dark.
+
+**Interior, measured.** More than 3 cells from water: clip small 40–50%, dark 30–44%, mid 12–15%. Round 1: small 33%, dark 36–41%, mid 20–23%. The texture is a little finer in the clip: 72% of neighbouring interior cells share a tone, against 77%.
+
+**Shares overall.** Clip, then round 1: water 45.3 / 43.9%, small 18.8 / 16.8%, dark 15.3 / 15.3%, mint 11.6 / 11.7%, mid 6.6 / 9.2%, tiny 1.1 / 1.5%.
+
+**Dots, measured.**
+- **Small dots:** about 5 px across in the clip (ours 5.8) and lighter. Their peak is #497a5e against our #336148. Full dots' peaks read about 7% above their centre colour, so the fill is estimated at about #44725a.
+- **Tiny dots:** about 2.3 px, very dim (peak #164424). They sit mostly on the fringe.
+
+**Next step (the plan):**
+1. In `terrain-map.ts`, make mint by Euclidean distance to water: mint when distance ≤ W, where W is about 2.25 ± 0.6 from a smooth noise. Keep a low-elevation mint band as well, for the inland stubs (about 4%).
+2. Coast-touching cells: the lowest-elevation half become fringe. The lowest third of those get tiny dots, the rest small. The rest of the coast cells are mint.
+3. Drop the small belt. Interior tones by quantile toward the targets above, about 0.7% holes in the land, and small dots 5 px at about #44725a.
+4. Optionally, search elevation seeds for the best water/land overlap with the clip's map.
+5. Then the merged table, self-check, gate, export round 2 as a new artifact.
+6. Fix `piece.json`: its shares and "contours" wording are stale from before round 1's corrections.
+
+**Measuring scripts:** they're in the scratchpad `me\` folder (`cls2.mjs`, `profile.mjs`, `shore.mjs`, `fringe.mjs`, `capture.mjs`, `ourmap.mjs`). They're temporary; ask the main thread to adopt them into `scripts/`. `capture.mjs` captures the export's canvas at 1080 × 1350 on a frozen clock (a 540 × 900 viewport at ×2).
+
+**Worktree:** the export needs `node_modules`; a junction to the main folder's works (git ignores it).
+
 **StrictMode trap:** the land is drawn once to an offscreen canvas. Check the offscreen canvas's size, not the visible one's, or StrictMode's second run never draws.
 
 
