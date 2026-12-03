@@ -138,7 +138,7 @@ async function download(item, file) {
 // ---------- Analysing a clip ----------
 
 const ff = (ffArgs, options = {}) =>
-  execFileSync(ffmpeg, ["-hide_banner", "-loglevel", "error", ...ffArgs], { maxBuffer: 1024 ** 3, ...options })
+  execFileSync(ffmpeg, ["-y", "-hide_banner", "-loglevel", "error", ...ffArgs], { maxBuffer: 1024 ** 3, ...options })
 
 function probe(file) {
   let info = ""
