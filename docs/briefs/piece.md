@@ -13,6 +13,7 @@ Written by Making as it retired (2026-12-03), from everything it learned buildin
 - **When the user approves,** set Replicated or Remixed in the file and its Notion row, make sure everything is committed to master, and tell the main thread. Never archive yourself; the user does that.
 
 ## How the user reviews
+- **When the piece is ready, your whole message is** (the user's words, 2026-12-03): "The replication is ready for human review" (or "The remix is ready for human review"), then the artifact link, then the link to the original reference post (if there is none, the path of the video or image the user gave, or its folder). Nothing else.
 The user reviews in this thread. Their verdict is **good enough** or **not good enough**, sometimes with a few words about what they saw.
 - **Write their words verbatim** into the concept file's "What we made from it", dated, before doing anything else.
 - **Never ask for specifics,** and never argue with a verdict. A "not good enough" means the agents' own checks weren't strict enough; find out what they missed (see "After a not good enough").
