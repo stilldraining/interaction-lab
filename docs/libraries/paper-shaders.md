@@ -86,8 +86,8 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
 
 **2. Task Toast Stack's soap-film ring** (Making, from a1x45h's clip): `components/task-toast-stack/film-ring-shader.ts` and `film-ring.tsx`.
 - Our own GLSL on `ShaderMount`, measured from the clip: a magenta tail outside the wavefront, a lavender peak on it, and a cool glow inside, pinker at the top and tealer at the lower left. Specks twinkle inside the ring.
-- The radius grows as √t and crosses the card in about 185 ms.
-- **Timing unverified** (3 December 2026): X's MP4s have a variable frame rate, so frames extracted without an `fps=` filter make timings about 2.2× too slow. Re-measure from frames made with `npm run frames:ref`, which resamples, before trusting the 185 ms. One Motion value drives the shader, the two CSS masks and an SVG displacement filter that bends the text ahead of the band.
+- The radius grows as √t and crosses the card in about 185 ms. One Motion value drives the shader, the two CSS masks and an SVG displacement filter that bends the text ahead of the band.
+- **Timing unverified** (3 December 2026): X's MP4s have a variable frame rate, so frames extracted without an `fps=` filter make timings about 2.2× too slow. Re-measure from frames made with `npm run frames:ref`, which resamples, before trusting the 185 ms.
 - It sits under `mix-blend-screen` with opaque output. **Use this one, not the lab wipe, as the reference iridescent ring.**
 
 **3. Study 6 looks with stock shaders only** (art direction by dakshpixelup): `_components/study-six.tsx`.
