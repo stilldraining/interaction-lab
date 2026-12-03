@@ -2,57 +2,58 @@
 concept: Green dot terrain
 post: dakshpixelup-2122713964056637514
 author: "@dakshpixelup"
-what_it_is: A dark green dot-matrix map of noise "land" edged by thick mint shorelines, with a band of white light sweeping across it now and then.
+what_it_is: A dark green dot-matrix map of land edged by a two-dot mint shoreline, with rings of white light rippling out across it from a point in the water.
 kind: Generative
 drawn_with: [Dots]
 material: [Flat]
-motion_feel: [Smooth]
+motion_feel: [Smooth, Stepped]
 libraries: []
-status: Making
+status: In review
 thread: local_d8f1f06a-bc8d-468b-9ea9-d1d9dcbc1a72
-slot: piece-slot-3
-made: [https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj]
+slot: none (waiting for review; was piece-slot-3)
+made: [https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj, https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa]
 analysed: 2026-12-02
 ---
 
 # Green dot terrain
 
-> A dark green dot-matrix map of noise "land" edged by thick mint shorelines, with a band of white light sweeping across it now and then.
+> A dark green dot-matrix map of land edged by a two-dot mint shoreline, with rings of white light rippling out across it from a point in the water.
 
-**What it's like to watch:** a still, mossy map on an old phosphor screen. Nothing moves except dots blinking white or yellow in quick steps, until a band of white light sweeps across the land like a scan, swelling as it crosses the middle, and drains away. A moment later the same sweep comes again.
+**What it's like to watch:** a still, mossy map on an old phosphor screen. Scattered white and yellow dots sit still on the land, and a few dots blink white for a tenth of a second at a time. Then a ring of white light ripples out from a point in the water, swallowing the land as it spreads, breaking into sparkle at its far edge and leaving a few yellow glints behind. It comes three times, about 1.5 s apart.
 
-**Frames:** `reference/x-dakshpixelup-2122713964056637514/media-1/` (local only)
+**Frames:** `reference/x-dakshpixelup-2122713964056637514/frames60/` (all 360 at a true 60 fps; local only)
 
 **Scale:** 1080×1350 (4:5 portrait poster), shown at its own size. It's art, not a control, so sizes are canvas px at 1080 wide.
 
+*Corrected in place on 2026-12-03 (round 2) from two blind studies and a per-cell timeline of all 360 frames: the flash is a ring, not a band; twinkles last one tick; the white and yellow dots are mostly permanent accents; small dots use the five palette colours. The study is under "What we made from it".*
 
 ## What makes it good
 
-**Stillness broken by light.** The map itself never moves, so each white flash reads as an event, as if the system were scanning or something were happening there. The thick mint shoreline round every coast, lake and channel makes the noise shapes read as land and water rather than blobs.
+**Stillness broken by light.** The map itself never moves, so each ring reads as an event, like a ping spreading from something in the water. The two-dot mint shoreline round every coast, lake and channel makes the shapes read as land and water rather than blobs.
 
 ## What happens
 
 | # | State or move | What you see | Time | How known |
 |---|---|---|---|---|
-| 1 | The map | Land (dots) against empty dark green; a 2–3-cell mint shoreline round every coast, lake and channel; interior dots dark, mid and small in patches | holds the whole clip; the land shape doesn't change | measured (frames) |
-| 2 | → flash sweeps in | A band of white enters from the left-centre, on land only: solid patches with dithered edges | starts at 0.72 s | measured (white coverage per frame) |
-| 3 | → flash peaks | The band swells as it crosses the middle diagonally, at ~5.5% of the canvas white | ~0.4 s after it starts | measured (white coverage per frame) |
-| 4 | → flash drains | The band shrinks and ends low on the canvas; dots return to their greens | ends ~0.75 s after it starts | measured (white coverage per frame) |
-| 5 | Repeats | The same flash, replayed identically | at 0.72, 2.33 and 3.80 s (every ~1.5 s), then none to the end of the 6 s clip | measured (white coverage per frame) |
+| 1 | The map | Land (dots) against empty dark green; a mint shoreline about two dots thick round every coast, lake and channel; inside, large dark and mid dots with patches of small dots; 68 white and 46 yellow accent dots scattered singly | holds the whole clip; nothing about it changes | measured (every cell, 76 quiet frames) |
+| 2 | → ring starts | A ring of white grows from (486, 567) px, a point in open water. It first shows ~140 px out, at the nearest land | radius 0 at 0.572 s; first white dots at 0.70 s | measured (per-cell timeline) |
+| 3 | → ring spreads | Each dot it reaches snaps white for 13 frames, then snaps back, so a band ~225 px wide travels outward at 17.5 px a frame | peak ~1960 dots white at f70 (1.15 s) | measured |
+| 4 | → ring breaks up | Beyond ~480 px fewer dots hold the full 13 frames and more are skipped, so the far edge turns to sparkle; gone by ~900 px. About 155 dots (always the same ones) glint yellow for 5 frames after their white | last white ~1.58 s; each ring ~0.87 s on screen | measured |
+| 5 | Repeats | The same ring, from the same point | radius 0 at 0.572, 2.193 and 3.664 s (gaps 1.62 and 1.47 s), then none to the end of the 6 s clip | measured |
 
 **Always moving or following the pointer.**
 
 | What moves | How it moves | Speed, period or range | How known |
 |---|---|---|---|
-| Twinkle dots | Land dots switch to white (about three-quarters) or yellow (a quarter) and back, in steps | steps at 10 Hz; about one in ten lit dots changes per step; ~1.6% of cells lit | measured (by Making, frame by frame) |
+| Twinkle dots | Random land dots turn white for exactly one tick, then go back | 10 Hz ticks, on frames 7, 13, 19 …; ~16 dots a tick (8–23) | measured (both blind studies and the timeline) |
 | Nothing follows the pointer | It's a video piece | — | — |
 
 **Not shown in the clip.**
 
 | Situation | What we'll make it do | Why that choice |
 |---|---|---|
-| Looping | Loops seamlessly at 6 s: the three flashes at the clip's times, twinkles seeded | It's a 6 s poster clip |
-| A new seed | Each seed gives a new coastline | Lets one piece make many posters |
+| Looping | Loops at 6 s: the three rings at the clip's times | It's a 6 s poster clip |
+| A new seed | A seeded generator follows the measured rules, for a new coastline | Lets one piece make many posters |
 
 ## Properties
 
@@ -63,35 +64,36 @@ No text.
 
 | Asset | What it is | How it maps to what you see | How known |
 |---|---|---|---|
-| Land noise | A smooth 2D noise (fbm, a few octaves), static | Cell is land where noise > threshold; water is 44% of the cells | estimated (noise), measured (share) |
-| Interior noise | A second, finer noise | Splits land into patches of dark, mid and small dots | estimated |
-| Flash path | One flash shape that travels: a band entering left-centre, crossing the middle diagonally, ending low | Land cells under the band turn white; replayed three times | measured (frames and white coverage) |
+| The map | 80 × 100 cells, each empty or a dot of one of two sizes and five colours | Counts: empty 3708 (54 of them single holes in the land), large dark 1227, mid 530, mint 914, white 45, yellow 32; small dark 825, mid 636, mint 45, white 23, yellow 15 | measured (both blind studies and my sample agree exactly) |
+| Ring origin | One point in the water, (486, 567) px | Every ring grows from it | measured |
+| Afterglow dots | ~4% of dots, the same ones every ring | Show yellow for 5 frames after their white | measured |
 
 ### Behaviour
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Static map, moving light | S | The shape never changes; only light moves over it | — | measured (frames) |
-| Flash cadence | F | Regular, unhurried events, all the same | 3 per clip, every ~1.5 s, ~0.75 s each | measured (white coverage per frame) |
-| Twinkles step | F | Blinks change on a clock, not smoothly | 10 Hz | measured (by Making) |
+| Static map, moving light | S | The map never changes; only dots' colours do | — | measured |
+| Ring cadence | F | Three rings, not quite evenly spaced, then quiet | radius 0 at 0.572, 2.193, 3.664 s | measured |
+| Twinkle step | F | Blinks change on a clock, one tick each | 10 Hz, ~16 a tick | measured |
 
 ### Layout
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Dot grid | S | A fine square grid of round dots over the whole canvas | 80 columns × 100 rows, pitch 13.5 px, first centre at (7.5, 6) | measured (fitted to dot centres) |
-| Shoreline | S | A band of bright mint dots on the land side of every edge between land and water: coasts, lakes, narrow channels | 2–3 cells thick (land within 2–3 cells of water); 12% of the cells | measured (frames, cell classification) |
-| Empty ground | S | Large empty areas with only a rare stray dot | 44% of the cells | measured |
-| Interior mix | F | The rest of the land in patches | small dots 20%, dark 15%, mid 7% of the cells | measured (cell classification) |
+| Dot grid | S | A fine square grid of round dots filling the frame | 80 × 100, pitch 13.5 px, centres at (i + ½) × 13.5 | measured |
+| Shoreline | S | A mint band about two dots thick, starting at the water or one cell in; a ragged fringe of small dots at the edge in places; a few inland mint strokes | mint share by distance to water: 1 cell 46%, √2 91%, 2 78%, √5 51%, ~3 16%, further 3–5% | measured |
+| Interior | F | Large dark dots with mid ones mixed in, and patches of small dots (tens of cells) | inside: large dark ~50%, small ~37%, large mid ~15% | measured |
+| Accents | F | White and yellow dots scattered singly over the land | 68 white, 47 yellow | measured |
 
 ### Motion
 
-- **What drives what:** time drives only the flash noise and the twinkles; the map is fixed.
+- **What drives what:** time drives the ring and the twinkles; the map is fixed.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Flash sweep | S | A band that travels across the land, swelling in the middle and shrinking at the end, with dithered edges; not a patch growing in place | ~0.4 s to peak, ~0.35 s to drain | measured (white coverage per frame) |
-| Twinkle | F | Stepped blinks | 10 Hz steps | measured (by Making) |
+| Ring | S | A white band travelling outward at constant speed, hard cuts on each dot, breaking into sparkle far out | 17.5 px/frame; 13-frame hold; full hold for 86–98% of dots out to 500 px, 41% at 650, 5% at 800 | measured |
+| Afterglow | F | A few dots glint yellow as the band leaves them | 5 frames | measured |
+| Twinkle | F | One-tick blinks | 10 Hz | measured |
 
 ### Material
 
@@ -99,25 +101,25 @@ No text.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Ground | F | Very dark green | #022512 | measured (sampled) |
-| Shoreline dots | F | Bright mint green | #83dc90 | measured (average of dot centres) |
-| Interior dots | F | Mid, dark and small greens | mid #418e58, dark #24623f, small #336148 | measured (average of dot centres) |
-| Twinkle dots | F | Warm yellow and near-white | #fad44f, #dff0e0 | measured (sampled) |
-| Flash | F | Near-white with a green cast, dense | ~#dff0e0 | estimated |
+| Ground | F | Very dark green | #022512 | measured |
+| Shoreline dots | F | Bright mint | #83de90 | measured (median of every large mint dot's centre) |
+| Interior dots | F | Mid and dark green | mid #419259, dark #23623f | measured |
+| Accent dots | F | Near-white and warm yellow | #eaf0e5, #f9d65c | measured |
+| Ring and twinkle white | F | A slightly greener white | #dff4df | measured |
+| Small dots | F | The same five colours (they read greyer in the clip only through H.264 chroma subsampling: our frames encoded the same way grey identically) | — | measured |
 
 ### Drawn with
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Round dots | S | Filled circles on the grid | shoreline ~11 px across; interior 4–10 px, varying by patch | measured (frames) |
-| Fine pattern patches | F | A few interior areas show small vertical dashes or tighter dots, like texture blocks | — | measured (frames) |
+| Round dots | S | Filled circles on the grid, two sizes only | 11 px and 5.3 px | measured |
 
 **How the marks move.**
 
 | Phase | What the marks do | Values | How known |
 |---|---|---|---|
-| Twinkle | A dot changes to white or yellow, then back, on a 10 Hz clock | about one in ten lit dots per step | measured (by Making) |
-| Flash | Land dots under the travelling band swap to white | band crosses in ~0.75 s | measured (white coverage per frame) |
+| Twinkle | A dot turns white for one tick, then back | ~16 a tick at 10 Hz | measured |
+| Ring | A dot snaps white for 13 frames as the band passes, then back (or yellow for 5 frames first) | 17.5 px/frame | measured |
 
 ### Sound
 No audio track.
@@ -126,79 +128,79 @@ No audio track.
 
 | Part | Library or technique | How sure | What gave it away |
 |---|---|---|---|
-| The dot map and flashes | **Custom: Canvas 2D** (or a fragment shader). For each grid cell: land = noise > threshold; shoreline = land cell within 2–3 cells of water (drawn larger and mint); interior patches of dark, mid and small dots from a second noise; twinkles re-rolled on a 10 Hz clock; flash = land cells under one travelling band (a wave from the left, roughened by noise), replayed at 0.72, 2.33 and 3.80 s. Draw circles. | confirmed | Made this way and matched (see "What we made from it") |
-| A shortcut for the base look | **Paper shaders** `Dithering` (`shape="simplex"`, `type="4x4"`) | guess | Libraries found it "close straight out of the box" in `/lab/paper-shaders`, but it has no shoreline, no size variation and no flashes |
+| The dot map, ring and twinkles | **Custom: Canvas 2D.** The map drawn once offscreen; each frame redraws only lit dots. The ring: each dot's onset = start + distance / speed, held 13 frames, with a per-dot random breakup beyond ~480 px. Twinkles: a per-tick random draw at 10 Hz. | confirmed | Made this way and matched (see "What we made from it") |
+| A shortcut for the base look | **Paper shaders** `Dithering` (`shape="simplex"`, `type="4x4"`) | guess | Libraries found it "close straight out of the box" in `/lab/paper-shaders`, but it has no shoreline, no size variation and no ring |
 | Semantics and focus | None: a video piece | | |
-| Where state lives | A seed and the time | | |
+| Where state lives | The map (or a seed) and the time | | |
 
-**Sent to the Libraries thread:** nothing needed.
+**Sent to the Libraries thread:** the ring finding and the H.264 small-dot finding (2026-12-03); they're in `docs/libraries/custom-canvas-dot-field.md`.
 
 ## What a remix keeps and changes
 
-- **Keeps (structure):** a static noise map quantised to a dot grid, a bright shoreline 2–3 cells thick round every coast, lake and channel, interior dots in patches from a second noise, and a band of light that sweeps across the still map from time to time.
-- **Changes (feel):** the colours, the dot shape and sizes, the flash colour, path and cadence, the twinkles and their step rate, the texture patches.
+- **Keeps (structure):** a still map quantised to a dot grid, a bright shoreline about two dots thick round every coast, lake and channel, interior dots in patches, scattered accent dots, and a ring of light that ripples across the still map from a point now and then.
+- **Changes (feel):** the colours, the dot shape and sizes, the ring's colour, origin, speed and cadence, the twinkles and their step rate.
 
 ## What we made from it
-### Handover (Making, 2026-12-03)
+### Handover (piece thread, 2026-12-03)
 
 **Where the code lives:**
-- `app/green-dot-terrain/page.tsx`.
-- `components/green-dot-terrain/`. Its `noise.ts` (`hash` and value noise) is also used by the Sonar remix and the butterfly, so don't change its signatures.
-- Colours, sizes and the schedule: `components/green-dot-terrain/terrain-config.ts`; the land is `terrain-map.ts`; `--terrain-ground` in `app/globals.css`. Canvas 2D, no libraries.
+- `app/green-dot-terrain/page.tsx` and `components/green-dot-terrain/`. Canvas 2D, no libraries.
+- `terrain-config.ts`: every measured value (grid, sizes, colours, shoreline rules, ring, twinkles) and `map.source` ("clip" or "seed").
+- `clip-map.ts`: the clip's own map, sampled cell by cell, and its afterglow dots.
+- `terrain-map.ts`: `clipCells()`, the seeded generator `buildMap(seed)` (the measured shoreline rules), `ringAt()` and `twinkleAt()`.
+- `round-1/`: round 1's map code, unchanged, for the Libraries comparison pages (they import it). Don't change it.
+- `noise.ts` is also used by the Sonar remix, the butterfly and the deployment deck: don't change its signatures.
 
 **State:**
-- **Round 1** (https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj) is **In review** with the user.
-- It was built before the blind-table and review-gate method existed, so it has had neither.
-- Libraries' dot-field comparison picked this build (tied with dotgrain), so Canvas 2D stays. See `docs/libraries/comparisons/dot-fields.md`.
+- **Round 2** (https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa) is **In review** with the user. It passed review gates 1 and 2, with nothing visible at normal speed.
+- Round 1 (https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj) is kept as it was; the user never reviewed it.
 
-**Still different from the clip:**
-- "Fell short" above: the coastline is our own seed, not the clip's map; the flash's path is approximated; the fine interior pattern blocks aren't drawn.
-- **Libraries' blind reviewer:** the mint shoreline often reads one dot wide, where the clip's is 2–3 cells. The share of mint is right (9.8% against 10.1%); only its thickness in places is off.
-- **Never checked:** the rest state against the clip for long stretches, phones, reduced motion.
+**Still different from the clip (all frame-only, per gate 2):**
+- The ring's first frame lights a few more dots, then it's about a frame early for 2–3 frames.
+- The drain is about a frame quicker in the upper right and 1–2 frames slower in the bottom right.
+- The afterglow dots are one saturated gold; the clip's mix gold with duller olive tints (compression, most likely). There are ~165 a ring against ~155.
+- A few yellow accent dots in the clip hold white longer after the ring (two hold 31–37 frames).
+- Twinkle ticks sometimes land a frame early in captures; this is the capture's 16 ms clock, not the piece.
 
-**Next step:** wait for the user's verdict. If it comes back, or before any new round:
-1. Run the full method from step 2: blind tables, merged list, self-check, gate.
-2. Fix the shoreline's thickness first.
-3. Ask whether a traced map (the clip's own land shapes, sampled like the butterfly's wing) is wanted. It would close the biggest gap.
+**Never checked:** phones and narrow panes, reduced motion (it draws the still map only).
 
-### Handover, round 2 (piece thread, 2026-12-03, stopped at the usage limit)
+**Next step:** wait for the user's verdict in this thread. On "not good enough", follow piece.md "After a not good enough".
 
-**Where it stopped:** the measuring is done; there's no code change yet. Status is Making, slot piece-slot-3. Two blind studies were started. Their tables, if they finished, are in `C:\Users\Jack\AppData\Local\Temp\claude\s\049343877986\scratchpad\blind-a\table.md` and `...\blind-b\table.md`, which are temporary. If they're gone, run them again (piece.md step 2). The clip's frames at a true 60 fps are in `reference/x-dakshpixelup-2122713964056637514/frames60/` (360 frames; the clip has no duplicate frames).
+**How it was measured** (scripts are in the session's scratch folder, so they're temporary; worth adopting into `scripts/`):
+- A per-cell timeline (white, yellow or base for each cell in each frame).
+- A median-of-quiet-frames map sampler.
+- A canvas capture at 1080 × 1350 on a frozen clock. Use a 540 × 901 viewport at ×2, so the canvas sits on whole pixels: at 900 it's shifted 2 px.
+- To compare colours like for like, encode our frames with H.264 4:2:0 first.
 
-**Shoreline, measured.** The same classifier was run on the clip's f020 and on round 1's render. It reads dot size from lit area and tone from the brightest 5 px. Water means empty regions of 20 cells or more; the clip also has about 0.7% single empty cells inside the land.
+**StrictMode trap:** the land is drawn once to an offscreen canvas. Check the offscreen canvas's size, not the visible one's, or StrictMode's second run never draws. Round 2 was checked in the Next app (dev, StrictMode): pixel-identical to the export.
 
-| Euclidean distance to water (cells) | 1 | √2 | 2 | √5 | 2.8–3.2 | further |
-|---|---|---|---|---|---|---|
-| Clip: share that's mint | 46% | 91% | 78% | 51% | 16% | 3–5% |
-| Round 1: share that's mint | 92% | 63% | 44% | 23% | 6–15% | 2–7% |
+### 2026-12-03: round 2, https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa
 
-- **Round 1's mint is a quantile band of elevation.** So it's one cell wide where the slope is steep (diagonal coasts become single diagonal chains of dots) and blobby where it's flat: 19% of coast edges have 4 or more mint cells, against the clip's 8%.
-- **The clip's band sits one cell further inland and is about two cells thick,** a staircase on diagonals.
-- **The cells touching the water are a ragged fringe** in about half the places: mint 46%, small 26%, tiny 15%, mid or dark 13%. The more water around a cell, the likelier it's small or tiny: with 5 of its 8 neighbours water, 83% are small or tiny. It reads like anti-aliasing: the lowest land at the edge gets smaller dots.
-- **Round 1's "small-dot belt" just inside the shore doesn't exist in the clip.** There, the 1.5–3 cells inland are mint and full-size mid or dark.
+Built at commit cb734cf. Libraries: none; Canvas 2D stays, as the dot-field comparison picked it.
 
-**Interior, measured.** More than 3 cells from water: clip small 40–50%, dark 30–44%, mid 12–15%. Round 1: small 33%, dark 36–41%, mid 20–23%. The texture is a little finer in the clip: 72% of neighbouring interior cells share a tone, against 77%.
+- **Fixed: the shoreline.** Round 1 drew mint as a band of elevation, so it was one dot wide wherever the land rose steeply. Round 2 shows the clip's own map. The seeded generator now draws mint by straight-line distance from the water (about 2.45 ± 0.9 cells), with the clip's ragged fringe at the edge and inland strokes. Measured against the clip, the mint share at each distance is within a few points.
+- **Fixed: the map.** The clip's own, sampled from 76 quiet frames. Rendered and sampled back, it matches the clip in every one of the 8000 cells.
+- **Fixed: the flash.** A ring from (486, 567) at 17.5 px a frame, with a 13-frame hold, the breakup refitted to the clip's per-radius shares, and the afterglow dots. Round 1 had a noise band.
+- **Fixed: twinkles and accents.** One-tick twinkles at 10 Hz, ~16 a tick. 68 white and 46 yellow permanent accents (round 1 twinkled ~3% of the land, ¾ white, ¼ yellow, with long holds).
+- **Fixed: dots.** Two sizes (11 and 5.3 px), five colours for both sizes. Grid centres at (i + ½) × 13.5.
 
-**Shares overall.** Clip, then round 1: water 45.3 / 43.9%, small 18.8 / 16.8%, dark 15.3 / 15.3%, mint 11.6 / 11.7%, mid 6.6 / 9.2%, tiny 1.1 / 1.5%.
+**Verdict log:**
 
-**Dots, measured.**
-- **Small dots:** about 5 px across in the clip (ours 5.8) and lighter. Their peak is #497a5e against our #336148. Full dots' peaks read about 7% above their centre colour, so the fill is estimated at about #44725a.
-- **Tiny dots:** about 2.3 px, very dim (peak #164424). They sit mostly on the fringe.
+| Gate | Build | Verdict | Visible at normal speed |
+|---|---|---|---|
+| Round 1 | a2e3004 | never gated (built before the method) | — |
+| Gate 1 | round 2 before the breakup refit | good enough | none; 6 frame-only (the drain lingered at the bottom, which led to the refit) |
+| Gate 2 | cb734cf (exported) | good enough | none; 9 frame-only (listed under "Still different") |
 
-**Next step (the plan):**
-1. In `terrain-map.ts`, make mint by Euclidean distance to water: mint when distance ≤ W, where W is about 2.25 ± 0.6 from a smooth noise. Keep a low-elevation mint band as well, for the inland stubs (about 4%).
-2. Coast-touching cells: the lowest-elevation half become fringe. The lowest third of those get tiny dots, the rest small. The rest of the coast cells are mint.
-3. Drop the small belt. Interior tones by quantile toward the targets above, about 0.7% holes in the land, and small dots 5 px at about #44725a.
-4. Optionally, search elevation seeds for the best water/land overlap with the clip's map.
-5. Then the merged table, self-check, gate, export round 2 as a new artifact.
-6. Fix `piece.json`: its shares and "contours" wording are stale from before round 1's corrections.
-
-**Measuring scripts:** they're in the scratchpad `me\` folder (`cls2.mjs`, `profile.mjs`, `shore.mjs`, `fringe.mjs`, `capture.mjs`, `ourmap.mjs`). They're temporary; ask the main thread to adopt them into `scripts/`. `capture.mjs` captures the export's canvas at 1080 × 1350 on a frozen clock (a 540 × 900 viewport at ×2).
-
-**Worktree:** the export needs `node_modules`; a junction to the main folder's works (git ignores it).
-
-**StrictMode trap:** the land is drawn once to an offscreen canvas. Check the offscreen canvas's size, not the visible one's, or StrictMode's second run never draws.
-
+**Lessons, how each was applied:**
+1. **Frames beat the analysis:** every analysis value was re-measured. Four were wrong: the flash shape, the twinkles, the small-dot colour and the grid offset.
+2. **Watch with the pointer on:** there's no pointer response (a video piece). Rest stretches before, between and after the rings were all gated.
+3. **A steady clock:** the clip is a true 60 fps with no duplicate frames, extracted at 60. Our captures step to exact frame times; the capture clock drifted at first and was fixed.
+4. **Review what the user will look at:** the gate's sheets covered rest at the start, between rings and at the end, plus the coast zooms, not only the rings.
+5. **A random effect needs its range:** the breakup was fitted per 50 px over all three rings and both shares (full holds, skipped). The twinkles were fitted on count per tick and duration, not on which dots.
+6. **Dark details need boosted copies:** three contrast-boosted sheets (interior, water strays, the ring's dark edge) went to both gates.
+7. **By-eye speeds are wrong:** the ring speed (17.4–17.6 px/frame) comes from a least-squares fit of onset against radius, per wave.
+8. **Reviewers contradict each other:** each gate claim was checked on the per-cell timeline before acting (the yellow accents, the afterglow count, the drain).
 
 ### 2026-12-03: round 2 study (before any code)
 
@@ -225,7 +227,7 @@ Clip frames at a true 60 fps (360 frames, no duplicates) in `reference/x-dakshpi
 
 <details><summary>Blind study A, as written</summary>
 
-# Frame-by-frame study: media-1.mp4 (1080×1350, 6.000 s, 60 fps, 360 frames)
+**Frame-by-frame study: media-1.mp4 (1080×1350, 6.000 s, 60 fps, 360 frames)**
 
 Coordinates: px are image pixels (x right, y down). Cells are grid cells (i = column 0–79, j = row 0–99). Frame fN is t = (N−1)/60 s.
 Method: I fitted the grid by Fourier projection and checked it with dot centroids and FWHM profiles. Each of the 8,000 cells was sampled in all 360 frames: a 3×3 centre patch for colour, luma-weighted coverage for size. Colours are patch averages over many dots and frames (a r≤2.6 px disc for large dots). Scripts and helper images are in this folder (`base.png` is a rebuild of the static layer; `onsets.png` and `durs.png` map the ripple).
@@ -252,8 +254,7 @@ Method: I fitted the grid by Fourier projection and checked it with dot centroid
 | 15 | **Overall ink coverage** | Dot area ≈ 2,748 × 96.8 px² + 1,544 × 22.9 px² ≈ 301k px ≈ **20.6 % of image pixels** (outside ripples). | n/a | During ripple peaks, about 2,000 dots (47 % of all dots) are white at once. | measured (counts); area computed from fitted diameters |
 | 16 | **Frame / UI chrome** | None: no text, cursor, border, vignette or gradient. The background is uniform edge to edge. | n/a | n/a | measured (sea patches uniform) |
 
-## Couldn't settle
-
+**Couldn't settle**
 1. **Ripple timing rule.** I can't tell whether the three wave starts (0.584 s, 2.209 s, 3.676 s; gaps 1.625 s and 1.467 s) are random intervals, a beat of two timers, or triggered (for example by an unseen click at the origin). No 4th wave appears in the final 1.3 s, so the period and whether the clip loops are unknown.
 2. **Why the origin sits in the sea.** The origin, px ≈ (487, 568), is a sea cell. It might be a pointer or click position, but no cursor is drawn.
 3. **The ~2-frame lag near the origin.** The ripple's inner start (r < 12 cells lags about 2 frames, so dots there hold 10–11 frames instead of 13) could be an ease-in at birth or a minimum start radius. There are too few cells near the origin to separate the two.
@@ -267,7 +268,7 @@ Method: I fitted the grid by Fourier projection and checked it with dot centroid
 
 <details><summary>Blind study B, as written</summary>
 
-# Frame-by-frame study: dot-grid terrain clip (1080×1350, 6.000 s, 60 fps, 360 frames)
+**Frame-by-frame study: dot-grid terrain clip (1080×1350, 6.000 s, 60 fps, 360 frames)**
 
 Conventions: frame fN is at t = (N−1)/60 s. Pixel coordinates count from the image's top-left pixel (pixel indices). "Cell (i,j)" is grid column i (0–79) and row j (0–99). Colours are averages of 3×3 patches at fitted dot centres, or radial-profile cores of every dot in a class, taken from quiet frames. Background, large-dot and white values are reliable to about ±3. Small-dot colours are pulled toward the background by the H.264 4:2:0 chroma blur, so the true values are probably more saturated. M = measured, E = estimated or inferred.
 
@@ -289,8 +290,7 @@ Conventions: frame fN is at t = (N−1)/60 s. Pixel coordinates count from the i
 | 14 | Dot-colour layout as a whole | Shore → interior order: light-green band (2 dots), then a mix of dark large, mid large and small-dot patches. White and yellow accents are sprinkled singly, about 1.1% and 0.7% of land dots. Land makes up about 54% of cells. | Palette: #022512 bg · #23623F · #429259 · #83DE90 · #EAF0E5 · #F9D65C (+ sweep white #E0F4E0) | Static base map. The only motion is #12 and #13. No pan, zoom, colour cycling or size animation. | M |
 | 15 | Codec event at f181 (t = 3.000 s) | Whole frame | — | 3687 cells shift colour by more than 6 levels in one frame (mean abs pixel diff 18.5, against 3–5 on neighbouring frames). Static dots' shades also shift by about 6–9 levels between quiet windows. Probably an encoder I-frame or re-quantisation, not content. | M (that it happens), E (that it's the codec) |
 
-## Not settled
-
+**Not settled**
 - **Why the pulses fire when they do.** There are three pulses at 1.62 s then 1.47 s, and none in the last 2.34 s. A random interval, a user click at a fixed spot, or a longer loop than 6 s all fit. Nothing visible marks the centre (486, 567): it is plain water with no cursor or beacon.
 - **How a pulse starts.** It first shows at r ≈ 130–150 px about 7.7 frames (0.13 s) after its extrapolated origin. It could be a hidden lead-in, a starting radius of about 140 px, or a fast ease-in over the first ~150 px. The data can't tell these apart, because the nearest land is 50 px from the centre and there are only about 25 dots inside r = 100.
 - **The exact rule for the outer breakup.** The rule could be a random per-dot hold length with a probability that falls off with radius, or a per-dot random threshold against a decaying intensity. Both fit the measured histograms. The exact falloff curve between about 480 and 900 px is estimated from 50 px bins.

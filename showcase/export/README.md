@@ -41,7 +41,8 @@ To check a page before publishing, start the `export-preview` server from `.clau
 | Task toast stack | https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz | export step, commit 8ed581b, 2026-12-02. Rejected by the user; kept as reviewed |
 | Task toast stack (round 2) | https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw | export step, code at commit 14bcf66, 2026-12-03. Rejected by the user (the stack at rest and on hover); kept as reviewed |
 | Task toast stack (round 3) | https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY | export step, code at commit 47e983d, 2026-12-03. In review. Passed review gate 3, which judged rest and hover too |
-| Green dot terrain | https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj | export step, commit a2e3004, 2026-12-02. In review. The first canvas piece |
+| Green dot terrain | https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj | export step, commit a2e3004, 2026-12-02. The first canvas piece. Superseded by round 2 (never reviewed); kept |
+| Green dot terrain (round 2) | https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa | export step, code at commit cb734cf, 2026-12-03. In review. Passed review gates 1 and 2. The clip's own map, sampled cell by cell |
 | Sonar (remix of the daksh ASCII hero) | https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m | export step, commit 5d96718, 2026-12-02. In review. The first remix |
 | Tracked pixel butterfly | https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev | export step, commit 0802205, 2026-12-02. In review. Interactive canvas (pointer and clicks) |
 | Deployment deck | https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy | export step, commit b87aac7, 2026-12-02. In review. shadcn controls plus a canvas track |
