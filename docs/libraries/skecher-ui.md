@@ -98,10 +98,15 @@ Source of eight components reviewed on 1 December 2026; two installed and run on
 
 **Not verified:** the in-between frames of the deck's card transitions, or the failure state's red static. The browser pane was hidden, so frames were throttled. We checked the running state through the DOM, and the end states by screenshot.
 
+**Making's Deployment Deck** (`components/deployment-deck/`, from stoicdesignn's clip, 3 December 2026) did not use `deployment-process`. It was built with Motion and a canvas LED track instead. Against the clip:
+- **The structure matched well:** the deck, folding rows, dithered track, red glitch and summary chips.
+- **The look didn't:** Skecher's cards are outlined and overlapping, while the clip has clean filled rows (#161616 on #040404).
+- **The LED grid is much finer in the clip:** about 178 × 16 cells on a ~2.9 px pitch at 565 px wide.
+
 ## When to reach for it
 
 - **Before building a motion part from scratch,** check the table above. Read the matching Skecher component even if you don't install it; its source is a good worked example.
 - **Install** by taking the files from `shadcn add … --view` (or GitHub) instead of letting the CLI write into `components/ui/` and add unpinned dependencies.
-- **`deployment-process`** is the fastest route to a deployment told as a deck. To reuse it, split it into the parts it contains (deck, matrix track, caption swap) rather than keeping one 825-line file.
+- **`deployment-process`** is the fastest route to a deployment told as a deck, for structure: read it before building one. It isn't a drop-in for stoicdesignn's look (filled rows, a much finer LED grid). Making's `components/deployment-deck/` is the closer match. To reuse it, split it into the parts it contains (deck, matrix track, caption swap) rather than keeping one 825-line file.
 - **Prefer our own parts** where we already have one that matches a reference (Jelly Control, Code Input, Segmented Nav). Skecher's are general-purpose, not replicas.
 - **As a model for our kit,** it shows the registry format (`registry.json` plus one file per item, installed by `shadcn add owner/repo/name`). That's a shape our own parts could take, but with smaller, layered parts rather than one file per finished component.
