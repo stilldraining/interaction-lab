@@ -16,10 +16,10 @@ export const grid = { x0: 3.5, dx: 7, y0: 406.4, dy: 9.45 }
 // column either side, from y ≈ 501 to 680. The HUD locks onto (541, 545).
 export const body = { x: 539, y: 545, top: 501, bottom: 690, lock: { x: 541, y: 545 } }
 
-// The butterfly drifts toward the pointer by ~0.12 × its offset from the body,
+// The butterfly drifts toward the pointer by ~0.13 × its offset from the body,
 // lagging with a time constant of ~22 frames, and glides back the same way (a
 // half-life of ~15 frames) when the pointer leaves. It doesn't turn.
-export const drift = { gain: 0.12, lag: f(22) } // best linear fit to the wings' midpoint over the clip: ~10 px RMS
+export const drift = { gain: 0.13, lag: f(22) } // fitted to the wings' midpoint over the clip (~10 px RMS; reviewers saw it short at 0.12)
 
 // The flap: the right wing's width past the body on the first flap, every few
 // frames from its start, against its width at rest (353 px): 347, 340, 312, 277,
@@ -36,9 +36,10 @@ export const flap = {
   // next would come after the first click (f284), so the clicks hold it off.
   gaps: [72 / 60, 74 / 60, 74 / 60, 74 / 60], // deepest folds f39, 109, 181, 253
   first: f(12),
-  afterWave: 1.42, // none while a wave runs, and for ~76 frames after its front leaves the wing (flap 5 deepest at f685)
+  afterWave: 1.5, // none while a wave runs, and for ~76 frames after its front leaves the wing (flap 5 deepest at f685)
   lift: 18,
-  light: 0.65, // how far a fully folded forewing mixes toward `ink.lit`, cell by cell from half that to all of it (the hindwing a fifth as far)
+  light: 0.5,
+  lightLag: f(5), // the glow peaks ~5 frames after the deepest fold // how far a fully folded forewing mixes toward `ink.lit`, cell by cell from half that to all of it (the hindwing a fifth as far)
   hindwing: 0.82, // how far the hindwings narrow against the forewings
   boxSqueeze: 0.85,
   // When the pointer leaves, a shallow flap (the wingtip in ~77 px) over ~36 frames.
@@ -73,10 +74,10 @@ export const regions = [
 export const ink = {
   stage: "#010101",
   grid: "#0d0d0d", // 1 px every 96 px
-  lit: [206, 202, 246], // a fully folded wing turns pale lavender-white (#cac9f5 / #dcc5f6)
+  lit: [188, 186, 255], // a folded wing turns pale periwinkle, keeping its blue // a fully folded wing turns pale lavender-white (#cac9f5 / #dcc5f6)
   navyLit: [92, 105, 208], // the navy cells by the body in the fold (#5c69d0)
-  scan: [28, 60, 47], // a scan cell at its brightest (#1a382c averaged over 390 cells, lifted to the clip's mean green)
-  sparkle: [[76, 163, 140], [80, 172, 134], [92, 214, 158], [118, 232, 190]],
+  scan: [24, 52, 41], // a scan cell at its brightest (#1a382c averaged over 390 cells, lifted to the clip's mean green)
+  sparkle: [[76, 160, 136], [86, 172, 140], [100, 186, 158], [110, 190, 166]],
   antenna: "#c5c5e1",
   line: "rgba(226, 226, 236, 0.3)",
   lineFar: "rgba(226, 226, 236, 0.18)", // the tracking lines, peak #646464–#737373
@@ -113,14 +114,16 @@ export const cells = {
 // butterfly's outline light.
 export const wave = {
   r0: 60, // the press frame shows a pink disc ~55 px in radius inside a cyan rim
-  speed: 370, // W1's front: ~350 px at +46 frames, ~470 at +66
+  speed: 370,
+  accel: 20, // px/s² // W1's front: ~350 px at +46 frames, ~470 at +66
   recover: 176, // the furthest any band reaches behind the front
   fadeRendered: 1.2, // the band on the rendered half softens as it goes (to half by ~1.2 s)
   // Each half's band, from the front inward (px): where each colour ends, then the
   // dark wake (cells at `dim`) and where they're back to full.
-  rendered: { front: 12, core: 44, back: 64, wake: 120, recover: 176, dim: 0.65, strength: 1,
-    colours: { front: [236, 206, 252], core: [246, 166, 232], pink: [236, 120, 214], white: [255, 236, 252], late: [212, 180, 246], back: [156, 115, 236], inner: [120, 236, 214] } },
-  scan: { front: 20, core: 50, back: 110, wake: 104, recover: 150, dim: 0.05, strength: 1,
+  flash: [246, 172, 230], // the first ~0.3 s of a wave are pink-white
+  rendered: { front: 12, core: 44, back: 64, wake: 100, recover: 140, dim: 0.85, strength: 1,
+    colours: { front: [236, 206, 252], core: [246, 166, 232], pink: [236, 120, 214], white: [255, 236, 252], late: [200, 162, 240], back: [156, 115, 236], inner: [120, 236, 214] } },
+  scan: { front: 20, core: 62, back: 125, wake: 104, recover: 150, dim: 0.05, strength: 1,
     colours: { front: [96, 244, 240], core: [250, 120, 206], late: [112, 244, 228], back: [27, 184, 180] } },
 }
 
@@ -145,4 +148,4 @@ export const ping = {
 // The HUD: a 53 × 35.5 box centred on the pointer with no easing (on the body,
 // reading LOCK, only when there's no pointer), 7 px ticks out of its sides, and a
 // label tab at +34.5 / −32.5 from its centre with an opaque black fill.
-export const hud = { lineRun: 0.45, box: { w: 53, h: 35.5 }, tick: 7, tab: { dx: 34.5, dy: -32.5, h: 20 } }
+export const hud = { lineRun: 1.3, box: { w: 53, h: 35.5 }, tick: 7, tab: { dx: 34.5, dy: -32.5, h: 20 } }

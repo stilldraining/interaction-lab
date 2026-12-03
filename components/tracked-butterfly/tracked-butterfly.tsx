@@ -88,6 +88,20 @@ function flapWidth(s: number) {
   return 1
 }
 
+// The wave's front: it speeds up a little as it goes (W1: ~6.2 px a frame on the scan,
+// ~6.6 across the far wing).
+const radius = (age: number) => wave.r0 + wave.speed * age + wave.accel * age * age
+const ageAt = (r: number) => {
+  const a = wave.accel
+  const b = wave.speed
+  const c = wave.r0 - r
+  return c >= 0 ? 0 : (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a)
+}
+// The unmarked line ends: the outer scan points, pushed out from the body to the wing's edge.
+const farPoints = points
+  .filter(([x, y]) => x < body.x && Math.hypot(x - body.lock.x, y - body.lock.y) > 120)
+  .map(([x, y]) => [body.lock.x + (x - body.lock.x) * hud.lineRun, body.lock.y + (y - body.lock.y) * hud.lineRun])
+
 // Navedux's tracked pixel butterfly: the right half rendered in glowing cells, the
 // left half its scan, and a HUD that ties 25 tracked points to your pointer. The
 // butterfly drifts toward the pointer and flaps every ~1.15 s, except while a
@@ -135,7 +149,7 @@ export function TrackedButterfly() {
       // The wave runs until its front leaves the furthest cell of the outline (the
       // flaps wait for that); it's dropped once its wake has left too.
       const far = Math.max(...[[198, 358], [893, 348], [210, 823], [893, 824], [540, 824], [540, 340]].map(([x, y]) => Math.hypot(x - p.x, y - p.y)))
-      waves.push({ ...p, born: t, quiet: t + (far - wave.r0) / wave.speed, end: t + (far + wave.recover - wave.r0) / wave.speed })
+      waves.push({ ...p, born: t, quiet: t + ageAt(far), end: t + ageAt(far + wave.recover) })
     }
     canvas.addEventListener("pointermove", move)
     canvas.addEventListener("pointerleave", leave)
@@ -182,6 +196,8 @@ export function TrackedButterfly() {
       const twitch = reduced ? 1 : 1 - (1 - flapWidth((t - leftAt) * flap.twitch.speed)) * flap.twitch.depth
       const widthNow = reduced ? 1 : Math.min(flapWidth(s), twitch)
       const fold = clamp01((1 - widthNow) / 0.55)
+      // The wing lights up a few frames behind the fold, peaking just after it.
+      const glow = reduced ? 0 : clamp01((1 - Math.min(flapWidth(s - flap.lightLag), twitch)) / 0.55)
       // The scan wing folds a little deeper and opens ~3 frames behind the rendered one.
       const widthL = reduced ? 1 : 1 - (1 - Math.min(flapWidth(s > 26 / 60 ? s - 3 / 60 : s), twitch)) * 1.05
       // The bob, tied to the flap rhythm; it settles when the flaps stop.
@@ -297,12 +313,12 @@ export function TrackedButterfly() {
           let dim = 1
           if (inside)
             for (const wv of waves) {
-              const r = wave.r0 + wave.speed * (t - wv.born)
+              const r = radius(t - wv.born)
               const d = r - Math.hypot(x - wv.x, y - wv.y)
               const pal = scanSide ? wave.scan : wave.rendered
               if (d < -2 || d > pal.recover) continue
               const age = t - wv.born
-              const soft = scanSide ? (0.4 + 0.45 * h) + 0.15 * hash(kk, j, Math.floor(flick / 3), 31) : Math.max(0.5, 1 - age / (2 * wave.fadeRendered))
+              const soft = (scanSide ? 0.6 + 0.3 * h + 0.1 * hash(kk, j, Math.floor(flick / 3), 31) : 1) * (0.55 + 0.45 * smooth(0, 0.1, age))
               let a = 0
               let col: Rgb = pal.colours.core
               if (d < pal.front) {
@@ -316,9 +332,9 @@ export function TrackedButterfly() {
                 // (counted from when the front reaches the scan half: a click on the rendered half
                 // shows pink on the scan only as the wave crosses the body)
                 if (scanSide) {
-                  const reach = Math.max(0, wv.x - body.x - wave.r0) / wave.speed
+                  const reach = wv.x > body.x ? ageAt(wv.x - body.x) : 0
                   // (a click on the scan keeps its pink ~0.45 s; one from the rendered half only briefly)
-                  const pinkUntil = reach > 0 ? [reach + 0.08, reach + 0.22] : [0.38, 0.58]
+                  const pinkUntil = reach > 0 ? [reach + 0.15, reach + 0.3] : [0.38, 0.58]
                   col = hash(kk, j, 33) < 1 - smooth(pinkUntil[0], pinkUntil[1], age) ? pal.colours.core : wave.scan.colours.late
                 }
                 // On the rendered half it's a mix of pink-white and deeper pink cells.
@@ -326,8 +342,9 @@ export function TrackedButterfly() {
                 else if (h < 0.15) col = wave.rendered.colours.white
                 // further out it becomes a broad pale lavender-white flash
                 if (!scanSide) col = mix(col, wave.rendered.colours.late, smooth(0.3, 0.6, age))
-                // and white-hot round the click for its first few frames
-                if (!scanSide && age < 0.15 && r - d < 34) col = wave.rendered.colours.white
+                // and pink-white for its first ~0.3 s, white-hot round the click
+                if (age < 0.25) col = mix(wave.flash, col, smooth(0.06, 0.25, age))
+                if (age < 0.12 && r - d < 30) col = wave.rendered.colours.white
               } else if (d < pal.back) {
                 // the back fades out softly (on the scan, a long teal tail)
                 a = scanSide ? (1 - smooth(pal.core, pal.back, d)) * 0.9 : 1 - 0.6 * ((d - pal.core) / (pal.back - pal.core))
@@ -387,8 +404,8 @@ export function TrackedButterfly() {
               const share = cells.sparkle.share * (1 + 2 * fold)
               const lit = hash(kk, j, slot, 24) < share || (hash(kk - 1, j, Math.floor(flick / period + hash(kk - 1, j, 22)), 24) < share && h < 0.5)
               const g = scale(ink.scan, Math.min(1.3, (30 + 10 * lv) / 56) * (1 + 0.2 * fold))
-              if (!off) cell(x, y, g, dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
               if (lit && !off && hot < 0.5) cell(x, y, ink.sparkle[Math.floor(hash(kk, j, slot, 25) * 4)], dim * (1 - hot), cells.block.w, cells.block.h, 0.22)
+              else if (!off) cell(x, y, g, dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
             }
             // In the fold the scan fills in: its gaps light as dim cells.
             else if (fold > 0.05 && hash(kk, j, 32) < fold * 0.4) cell(x, y, scale(ink.scan, 0.9 + 0.6 * fold), dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
@@ -402,10 +419,10 @@ export function TrackedButterfly() {
               // Scattered cells flash near-white, a few at the forewing's tip go mint.
               const fore = clamp01((610 - (grid.y0 + grid.dy * jw)) / 170)
               const glint = h > 0.6 ? 1 : 0
-              col = mix(col, ink.lit, fold * flap.light * (0.55 + 0.45 * glint) * (0.4 + 0.6 * fore))
-              if (glint && fold > 0.3) col = mix(col, [255, 250, 255], (fold - 0.3) * 0.9 * fore)
-              if (h < 0.05 && fore > 0.6 && kw > 115) col = mix(col, ink.sparkle[3], fold)
-              col = scale(col, 1 + 0.15 * fold)
+              col = mix(col, ink.lit, glow * flap.light * (0.5 + 0.5 * glint) * (0.5 + 0.5 * fore))
+              if (glint && glow > 0.3) col = mix(col, [255, 250, 255], (glow - 0.3) * 0.6 * (0.5 + 0.5 * fore))
+              if (h < 0.05 && fore > 0.6 && kw > 115) col = mix(col, ink.sparkle[3], glow)
+              col = scale(col, 1 + 0.2 * glow)
             }
             const fade = lv === 1 && !navy && rimDepth(kw, jw) === 0 ? 0.9 : 1
             cell(x, y, col, dim * fade * (1 - hot), cells.block.w, cells.block.h, cells.block.alpha)
@@ -465,14 +482,15 @@ export function TrackedButterfly() {
         ctx.lineTo(hub.x, hub.y)
       }
       ctx.stroke()
-      // On the scan half the lines run on past their points toward the wing's edge.
+      // More lines, from unmarked points out at the scan wing's edge (with the hub on the
+      // body they look like the marked lines running on past their points).
       ctx.strokeStyle = ink.lineFar
       ctx.beginPath()
-      at.forEach((p, i) => {
-        if (points[i][0] >= body.x) return
-        ctx.moveTo(p.x, p.y)
-        ctx.lineTo(p.x + (p.x - hub.x) * hud.lineRun, p.y + (p.y - hub.y) * hud.lineRun)
-      })
+      for (const [fx, fy] of farPoints) {
+        const q = project(fx, fy)
+        ctx.moveTo(q.x, q.y)
+        ctx.lineTo(hub.x, hub.y)
+      }
       ctx.stroke()
       // The points' squares; a pinged one turns teal and grows, then shrinks back.
       at.forEach((p, i) => {
