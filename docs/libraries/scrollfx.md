@@ -1,8 +1,8 @@
 ---
 name: scrollfx
 use_it_for: "Scroll sections whose line art draws itself: flow fields, contours, wireframe globes, harmonographs, hatched charts and ink strokes"
-category: [Interface motion, Charts and data]
-tags: []
+category: [Line art and illustration, Charts and data]
+tags: [vector, plotter, flow field, contour, globe, paper, scroll, svg]
 tried: no
 made_with: []
 link: "https://scrollfx-ui.vercel.app"
@@ -13,33 +13,29 @@ price: Free
 
 ## What it is
 
-Made by DhruvilChauahan0210; a folio of generative sections for React, Vue and Svelte, built on his own svg-scroll-draw package. Repo has 2 stars, last pushed 2026-11-19.
+Made by DhruvilChauahan0210; a folio of generative sections for React, Vue and Svelte, built on his own svg-scroll-draw package. Repo has 2 stars, last pushed 2026-11-19. Found in the shadcn registry directory pass (`@scrollfx`).
 
 Source: https://github.com/DhruvilChauahan0210/scrollfx · MIT
 
 ## How to recognise it
 
-- **On screen:** Thin dark strokes on a paper-coloured sheet that a pen inks in as you scroll: a round flow field of several hundred strokes with a live stroke count, topographic maps, a wireframe globe, a tunnel of turning squares, moire rings, Lissajous knots, hatching under charts, spirals and fingerprints stamped from a name, and handwriting in a single-stroke script.
-- **Gives it away:** Vermilion accent, plate numbers ("Pl. I"), printmaking language, and Hershey single-stroke handwriting.
-- **Not visible in a clip:** Every item depends on svg-scroll-draw and the shared plotter lib.
+All read from its pages; none of it seen running.
+
+- **On screen** (read): Thin dark strokes on a paper-coloured sheet that a pen inks in as you scroll: a round flow field of several hundred strokes with a live stroke count, topographic maps, a wireframe globe, a tunnel of turning squares, moire rings, Lissajous knots, hatching under charts, spirals and fingerprints stamped from a name, and handwriting in a single-stroke script.
+- **Gives it away** (read): Vermilion accent, plate numbers ("Pl. I"), printmaking language, and Hershey single-stroke handwriting.
+- **Not visible in a clip** (read): Every item depends on svg-scroll-draw and the shared plotter lib.
 - **From its own demos** (read from its pages, not seen running): https://scrollfx-ui.vercel.app
 
 ## What it can do, and what it can't
 
-From its site, repo and registry index, Registries 401–500. **Not tried yet.**
+From its site, repo and registry index, Registries 401–500. All points are read.
 
 - 33 registry items: 3 libs (plotter, chart, ink), 16 blocks, 14 ui.
 - Plotter lib: seeded generators for flow fields, contours, globes, tunnels, rosettes, harmonographs, spirals, Lissajous knots, ridgelines, routes and hatching. Blocks: hero-flow-field, feature-plates, bento-plotted, steps-route, cta-harmonograph, team-plotted, newsletter-plotted. Ink set: ink, ink-highlight, ink-divider, ink-frame, ink-progress, ink-stamp, ink-signature, ink-arrow. Chart set: line, area, bar, pie, radar, scatter, sparkline.
+- Worth trying first: hero-flow-field, then the plotter lib directly.
+- Not known yet: whether its plotter-style drawings (flow fields, harmonographs, contours) make a generative piece on their own.
 - Dependency: svg-scroll-draw ^2.29.0 on 32 items; no motion or three.
 - Vue and Svelte versions exist too (shadcn-vue and shadcn-svelte CLIs); items are scroll-triggered, so a recording needs scripted scrolling.
 - Free and MIT; the text says nothing about attribution beyond the licence.
 
 ## What we tried
-
-Nothing yet. Found in the shadcn registry directory pass (`@scrollfx`).
-
-## When to reach for it
-
-Reach for it when a generative piece should look like pen-plotter art drawing itself. Try hero-flow-field first, then the plotter lib directly.
-
-**Shortlist #5** (3 December 2026), for "Self-drawing line art" in the [by-need.md](by-need.md) table. The trial should answer: Do its plotter-style drawings (flow fields, harmonographs, contours) make a generative piece on their own?

@@ -1,8 +1,8 @@
 ---
 name: SmoothUI
-use_it_for: "278 MIT parts: Time Machine depth stack with focus pull, swipe deck, stepper, holographic foil, WebGL shader transitions"
-category: [Toasts and card stacks, Interface motion]
-tags: []
+use_it_for: Depth stacks with focus pull, swipe decks, steppers, holographic foil cards and WebGL shader transitions between views
+category: [Kits and sections, Toasts and card stacks]
+tags: [plain ui, toast stack, swipe deck, drag, blur, tilt, iridescent, shader, chrome, glass, webgl]
 tried: yes
 made_with: []
 link: "https://smoothui.dev"
@@ -25,15 +25,15 @@ Source: https://github.com/educlopez/smoothui · MIT
 
 ## How to recognise it
 
-- **On screen:** a 3D stack of panels receding with blur (Time Machine), a deck of cards you throw left or right with a tilt, a stepper, a holographic foil card, and shader transitions between views.
-- **Gives it away:** the blur on panels behind the front one, and the throw pivoting from below the card.
-- **Our frames:** `/lab/smoothui`.
+- **On screen** (seen): a 3D stack of panels receding with blur (Time Machine), a deck of cards you throw left or right with a tilt, a stepper, a holographic foil card, and shader transitions between views.
+- **Gives it away** (seen): the blur on panels behind the front one, and the throw pivoting from below the card.
+- **Our frames** (seen): `/lab/smoothui`.
 
 ## What it can do, and what it can't
 
-Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, React 19.3 and Motion 12.
+Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, React 19.3 and Motion 12. Marked seen unless it says read.
 
-**Install:**
+**Install** (seen):
 - `@smoothui` is in shadcn's registry directory (healthy). The CLI added it to `components.json` by itself.
 - Each item is one `index.tsx` in `components/smoothui/<item>/`, which we moved to `components/lab-vendor/smoothui/` (see the index). They need only `motion`.
 - **Its tokens go into our `globals.css`.** `time-machine-stack` and `card-swipe-deck` depend on SmoothUI's `tokens` item, which added 185 lines:
@@ -44,7 +44,7 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
   It only adds, so none of our tokens changed. One generated name is doubled: `--color-color-destructive-hover`.
 - **Its CSS now lives on its lab page, not in `globals.css`** (2 December 2026). `globals.css` is built into every published piece, so library styles stay scoped: copied as installed into `components/lab-vendor/smoothui/smoothui.css`, a small Tailwind entry (`@reference "../../../app/globals.css"`, then `@import "tailwindcss/utilities.css" layer(utilities) source(none)` and `@source` on its folder and lab route, with no preflight) so its own utilities still compile. Only its lab pages import it. `/lab/smoothui` and `/lab/instrument-panel` import it; Making removed the originals (bf649e6).
 
-**What worked:**
+**What worked** (seen):
 - **Time Machine Stack** (the **depth stack with focus pull**):
   - panels recede in 3D, pushed back and down and scaled, with the ones behind blurred;
   - scroll or the arrow keys bring the next panel forward;
@@ -66,29 +66,32 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
 - **Theming:** it all used our dark theme with no work.
 - **No console errors.**
 
-**Watch out:**
+**Watch out** (seen):
 - **Lint:** four files trip our React Compiler rules (`refs`, `set-state-in-effect`, `preserve-manual-memoization`). Each carries a one-line, rule-specific disable; their code is unchanged.
 - **The tokens are worth knowing about** before installing a token-using item into a shared theme.
 
+**Which item for which job:**
+- (seen) **The depth stack with focus pull:** `time-machine-stack`.
+- (seen) **Accept or dismiss by swipe:** `card-swipe-deck`. For a notification pile with close buttons, use [affectUI](affect-ui.md).
+- (seen) **Steps with real status:** `animated-stepper`.
+- (seen) **View-to-view transitions with a shader look:** `shader-reveal-*`. Our own [Paper shaders](paper-shaders.md) wipe is still the one locked to a CSS mask.
+- (read) **Check its 278 items** before hand-building a motion part.
+
 ## What we tried
 
-*Before the reshape:* tried on 2026-12-02; install `npx shadcn@latest add @smoothui/time-machine-stack @smoothui/card-swipe-deck @smoothui/animated-stepper @smoothui/holographic-foil @smoothui/shader-reveal-transition`; example `app/lab/smoothui/`.
+### 2026-12-02: Five parts in the lab
 
-`app/lab/smoothui/`, at http://localhost:3010/lab/smoothui: five parts filled with lab content.
-- **A swipe deck** of catalogue candidates: right to try, left to skip.
-- **A Time Machine stack** of our last six commits.
-- **A deploy stepper** driven by async steps.
-- **A foil trading card** for SmoothUI, with pattern buttons.
-- **A shader reveal** cycling through four lab routes, with all eight variants.
+- **Version:** shadcn 4.21.4, in Next 16.4, React 19.3 and Motion 12.
+- **Install:** `npx shadcn@latest add @smoothui/time-machine-stack @smoothui/card-swipe-deck @smoothui/animated-stepper @smoothui/holographic-foil @smoothui/shader-reveal-transition`.
+- **Route:** `app/lab/smoothui/`, at http://localhost:3010/lab/smoothui, with the items moved to `components/lab-vendor/smoothui/`. Five parts filled with lab content:
+  - **a swipe deck** of catalogue candidates: right to try, left to skip;
+  - **a Time Machine stack** of our last six commits;
+  - **a deploy stepper** driven by async steps;
+  - **a foil trading card** for SmoothUI, with pattern buttons;
+  - **a shader reveal** cycling through four lab routes, with all eight variants.
+- **What we saw:** all five worked in our dark theme with no console errors (details above).
+- **What bit us:** the `tokens` item added 185 lines to `globals.css` (one doubled name, `--color-color-destructive-hover`), so its CSS was moved to `components/lab-vendor/smoothui/smoothui.css`, imported only by its lab pages. Four files needed a one-line lint disable for our React Compiler rules.
 
 ## Not this
 
 - **For a stack whose card falls away** ([toast-stack comparison](comparisons/toast-stacks.md), 4th of 6, 4/10). Time Machine's exit is fixed: the card drops by twice `offsetY`, scales up to 1 + 2 × `scaleStep` and fades on a 0.25 s ease-out, with no tilt or blur. The two cards' text overlaps for about two frames. The rest layout is right.
-
-## When to reach for it
-
-- **The depth stack with focus pull:** `time-machine-stack`.
-- **Accept or dismiss by swipe:** `card-swipe-deck`. For a notification pile with close buttons, use [affectUI](affect-ui.md).
-- **Steps with real status:** `animated-stepper`.
-- **View-to-view transitions with a shader look:** `shader-reveal-*`. Our own [Paper shaders](paper-shaders.md) wipe is still the one locked to a CSS mask.
-- **Check its 278 items** before hand-building a motion part.
