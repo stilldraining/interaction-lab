@@ -1,64 +1,84 @@
-// Sizes and timings for the task-toast stack, in CSS px and seconds. Measured from
-// the reference at video px × 0.6 unless marked. Tune here.
+// Sizes and timings for the task-toast stack, in CSS px and seconds, measured from
+// the reference at video px × 0.6 (second study, 2026-12-03). Tune here.
 
-export const card = { width: 361, height: 248, radius: 16 }
+export const card = { width: 362, height: 250, radius: 17 }
 
 // Every card's filter has the same two parts, so Motion can blend between any two.
 // The clip dims cards by darkening them, not by fading: nothing shows through.
 export const look = (brightness: number, blur: number) => `brightness(${brightness}) blur(${blur}px)`
 
-// Each place back in the stack: smaller (from the top edge), higher, blurrier, dimmer.
-export const depth = (d: number) => ({
-  y: -8.5 * d,
-  scale: 1 - 0.045 * d,
-  opacity: d <= 2 ? 1 : 0,
-  filter: look(d === 0 ? 1 : d === 1 ? 0.92 : 0.82, d === 0 ? 0 : d === 1 ? 1 : 1.5),
-  rotate: 0,
-})
-export const visibleBehind = 2
+// The pile behind: blank sheets, each higher, narrower and darker (measured: tops
+// 21 and 43 video px above the front, 18 and 36 px narrower per side, fills #141316
+// and #131215, the third blurred). A fourth hides behind the third until the pile fans.
+const rest = [
+  { y: 0, scale: 1, brightness: 1, blur: 0 },
+  { y: -12.6, scale: 0.94, brightness: 0.91, blur: 0.6 },
+  { y: -25.8, scale: 0.88, brightness: 0.86, blur: 1.6 },
+  { y: -25.8, scale: 0.88, brightness: 0.82, blur: 2.4 },
+]
+// With the pointer on the card the pile fans: the front lifts ~4 video px, the sheets
+// behind rise and take their own tilt, and the fourth shows (measured at 7.2–10.2 s).
+const fan = [
+  { y: -2.4, scale: 1, brightness: 1, blur: 0 },
+  { y: -16.2, scale: 0.94, brightness: 0.91, blur: 0.6 },
+  { y: -36, scale: 0.88, brightness: 0.86, blur: 1.6 },
+  { y: -48, scale: 0.83, brightness: 0.8, blur: 3 },
+]
+export const visibleBehind = 3
 
-// Cards move between places on one spring. The reference settles in ~200–250 ms.
-export const swap = { type: "spring", visualDuration: 0.25, bounce: 0 } as const
+// Each card owns a tilt, which it shows only while fanned behind the front, and
+// swings out of as it comes forward (measured: −2.4°, −1.8°, +1.6°; the incoming
+// card +2.2° → 0).
+export const tilts = [2.2, -2.4, -1.8, 1.6, -1.2, 2.0, -2.6, 1.4]
 
-// Skip: the card gives under the finger while it's held (~11 frames), then drops
-// back out of focus on release.
-export const pressSink = { y: 21, scale: 1.015, duration: 0.2 } // measured: the top edge drops ~36 video px, easing in and out
-export const skipExit = { y: 36, scale: 1.025, blur: 8, duration: 0.15 }
-
-// The Done pill: squeezes under the press, then on release greys into an oval and
-// collapses into a dark orb, which bursts into the ring.
-export const pill = {
-  press: { scaleX: 0.9, scaleY: 0.94 },
-  // One frame of the clip each (~18 ms) — the analysis's 40 ms read too slow side by side.
-  oval: 0.02,
-  orb: 0.045,
-  orbSize: { width: 72, height: 30 },
-  // How far the specks have sprayed by the time the ring shows, px.
-  spray: 40,
+export const depth = (d: number, fanned: boolean, tilt: number) => {
+  const p = (fanned ? fan : rest)[Math.min(d, 3)]
+  return {
+    y: p.y,
+    scale: p.scale,
+    opacity: d <= 3 ? 1 : 0,
+    filter: look(p.brightness, p.blur),
+    rotate: fanned && d > 0 ? tilt : 0,
+  }
 }
 
-// The ring. Its radius grows as √t (fits the clip within a few px on every frame)
-// and reaches the far corner in ~185 ms; it carries on to 1.35× that so the band
-// and its inner glow clear the card (the clip shows it still crossing the far
-// corner ~250 ms in), fading over the last 120 ms.
+// The pile settles smoothly, with no bounce anywhere.
+export const settle = { type: "tween", duration: 0.18, ease: [0.25, 0.1, 0.25, 1] } as const
+
+// Skip: no press state. From the click the card falls with an ease-in (36 video px
+// in ~0.37 s), then drops fast and dissolves (to ~115 px, −1.5°, heavy blur) in
+// ~0.11 s, staying on top. The next card eases down from its place behind into the
+// front over ~0.35 s, its content fading in. Measured on three Skips.
+export const skipFall = { slow: 0.37, slowY: 21.6, fast: 0.11, y: 69, rotate: -1.5, blur: 12 }
+export const skipArrive = { duration: 0.35, contentDelay: 0.05, contentFade: 0.2 }
+
+// The Done pill: on the click it squeezes like goo (141 → 107 video px across over
+// ~190 ms, its outline wobbling, its label squashed with it) while the whole card's
+// content is pulled toward it (up to ~15 video px). Then a grey beat inside a dotted
+// ring of specks (~2 frames), then a dark "black hole" pill inside ~30 specks with
+// a faint pink halo, at which the ring is born.
+export const squeeze = { duration: 0.19, scaleX: 0.76, scaleY: 0.94, wobble: 5, pull: 9 }
+export const greyBeat = 0.037
+
+// The ring's radius follows the clip's law exactly: r ≈ 590 · √t CSS px from the
+// burst (r² = 248² + 17,939 · frame in video px, the same on four Dones). It reaches
+// the far corner ~0.4 s in, then fades at the corner over ~0.13 s.
 export const ring = {
-  toCorner: 0.185,
-  overshoot: 1.35,
-  fadeOut: 0.12,
-  // Reveal of the Done state behind the wavefront: it sharpens from a blur.
-  doneBlur: 8,
-  doneSharpen: 0.16,
-  doneDelay: 0.07,
+  k: 590,
+  fadeAfterCorner: 0.13,
+  // The Done state behind the band: blurred near it, sharp further in, the lag
+  // closing as the ring finishes.
+  blur: 6,
+  sharpLag: 110,
+  // The text just outside the band is pushed outward and sheared.
+  pull: { release: 0.2 },
 }
 
-// Done: the result holds, then the card darkens in place (~5 frames) and tips away
-// as it fades (~3 frames); the next card appears dark and tilted where it was, and
-// brightens and straightens (~5 frames). Counted from the clip at 54 fps.
-export const doneHold = 0.62 // from the ring's start to the exit
-export const doneExit = { dim: 0.4, dimDuration: 0.1, tilt: -2, tipDuration: 0.06 }
-export const doneArrive = { wait: 0.15, duration: 0.2, brightness: 0.35, blur: 2, tilt: 2 }
-// After a Skip the next card comes in dim and soft, under the old card as it drops away.
-export const skipArrive = { brightness: 0.7, blur: 3, duration: 0.25 }
+// Done: the result holds, then the card fades where it stands (scale 0.993, ~0.15 s);
+// the next card comes forward over ~0.19 s, swinging level from its own tilt.
+export const doneHold = 0.33 // after the ring clears
+export const doneExit = { duration: 0.15, scale: 0.993 }
+export const doneArrive = { duration: 0.19 }
 
-// The incoming card's Done pill lights last.
-export const pillLight = { from: 0.55, delay: 0.08, duration: 0.15 }
+// Leftover specks drift away from the button, slowing and twinkling, ~0.4 s.
+export const specks = { spread: 1.35, drift: 0.5, linger: 0.4 }

@@ -8,12 +8,12 @@ import "./toast-fonts.css"
 // The body text, with `code` spans as small mono chips.
 function Body({ text }: { text: string }) {
   return (
-    <p className="mt-[6px] text-[14.5px] leading-[21px] text-toast-body">
+    <p className="mt-[6px] text-[14.25px] leading-[21px] text-toast-body">
       {text.split("`").map((part, i) =>
         i % 2 ? (
           <code
             key={i}
-            className="rounded-[4px] bg-toast-chip px-[4px] py-[2px] ring-1 ring-white/[0.04] leading-none font-['Toast_Mono',ui-monospace,monospace] text-[13px] font-normal text-toast-chip-ink"
+            className="rounded-[4px] border border-toast-chip-line bg-toast-chip px-[4px] py-px leading-none font-['Toast_Mono',ui-monospace,monospace] text-[13px] font-normal text-toast-chip-ink"
           >
             {part}
           </code>
@@ -58,17 +58,20 @@ export function OpenFace({ card, actions }: { card: TaskCard; actions: ReactNode
 }
 
 // The result, revealed behind the ring: a green check, the title, "Done" and "Just now".
-// It's drawn as two layers: the model name stays sharp while the rest sharpens
-// from a blur, as in the clip.
-export function DoneFace({ card, layer }: { card: TaskCard; layer: "content" | "model" }) {
-  const rest = layer === "model" ? "invisible" : undefined
+// It's drawn in layers so each can have its own focus: the model name stays sharp,
+// the text sharpens behind the ring, and the badge blooms in last (a green glow,
+// then the box and a soft check, then crisp).
+export type DoneLayer = "text" | "model" | "badge"
+export function DoneFace({ card, layer }: { card: TaskCard; layer: DoneLayer }) {
+  const rest = layer !== "text" ? "invisible" : undefined
+  const badge = layer !== "badge" ? "invisible" : undefined
   return (
     <div className="absolute inset-0 flex flex-col p-5">
       <Header
         model={card.model}
-        hideModel={layer === "content"}
+        hideModel={layer !== "model"}
         badge={
-          <span className={cn("flex size-[38px] items-center justify-center rounded-[11px] border border-toast-green-line bg-toast-green-bg", rest)}>
+          <span className={cn("flex size-[38px] items-center justify-center rounded-[11px] border border-toast-green-line bg-toast-green-bg", badge)}>
             <svg viewBox="0 0 16 16" className="size-[17px]" aria-hidden>
               <circle cx="8" cy="8" r="8" className="fill-toast-green" />
               <path d="M4.9 8.2 7 10.2l4.1-4.3" fill="none" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="stroke-toast-tick" />

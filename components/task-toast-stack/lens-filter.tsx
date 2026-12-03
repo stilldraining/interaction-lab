@@ -3,12 +3,13 @@
 import { useMotionValueEvent, type MotionValue } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 
-// How far the text just outside the ring is pushed outward, at most, in px, and
-// where the push sits relative to the wavefront (in units of the radius: it peaks
-// a little outside it and is gone by 0.3 of a radius out). Guessed from the frames,
-// where text near the band lifts and slants along it.
-const push = 3.5
-const profile = { start: 1.0, peak: 1.08, end: 1.3 }
+// How far the text just outside the ring is pushed, at most, in px, and where the
+// push sits relative to the wavefront (in units of the radius). In the clip the
+// content just outside the band is pushed outward and sheared along it: the title's
+// end curves up, the badge turns ~−8°. So the push is partly tangential.
+const push = 8
+const shear = 0.55 // tangential share of the push
+const profile = { start: 0.98, peak: 1.1, end: 1.45 }
 
 // The displacement map, drawn once: a ring at radius 64 in a 256 px square, each
 // pixel's red and green holding the radial direction (0.5 = no push).
@@ -29,8 +30,12 @@ function drawMap() {
       const f = rho < profile.peak ? rise * rise * (3 - 2 * rise) : fall * fall
       const i = (y * n + x) * 4
       // Sampling from nearer the centre moves the content outward.
-      img.data[i] = 128 - 127 * (dx / r) * f
-      img.data[i + 1] = 128 - 127 * (dy / r) * f
+      // Outward plus a share along the ring (rotated a quarter turn).
+      const ux = dx / r - shear * (dy / r)
+      const uy = dy / r + shear * (dx / r)
+      const n2 = Math.hypot(ux, uy)
+      img.data[i] = 128 - 127 * (ux / n2) * f
+      img.data[i + 1] = 128 - 127 * (uy / n2) * f
       img.data[i + 2] = 0
       img.data[i + 3] = 255
     }
