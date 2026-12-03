@@ -64,7 +64,17 @@ Tried on 2 December 2026 with 0.19.0 in Next 16.4 and React 19.3.
 
 HUD tags and labels are DOM overlays. Convert a cell to pixels with `(gx + cols / 2) * (clientWidth / cols)`.
 
-**Not verified:** frame rate on a large or full-screen grid; the layers, filters and synth add-ons; custom fonts.
+**Custom fonts work, but only with TrueType outlines** (tried 3 December 2026 in `/lab/glyph-web`):
+- **What loads:** `textmode.create({ fontSource: "/path/font.ttf" })` (or `t.loadFont(url)`). Its parser reads only the `glyf`/`loca` tables, so it needs a `.ttf` or a `.woff` that wraps one.
+- **What doesn't:**
+  - **WOFF2** throws a clear error ("WOFF2 fonts are not supported").
+  - **A CFF-outline OTF** (header `OTTO`, which is what most `.otf` files are) crashes inside the parser with "Cannot read properties of undefined (reading '1')", and the canvas stays blank. Departure Mono's OTF is CFF.
+- **Converting is easy:** fonteditor-core 2.6.3 (MIT), installed in a scratch folder, not the project. `Font.create(otfBytes, { type: "otf" }).write({ type: "ttf" })` turns the CFF curves into TrueType. Departure Mono's 84 KB OTF became a 109 KB TTF with all 1,186 glyphs.
+- **Glyph lookup is the same as with the bundled font:** find the glyph's position in `t.font.characters` and write that index from the shader. All nine shapes we asked for drew correctly at 44 px.
+- **Check coverage per font, not by eye:** `t.font.characters.findIndex((g) => g.character === "▣")` is -1 when it's missing. Departure Mono has ■ □ ┌ ┐ └ ┘ ╱ · ▒ but not ▣. The bundled UrsaFont has ■ □ ┌ ┐ └ ┘ · ▒ but not ▣ or ╱, and its · draws as the wrong shape (see the trap above), so "present" doesn't always mean "right".
+- **Cells follow the font's metrics:** Departure Mono at `fontSize: 11` made cells of about 7 × 14 px (its advance width and line height), so a 432 × 540 canvas is 61 × 38 cells. Cells aren't square, so a look measured in square cells needs its noise scaled by `cellHeight / cellWidth`.
+
+**Not verified:** frame rate on a large or full-screen grid (the browser pane was throttled); the layers, filters and synth add-ons.
 
 ## What we made with it
 
@@ -79,9 +89,16 @@ HUD tags and labels are DOM overlays. Convert a cell to pixels with `(gx + cols 
   - `field-shader.ts`: the GLSL.
   - `glyph-field.tsx`: mount, HUD tags, controls.
 
+**Glyph web** (`app/lab/glyph-web/`, at http://localhost:3010/lab/glyph-web), after Study 6's violet glyph web (dakshpixelup):
+- **The look:** a drifting ridged-noise web (cells where the noise is near its midline) filled with square glyphs in pink, teal and violet. Each cell re-rolls its glyph and colour 6 to 12 times a second, with sparse hatched squares and teal slashes in the gaps.
+- **How:** one material shader, `_components/web-shader.ts`. Glyph indices for the nine shapes are passed as uniforms, each picked from the first character the font has in its fallback list.
+- **Knobs:** `?font=bundled` compares UrsaFont, and `?size=44` makes glyphs big enough to check by eye.
+- **How close:** the structure reads like the reference, but Departure Mono's glyphs are thinner and smaller in their cells than the reference's chunky 16 px squares. A bolder pixel font, or drawing the shapes in GLSL, would get closer.
+
 ## When to reach for it
 
 - **Any glyph or ASCII field** beyond a few thousand cells, or one that needs per-cell logic every frame. Use the material shader path once it gets big.
 - **Our canvas 2D ASCII Field** (`components/ascii-field/`) is still simpler for a small card-sized field with a custom monospace font, and it needs no WebGL.
-- **For study 6's generative looks,** try textmode's material shader alongside [Paper shaders](paper-shaders.md). Paper gives finished looks; textmode gives glyph-level control.
+- **For study 6's generative looks,** try textmode's material shader alongside [Paper shaders](paper-shaders.md). Paper gives finished looks; textmode gives glyph-level control. The violet glyph web is done this way in `/lab/glyph-web`.
+- **With a custom font,** load a TTF. Convert an OTF or WOFF2 first (see above).
 - **Sketch in its web editor first,** then port to a lab route.

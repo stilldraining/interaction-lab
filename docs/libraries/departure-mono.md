@@ -33,6 +33,7 @@ A monospaced pixel font with a lo-fi, techy look, by Helena Zhang. The site and 
 Tried on 2 December 2026 with v1.500 in Next 16.4.
 
 **Setup:**
+- **OTF and TTF** (3 December 2026): `DepartureMono-Regular.otf` (84 KB) from the same folder of the repo, and `DepartureMono-Regular.ttf` (109 KB) converted from it for textmode.js.
 - We copied `DepartureMono-Regular.woff2` (22 KB) and its `LICENSE` (as `OFL.txt`) from the repo's `public/assets/` into `public/lab/fonts/departure-mono/`. The fonts README credits it.
 - It loads through `next/font/local` (`variable: "--font-departure"`) and is used as `font-[family-name:var(--font-departure)]`.
 - Next adds its usual size-matched fallback face (`departure Fallback`).
@@ -55,4 +56,5 @@ Tried on 2 December 2026 with v1.500 in Next 16.4.
 - **Pixel, ASCII and HUD pieces:** set it at multiples of 11 px.
 - **Bullets:** use ■ or █ instead of ● or ○.
 - **For 3D text with troika,** use the OTF or WOFF build: troika can't read WOFF2.
+- **For [textmode.js](textmode-js.md),** use `public/lab/fonts/departure-mono/DepartureMono-Regular.ttf`. textmode reads only TrueType outlines, and Departure Mono's OTF is CFF, so we converted it with fonteditor-core (3 December 2026). It has ■ □ ┌ ┐ └ ┘ ╱ · ▒ (not ▣). At `fontSize: 11` its cells are about 7 × 14 px. Used in `/lab/glyph-web`.
 - **Next to try it on:** the splat island's DOM label, and a [textmode.js](textmode-js.md) field.
