@@ -160,7 +160,7 @@ export function TaskToastStack() {
                   // Earlier cards in the queue sit above later ones, so a leaving card is
                   // always on top of the one replacing it, from its first frame.
                   style={{ zIndex: cards.length - i, transformOrigin: "50% 30%" }}
-                  className={cn("absolute inset-0 overflow-clip rounded-[17px] border bg-toast-card", k === 0 ? "border-white/[0.045] shadow-toast-card" : "border-white/[0.04]")}
+                  className={cn("absolute inset-0 overflow-clip rounded-[17px] border bg-toast-card", k === 0 ? "border-white/[0.045] shadow-toast-card" : k === 1 ? "border-white/[0.09]" : k === 2 ? "border-white/[0.06]" : "border-white/[0.02]")}
                 >
                   <TaskCard
                     task={task}
