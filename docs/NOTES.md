@@ -576,22 +576,9 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - The frame tool works out each clip's real frame rate, does the whole clip by default, and records how the frames were made.
 - Frames are kept in the media folder (out of git), apart from the piece's own captures, so they're easy to delete after approval.
 
-## 4. A post with several pieces — agreed in principle
-- The thread that starts first lists the pieces and asks you once: **all of them, or only some?**
-- *Your words:* "the thread that gets spawned asks if we want to create all the pieces that are within it or just some of them." *Details to settle in the walkthrough.*
+## 4–15. Covered by the piece thread's brief above (agreed 2026-12-03)
+*(Several pieces in a post, analyse, recipe, waiting on Libraries, measuring, build, self-check, review gate, publish, ready for review, and both verdicts are all in "What the piece's thread has to do".)*
 
-## 5. Analyse — to discuss next
-## 6. Recipe (how we'll make it, which libraries) — to discuss
-## 7. Waiting on Libraries (learning or comparing a library) — to discuss
-## 8. Study the reference (measuring) — to discuss *(open question: measure once or twice?)*
-## 9. Build — to discuss
-## 10. Self-check against the reference — to discuss
-## 11. Review gate (the independent reviewer) — to discuss
-## 12. Export and publish the artifact — to discuss
-## 13. Ready for your review — partly agreed
-- **Told:** only "The replication is ready for human review" (or "The remix…"), the artifact link, and the original reference link (or the file's location).
-## 14. Your verdict: approved — to discuss
-## 15. Your verdict: not good enough — to discuss
 ## 16. A documented reference made later ("make that one") — to discuss
 ## 17. A thread lost or closed — to discuss
 ## 18. The five paused pieces (toast stack, green terrain, Sonar, butterfly, deployment deck) — to discuss
