@@ -15,7 +15,7 @@ Each Interaction Lab thread starts by reading its brief, and a restarted thread 
 ## How a reference's thread starts
 1. The user pastes a reference (an X post, a video or an image) in the main thread.
 2. The main thread puts up a one-click card (`spawn_task`) whose prompt gives the reference and points at [analyse.md](analyse.md) and [piece.md](piece.md). The user clicks it.
-3. The new session first detaches itself to the top level of the sidebar (`detach_session`, `"self"`), so it isn't nested under the main thread. Then it names itself after the piece, analyses the reference, and asks the user replicate, remix or document only. Once a concept file exists, it writes its session ID into `thread:` (and the dev-server slot it takes into `slot:`), commits that by name, and tells the main thread.
+3. The new session sits nested under the main thread in the sidebar; that's fine, so don't try to detach it. It names itself after the piece, analyses the reference, and asks the user replicate, remix or document only. Once a concept file exists, it writes its session ID into `thread:` (and the dev-server slot it takes into `slot:`), commits that by name, and tells the main thread.
 4. On replicate or remix, the same thread builds it, and the user reviews it there.
 5. If a thread is lost (closed, crashed, gone), the main thread puts up a "continue this piece" card. The new thread rebuilds itself from the concept file and its Handover section.
 
