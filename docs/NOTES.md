@@ -468,13 +468,21 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 - **Told:** just the question.
 - *Your words:* "Would it not make sense for you to ask me that question? Because if I only want to reference it, what's the point in creating the thread?" Several links at once: "an edge case… not right now". Videos and images from your computer: "we should ensure that it works for those two."
 
-## 2. Document — agreed
-- **Who:** a background helper Main starts (no new thread).
-- **Starts from:** the link or file.
-- **Produces:** all the media downloaded (light: no frame-by-frame folders); the post's page (link, author, text); one short record per piece (what it is + tags: kind, drawn with, material, motion feel, looks, author); a Notion row per piece with the tags and the **media folder's path** (no media uploaded). No still, no measuring, no recipe.
-- **Recorded:** the project (`docs/references/…` records; media in `reference/…`, kept out of git) and Notion 🎞️ References.
+## 2. Document — agreed (walked through with you, 2026-12-03)
+- **Who:** a background helper Main starts. No new thread.
+- **Starts from:** the link or file you pasted.
+- **What happens, in order:**
+  1. It checks Notion for this post. If it's already saved: "Already saved" plus the link, and it stops.
+  2. It downloads everything in the post to a folder on your computer: every video and image, plus the post's text. **Lightly:** the originals, the text, one overview sheet per video and a rough timeline; not the big frame-by-frame folders (about five times bigger), which a piece's thread adds later only if you make it, without downloading again.
+  3. It checks the author is in Notion's list; if new, it asks Main, Main adds them, and it carries on.
+  4. It writes the post's page in the project: link, author, text.
+  5. It works out whether the post has one piece or several, and writes a short record for each: one line on what it is, plus tags (kind, drawn with, material, motion feel, looks, author).
+  6. It adds a Notion References row per piece with those tags and the path to the media folder. No media uploaded, no still.
+  7. It saves the records in the project.
+- **Produces:** the media folder (on your computer, kept out of git), the post page and records (in the project), the Notion rows.
+- **Recorded:** the project and Notion 🎞️ References.
 - **Told:** one line: "Documented: <name>, <Notion link>" (or "Already saved…" / "Couldn't save it…").
-- *Your words:* "If I haven't decided to replicate or remix it, then what do you think the reason is why I want to document it?" → keep it for later. "documentation should fully download whatever the assets are". "We don't need a … still". "Let's do the linking for now."
+- *Your words:* "If I haven't decided to replicate or remix it, then what do you think the reason is why I want to document it?" → keep it for later. "documentation should fully download whatever the assets are". "We don't need a … still". "Let's do the linking for now." Walking through it: "Yeah, and does it store it lightly?" → yes.
 
 ## 3. Replicate or remix: starting the piece's thread — partly agreed
 - **Who:** Main, then you (one click).
