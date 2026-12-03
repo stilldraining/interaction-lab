@@ -1,0 +1,22 @@
+/*
+ * ns-ui tokens from its registry cssVars, 3 December 2026: three colours used
+ * as text-ns-muted, bg-ns-accent and so on. Scoped to .ns-scope (dark values;
+ * the dark set gives no accent, so the light accent is used). Imported only by /lab/ns-ui.
+ */
+
+@reference "../../../app/globals.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@source "../../../app/lab/ns-ui";
+
+@theme inline {
+  --color-ns-muted: var(--ns-muted);
+  --color-ns-accent: var(--ns-accent);
+  --color-ns-accent-hover: var(--ns-accent-hover);
+}
+
+.ns-scope {
+  --ns-muted: #8f8f8f;
+  --ns-accent: #006bff;
+  --ns-accent-hover: #0059d1;
+}
