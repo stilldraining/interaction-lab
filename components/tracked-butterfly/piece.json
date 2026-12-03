@@ -3,12 +3,12 @@
   "kind": "Replica",
   "entry": "app/tracked-butterfly/page.tsx",
   "what": [
-    "A specimen under a machine's gaze. The right half of the butterfly glows in blue-to-pink pills like a real wing; the left half is its scan, dark green dots with mint readings flickering. A targeting display ties 25 tracked points on the wings to wherever you point, reading out coordinates, and locks onto the body.",
-    "Move the pointer to target. Click a wing to send a ripple across it; click the body, or wait, and the wings fold and open."
+    "A specimen under a machine's gaze. The right half of the butterfly glows in blue-to-pink cells like a real wing; the left half is its scan, dim green cells with mint readings switching on and off. A targeting display ties 25 tracked points on the wings to your pointer, reading out their coordinates, and locks onto the body when you're away.",
+    "Move the pointer and the butterfly leans toward it. Click to send a wave of colour across the wings. Every second or so the wings fold and open, except while a wave is running."
   ],
   "how": [
-    "Canvas 2D. The butterfly's outline, traced from the clip, is sampled once onto a 12 px grid; each cell knows its half, its distance from the body (for the blue-violet-pink gradient) and how close it is to the edge (for the eroded, scalloped rim). Each frame draws the cells, the ripples (cells inside a ring moving at ~500 px/s), the flap (the wings' width about the body) and the HUD.",
-    "The clip's maker says WebGL; with only a few thousand flat cells and no per-pixel effects, Canvas 2D gets the same look and is simpler to carry into an artifact. Laid out in the clip's own 1080 px and scaled to fit; the HUD's coordinates read in those pixels, as in the clip."
+    "Canvas 2D on a fixed cell grid (7 × 9.45 px at the clip's size). The wing's shape and every cell's colour are sampled from the clip's own rest frame; each frame the butterfly is moved, folded and lifted, then re-sampled onto the grid, so its edges step cell by cell as in the clip. Cells are a bright core in a dim block with a blurred glow pass.",
+    "Measured from the clip at 60 fps: the flap's width curve and its irregular gaps, the pause after a wave, the wave's speed and colour bands, the drift toward the pointer, and the HUD's sizes and greys. The clip's maker says WebGL; with a few thousand flat cells and no per-pixel effect, Canvas 2D gets the same look. Laid out in the clip's 1080 px and scaled to fit; the HUD's coordinates read in those pixels."
   ],
   "libraryNotes": { "react": "" },
   "reference": {

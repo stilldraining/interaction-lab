@@ -16,10 +16,10 @@ export const grid = { x0: 3.5, dx: 7, y0: 406.4, dy: 9.45 }
 // column either side, from y ≈ 501 to 680. The HUD locks onto (541, 545).
 export const body = { x: 539, y: 545, top: 501, bottom: 690, lock: { x: 541, y: 545 } }
 
-// The butterfly drifts toward the pointer by ~0.11 × its offset from the body,
+// The butterfly drifts toward the pointer by ~0.12 × its offset from the body,
 // lagging with a time constant of ~22 frames, and glides back the same way (a
 // half-life of ~15 frames) when the pointer leaves. It doesn't turn.
-export const drift = { gain: 0.11, lag: f(22) }
+export const drift = { gain: 0.12, lag: f(22) } // best linear fit to the wings' midpoint over the clip: ~10 px RMS
 
 // The flap: the right wing's width past the body on the first flap, every few
 // frames from its start, against its width at rest (353 px): 347, 340, 312, 277,
@@ -38,7 +38,8 @@ export const flap = {
   first: f(11),
   afterWave: 1.37, // none while a wave runs, and for ~82 frames after its front leaves the wing (W3: f575 → f657)
   lift: 18,
-  light: 0.25, // how far a fully folded wing mixes toward `ink.lit` (mean colour 71,70,154 → 98,97,168 at full fold)
+  light: 0.8, // how far a fully folded forewing mixes toward `ink.lit`, cell by cell from half that to all of it (the hindwing a fifth as far)
+  hindwing: 0.82, // how far the hindwings narrow against the forewings
   boxSqueeze: 0.85, // the hindwing boxes narrow a little less than the wings (53% at full fold)
 }
 
@@ -112,14 +113,14 @@ export const wave = {
   // Each half's band, from the front inward (px): where each colour ends, then the
   // dark wake (cells at `dim`) and where they're back to full.
   rendered: { front: 12, core: 44, back: 64, wake: 120, recover: 176, dim: 0.65, strength: 0.85,
-    colours: { front: [222, 190, 250], core: [242, 164, 232], back: [156, 115, 236] } },
+    colours: { front: [222, 190, 250], core: [245, 150, 226], back: [156, 115, 236], inner: [120, 236, 214] } },
   scan: { front: 12, core: 44, back: 84, wake: 104, recover: 150, dim: 0.05, strength: 1,
     colours: { front: [70, 238, 236], core: [238, 160, 234], back: [27, 184, 180] } },
 }
 
 // Pings: one tracked point at a time lights up, 1–3 at once, each ~27 frames.
-// Its box turns teal and grows to ~25 px, then shrinks back to 14 px grey over
-// ~15 frames; the cells in it light; a rounded-square ring of cells grows from
+// Its box turns teal and grows to ~25 px and the cells in it light (pink-white and
+// cyan on the rendered half) for ~12 frames, then both fade back by frame 27; a rounded-square ring of cells grows from
 // ~15 to ~45 px across (frames 3–14) and dims to dark teal by frame 27.
 export const ping = {
   life: f(27),

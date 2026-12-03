@@ -195,10 +195,12 @@ export function TrackedButterfly() {
       // The fold lifts the wing: the top most (the forewing tip ~22 px), the bottom
       // hardly at all, and nothing at the body.
       const lift = (u: number, y: number) => fold * flap.lift * clamp01((830 - y) / 480) * Math.min(1, Math.abs(u) / 120)
+      // The hindwings narrow less than the forewings (to ~55% when the forewings reach 45%).
+      const widthAt = (left: boolean, y: number) => 1 - (1 - (left ? widthL : widthNow)) * (1 - (1 - flap.hindwing) * smooth(585, 635, y - oy))
       // Where a wing point (at rest) is on screen now.
       const project = (x: number, y: number) => {
         const u = x - body.x
-        return { x: bx + u * (u < 0 ? widthL : widthNow), y: y + oy - lift(u, y) }
+        return { x: bx + u * widthAt(u < 0, y + oy), y: y + oy - lift(u, y) }
       }
 
       // Pings on tracked points.
@@ -242,7 +244,7 @@ export function TrackedButterfly() {
           const x = grid.x0 + grid.dx * kk
           const us = x - bx
           // Back onto the wing at rest: the column and row this screen cell shows.
-          const u = us / (us < 0 ? widthL : widthNow)
+          const u = us / widthAt(us < 0, y)
           const kw = Math.round((body.x + u - grid.x0) / grid.dx)
           const jw = Math.round((y - oy + lift(u, y) - grid.y0) / grid.dy)
           const right = kw >= 76
@@ -288,7 +290,8 @@ export function TrackedButterfly() {
                 a = 1
               } else if (d < pal.back) {
                 a = 1 - 0.6 * ((d - pal.core) / (pal.back - pal.core))
-                col = pal.colours.back
+                // On the rendered half a broken cyan arc rides just inside the pink core.
+                col = !scanSide && d < pal.core + 8 && h > 0.35 ? wave.rendered.colours.inner : pal.colours.back
               } else if (d < pal.wake) {
                 dim = Math.min(dim, pal.dim)
               } else {
@@ -306,9 +309,11 @@ export function TrackedButterfly() {
             const dx = Math.abs(x - p.x)
             const dy = Math.abs(y - p.y)
             if (dx > 40 || dy > 40) continue
-            if (p.a < 10 && dx < 13 && dy < 13) {
-              const a = 1 - p.a / 10
-              const col = p.left ? ping.cyan : h > 0.45 ? ping.pink : ping.cyan
+            // The cells in its box stay lit (pink-white and cyan on the rendered half) for most of its life.
+            if (dx < 13 && dy < 13) {
+              // (On the scan half they light only briefly; the ring carries it.)
+              const a = p.left ? 1 - smooth(2, 8, p.a) : 1 - smooth(12, 27, p.a)
+              const col = p.left ? ping.cyan : h > 0.3 ? ping.pink : ping.cyan
               if (a > hot) {
                 hot = a
                 hotCol = col
@@ -338,7 +343,7 @@ export function TrackedButterfly() {
               const slot = Math.floor(flick / period + hash(kk, j, 22))
               const off = hash(kk, j, slot, 23) < cells.sparkle.off
               const lit = hash(kk, j, slot, 24) < cells.sparkle.share || (hash(kk - 1, j, Math.floor(flick / period + hash(kk - 1, j, 22)), 24) < cells.sparkle.share && h < 0.5)
-              const g = scale(ink.scan, Math.min(1.3, (30 + 10 * lv) / 56) * (1 + 0.35 * fold))
+              const g = scale(ink.scan, Math.min(1.3, (30 + 10 * lv) / 56) * (1 + 0.8 * fold))
               if (!off) cell(x, y, g, dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
               if (lit && !off) cell(x, y, ink.sparkle[Math.floor(hash(kk, j, slot, 25) * 4)], dim * (1 - hot), cells.block.w, cells.block.h, 0.22)
             }
@@ -347,7 +352,12 @@ export function TrackedButterfly() {
             // Rendered (and the body): the clip's colour for this cell, lightened as the wing folds.
             let col = base
             if (navy) col = mix(col, ink.navyLit, fold)
-            else col = mix(col, ink.lit, fold * flap.light * (0.85 + 0.15 * h))
+            else {
+              // The forewing pales most as it turns to the light; the hindwing keeps its colours.
+              const fore = clamp01((610 - (grid.y0 + grid.dy * jw)) / 170)
+              col = mix(col, ink.lit, fold * flap.light * (0.5 + 0.5 * h) * (0.2 + 0.8 * fore))
+              col = scale(col, 1 + 0.2 * fold)
+            }
             const fade = lv === 1 && !navy && rimDepth(kw, jw) === 0 ? 0.9 : 1
             cell(x, y, col, dim * fade * (1 - hot), cells.block.w, cells.block.h, cells.block.alpha)
             if (hot > 0.02) cell(x, y, hotCol, hot, cells.block.w, cells.block.h, 0.3)
@@ -409,7 +419,7 @@ export function TrackedButterfly() {
       // The points' squares; a pinged one turns teal and grows, then shrinks back.
       at.forEach((p, i) => {
         const pg = pingNow.find((q) => q.i === i)
-        const grow = pg ? 1 - smooth(2, 17, pg.a) : 0
+        const grow = pg ? 1 - smooth(12, 27, pg.a) : 0
         const half = 7 + ((ping.box - 14) / 2) * grow
         ctx.strokeStyle = grow > 0.02 ? rgb(mix([176, 176, 198], [106, 228, 192], grow)) : ink.point
         ctx.strokeRect(Math.round(p.x - half) + 0.5, Math.round(p.y - half) + 0.5, half * 2 - 1, half * 2 - 1)
