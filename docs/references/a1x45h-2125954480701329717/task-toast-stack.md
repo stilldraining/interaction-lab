@@ -8,7 +8,7 @@ drawn_with: [Plain UI, Shader]
 material: [Matte, Glow]
 motion_feel: [Smooth, Snappy]
 libraries: [Motion, Paper shaders]
-status: In review
+status: Making
 made: [https://claude.ai/artifact/NPqbgAyfHBweqrC2emHwuz, https://claude.ai/artifact/GrXQ4v45DdZvJcmhZz1ruw]
 analysed: 2026-12-02
 ---
@@ -351,6 +351,7 @@ A new artifact beside the first (which stays as the user reviewed it). Built fro
 | 7 | not good enough | the squeezed pill stayed a capsule; the clip's is an ellipse |
 | 8 | not good enough | the pile too dark and flat; no teal haze in the ring; the Done card should fade as a whole (gate 6's fix had faded only its content) |
 | 9 | **good enough** | only frame-level offsets of 1–2 frames, the size of the clip's own repeated frames |
+| User, round 2 (2026-12-03) | **not good enough** (reviewer yes, user no) | the hover fan, and the messy, tilted stack behind the front card; see below |
 
 **Lessons:**
 - Always resample a VFR clip to a steady rate before counting frames.
@@ -358,6 +359,11 @@ A new artifact beside the first (which stays as the user reviewed it). Built fro
 - A reviewer sees what the sheets show: the pile was only caught at gate 8, once it looked at rest frames with the pointer on the card.
 - A node edit script that throws on a missing anchor half-applies across files. Check every anchor first, then write.
 - Paper's `ShaderMount` mounts asynchronously; keep it mounted from the press, or the first uniforms are lost.
+
+### 2026-12-03: review of round 2 (the user, verbatim)
+"the hovering of the cards is not as fluid as it is in the reference, when you hover a card, the cards behind expand slightly more... and they are in a messy stack behind the first card not a tight mathematically correct stack like we have, they are all tilted a bit... you can see if you analyse the reference properly."
+
+Reviewer yes, user no. All nine gates judged sheets of a Done and a Skip only. None showed the stack at rest or under the pointer (7.3–10.1 s and 21.2–25.1 s), which is where the user looked.
 
 <details><summary>Blind table A: at normal speed, overall impression (as written)</summary>
 
