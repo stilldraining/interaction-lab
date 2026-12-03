@@ -43,15 +43,16 @@ const leave: Variants = {
             ease: ["easeIn", "easeOut"],
             opacity: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.2, 0, 0.7, 1]] },
             // It blurs fast once it drops.
-            filter: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.1, 0.8, 0.3, 1]] },
+            filter: { duration: total, times: [0, slowShare, 1], ease: ["linear", [0.25, 0.6, 0.4, 1]] },
           },
         }
       : {
           // It dims to about a third, lingers faint, then goes.
-          opacity: [1, 0.55, 0.25, 0],
-          filter: [look(1, 0), look(0.85, 0.5), look(0.75, 1.5), look(0.65, 2)],
+          // Its content fades (in TaskCard); the card holds, then goes.
+          opacity: [1, 1, 0],
+          filter: [look(1, 0), look(0.95, 0), look(0.8, 1.5)],
           scale: doneExit.scale,
-          transition: { duration: doneExit.duration, times: [0, 0.45, 0.8, 1], ease: "linear" },
+          transition: { duration: doneExit.duration, times: [0, doneExit.bodyHold, 1], ease: "linear" },
         },
 }
 
@@ -69,7 +70,7 @@ export function TaskToastStack() {
     setLastExit(kind)
     setIndex((i) => i + 1)
     // Live (and its Done pill lit) once the new card has settled.
-    const settled = kind === "skip" ? skipFall.slow + skipArrive.duration * 0.6 + 0.05 : doneArrive.delay + 0.1
+    const settled = kind === "skip" ? skipFall.slow + 0.09 : doneArrive.move + 0.1
     setTimeout(() => setBusy(false), settled * 1000)
   }
 
@@ -101,8 +102,9 @@ export function TaskToastStack() {
                   : arriving === "done"
                     ? {
                         ...depth(0, fanned, tilt),
-                        filter: [look(doneArrive.brightness, 2.5), look(1, 0)],
-                        opacity: [0, 1],
+                        // The sheet behind stays where it is as the old card fades off it.
+                        filter: look(1, 0),
+                        opacity: 1,
                         rotate: [Math.sign(tilt) * doneArrive.tilt, 0],
                       }
                     : depth(k, fanned, tilt)
@@ -120,10 +122,9 @@ export function TaskToastStack() {
                     ? {
                         duration: doneArrive.duration,
                         ease: [0.25, 0.1, 0.25, 1] as const,
-                        delay: doneArrive.delay,
-                        filter: { delay: doneArrive.delay, duration: doneArrive.brighten, ease: "easeOut" as const },
-                        rotate: { delay: doneArrive.delay, duration: doneArrive.duration, ease: "easeOut" as const },
-                        opacity: { delay: doneArrive.delay, duration: doneArrive.fadeIn, ease: "linear" as const },
+                        delay: doneArrive.move,
+                        filter: { delay: doneArrive.move, duration: doneArrive.brighten, ease: "easeOut" as const },
+                        rotate: { delay: doneArrive.move, duration: doneArrive.duration, ease: "easeOut" as const },
                       }
                     : settle
               return (

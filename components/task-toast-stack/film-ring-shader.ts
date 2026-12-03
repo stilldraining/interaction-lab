@@ -63,9 +63,9 @@ void main() {
   vec3 tint = x < 0.0 ? mix(cin, cpk, smoothstep(-24.0, 0.0, x)) : mix(cpk, cout, smoothstep(0.0, 18.0, x));
   // Born small and dark: the band only emerges as the ring grows (the clip shows a
   // dark speckled haze for its first few frames).
-  vec3 band = (tint * level + vec3(0.1, 0.09, 0.14) * line) * smoothstep(8.0, 70.0, u_radius);
+  vec3 band = (tint * level + vec3(0.1, 0.09, 0.14) * line) * smoothstep(20.0, 110.0, u_radius);
   // The interior is dark blue-teal.
-  band += vec3(0.004, 0.014, 0.024) * smoothstep(0.0, -20.0, x);
+  band += vec3(0.002, 0.007, 0.012) * smoothstep(0.0, -20.0, x);
   band *= u_fade;
 
   // Specks sit in a field that expands from the centre, so after the ring they

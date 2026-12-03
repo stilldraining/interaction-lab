@@ -78,23 +78,36 @@ export const ring = {
   sharpLag: 110,
   // The text just outside the band is pushed outward and sheared.
   pull: { release: 0.2 },
+  // The Done state is a touch dim as the ring clears, and comes up to full over ~0.2 s.
+  settleFrom: 0.82,
+  settleIn: 0.2,
+  // The black hole, a frame before the ring: a dark blob in a spray of specks.
+  orb: 50,
 }
 
 // Done: the result is fully sharp ~0.40 s after the burst, holds ~0.22 s, then the
 // card fades where it stands in ~2 frames (scale 0.993); burst to fade ≈ 0.62 s on two
 // Dones at a true 54 fps. The next card comes forward over ~0.19 s, swinging level
 // from its own tilt; its Done pill lights ~0.28 s after.
-export const doneHold = 0.31 // after the ring clears
+export const doneHold = 0.275 // after the ring clears
 // The finished card dims away over ~6 frames; only then does the next card appear,
 // dark, and brighten over ~5 frames. Its Done pill lights ~0.24 s later.
 // The finished card fades over ~9 frames while the next card, text and all, rises
 // from the pile and shows through it (a cross-fade), creeping down into place over
 // ~20 frames.
-export const doneExit = { duration: 0.26, scale: 0.993 }
+// Its content fades fast from the first frame (~0.78 per frame); the card itself
+// stays until the content is nearly gone, then goes as the next card comes forward.
+export const doneExit = {
+  duration: 0.222,
+  scale: 0.993,
+  content: [1, 0.63, 0.37, 0.17, 0.07, 0],
+  times: [0, 0.167, 0.333, 0.5, 0.75, 1],
+  bodyHold: 0.7,
+}
 // The old card leaves first; the next card first shows ~10 frames into the fade.
-export const doneArrive = { duration: 0.3, brightness: 0.75, brighten: 0.22, delay: 0.11, contentDelay: 0.15, fadeIn: 0.1, tilt: 0.7 }
+export const doneArrive = { duration: 0.3, brighten: 0.22, move: 0.147, contentDelay: 0.22, tilt: 0.7 }
 // The new front card's Done pill is grey until the card is live, then lights.
-export const pillLight = { from: 0.55, duration: 0.1 }
+export const pillLight = { from: 0.55, duration: 0.15 }
 
 // Leftover specks drift away from the button, slowing and twinkling, ~0.4 s.
 export const specks = { spread: 1.35, drift: 0.6, linger: 0.6 }

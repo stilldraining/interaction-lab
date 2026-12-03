@@ -6,17 +6,18 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useIsPresent,
   useReducedMotion,
   useTransform,
 } from "motion/react"
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 
 import { DoneFace, OpenFace } from "@/components/task-toast-stack/card-face"
 import type { TaskCard as Task } from "@/components/task-toast-stack/cards"
 import { FilmRing } from "@/components/task-toast-stack/film-ring"
 import { LensFilter } from "@/components/task-toast-stack/lens-filter"
 import { PullFilter } from "@/components/task-toast-stack/pull-filter"
-import { card as size, doneHold, greyBeat, orbBeat, pillLight, ring, specks, squeeze } from "@/components/task-toast-stack/toast-motion"
+import { card as size, doneExit, doneHold, greyBeat, orbBeat, pillLight, ring, specks, squeeze } from "@/components/task-toast-stack/toast-motion"
 
 type Phase = "open" | "squeeze" | "grey" | "orb" | "ring" | "done"
 
@@ -63,6 +64,14 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
   const badgeBlur = useMotionValue(8)
   const rim = useMotionValue(0)
   const doneOpacity = useMotionValue(0)
+  const settleIn = useMotionValue(ring.settleFrom)
+  // When the finished card leaves, its content fades first, fast.
+  const present = useIsPresent()
+  useEffect(() => {
+    if (present || phase !== "done") return
+    // The lit rim and any last specks go with it.
+    for (const v of [settleIn, rim, speck]) animate(v, doneExit.content.map((c) => c * v.get()), { duration: doneExit.duration, times: doneExit.times, ease: "linear" })
+  }, [present, phase, settleIn, rim, speck])
   const cx = useMotionValue(0)
   const cy = useMotionValue(0)
 
@@ -113,6 +122,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
 
     if (reduced) {
       radius.set(corner * 2)
+    settleIn.set(1)
       lag.set(0)
       badgeBlur.set(0)
       rim.set(1)
@@ -135,7 +145,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
     // 3. The black hole: a round dark orb in a spray of specks.
     setPhase("orb")
     fade.set(0)
-    radius.set(26)
+    radius.set(ring.orb)
     speck.set(1)
     await wait(orbBeat)
 
@@ -155,6 +165,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
     })
     // The rim charges as the band crosses each edge.
     rim.set(1)
+    animate(settleIn, 1, { delay: sCorner, duration: ring.settleIn, ease: "easeOut" })
     // The badge blooms in once the band has passed it.
     const sBadge = (Math.hypot(x - 39, y - 39) / ring.k) ** 2
     animate(badgeBlur, 0, { delay: Math.max(sBadge, sCorner), duration: 0.08, ease: "easeOut" })
@@ -178,7 +189,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
       : phase === "squeeze" || phase === "grey"
         ? { scaleX: squeeze.scaleX, scaleY: squeeze.scaleY, opacity: 1 }
         : phase === "orb"
-          ? { scaleX: 0.5, scaleY: 1.1, opacity: 0.9 }
+          ? { scaleX: 0.9, scaleY: 2.2, opacity: 0.9 }
           : { scaleX: 0.5, scaleY: 1.1, opacity: 0 }
   const pillTransition =
     phase === "squeeze"
@@ -221,7 +232,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
           <span
             className={
               phase === "orb" || phase === "ring"
-                ? "absolute inset-0 rounded-full bg-[#121114]/80 blur-[4px]"
+                ? "absolute inset-0 rounded-full bg-[#121114]/80 blur-[6px]"
                 : phase === "squeeze"
                   ? "absolute inset-0 rounded-full bg-white"
                   : phase === "grey"
@@ -286,7 +297,7 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
       </motion.div>
 
       {ringing && (
-        <>
+        <motion.div className="absolute inset-0" style={{ opacity: settleIn }}>
           {/* Behind the band: blurred near it... */}
           <motion.div
             className="absolute inset-0"
@@ -311,11 +322,11 @@ export function TaskCard({ task, front, live, contentDelay, onSkip, onDoneStart,
           <motion.div
             aria-hidden
             className="absolute inset-0"
-            style={reduced ? { opacity: doneOpacity } : { maskImage: sharpMask, WebkitMaskImage: sharpMask }}
+            style={reduced ? { opacity: doneOpacity } : { maskImage: doneMask, WebkitMaskImage: doneMask }}
           >
             <DoneFace card={task} layer="model" />
           </motion.div>
-        </>
+        </motion.div>
       )}
 
       {/* Mounted from the start of the press, so the shader is ready (its mount is
