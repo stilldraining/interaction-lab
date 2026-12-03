@@ -87,11 +87,11 @@ export const ring = {
   hold: 13 / 60, // s
   jitter: 0.5 / 60, // ± s on each dot's onset
   fadeFrom: 480, // px: full hold for every dot inside this
-  fadeTo: 870, // px: no full holds beyond this
-  fadePower: 1.25,
-  skipFrom: 650, // px: dots start being skipped
-  skipSpan: 450, // px over which the skip chance rises by 1
-  skipMax: 0.6,
+  fadeTo: 805, // px: no full holds beyond this
+  fadePower: 1.1,
+  skipFrom: 640, // px: dots start being skipped
+  skipSpan: 400, // px over which the skip chance rises by 1
+  skipMax: 0.95,
   afterglow: 0.043, // share of dots with the yellow afterglow
   afterglowHold: 5 / 60, // s
 }
