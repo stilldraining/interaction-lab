@@ -3,75 +3,101 @@
 import { useEffect, useRef } from "react"
 
 import { bob, body, cells, drift, flap, grid, hud, ink, ping, points, regions, stage, wave } from "@/components/tracked-butterfly/butterfly-config"
-import { colour as colourMask, firstCol, firstRow, right as rightMask, scan as scanMask } from "@/components/tracked-butterfly/wing-mask"
+import { colour as cellHex, firstCol, firstRow, shape } from "@/components/tracked-butterfly/wing-cells"
 import { hash } from "@/components/tracked-butterfly/noise"
 
 import "./butterfly-fonts.css"
 
 type Rgb = number[]
-type Wave = { x: number; y: number; born: number; quiet: number; end: number }
+type Wave = { x: number; y: number; born: number; quiet: number; end: number; cross: number; hitAge: number }
 type Ping = { i: number; born: number }
 
 const mix = (a: Rgb, b: Rgb, k: number) => a.map((v, i) => v + (b[i] - v) * k)
-const scale = (a: Rgb, k: number) => a.map((v) => v * k)
 const rgb = (c: Rgb) => `rgb(${Math.min(255, c[0]) | 0},${Math.min(255, c[1]) | 0},${Math.min(255, c[2]) | 0})`
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 const smooth = (a: number, b: number, v: number) => {
   const k = clamp01((v - a) / (b - a))
   return k * k * (3 - 2 * k)
 }
-const BLACK = [0, 0, 0]
-const rows = rightMask.length
-
-// The mask, by the clip's own column k (76 = the body's left bright column) and
-// grid row j. Right half: 0 none, 1 faint, 2 mid, 3 full, with a colour per cell.
-const level = (k: number, j: number) => {
-  const line = rightMask[j - firstRow]
-  const c = k - firstCol
-  return line && c >= 0 && c < line.length ? Number(line[c]) : 0
-}
-const colourCache = new Map<number, Rgb>()
-const cellColour = (k: number, j: number) => {
-  const key = k * 1000 + j
-  let v = colourCache.get(key)
-  if (!v) {
-    const line = colourMask[j - firstRow]
-    const c = (k - firstCol) * 6
-    v = line && c >= 0 && c < line.length ? [0, 2, 4].map((i) => parseInt(line.slice(c + i, c + i + 2), 16)) : BLACK
-    colourCache.set(key, v)
-  }
-  return v
-}
-// Scan half: k is the clip's column on the left (75 = next to the body); 0 none, 1–9 green.
-const scanLevel = (k: number, j: number) => {
-  const line = scanMask[j - firstRow]
-  const c = 75 - k
-  return line && c >= 0 && c < line.length ? Number(line[c]) : 0
-}
-// Inside the scan's outline: between the row's outermost cells (only a wave or a ping lights the gaps).
-const scanSpan = scanMask.map((line) => {
-  const lit = [...line].map((v, c) => (v !== "0" ? c : -1)).filter((c) => c >= 0)
-  return lit.length > 1 ? [75 - lit[lit.length - 1], 75 - lit[0]] : [1, 0]
-})
-const insideScan = (k: number, j: number) => {
-  const s = scanSpan[j - firstRow]
-  return !!s && k >= s[0] && k <= s[1]
-}
-const isBodyRow = (j: number) => level(76, j) > 0 && grid.y0 + grid.dy * j > body.top - 6
-// How far a rendered cell is from the wing's edge, in cells (0 on the rim).
-const rimCache = new Map<number, number>()
-function rimDepth(k: number, j: number) {
-  const key = k * 1000 + j
-  let v = rimCache.get(key)
-  if (v === undefined) {
-    v = 2
-    for (let r = 1; r <= 2 && v === 2; r++)
-      for (const [a, b] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (k + a >= 76 && level(k + a, j + b) === 0) v = r - 1
-    rimCache.set(key, v)
-  }
-  return v
-}
 const luma = (c: Rgb) => 0.3 * c[0] + 0.55 * c[1] + 0.15 * c[2]
+
+// The wing at rest: every cell's colour on the clip's grid (0 where there's no cell),
+// columns k = firstCol …, rows i = firstRow ….
+const WK = cellHex[0].length / 6
+const WI = cellHex.length
+const wingRgb = new Float32Array(WK * WI * 3)
+const wingHas = new Float32Array(WK * WI)
+cellHex.forEach((line, r) => {
+  for (let c = 0; c < WK; c++) {
+    const v = [0, 2, 4].map((q) => parseInt(line.slice(c * 6 + q, c * 6 + q + 2), 16))
+    if (v[0] + v[1] + v[2] === 0) continue
+    wingHas[r * WK + c] = 1
+    for (let q = 0; q < 3; q++) wingRgb[(r * WK + c) * 3 + q] = v[q]
+  }
+})
+const hasAt = (k: number, i: number) => {
+  const c = k - firstCol
+  const r = i - firstRow
+  return c >= 0 && c < WK && r >= 0 && r < WI ? wingHas[r * WK + c] : 0
+}
+// The scan's outline per row: between its outermost cells (a wave lights some gaps inside it).
+const scanSpan: [number, number][] = []
+for (let r = 0; r < WI; r++) {
+  let a = 1e9
+  let b = -1e9
+  for (let c = 0; c < WK; c++) if (wingHas[r * WK + c] && grid.x0 + grid.dx * (c + firstCol) < body.x - 12) {
+    a = Math.min(a, c + firstCol)
+    b = Math.max(b, c + firstCol)
+  }
+  scanSpan.push([a, b])
+}
+// Bilinear: the wing's colour (and how much of a cell is there) at a fractional cell.
+const sample = (kf: number, jf: number, out: Float32Array) => {
+  const k0 = Math.floor(kf)
+  const i0 = Math.floor(jf)
+  const fk = kf - k0
+  const fi = jf - i0
+  out[0] = out[1] = out[2] = out[3] = 0
+  for (let b = 0; b < 2; b++)
+    for (let a = 0; a < 2; a++) {
+      const c = k0 + a - firstCol
+      const r = i0 + b - firstRow
+      if (c < 0 || c >= WK || r < 0 || r >= WI) continue
+      const w = (a ? fk : 1 - fk) * (b ? fi : 1 - fi)
+      const n = r * WK + c
+      if (!wingHas[n]) continue
+      out[0] += wingRgb[n * 3] * w
+      out[1] += wingRgb[n * 3 + 1] * w
+      out[2] += wingRgb[n * 3 + 2] * w
+      out[3] += w
+    }
+}
+
+// The cell's shape, normalised so its core's middle 5 rows average 1.
+const norm = (s: number[][]) => {
+  let m = 0
+  for (let b = 5; b <= 15; b++) m += (s[b][3] + s[b][4]) / 22
+  return Float32Array.from(s.flat().map((v) => v / m))
+}
+const shapeRendered = norm(shape.rendered)
+const shapeScan = norm(shape.scan)
+// A lit cell's bloom: its whole block, fading through the gap rows.
+const shapeBloom = Float32Array.from({ length: 21 * 7 }, (_, n) => {
+  const off = Math.abs(Math.floor(n / 7) - 10) / 2
+  return off <= 3 ? 1 : off <= 4 ? 0.45 : 0.12
+})
+
+// The screen's cells (fixed) and the area they're drawn in, in the clip's px.
+const K0 = 18
+const K1 = 137
+const NK = K1 - K0 + 1
+const I0 = -8
+const I1 = 59
+const NI = I1 - I0 + 1
+const AX = 126
+const AY = 290
+const AW = 836
+const AH = 598
 
 // The wing's width against rest, s seconds into a flap (the measured curve).
 function flapWidth(s: number) {
@@ -128,8 +154,33 @@ export function TrackedButterfly() {
     let flapCount = 0
     let quietUntil = 0
     let raf = 0
+
+    // The cells are drawn pixel by pixel at the clip's size, then scaled to the canvas.
     const layer = document.createElement("canvas")
+    layer.width = AW
+    layer.height = AH
     const lctx = layer.getContext("2d")!
+    const image = lctx.createImageData(AW, AH)
+    const px = image.data
+    // Each pixel's screen cell and its place in the cell's shape (fixed: the grid doesn't move).
+    const pixCell = new Int32Array(AW * AH).fill(-1)
+    const pixShape = new Uint8Array(AW * AH)
+    for (let y = 0; y < AH; y++)
+      for (let x = 0; x < AW; x++) {
+        const sx = x + AX
+        const sy = y + AY
+        const k = Math.floor(sx / grid.dx)
+        const i = Math.round((sy + 0.5 - grid.y0) / grid.dy)
+        const b = Math.round((sy + 0.5 - (grid.y0 + grid.dy * i)) * 2) + 10
+        if (k < K0 || k > K1 || i < I0 || i > I1 || b < 0 || b > 20) continue
+        pixCell[y * AW + x] = (i - I0) * NK + (k - K0)
+        pixShape[y * AW + x] = b * 7 + (sx - grid.dx * k)
+      }
+    // Each screen cell's colour this frame, its bloom, and which shape it takes.
+    const cellRgb = new Float32Array(NK * NI * 3)
+    const cellBloom = new Float32Array(NK * NI * 3)
+    const cellScan = new Uint8Array(NK * NI)
+    const tmp = new Float32Array(4)
 
     const toStage = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect()
@@ -146,10 +197,20 @@ export function TrackedButterfly() {
       const p = toStage(e)
       pointer = p
       if (reduced) return
+      // Where the ring first reaches the body (the nearest point of its column).
+      const bx = body.x + shift.x
+      const by = Math.min(body.bottom + shift.y, Math.max(body.top + shift.y, p.y))
+      const hit = Math.hypot(p.x - bx, p.y - by)
+      const cross = Math.abs(p.x - bx) > wave.body.near ? Math.sign(p.x - bx) : 0
       // The wave runs until its front leaves the furthest cell of the outline (the
       // flaps wait for that); it's dropped once its wake has left too.
-      const far = Math.max(...[[198, 358], [893, 348], [210, 823], [893, 824], [540, 824], [540, 340]].map(([x, y]) => Math.hypot(x - p.x, y - p.y)))
-      waves.push({ ...p, born: t, quiet: t + ageAt(far), end: t + ageAt(far + wave.recover) })
+      const far = Math.max(
+        ...[[198, 358], [893, 348], [210, 823], [893, 824], [540, 824], [540, 340]]
+          .filter(([x]) => !cross || Math.sign(x - bx) === cross)
+          .map(([x, y]) => Math.hypot(x - p.x, y - p.y)),
+        cross ? hit + 360 : 0,
+      )
+      waves.push({ ...p, born: t, quiet: t + ageAt(far), end: t + ageAt(far + wave.recover), cross, hitAge: ageAt(hit) })
     }
     canvas.addEventListener("pointermove", move)
     canvas.addEventListener("pointerleave", leave)
@@ -235,90 +296,68 @@ export function TrackedButterfly() {
       }
       for (let i = pings.length - 1; i >= 0; i--) if (t - pings[i].born > ping.life) pings.splice(i, 1)
       const pingNow = pings.map((p) => {
-        const [px, py] = points[p.i]
-        const at = project(px, py)
-        return { ...at, i: p.i, a: (t - p.born) * 60, left: px < body.x }
+        const [px0, py0] = points[p.i]
+        const at = project(px0, py0)
+        return { ...at, i: p.i, a: (t - p.born) * 60, left: px0 < body.x }
       })
 
-      if (layer.width !== size) layer.width = layer.height = size
-      lctx.setTransform(1, 0, 0, 1, 0, 0)
-      lctx.clearRect(0, 0, size, size)
-      lctx.setTransform(k, 0, 0, k, 0, 0)
-      const c = lctx
-      c.globalCompositeOperation = "lighter"
-      // A glowing cell: a dim block, then the core (its middle 5 rows brightest). Both
-      // sit on whole pixels, as in the clip (a column's core is pixels 7k + 3 and 7k + 4),
-      // or the 2 px core smears over three half-lit pixels.
-      const cell = (x: number, y: number, col: Rgb, a: number, bw: number, bh: number, ba: number) => {
-        const cx = x + 0.5
-        const cy = Math.round(y) + 0.5
-        c.fillStyle = rgb(col)
-        c.globalAlpha = ba * a
-        // (the block's half-pixel edges meet its neighbours' and add up to an even fill)
-        c.fillRect(cx - bw / 2, Math.round(cy - bh / 2), bw, bh)
-        c.globalAlpha = (1 - ba) * 0.62 * a
-        c.fillRect(cx - 1, cy - 3.5, cells.core.w, cells.core.h)
-        c.globalAlpha = (1 - ba) * 0.38 * a
-        c.fillRect(cx - 1, cy - 2.5, cells.core.w, 5)
-      }
-      // A cell lit by a wave or a ping: the same, with its core running white-hot.
-      const hotCell = (x: number, y: number, col: Rgb, a: number, scan = true) => {
-        cell(x, y, col, a, cells.block.w, cells.block.h, scan ? cells.hot : cells.hotRendered)
-        c.fillStyle = rgb(mix(col, [255, 255, 255], 0.35))
-        c.globalAlpha = (scan ? 0.4 : 0.08) * a * a
-        c.fillRect(x - 0.5, Math.round(y) - 2, cells.core.w, 5)
-      }
+      const sp = cells.sparkle
+      const spRun = (t * sp.speed) / sp.period
       const flick = t * 60
 
-      const j0 = firstRow - 6
-      const j1 = firstRow + rows + 6
-      for (let j = j0; j < j1; j++) {
-        const y = grid.y0 + grid.dy * j
-        for (let kk = 22; kk < 140; kk++) {
+      // Every screen cell: the wing it shows now, then the waves, pings and sparkles on it.
+      cellRgb.fill(0)
+      cellBloom.fill(0)
+      for (let i = I0; i <= I1; i++) {
+        const y = grid.y0 + grid.dy * i
+        for (let kk = K0; kk <= K1; kk++) {
+          const n = (i - I0) * NK + (kk - K0)
           const x = grid.x0 + grid.dx * kk
           const us = x - bx
-          // Back onto the wing at rest: the column and row this screen cell shows.
+          // Back onto the wing at rest: the point of the wing this screen cell shows.
           const u = us / widthAt(us < 0, y)
-          const kw = Math.round((body.x + u - grid.x0) / grid.dx)
-          const jw = Math.round((y - oy + lift(u, y) - grid.y0) / grid.dy)
-          const right = kw >= 76
-          const bodyCol = isBodyRow(jw) && kw >= 75 && kw <= 78
-          let lv = 0
-          let base: Rgb = BLACK
-          let navy = false
-          if (bodyCol) {
-            lv = 3
-            // The two middle columns run white-hot down the body.
-            base = kw === 76 || kw === 77 ? scale(cellColour(kw, jw), 1.15) : cellColour(kw === 75 ? 78 : kw, jw)
-          } else if (right) {
-            lv = level(kw, jw)
-            if (lv) {
-              base = scale(cellColour(kw, jw), cells.colour)
-              navy = lv === 1 && rimDepth(kw, jw) > 0 && luma(base) < 60
-            }
-          } else {
-            lv = scanLevel(kw, jw)
-            // A gap in the scan still lights in a wave if it's inside the wing's outline (the
-            // rendered wing's, mirrored: it's smooth, so the wave reads as a round glow).
-            if (!lv && insideScan(kw, jw) && level(153 - kw, jw) > 0) lv = -1
+          const wy = y - oy + lift(u, y)
+          const kf = (body.x + u - grid.x0) / grid.dx
+          const jf = (wy - grid.y0) / grid.dy
+          sample(kf, jf, tmp)
+          const cover = tmp[3]
+          const bodyCell = Math.abs(us) <= wave.body.half && wy > body.top - 6 && wy < body.bottom + 4
+          const scanSide = us < -wave.body.half && !bodyCell
+          // A gap in the scan inside its outline (some light in a wave).
+          let gapIn = false
+          if (scanSide && cover < 0.5) {
+            const wr = Math.round(jf) - firstRow
+            const wk = Math.round(kf)
+            const span = scanSpan[wr]
+            gapIn = !!span && wk >= span[0] && wk <= span[1] && hasAt(153 - wk, Math.round(jf)) > 0 && hash(kk, i, 37) < wave.gaps.share
           }
-          const inside = lv !== 0
-          if (!inside && !pingNow.length) continue
-          const h = hash(kk, j, 11)
-          const scanSide = !right && !bodyCol
+          if (cover < 0.02 && !gapIn && !pingNow.length) continue
+          const h = hash(kk, i, 11)
 
           // The waves over this cell: how lit (and in what colour), and how dimmed.
           let hot = 0
-          let hotCol: Rgb = BLACK
+          let hotCol: Rgb = ink.scan
           let dim = 1
-          if (inside)
+          let bodyFlare = 0
+          if (cover > 0.02 || gapIn)
             for (const wv of waves) {
-              const r = radius(t - wv.born)
-              const d = r - Math.hypot(x - wv.x, y - wv.y)
-              const pal = scanSide ? wave.scan : wave.rendered
-              if (d < -2 || d > pal.recover) continue
               const age = t - wv.born
-              const soft = (scanSide ? 0.6 + 0.3 * h + 0.1 * hash(kk, j, Math.floor(flick / 3), 31) : 1) * (0.55 + 0.45 * smooth(0, 0.1, age))
+              const r = radius(age)
+              const pal = scanSide ? wave.scan : wave.rendered
+              // The far side of a wave that crossed the body runs as a straight front from it.
+              const farSide = wv.cross !== 0 && !bodyCell && Math.sign(us) !== wv.cross
+              const hitR = radius(wv.hitAge)
+              const d = farSide ? r - hitR - Math.abs(us) : r - Math.hypot(x - wv.x, y - wv.y)
+              if (bodyCell && wv.cross !== 0) {
+                // The body flares as the ring reaches it, then drops below rest and recovers.
+                const tb = age - wv.hitAge
+                const B = wave.body
+                bodyFlare = Math.max(bodyFlare, smooth(-B.rise, 0, tb) * (1 - smooth(B.hold, B.fall, tb)))
+                if (tb > B.hold) dim = Math.min(dim, tb < B.dimUntil ? 1 - (1 - B.dim) * smooth(B.hold, B.fall, tb) : 1 - (1 - B.dim) * (1 - smooth(B.dimUntil, B.recover, tb)))
+                continue
+              }
+              if (d < -2 || d > pal.recover) continue
+              const soft = (scanSide ? 0.6 + 0.3 * h + 0.1 * hash(kk, i, Math.floor(flick / 3), 31) : 1) * (0.55 + 0.45 * smooth(0, 0.1, age))
               let a = 0
               let col: Rgb = pal.colours.core
               if (d < pal.front) {
@@ -332,23 +371,23 @@ export function TrackedButterfly() {
                 // (counted from when the front reaches the scan half: a click on the rendered half
                 // shows pink on the scan only as the wave crosses the body)
                 if (scanSide) {
-                  const reach = wv.x > body.x ? ageAt(wv.x - body.x) : 0
+                  const reach = wv.cross > 0 ? wv.hitAge : wv.x > bx ? ageAt(wv.x - bx) : 0
                   // (a click on the scan keeps its pink ~0.45 s; one from the rendered half only briefly)
                   const pinkUntil = reach > 0 ? [reach + 0.15, reach + 0.3] : [0.38, 0.58]
-                  col = hash(kk, j, 33) < 1 - smooth(pinkUntil[0], pinkUntil[1], age) ? pal.colours.core : wave.scan.colours.late
+                  col = hash(kk, i, 33) < 1 - smooth(pinkUntil[0], pinkUntil[1], age) ? pal.colours.core : wave.scan.colours.late
                 }
-                // On the rendered half it's a mix of pink-white and deeper pink cells.
+                // On the rendered half it's a mix of lavender and deeper violet-pink cells.
                 else if (h > 0.4) col = wave.rendered.colours.pink
                 else if (h < 0.15) col = wave.rendered.colours.white
-                // further out it becomes a broad pale lavender-white flash
+                // further out it becomes a broad pale lavender flash
                 if (!scanSide) col = mix(col, wave.rendered.colours.late, smooth(0.3, 0.6, age))
                 // and pink-white for its first ~0.3 s, white-hot round the click
-                if (age < 0.25) col = mix(wave.flash, col, smooth(0.06, 0.25, age))
+                if (age < 0.25 && !farSide) col = mix(wave.flash, col, smooth(0.06, 0.25, age))
                 if (age < 0.12 && r - d < 30) col = wave.rendered.colours.white
               } else if (d < pal.back) {
                 // the back fades out softly (on the scan, a long teal tail)
                 a = scanSide ? (1 - smooth(pal.core, pal.back, d)) * 0.9 : 1 - 0.6 * ((d - pal.core) / (pal.back - pal.core))
-                // On the rendered half a broken cyan arc rides just inside the pink core.
+                // On the rendered half a broken cyan arc rides just inside the core.
                 col = !scanSide && d < pal.core + 8 && h > 0.35 ? wave.rendered.colours.inner : pal.colours.back
               } else if (d < pal.wake) {
                 dim = Math.min(dim, pal.dim)
@@ -356,7 +395,8 @@ export function TrackedButterfly() {
                 const rec = (d - pal.wake) / (pal.recover - pal.wake)
                 dim = Math.min(dim, pal.dim + (1 - pal.dim) * rec)
               }
-              a *= soft * pal.strength
+              // (past the body, the band runs weaker)
+              a *= soft * pal.strength * (gapIn && cover < 0.5 ? wave.gaps.strength : 1) * (farSide ? pal.far : 1)
               if (a > hot) {
                 hot = a
                 hotCol = col
@@ -382,7 +422,7 @@ export function TrackedButterfly() {
               // A rounded square on the scan, a round ring of lit wing cells on the rendered half.
               const dd = p.left ? Math.pow(dx ** 4 + (dy * 0.9) ** 4, 0.25) : Math.hypot(dx, dy * 0.9)
               const off = Math.abs(dd - side / 2)
-              if (off < 4.5 && (p.left || inside)) {
+              if (off < 4.5 && (p.left || cover > 0.3)) {
                 const life = 1 - smooth(14, 27, p.a)
                 const col = p.left ? mix(ping.teal, ping.cyan, smooth(0, 0.6, life)) : mix(ping.pinkDim, ping.pink, smooth(0, 0.6, life))
                 const a = life * (1 - off / 6)
@@ -393,57 +433,84 @@ export function TrackedButterfly() {
               }
             }
           }
-          if (!inside && hot <= 0.02) continue
+          if (cover < 0.02 && hot <= 0.02) continue
 
+          // The cell's own colour: the wing's, lightened as it folds.
+          let base: Rgb = cover > 0.02 ? [tmp[0] / cover, tmp[1] / cover, tmp[2] / cover] : [0, 0, 0]
+          let alpha = Math.min(1, cover)
+          let scanShape = scanSide
           if (scanSide) {
-            // The scan: soft dim green cells; sparkles switch hard to mint; the wave and pings light it.
-            if (lv > 0) {
-              const period = cells.sparkle.frames[0] + Math.floor(hash(kk, j, 21) * (cells.sparkle.frames[1] - cells.sparkle.frames[0] + 1))
-              const slot = Math.floor(flick / period + hash(kk, j, 22))
-              const off = hash(kk, j, slot, 23) < cells.sparkle.off
-              const share = cells.sparkle.share * (1 + 2 * fold)
-              const lit = hash(kk, j, slot, 24) < share || (hash(kk - 1, j, Math.floor(flick / period + hash(kk - 1, j, 22)), 24) < share && h < 0.5)
-              const g = scale(ink.scan, Math.min(1.3, (30 + 10 * lv) / 56) * (1 + 0.2 * fold))
-              if (lit && !off && hot < 0.5) cell(x, y, ink.sparkle[Math.floor(hash(kk, j, slot, 25) * 4)], dim * (1 - hot), cells.block.w, cells.block.h, 0.22)
-              else if (!off) cell(x, y, g, dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
+            // Sparkles: mint dashes running out from the body along lanes, lighting the
+            // scan's own cells hard as they pass.
+            if (cover > 0.5 && hot < 0.5) {
+              const wx = body.x + u
+              const dxs = wx - sp.centre.x
+              const dys = wy - sp.centre.y
+              const rr = Math.hypot(dxs, dys)
+              const lane = Math.floor((Math.atan2(dys, dxs) * 200) / sp.lane)
+              const pos = rr / sp.period - spRun + hash(lane, 51)
+              const seg = Math.floor(pos)
+              const start = hash(lane, seg, 52) * 260
+              const end = start + sp.span[0] + (sp.span[1] - sp.span[0]) * hash(lane, seg, 53)
+              const on = (pos - seg) * sp.period < sp.dash && hash(lane, seg, 54) < sp.chance * (1 + fold) && rr > start && rr < end
+              if (on) {
+                base = ink.sparkle[Math.floor(hash(lane, seg, 55) * 4)]
+                scanShape = false
+              }
             }
             // In the fold the scan fills in: its gaps light as dim cells.
-            else if (fold > 0.05 && hash(kk, j, 32) < fold * 0.4) cell(x, y, scale(ink.scan, 0.9 + 0.6 * fold), dim * (1 - hot), cells.scan.w, cells.scan.h, cells.scan.alpha)
-            if (hot > 0.02) hotCell(x, y, hotCol, hot)
-          } else if (inside) {
-            // Rendered (and the body): the clip's colour for this cell, lightened as the wing folds.
-            let col = base
-            if (navy) col = mix(col, ink.navyLit, fold)
+            if (cover < 0.5 && fold > 0.05 && hash(kk, i, 32) < fold * 0.4) {
+              base = ink.scan.map((v) => v * (0.9 + 0.6 * fold))
+              alpha = 1
+            }
+          } else if (cover > 0.02) {
+            const navy = !bodyCell && cover > 0.97 && luma(base) < 60
+            if (navy) base = mix(base, ink.navyLit, fold * clamp01((60 - luma(base)) / 30))
             else {
               // The forewing pales most as it turns to the light; the hindwing keeps its colours.
               // Scattered cells flash near-white, a few at the forewing's tip go mint.
-              const fore = clamp01((610 - (grid.y0 + grid.dy * jw)) / 170)
-              const glint = h > 0.6 ? 1 : 0
-              col = mix(col, ink.lit, glow * flap.light * (0.5 + 0.5 * glint) * (0.5 + 0.5 * fore))
-              if (glint && glow > 0.3) col = mix(col, [255, 250, 255], (glow - 0.3) * 0.6 * (0.5 + 0.5 * fore))
-              if (h < 0.05 && fore > 0.6 && kw > 115) col = mix(col, ink.sparkle[3], glow)
-              col = scale(col, 1 + 0.2 * glow)
+              const fore = clamp01((610 - wy) / 170)
+              const glint = hash(Math.round(kf), Math.round(jf), 61) > 0.6 ? 1 : 0
+              base = mix(base, ink.lit, glow * flap.light * (0.5 + 0.5 * glint) * (0.5 + 0.5 * fore))
+              if (glint && glow > 0.3) base = mix(base, [255, 250, 255], (glow - 0.3) * 0.6 * (0.5 + 0.5 * fore))
+              if (h < 0.05 && fore > 0.6 && kf > 115) base = mix(base, ink.sparkle[3], glow)
+              base = base.map((v) => v * (1 + 0.2 * glow))
             }
-            const fade = lv === 1 && !navy && rimDepth(kw, jw) === 0 ? 0.9 : 1
-            cell(x, y, col, dim * fade * (1 - hot), cells.block.w, cells.block.h, cells.block.alpha)
-            if (hot > 0.02) hotCell(x, y, hotCol, hot, false)
-          } else if (hot > 0.02) {
-            hotCell(x, y, hotCol, hot)
           }
+          // The body flaring as a wave crosses it: its own colours, brighter and paler.
+          if (bodyFlare > 0) base = mix(base, wave.body.flash, 0.35 * bodyFlare).map((v) => v * (1 + wave.body.gain * bodyFlare))
+          const lit = hot > 0.02 ? hot : 0
+          const keep = alpha * dim * (1 - lit)
+          const boost = (scanSide ? cells.hot.scan : cells.hot.rendered) * lit
+          const bloom = (scanSide ? cells.bloom.scan : cells.bloom.rendered) * lit
+          for (let q = 0; q < 3; q++) {
+            cellRgb[n * 3 + q] = base[q] * keep + hotCol[q] * boost
+            cellBloom[n * 3 + q] = hotCol[q] * bloom
+          }
+          cellScan[n] = scanShape && lit < 0.3 ? 1 : 0
         }
       }
-      c.globalCompositeOperation = "source-over"
-      c.globalAlpha = 1
-      // The cells twice: blurred for the glow, then sharp.
+
+      // Pixel by pixel: each pixel is its cell's colour times the cell's shape.
+      for (let p = 0, o = 0; p < pixCell.length; p++, o += 4) {
+        const n = pixCell[p]
+        if (n < 0) {
+          px[o + 3] = 0
+          continue
+        }
+        const sh = pixShape[p]
+        const w = cellScan[n] ? shapeScan[sh] : shapeRendered[sh]
+        const wb = shapeBloom[sh]
+        const n3 = n * 3
+        px[o] = cellRgb[n3] * w + cellBloom[n3] * wb
+        px[o + 1] = cellRgb[n3 + 1] * w + cellBloom[n3 + 1] * wb
+        px[o + 2] = cellRgb[n3 + 2] * w + cellBloom[n3 + 2] * wb
+        px[o + 3] = 255
+      }
+      lctx.putImageData(image, 0, 0)
       ctx.save()
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.globalCompositeOperation = "lighter"
-      ctx.filter = `blur(${cells.glow.blur * k}px)`
-      ctx.globalAlpha = cells.glow.alpha
-      ctx.drawImage(layer, 0, 0)
-      ctx.filter = "none"
-      ctx.globalAlpha = 1
-      ctx.drawImage(layer, 0, 0)
+      ctx.drawImage(layer, AX, AY)
       ctx.restore()
 
       // Antennae: thin curves rising from the head and flaring out, with teardrop
@@ -468,8 +535,8 @@ export function TrackedButterfly() {
       const lock = !pointer
       const hub = lock ? { x: bx + body.lock.x - body.x, y: body.lock.y + oy } : pointer!
 
-      const font = (px: number, spacing: number) => {
-        ctx.font = `250 ${px}px "Fly Mono", ui-monospace, monospace`
+      const font = (pxs: number, spacing: number) => {
+        ctx.font = `250 ${pxs}px "Fly Mono", ui-monospace, monospace`
         ctx.letterSpacing = `${spacing}px`
       }
       ctx.textBaseline = "alphabetic"

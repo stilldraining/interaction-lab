@@ -7,10 +7,13 @@ export const stage = 1080
 const f = (frames: number) => frames / 60 // the clip's frames, in seconds
 
 // The cells sit on a fixed screen grid: columns at x = 7k + 3.5, rows at
-// y = 406.4 + 9.45j (fitted over the whole wing on two frames). The butterfly
-// moves and folds; the grid doesn't, so the wing is re-sampled onto it each frame.
-// wing-mask.ts must be generated on the same grid (npm run butterfly:mask).
-export const grid = { x0: 3.5, dx: 7, y0: 406.4, dy: 9.45 }
+// y = 351.41 + 9.3986i (round 3: all 51 row centres fitted on two frames, ±0.4 px;
+// round 2's 9.45 drifted 1.5 px out of phase across the wing). The butterfly moves
+// and folds; the grid doesn't. Each frame every screen cell samples the wing's
+// colours smoothly (bilinear) at the point of the wing it now shows, so the colours
+// glide as the butterfly moves, as in the clip. wing-cells.ts holds the colours and
+// the cell's shape (tools/tracked-butterfly/cells.mjs).
+export const grid = { x0: 3.5, dx: 7, y0: 351.41, dy: 9.3986 }
 
 // The body: two bright columns at x 535.5 and 542.5 (k = 76, 77) and a dimmer
 // column either side, from y ≈ 501 to 680. The HUD locks onto (541, 545).
@@ -77,7 +80,7 @@ export const ink = {
   lit: [188, 186, 255], // a folded wing turns pale periwinkle, keeping its blue // a fully folded wing turns pale lavender-white (#cac9f5 / #dcc5f6)
   navyLit: [92, 105, 208], // the navy cells by the body in the fold (#5c69d0)
   scan: [24, 52, 41], // a scan cell at its brightest (#1a382c averaged over 390 cells, lifted to the clip's mean green)
-  sparkle: [[76, 160, 136], [86, 172, 140], [100, 186, 158], [110, 190, 166]],
+  sparkle: [[92, 178, 148], [104, 192, 160], [120, 212, 178], [150, 242, 210]], // the scan's mint (round 3: lit cells measured mean (109, 192, 163), brightest tenth (156, 244, 213))
   antenna: "#c5c5e1",
   line: "rgba(226, 226, 236, 0.3)",
   lineFar: "rgba(226, 226, 236, 0.18)", // the tracking lines, peak #646464–#737373
@@ -90,20 +93,30 @@ export const ink = {
   text: { lock: "#ceceda", coords: "#b5b3bd", region: "#a9a7bb", corner: "#83818b" },
 }
 
-// Cells, from their averaged profile on the rest frame: a 2 × 7 core at full
-// colour inside a dim block that fills the 7 px column (~0.3 of the core), with a
-// soft glow. The scan's cells are softer and dimmer, 5 px wide.
+// Cells: each pixel is its cell's colour times the measured cell shape (wing-cells.ts):
+// a 2 px core ~7 px tall whose glow falls off on every side (across a row 0.35, 0.40,
+// 0.55 of the core; down a column it fades through the gap rows). A cell lit by a wave
+// or a ping also blooms a little over its whole block.
 export const cells = {
-  core: { w: 2, h: 7 },
-  block: { w: 7, h: 7, alpha: 0.33 },
-  hot: 0.3,
-  hotRendered: 0.45, // on the rendered half a lit cell blooms into its whole block, pink rather than white // a cell lit by a wave or ping glows as a whole block, so it reads hot
-  colour: 0.9, // the sampled colours are the cores' brighter half; this brings the peaks to the clip's
-  scan: { w: 5, h: 8, alpha: 0.5 },
-  glow: { blur: 2, alpha: 0.15 },
-  // Sparkles: random scan cells switch hard to mint for 4–8 frames, sometimes 2–3
-  // along a row; others switch off for a while.
-  sparkle: { share: 0.045, off: 0.03, frames: [4, 8] as [number, number] },
+  // How bright a lit cell runs against its colour, and how much it blooms over its block
+  // (round 3: matched to the wave cells' measured cores and glow, ~(150, 140, 212) with
+  // glow ~75 on the rendered half, ~(95, 155, 155) with glow ~58 on the scan).
+  hot: { scan: 0.9, rendered: 0.95 },
+  bloom: { scan: 0.06, rendered: 0.04 },
+  // Sparkles: mint streaks run out from the body across the scan, lighting its cells
+  // hard as they pass. Measured (round 3): a lit cell's successor is most often the
+  // next cell out; ~0.47 columns a frame (~200 px/s), radially from about the body's
+  // middle; each cell lit 1–6 frames; ~91 of the scan's ~730 cells lit in a frame;
+  // streaks start and end anywhere on the wing. Dash length and spacing are estimated.
+  sparkle: {
+    centre: { x: 539, y: 545 },
+    speed: 200, // px/s, outward
+    lane: 9.4, // a streak's width at 200 px from the centre, px (one row)
+    period: 46, // px between dash starts along a lane
+    dash: 20, // px lit in each dash
+    chance: 0.5, // share of dashes present
+    span: [90, 320] as [number, number], // how far a dash runs before it fades, px
+  },
 }
 
 // The click wave: a filled disc on the press frame (pink-white, a cyan rim at
@@ -121,10 +134,20 @@ export const wave = {
   // Each half's band, from the front inward (px): where each colour ends, then the
   // dark wake (cells at `dim`) and where they're back to full.
   flash: [246, 172, 230], // the first ~0.3 s of a wave are pink-white
-  rendered: { front: 12, core: 44, back: 64, wake: 100, recover: 140, dim: 0.85, strength: 1,
-    colours: { front: [236, 206, 252], core: [246, 166, 232], pink: [236, 120, 214], white: [255, 236, 252], late: [200, 162, 240], back: [156, 115, 236], inner: [120, 236, 214] } },
-  scan: { front: 20, core: 62, back: 125, wake: 104, recover: 150, dim: 0.05, strength: 1,
+  // (round 3: the band's cells measured lavender-violet, mean core ~(150, 140, 212), the
+  // brightest tenth ~(210, 197, 246); round 2's ran pinker and near-white)
+  rendered: { front: 12, core: 54, back: 76, wake: 108, recover: 146, dim: 0.85, strength: 1, far: 0.8,
+    colours: { front: [212, 200, 252], core: [206, 182, 248], pink: [196, 150, 240], white: [240, 218, 255], late: [186, 170, 246], back: [146, 120, 230], inner: [120, 214, 210] } },
+  scan: { front: 20, core: 62, back: 125, wake: 104, recover: 150, dim: 0.05, strength: 1, far: 0.9,
     colours: { front: [96, 244, 240], core: [250, 120, 206], late: [112, 244, 228], back: [27, 184, 180] } },
+  // The scan's gaps: only some light as a wave passes, dimmer (its cells keep their pattern).
+  gaps: { share: 0.3, strength: 0.55 },
+  // The body stops a wave that crosses it. When the ring reaches the body, the body
+  // flares (to ~1.75× at f309) and the far wing's band starts from the body as a
+  // straight front, running out at the wave's speed; then the body drops below rest
+  // (~0.77×, f321–325) and recovers by ~f335. A click within `near` px of the body
+  // stays one circle. Measured (round 3, waves 1 and 3).
+  body: { near: 30, half: 11, flash: [226, 232, 255], gain: 0.75, rise: 0.12, hold: 0.08, fall: 0.25, dim: 0.77, dimUntil: 0.36, recover: 0.52 },
 }
 
 // Pings: one tracked point at a time lights up, 1–3 at once, each ~27 frames.
