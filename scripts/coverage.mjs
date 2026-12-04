@@ -15,6 +15,8 @@
 import { execFileSync } from "node:child_process"
 import ffmpeg from "ffmpeg-static"
 
+import { browserRgb } from "./video-colour.mjs"
+
 const args = process.argv.slice(2)
 const option = (flag, fallback) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback)
 const video = args.find((arg, i) => !arg.startsWith("--") && !args[i - 1]?.startsWith("--"))
@@ -42,7 +44,7 @@ if (crop) {
 }
 const height = Math.max(2, Math.round((width * h) / w / 2) * 2)
 
-const filters = [`fps=${fps}`, ...(crop ? [`crop=${crop}`] : []), `scale=${width}:${height}`, "format=rgb24"]
+const filters = [`fps=${fps}`, ...(crop ? [`crop=${crop}`] : []), `scale=${width}:${height}`, browserRgb(video)]
 const buf = execFileSync(ffmpeg, ["-v", "error", "-i", video, "-vf", filters.join(","), "-f", "rawvideo", "-"], { maxBuffer: 1 << 30 })
 const size = width * height
 const frames = buf.length / (size * 3)

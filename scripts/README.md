@@ -28,7 +28,8 @@ The lab's shared tools: getting a reference, measuring it, checking a piece agai
 | `queue.mjs` (+ `lab-lock.cjs`) | `npm run queue -- <command…>` · `npm run queue -- npm install <pkg>@<exact>` · `npm run queue -- npx shadcn@latest add <name>` · `--here`, `--dry-run`, `--status` | The install queue and the one lock for installs and heavy jobs (below) | every thread, Libraries |
 | `serve-export.mjs` | `node scripts/serve-export.mjs` | Serves the main folder's `showcase/` on http://localhost:3021/ (found through git, so it works from a worktree): `/rounds/<piece>/round-<N>/` is the exact page a round published; `/<piece>/` falls back to `showcase/export/<piece>/`, the latest export or preview | checking exports |
 | `probe-gl.cjs` | `npm run probe:gl -- <url or file> [--angle d3d11\|vulkan\|gl] [--secs 45]` | The probe (below): fails a page that would freeze the app, throws, misses a file or draws nothing | export step, anyone opening new WebGL |
-| `record.mjs` | `npm run record -- <piece> [--url …]` | An MP4 of the piece for X (H.264, yuv420p), from a frozen-clock capture at 60 fps | the lab's output |
+| `record.mjs` | `npm run record -- <piece> [--url …]` | An MP4 of the piece for X (H.264, yuv420p, BT.709 limited range and tagged so), from a frozen-clock capture at 60 fps | the lab's output |
+| `video-colour.mjs` | (imported, not run) | Decodes video to RGB as a browser does, and encodes RGB to H.264 the way browsers and X read it back (below). Every script that turns video into RGB or RGB into video uses it | the frame, sampling and recording tools |
 | `libraries/check.cjs` | `node scripts/libraries/check.cjs [file.md …]` | Checks library entries against "How an entry is written" in `docs/libraries/README.md`: the 8 fields, categories (read from `by-need.md`), tags from `TAGS.md`, sections, seen/read marks. Prints `N/M pass` | Libraries thread |
 | `libraries/to-notion.cjs` (+ `notion-pages.json`, `SYNC.md`) | `node scripts/libraries/to-notion.cjs <out folder> [file.md … | --since <git ref>]` | One JSON file per library entry, ready to send to its row in Notion 📚 Libraries. `notion-pages.json` maps each entry to its row; `SYNC.md` has the steps and an agent brief | Libraries thread |
 
@@ -116,6 +117,12 @@ Some shaders take minutes to compile on Windows' Direct3D 11, and that froze the
 - **Defaults:** Direct3D 11, the slow case. Set `PROBE_BROWSER=msedge` to use Edge.
 - **When to run it:** before the browser pane or an artifact shows any WebGL it hasn't shown before. The export step runs it every time.
 - **Its limits:** it watches the first seconds (until 6 s of calm), at 1280 × 900; WebGL created later (on a click) isn't probed, and a stage that only draws after a click looks blank.
+
+## Colour: decode like a browser (2026-12-04)
+X's clips (H.264, yuv420p) carry no colour tags. Browsers decode them as BT.709, limited range; ffmpeg's default conversion used BT.601, so every colour taken from our frames was a little off from what the user sees (the terrain's ground: #022512 from our frames, #002213 in the browser; bright colours drift more, dots came out brighter and more vivid).
+- **Decoding** (`frames:ref`, `reference`'s overview, `sample-colours`, `coverage`, `analyse`, `media:gif`): through `video-colour.mjs`'s `browserRgb(file)`, which honours a video's own tags (matrix and range) and otherwise assumes BT.709 + limited range, and gives full-range RGB. The terrain's ground now comes out #012213, within 1 level of the browser. `frames.json` records it as `colour`. Grey-only reads (stretch detection, `edge-track`) are unchanged.
+- **Encoding** (`record`): BT.709, limited range, tagged as such. The old untagged BT.601 encode came back in a browser up to 18 levels off (#9fe870 as #9adb6c); now within 1.
+- **Frames extracted and colours sampled before this are off** (a frames.json without `colour`). Remake the frames with `npm run frames:ref -- <folder> [--media N]` (add `--replace` for a range over a whole-clip folder) and sample again; constants copied from the old frames (a piece's palette) should be re-checked.
 
 ## Capture traps these scripts already handle
 - **Whole-millisecond steps:** `piece-frames` steps its frozen clock in whole ms against a running total, because Playwright rounds `runFor(16.667)` up to 17 ms (every 60 fps capture ran ~2% fast until 2026-12-03). `PIECE_FROM_MOUNT=1` pauses the clock before the page loads, so frame n is a fixed time from mount.

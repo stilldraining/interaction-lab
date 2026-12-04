@@ -4,10 +4,12 @@
 //
 // Each point is averaged over a size×size patch (7×7 by default) to beat compression noise,
 // and printed as hex. Coordinates are video pixels. Sample flat areas: an edge or a glyph
-// in the patch mixes colours.
+// in the patch mixes colours. Colours are decoded as a browser shows them (video-colour.mjs).
 
 import { execFileSync } from "node:child_process"
 import ffmpeg from "ffmpeg-static"
+
+import { browserRgb } from "./video-colour.mjs"
 
 const args = process.argv.slice(2)
 const sizeAt = args.indexOf("--size")
@@ -26,7 +28,7 @@ try {
   width = Number(String(e.stderr).match(/Video:.*?(\d{2,5})x\d{2,5}/)?.[1])
 }
 
-const buf = execFileSync(ffmpeg, ["-v", "error", "-ss", time, "-i", video, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 28 })
+const buf = execFileSync(ffmpeg, ["-v", "error", "-ss", time, "-i", video, "-frames:v", "1", "-vf", browserRgb(video), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], { maxBuffer: 1 << 28 })
 const half = Math.floor(size / 2)
 const hex = (v) => Math.round(v).toString(16).padStart(2, "0")
 

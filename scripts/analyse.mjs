@@ -34,6 +34,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import ffmpeg from "ffmpeg-static"
 import { easePresets, springPresets } from "./analyse-presets.mjs"
+import { browserRgb } from "./video-colour.mjs"
 
 // ---------- arguments ----------
 const args = process.argv.slice(2)
@@ -91,7 +92,7 @@ const frames = execFileSync(
     ...(from ? ["-ss", from] : []),
     ...(to ? ["-to", to] : []),
     "-i", video,
-    "-vf", `format=rgb24,crop=${width}:1:0:${row}`,
+    "-vf", `${browserRgb(video)},crop=${width}:1:0:${row}`,
     "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
   ],
   { maxBuffer: 1 << 30, stdio: ["ignore", "pipe", "ignore"] }

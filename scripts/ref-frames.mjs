@@ -19,6 +19,10 @@
 // written upright, as players show them; frames.json's width and height are the frames'
 // own (read from the first PNG written).
 //
+// Colours are decoded as a browser shows them (BT.709, limited range, unless the video is
+// tagged otherwise; video-colour.mjs), recorded in frames.json as `colour`. Frames made
+// before 2026-12-04 have no `colour` and are slightly off (BT.601): remake them.
+//
 // The rate: the most common gap between the video's frame timestamps, snapped to a
 // standard rate (24, 25, 30, 50, 60 …). X's clips are often variable frame rate: the
 // toast stack is 60 fps with frames dropped and jittered, averaging 54. Resampling at
@@ -48,6 +52,7 @@ import path from "node:path"
 import ffmpeg from "ffmpeg-static"
 
 import { listFrames, readRecord } from "./frame-files.mjs"
+import { browserRgb, describeColour } from "./video-colour.mjs"
 
 const args = process.argv.slice(2)
 const VALUE_FLAGS = new Set(["--from", "--to", "--fps", "--crop", "--media"])
@@ -297,7 +302,7 @@ for (const job of jobs) {
     const end = to ?? from + 1
     pad = 3
     pattern = "f%03d.png"
-    const filters = [`fps=${rate}`, crop && `crop=${crop}`].filter(Boolean).join(",")
+    const filters = [`fps=${rate}`, browserRgb(job.video), crop && `crop=${crop}`].filter(Boolean).join(",")
     execFileSync(ffmpeg, ["-v", "error", "-y", "-ss", String(from), "-t", String(end - from), "-i", job.video, "-map", "0:v:0", "-vf", filters, path.join(job.out, pattern)])
   } else {
     pad = Math.max(4, String(total + 2).length)
@@ -306,7 +311,7 @@ for (const job of jobs) {
     else if (listFrames(job.out).length) console.warn(`Note: ${job.out} already had frames; same-numbered ones are overwritten, others are left.`)
     first = from != null ? Math.ceil(from * rate - 1e-6) + 1 : 1
     const lastWanted = to != null ? Math.ceil(to * rate - 1e-6) : null
-    const filters = [`fps=${rate}`, (from != null || to != null) && `trim=start_frame=${first - 1}${lastWanted ? `:end_frame=${lastWanted}` : ""},setpts=PTS-STARTPTS`, crop && `crop=${crop}`]
+    const filters = [`fps=${rate}`, (from != null || to != null) && `trim=start_frame=${first - 1}${lastWanted ? `:end_frame=${lastWanted}` : ""},setpts=PTS-STARTPTS`, browserRgb(job.video), crop && `crop=${crop}`]
       .filter(Boolean)
       .join(",")
     execFileSync(ffmpeg, ["-v", "error", "-y", "-i", job.video, "-map", "0:v:0", "-vf", filters, "-start_number", String(first), path.join(job.out, pattern)])
@@ -350,6 +355,7 @@ for (const job of jobs) {
     height: frameH,
     rotation: info.rotation ? `the video carries a ${info.rotation}° display rotation; frames are written upright (coded ${info.coded.join("×")})` : null,
     crop: crop ?? null,
+    colour: describeColour(job.video),
     range: job.layout !== "window" && ranged ? { from, to } : null,
     seconds: info.seconds,
     rate,
@@ -392,6 +398,7 @@ for (const job of jobs) {
   console.log(
     `frames:ref → ${rel}: ${written.length} frames (f${String(first).padStart(pad, "0")}–f${String(last).padStart(pad, "0")}) at ${rate} fps, ${frameW}×${frameH}${info.rotation ? ` (upright: the video is turned ${info.rotation}°)` : ""}, ${record.megabytes} MB, ${((Date.now() - t0) / 1000).toFixed(1)} s\n` +
       `  rate: ${forced ? `forced ${forced}` : `${detected.rate} from frame timings`} (average ${detected.average.toFixed(2)}); ${times.length} real frames in the video, ${record.realFramesKept} kept${dropped != null ? `, ${dropped} skipped` : ""}, ${repeats.length} repeats where the recorder dropped a frame; ${identical.length} frames identical to the one before\n` +
+      `  colour: ${record.colour}\n` +
       `  content: ${record.contentSteps.note}\n` +
       `  sound: ${info.audio ? `${record.audio.sound}, mean ${sound.meanDb} dB, peak ${sound.maxDb} dB` : "no audio track"}` +
       (ignored ? "" : `\n  Warning: ${rel} isn't ignored by git. Reference frames must stay out of git (other people's media).`)

@@ -4,7 +4,8 @@
 //
 // Needs the dev server running. The page's clock is frozen and stepped one frame at a
 // time, with a high-DPI screenshot of the component after each step, so every frame of
-// the animation is captured at an exact 60fps. ffmpeg-static encodes the frames.
+// the animation is captured at an exact 60fps. ffmpeg-static encodes the frames, as
+// BT.709 limited range with the tags that say so (video-colour.mjs).
 
 import { execFileSync } from "node:child_process"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
@@ -14,6 +15,8 @@ import { pathToFileURL } from "node:url"
 
 import ffmpeg from "ffmpeg-static"
 import { chromium } from "playwright"
+
+import { BROWSER_ENCODE, BROWSER_TAGS } from "./video-colour.mjs"
 
 // One entry per clip: where it lives, what frames it, and the taps to perform.
 const pillNavSteps = ["Saved", "Inbox, 2 unread", "Profile", "Home"].map(
@@ -481,7 +484,9 @@ try {
   execFileSync(ffmpeg, [
     "-y", "-loglevel", "error",
     "-framerate", String(fps), "-i", path.join(workDir, "frame-%05d.png"),
-    "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p",
+    // BT.709, limited range, tagged so: what browsers and X decode with, so the colours
+    // come back as captured (the old BT.601 default, untagged, shifted them).
+    "-vf", BROWSER_ENCODE, ...BROWSER_TAGS,
     "-c:v", "libx264", "-preset", "slow", "-crf", "16",
     "-movflags", "+faststart", "-an",
     out,

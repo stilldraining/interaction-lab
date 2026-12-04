@@ -16,6 +16,8 @@ import path from "node:path"
 
 import ffmpegPath from "ffmpeg-static"
 
+import { browserRgb, videoColour } from "./video-colour.mjs"
+
 const args = process.argv.slice(2)
 const flag = (name, fallback) => {
   const i = args.indexOf(`--${name}`)
@@ -51,6 +53,8 @@ async function encode(dir, src, vf, tag) {
   const palette = path.join(dir, `${tag}-palette.png`)
   const out = path.join(dir, `${tag}.gif`)
   const trim = ["-t", String(SECS)]
+  // A video's colours as a browser shows them (a GIF is already RGB and keeps its transparency).
+  if (videoColour(src).yuv) vf = `${vf},${browserRgb(src)}`
   await run(ffmpegPath, ["-nostdin", "-y", ...trim, "-i", src, "-vf", `${vf},palettegen=stats_mode=diff`, palette])
   await run(ffmpegPath, ["-nostdin", "-y", ...trim, "-i", src, "-i", palette, "-lavfi", `${vf}[x];[x][1:v]paletteuse=dither=bayer`, out])
   return { path: out, size: (await stat(out)).size }

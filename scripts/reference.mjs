@@ -28,6 +28,8 @@ import { fileURLToPath } from "node:url"
 
 import ffmpeg from "ffmpeg-static"
 
+import { browserRgb } from "./video-colour.mjs"
+
 const USER_AGENT = "Mozilla/5.0 (compatible; ReferenceGrabber/1.0; +https://localhost)"
 const MAX_BYTES = 300 * 1024 * 1024
 const ANALYSIS_SIZE = 192 // frames are shrunk to 192x192 greyscale to measure change
@@ -251,7 +253,7 @@ async function analyseClip(file, outDir, label) {
   }
 
   const tiles = Math.max(1, Math.round(length * 4))
-  ff(["-i", file, "-vf", `fps=4,scale=240:-2,tile=6x${Math.ceil(tiles / 6)}:padding=4:color=white`, "-frames:v", "1", path.join(outDir, "overview.png")])
+  ff(["-i", file, "-vf", `fps=4,scale=240:-2,${browserRgb(file)},tile=6x${Math.ceil(tiles / 6)}:padding=4:color=white`, "-frames:v", "1", path.join(outDir, "overview.png")])
 
   return [
     `## ${label}`,
