@@ -8,7 +8,7 @@ drawn_with: [Dots]
 material: [Flat]
 motion_feel: [Smooth, Stepped]
 libraries: []
-status: Making
+status: In review
 thread: local_d8f1f06a-bc8d-468b-9ea9-d1d9dcbc1a72
 slot: none
 made: [https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj, https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa, https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9]
@@ -145,7 +145,7 @@ No audio track.
 ## What we made from it
 ### Handover (piece thread, 2026-12-04)
 
-**Now:** round 3 is built and passed check 1 with no must-fix; publishing it. Round 2 was not good enough (the user's words are in round 2's verdict log).
+**Now:** In review, round 3 (https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9), waiting for the user. Checked in the viewer by Main. Round 2 was not good enough (the user's words are in round 2's verdict log).
 
 **Where the code lives:**
 - `app/green-dot-terrain/page.tsx` and `components/green-dot-terrain/`. Canvas 2D, no libraries.
@@ -174,13 +174,13 @@ From gate 2 (round 2), unchanged since:
 
 **Never checked:** phones and narrow panes, reduced motion (it draws the still map only).
 
-**Next step:** publish round 3, check with Main, tell the user (piece.md steps 8–9).
+**Next step:** wait for the user's verdict here (piece.md step 10).
 
 **How it was measured:** `npm run measure:cells`, `measure:cellmap`, `frames:canvas` (in `scripts/`), and `tools/green-dot-terrain/` (colours as the browser shows them, review sheets, the filming setup: 572 × 1001 at ×2 from round 3).
 
 **StrictMode trap:** the land is drawn once to an offscreen canvas. Check the offscreen canvas's size, not the visible one's, or StrictMode's second run never draws. Round 2 was checked in the Next app (dev, StrictMode): pixel-identical to the export. Round 3 too: black stage, ground #002213, the map drawn.
 
-### 2026-12-04: round 3
+### 2026-12-04: round 3, https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9
 
 Built at commit e970823. Libraries: none.
 
