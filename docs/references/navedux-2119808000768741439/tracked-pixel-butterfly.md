@@ -8,9 +8,9 @@ drawn_with: [Pixels, Dots, Vector]
 material: [Glow, Gradient]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
-status: Making
+status: In review
 thread: local_577f87b4-14f1-41b4-be38-668c2124b2b3
-slot: none (freed 2026-12-03; paused, next step is publish as it stands)
+slot: none
 made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev, https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX]
 analysed: 2026-12-02
 ---
@@ -190,6 +190,8 @@ Frame-only: flaps 2–4 a few frames off, the drift ~8–10 px short, the antenn
 - A capture script that starts the piece's clock on the clip's frame 1 (and replays its pointer path) made every comparison frame-exact; `frames:piece` runs 0.8 s before its first frame.
 
 ### Handover (Making, 2026-12-03)
+
+> **2026-12-04: In review, round 2, waiting for the user.** Round 2 published as it stands (https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX), checked in the viewer by Main, 7 known issues (see "Round 2" above). Everything below is history.
 
 > **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built and went through four review gates after this Handover was written (2a54705, a613713, d62c463, 4630ce2 "gate 4 fixes"); it has not been exported. The thread was paused there. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact for the user's review (round 1 stays as it is); no more gates. Steps 1–11 below are done or dropped. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
