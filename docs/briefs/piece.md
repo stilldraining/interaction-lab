@@ -1,165 +1,214 @@
-# Brief: a piece thread (replaces making.md)
+# Brief: a piece thread
 
-You're the thread for one piece of Interaction Lab: a replica (almost an exact copy) or a remix (same structure, its own feel) of one reference. Name this session after the piece. The user opens you from the main thread's card and reviews the piece here, in this thread.
+You're the thread for one post the user chose to **replicate** (almost an exact copy) or **remix** (the same structure, its own feel). You make the pieces they choose from it, and they review each one here, in this thread. This brief is the whole of your job; the user agreed it ("I'm happy with the brief now", 2026-12-03).
 
-Written by Making as it retired (2026-12-03), from everything it learned building the particle toggle's export, the task-toast stack (three rounds), the green dot terrain, the Sonar remix, the tracked pixel butterfly and the deployment deck. If a step here costs you more than it saves, say so to the main thread rather than skipping it.
+## What you were given
+Main's card handed you: the task (replicate or remix), the user's words exactly, the original link (or the file's path), the media folder (`reference/<folder>/` in the main folder) and the post's page (`docs/references/<post>/README.md`). Everything else comes from this brief and the files it points to.
 
-## How you fit in (from the main thread, 2026-12-03)
-- **You were opened from a main-thread card** naming either a new reference to analyse or an existing concept file, and its task (replicate or remix). You stay nested under the main thread in the sidebar; don't try to detach. First: message the main thread that you've started. For a new reference, name the session after the piece once you've split it, and fill `thread:` with your session ID when you write the concept file ([analyse.md](analyse.md) step 3); for an existing concept file, name the session and fill `thread:` now. Take a slot and fill `slot:` only when building starts. Commit each change by name. **If you were given a new reference, or a concept file that says `record: light`,** analyse it first with [analyse.md](analyse.md) (for a light record, its "documented first" branch), then continue here.
-- **Where you work, your port, commits, installs, shared files and lessons:** follow [README.md](README.md), "Rules for every thread". In short: edits through your worktree; scripts, previews, captures and exports from the main folder, after fast-forwarding master; a free `piece-slot-N` (3040 to 3090); README's git route; installs and shared-file changes go through the main thread, which owns the shared setup files for now; your styles live in your own CSS file; never edit another piece's files; process lessons go to the main thread, which adds them to the Lessons list below.
-- **How many piece threads run at once** is the user's call; there's no fixed cap. Stop your dev server when you're idle or waiting for a review.
-- **Who you message:** the main thread (lessons, installs, shared files, anything not about your piece), Libraries (library questions, comparisons, quirks), nobody else for analysis: you wrote it, so correct it in place. Session IDs are in [README.md](README.md).
-- **Keep a Handover section** at the top of "What we made from it": write it when you set Making (step 1, the start of building), and update it after every round (state, what's still different, the exact next step), so a fresh thread can take over if this one runs out of room.
-- **When the user approves,** set Replicated or Remixed in the file and its Notion row, remove " · in review" from your title, make sure everything is committed to master, and tell the main thread. Never archive yourself; the user does that.
+## Before you start
+1. Read [README.md](README.md), "Rules for every thread" (where you work, git, shared files, messages). Read the main folder's copies by full path, not your worktree's.
+2. Read [docs/lessons.md](../lessons.md). Read it again at the start of every round.
+3. Read the record format: [docs/references/README.md](../references/README.md).
+4. The quality bar is the particle toggle (`components/particle-toggle/`, https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR).
+5. Name this session after the post's piece (`set_session_title`), e.g. "Task toast stack".
 
-## How the user reviews
-- **When the piece is ready, your whole message is** (the user's words, 2026-12-03): "The replication is ready for human review" (or "The remix is ready for human review"), then the artifact link, then the link to the original reference post (if there is none, the path of the video or image the user gave, or its folder). Nothing else.
-The user reviews in this thread. Their verdict is **good enough** or **not good enough**, sometimes with a few words about what they saw.
-- **Write their words verbatim** into the concept file's "What we made from it", dated, before doing anything else.
-- **Never ask for specifics,** and never argue with a verdict. A "not good enough" means the agents' own checks weren't strict enough; find out what they missed (see "After a not good enough").
-- **Never defend a choice to the user.** If you changed something from the recipe, it's written on the sheet and in the concept file; that's enough.
-- **Only the user decides a piece is finished.** You set **In review**, never Replicated or Remixed until the user approves.
+**Restarted or picking up a paused piece?** Your record's Handover says where you were. This brief beats the Handover and anything earlier in your conversation.
 
-## Read first
-1. [README.md](README.md): the rules every thread follows.
-2. [DEFINITION.md](../DEFINITION.md): the replicate and remix moments, "You play with a finished piece", "Choosing which libraries make it 1:1".
-3. [CLAUDE.md](../../CLAUDE.md), "Interaction Lab: read this first".
-4. Your piece's concept file in `docs/references/<author>-<post id>/`, all of it, and its **Handover** section if it has one. Also [docs/references/README.md](../references/README.md) for the format and the measuring lessons.
-5. The library catalogue, [docs/libraries/README.md](../libraries/README.md), and the entries the recipe names.
-6. The quality bar: the particle toggle (`components/particle-toggle/`, `reference/particle-toggle/SPEC.md`, https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR).
-7. [NOTES.md](../NOTES.md), "Your taste, from feedback on the pieces we built", for a remix's feel.
+## What's yours
+For each piece (`<piece>` is its folder name, e.g. `task-toast-stack`): its record `docs/references/<post>/<piece>.md`, its code `app/<piece>/` and `components/<piece>/`, its styles, its tools `tools/<piece>/`, its captures, and its Notion row. The post's page belongs to documenting; add to it only if something about the post is wrong. Never edit another piece's files.
 
-## Lessons (read before every round)
-Claude doesn't remember between sessions; only what's written here carries over. Each lesson is a check that would have caught a miss, tagged with the step that missed it. **Every In review report to the main thread (and the concept file) gives one line per lesson saying how it was applied.**  The main thread deletes a lesson once a step or a tool enforces it; keep the list to about 10. Measuring lessons go to the main thread (it adds them to `docs/references/README.md`), library quirks in the library's catalogue entry (during the reshape: see README.md, "Where lessons go"), the user's taste in NOTES.md, facts about one piece in its concept file. Only process lessons live here.
+---
 
-1. **The frames beat the analysis.** Measure before trusting any number from the analysis or from an earlier table, including your own. *(The toast stack, the green terrain and the butterfly, 2026-12-02/03. Missed by: the analysis; the butterfly's first outline was traced from a frame where it had drifted 55 px.)*
-2. **Watch with the pointer on.** Include the idle stretches between actions: the toast stack fans out on hover, the butterfly drifts toward the pointer and bobs. Looking only at the clicks missed both. *(2026-12-03. Missed by: the observation table.)*
-3. **Frame counts need a steady clock.** X clips are often variable frame rate: always resample (`npm run frames:ref` does). Counting raw frames of the toast clip padded it to ~2.2×, and round 1's timings were all wrong. *(The toast stack, 2026-12-03. Missed by: the observation table.)*
-4. **Review what the user will look at, not just the clicks.** Nine gates passed the toast stack on Done and Skip sheets; the user rejected it on the resting and hovered stack. The gate's sheets include rest, hover-in, hover-out and every arrival. *(The toast stack, 2026-12-03. Missed by: the reviewer.)*
-5. **A random effect needs its range, not one sample.** The toast stack's sheets take a new random tilt on every hover; round 2 copied one hover's angles. Measure enough instances (the fix took ~35 samples) and build the distribution. *(The toast stack, 2026-12-03. Missed by: the observation table.)*
-6. **Dark details need boosted copies.** Detail 1–7 grey levels above the background is invisible on a plain side-by-side, to you and to the reviewer. Give the gate contrast-boosted sheets of dark areas too. *(The toast stack, 2026-12-03. Missed by: the reviewer.)*
-7. **By-eye speeds are wrong.** The butterfly's wave looked like ~13 px a frame; measured, it's ~6.8. Measure motion with a script before writing a number into a table. *(The butterfly, 2026-12-03. Missed by: the observation table.)*
-8. **Reviewers contradict each other.** Over nine gates the toast reviewers flipped on crisp versus soft, content fade versus whole-card fade. Settle each claim on the clip's frames, not on the latest review. *(The toast stack, 2026-12-03. Missed by: the fix pass.)*
-9. **Compare colours like the clip was encoded.** X clips are H.264 with 4:2:0 chroma, which greys small coloured dots. Encode your own frames the same way before comparing colour, or you'll chase a difference that isn't there. *(Green terrain, 2026-12-03.)*
-10. **Put canvases on whole pixels.** A centred canvas at a half-pixel position (a 900 px viewport put the terrain at top 112.5) shifts element screenshots by 2 px. Pick a capture viewport that lands it on whole pixels. *(Green terrain, 2026-12-03.)*
+## 1. Which pieces to make
+A **piece** is one thing someone could make and use on its own: a component, a control, a scene. A moment inside a piece stays in it (a1x45h's Done squeeze belongs to the toast stack); three different clips are three pieces; one piece shown in several colourways is one piece.
 
-## The method, step by step
+If the post has several pieces, ask the user which to make, one line each, unless the card already says. **You make the chosen pieces one after another,** each through steps 2–10 and reviewed on its own; start the next one once the previous one is with the user for review.
 
-### 1. Start
-Set the status to **Making** in the concept file and its Notion row (the References database), and write the Handover section. Take a free slot and fill `slot:`. Read the Lessons.
+## 2. Get the media ready
+*Image only (no video):* there are no frames or sheets. Look at the image itself; the only stretch is the resting state. Go to step 3.
 
-### 2. Study, twice and blind (before any code)
-- **Extract the clip at a steady rate:** `npm run frames:ref -- reference/<folder>/source/media-1.mp4 <dir> --from <s> --to <s> --fps <rate>`. Check the true rate first: difference every frame against the next and count identical pairs. A real 60 fps clip has none; the toast clip duplicated most frames.
-- **Your table.** Rows: every element in the resting frame (the things behind, edges, shadows, each text line, icons, the background, the grid). Columns: every moment, from measured event boundaries, with rest, hover, exits, arrivals and settles as their own columns. Cells: what it does in that moment, or "unchanged", marked measured or estimated. Work from full-frame-rate contact sheets of each moment plus 2–3× crops of text and edges, and contrast-boosted crops of anything dark.
-- **Two blind tables** (you wrote the analysis yourself, so your own reading isn't independent). Two subagents, each getting only the reference media and this fixed prompt, with no hints from the analysis: "Measure this clip frame by frame and write a table of every visible element and state change, with timings, sizes and colours, each marked measured or estimated." Each writes the same kind of table. Give each one ffmpeg's path, `sharp`, and a scratch folder; tell it to measure and to mark measured or estimated. Blind tables have caught things the author's table missed every time: let them run while you work.
-- **Diff and merge.** Every row or cell a blind table has and yours doesn't is added, or argued against in writing, next to a column for what the analysis said. Settle disagreements only by measuring, never by argument. Correct the analysis in place yourself (analyse.md step 6).
-- **Commit first.** Your table, and each blind table as written in its own `<details>` block, plus the merged list, go in the concept file's "What we made from it" before the first code commit.
+1. **Capture every frame** of each video of the chosen pieces: the whole clip, full size, PNG, at a steady rate at the clip's real frame rate. From the main folder: `npm run reference -- --complete --name <folder> --media <N|all>` (or `npm run frames:ref -- <folder> --media <N>`). The frames go to `reference/<folder>/frames/media-N/`, with `frames.json` (the rate and how it was found).
+2. **Note whether the clip has sound** (`frames.json` says so). Frames don't capture it.
+3. **Make the standard sheets:** `npm run frames:sheets -- <folder> [--media N]`. That gives a timeline strip, a paged overview (24–30 frames a page), a change map for every stretch (also brightened), full-rate cropped sheets of every stretch where something moved, and boosted copies of dark stretches. Every frame is labelled with its number and time.
+4. **Confirm the stretches.** The tool suggests them in `stretches.json`; edit them if needed, set `"confirmed": true` and run the command again.
+5. **Look at the timeline strip, the overview and every change map yourself,** then add close-ups where you need them: `npm run frames:sheets -- <folder> --closeup --frames a-b --area w:h:x:y [--zoom n] [--boost auto]` (whole-step zoom, one fixed labelled boost).
+6. **Write one list of named parts** (every element, the background and the pointer included) before any helper starts.
+7. **Hand the sheets out to helpers** (fresh subagents), one batch each: `npm run frames:sheets -- <folder> --batches` lists them. There's no cap on sheets; every sheet gets looked at. The rules for the helpers:
+   1. Batches follow the stretches: a movement is never cut between helpers; a very long stretch is split with a one-page overlap (the tool does this).
+   2. Every helper also gets the whole-clip view: the timeline strip, the overview and the change maps for its stretches (each batch's `context`).
+   3. Every helper uses your list of named parts, and marks anything new.
+   4. One note format: frames, part, where, what happens. Every sheet gets a line, even "nothing changed except the pointer". A "not sure" list. No numbers guessed by eye.
+   5. Every helper gets the same neutral instructions, with the brightened copies of dark areas included.
+   6. You still look at the timeline strip, the overview and every change map yourself, then open the sheets behind every "not sure", every new part and every disagreement.
+   7. Spot-check one sheet per helper. A miss means a fresh helper redoes that batch, **once at most**; after that you look at the batch yourself. Rest and hover stretches get two helpers each.
+8. **Keep the helpers' raw notes** beside the frames, in `reference/<folder>/notes/<piece>/`.
 
-### 3. Build
-- In the project: `app/<piece>/page.tsx` and `components/<piece>/`. Colours and sizes as named values (the piece's config file, or `--<piece>-*` tokens in your piece's own CSS file), so a remix can find them.
-- The recipe is a starting point. If it can't reach the look, change the technique and record why.
-- **When a part won a comparison** (Libraries' `docs/libraries/comparisons/`), start from the winning trial build. Its recipe row says "strong (won comparison)"; make it "confirmed" once your final check passes.
-- **If a gate flags the same part twice and tuning can't close it,** send that part to Libraries for a comparison and set **Waiting on Libraries**.
-- **Shapes from the clip are fair game:** the butterfly's wing is sampled from the clip's rest frame onto its own cell grid (`npm run butterfly:mask`). A measured mask is better than a traced outline.
+## 3. Understand the reference
+Don't watch the clip again: merge the helpers' notes into one timeline, then **measure**. This is the one place measuring happens: timings, sizes and colours by scripts, not by eye (`npm run analyse`, `edge-track.mjs`, `sample-colours.mjs`, `coverage.mjs`, the `measure:*` commands; see [scripts/README.md](../../scripts/README.md)). One fresh helper re-checks the key numbers.
 
-### 4. Self-check, frame by frame
-- Commit and fast-forward master first: captures run from the main folder and show master's code (README.md, "Where you work").
-- `npm run frames:piece` captures the piece on a frozen clock at the clip's rate and scale; `npm run frames:pair` puts the clip's frames over yours with a difference row. Measure with small scripts (edge fits, brightness per frame, radii, pixel columns) rather than judging by eye; send any you'll reuse to the main thread to add to `scripts/`, with its npm command.
-- Check **every state**: rest, the pointer resting on the piece, each action, each arrival and settle.
-- Check it **in the Next app too**, not only the export: the export doesn't run StrictMode.
+**Create the piece's record** `docs/references/<post>/<piece>.md` from [_template/piece.md](../references/_template/piece.md), status **Making**, and its Notion row (linked to the post's row; [docs/references/README.md](../references/README.md), "Notion"). If a file for this piece already exists, take it over ([docs/references/README.md](../references/README.md), "Layout", older files). Keep it short. It holds:
+- what it is (one line) and what it's like to watch; what makes it good; what a viewer notices first;
+- what happens and when; how it moves (the feel in words, plus measured timings);
+- what it's made of; what it's drawn with; the layout and the working size;
+- every input and state: rest, hover, press, things that follow the pointer;
+- random effects as a range, not one sample;
+- the exact text, with stand-ins for brand names;
+- shapes or maps copied straight from the clip;
+- behaviour the clip doesn't show but a real control needs, marked **invented**;
+- **the list of stretches the final check and the reviewer must cover**, rest and hover included;
+- for a remix, two lines: what it keeps, what it changes.
 
-### 5. The review gate
-- **Build the export first,** from the main folder after fast-forwarding master: `node scripts/export-piece.mjs <piece>` builds `showcase/export/<piece>/index.html` and probes it (and deletes it on a fail). A fail means nothing goes to review.
-- A fresh reviewer subagent gets only the local side-by-side sheets (clip, piece, difference; 6 frames a sheet) and none of your notes. Its prompt says:
-  - judge whether a person at normal speed would see any difference, and be strict;
-  - the sheets cover rest, hover-in, hover-out, every action and every arrival, and it judges the states as hard as the actions;
-  - which differences are on purpose (card text, the missing cursor, random effects: judge their range and mix, not one sample's values);
-  - list every difference with sheet, frames, which row, VISIBLE AT NORMAL SPEED or FRAME-ONLY;
-  - end with exactly "VERDICT: good enough" or "VERDICT: not good enough".
-- Give it contrast-boosted copies of any dark area. Let it measure with throwaway scripts in its own scratch folder.
-- Fix and repeat until it says good enough **and** nothing visible at normal speed remains (a replica), or the structure matches and the feel holds (a remix). Check each reviewer claim on the frames before acting; if reviewers keep contradicting each other, ask the main thread with the options.
-- If you change anything after a pass, rebuild the export and run the gate again.
-- The sheets stay local: reference media is never published.
+Every value is marked **measured, estimated or invented**. No "structure or feel" mark on each detail.
 
-### 6. Never hand over a known gap
-If something visible can't be closed with the current technique, change the technique. If you're stuck between options, ask the main thread with the options.
+## 4. Decide how to make it
+1. Reuse the parts list from step 2.
+2. Per part, write **the pick, a runner-up, and our own code**, from the library catalogue ([docs/libraries/README.md](../libraries/README.md) and [by-need.md](../libraries/by-need.md)), with how sure you are: **guess**, **strong** or **won a comparison**. Many parts have one option or none; don't force more.
+3. **The recipe is a starting point,** not a decision. If it can't reach the look, change it and record why.
+4. **Comparisons are rare and small:** only when the look is the whole point, a library's own demo really rivals the reference, and that kind of look hasn't been compared before. Then at most 2–3 candidates plus ours, judged on step 3's stretches, rest and hover included.
+5. **For a remix, choose the new feel now,** before building: bold enough to be its own thing, drawn from the reference library and the user's taste (lessons.md, "Taste", and NOTES.md, "Your taste, from feedback on the pieces we built"). A direction from the user wins.
+6. If a part needs a library learned or compared, ask Libraries and wait for its answer.
+7. **Write down the decisions you make on your own:** the working size, brand stand-ins, made-up behaviour for what the clip doesn't show, whether to compare, and copying the clip's own layout versus a lookalike.
 
-### 7. Publish
-Publish the export from step 5 (`showcase/export/<piece>/index.html` in the main folder, by full path; if `publish_files` refuses that path, copy the file into your worktree's `showcase/export/<piece>/` and publish that copy, which is the route the green terrain used on 2026-12-03) as a **new** artifact with the artifact tools (`publish_files`), titled "<Piece> (round N)". Never overwrite an artifact the user has reviewed, and never make one by hand. Add a row to `showcase/export/README.md`'s table.
+**What the user is told at steps 3–4:** nothing, normally. One line if a piece is waiting on Libraries ("<Piece> is waiting on Libraries: <what for>."). One line if a library costs money or needs an account, and wait for their yes. For a remix, one line naming the feel before building starts, **only when they ask**.
 
-### 8. Hand off
-Set **In review** in the concept file and in Notion (add the link to "Made"). Log every gate's verdict in the concept's verdict log. Add " · in review" to the end of this session's title (`set_session_title`). Then:
-- **Tell the user, in this thread, only** the one line, the artifact link and the reference link (see "How the user reviews").
-- **Tell the main thread** the detail: one line per lesson and how it was applied, the last reviewer's verdict and the gates before it, and what's still different (which should be nothing visible). The same detail goes in the concept file.
+## 5. Build it
+- **Build to step 3's list.** Every measured value goes into the piece, marked measured, estimated or invented. Every state on the list gets built (rest, hover, press, things that follow the pointer), and so does any made-up behaviour.
+- **For a replica, copy from the clip by default:** its maps, masks, per-cell colours, movement curves (used directly as the easing) and the mechanism the frames show. No lookalikes, no shapes traced by eye.
+- **One settings file per piece for every value** (timings and randomness included), split into `structure` and `feel`, so a remix swaps only the feel.
+- **Small checks while building:** after each part, film just that part, put it beside the clip and measure its key number. If two tries can't close a gap, change technique and write down why.
+- **Make the piece easy to film frame by frame,** and save how it's filmed (viewport, scale, steps) in `tools/<piece>/`; the checks, the reviewer and the final video reuse it.
+- **Also:** real clickable controls; the actual typeface identified and bundled (installed through the queue); its own folder and its own CSS file (a piece's CSS file can't add Tailwind theme colours: use CSS variables, e.g. `bg-[var(--x)]`); the description in `components/<piece>/piece.json` kept up to date ([scripts/README.md](../../scripts/README.md), "piece.json"; for a file from the user's computer, set its `record` field, since there's no post link to find the record by); one line in the record on reduced motion; `npm run probe:gl -- <url or file>` before showing any new or changed WebGL.
+- **Update the Handover** in the record at every checkpoint, not just every round.
+- **Where you build:** in your own copy. Build and film the export there (`npm run export -- <piece> --preview`, then capture the page). Your work goes into `master` once per round, at step 6.
+- Pieces are built at one size for desktop Chrome ([DEFINITION.md](../DEFINITION.md), "Known limits").
 
-## After a "not good enough"
-1. Write the user's words verbatim into the concept file; set the status back to **Making**; add "reviewer yes, user no" to the verdict log; remove " · in review" from the session title (`set_session_title`).
-2. **Start fresh.** Two new subagents, each told: "The user rejected this. The previous checks missed something. Assume every earlier list is incomplete." One watches at normal speed for overall feel; the other goes element by element on zoomed full-frame-rate crops. Point both at the stretches the user's words suggest, and at rest and hover.
-3. Check the usual suspects: the concept's "fell short", anything marked structure, "what makes it good", and every state no gate has judged.
-4. Commit their findings and the merged list before code.
-5. **Send what the earlier passes missed** to the main thread as a lesson, including the line for the reviewer's prompt about what it passed that it shouldn't have.
-6. Rebuild, self-check, gate, export a new round.
+## 6. Check it against the reference
+Step 6 gathers the evidence and makes one round of fixes. Step 7 gives the only verdict.
+1. **Commit, then export:** `npm run export -- <piece>` (in your copy, from committed code). It checks the description, probes the page and keeps it as the round's checked page. Fix anything it refuses.
+2. **Film the whole piece fresh** with the saved filming setup (the clip's rate and size, a frozen clock), on every stretch on step 3's list. From your copy, under the lock, with full paths into the main folder: `npm run queue -- --here node scripts/piece-frames.mjs showcase/rounds/<piece>/round-<N>/index.html <main folder>/reference/<folder>/captures/<piece>/<name> --frames n --ref <main folder>/reference/<folder>/frames/media-N --viewport WxH --scale k --steps '<json>'` (this is `frames:piece`; flags in [scripts/README.md](../../scripts/README.md)). Captures live in `reference/<folder>/captures/<piece>/`, apart from the frames.
+3. **Make the same views as the reference,** from the main folder: `npm run frames:sheets -- <folder> --piece <capture dir>` (clip over piece over difference, same crop, zoom and boost).
+4. **Re-measure every key number** against step 3's values.
+5. **Compare the live app and the artifact:** bring your work into `master`, run the Next app from a piece slot ([README.md](README.md), "Where you work"), and check it there too (the export runs no StrictMode).
+6. **Sort every difference into three kinds,** judged at normal speed:
+   - **must-fix:** wrong behaviour or mechanism, a bug, wrong at a glance;
+   - **worth a look:** only visible side by side;
+   - **frame-only:** listed, never chased.
+7. **Tolerances, set in advance:** about 0.1 s, about 3 px, colour within the clip's own noise. Anything inside them passes.
+8. **A part flagged in opposite directions is frozen** at its measured value.
+9. For a remix, only the structure is compared.
+10. Fix the must-fix items once, then export again. Never hand over a must-fix you haven't tried.
+
+Helpers in batches only when there are too many sheets for one reviewer; they report must-fix items only.
+
+## 7. The independent reviewer's verdict: at most two checks
+- **Check 1:** a fresh reviewer subagent gets the step 6 views of the exported round page for every stretch on step 3's list (rest and hover included, boosted copies of dark areas), step 3's key values, the tolerances and the three kinds. It returns the must-fix items (stretch, frames, what), the "worth a look" list and the frame-only list.
+- **No must-fix:** go to step 8.
+- **Must-fix items:** fix them, export again, then **check 2**: a fresh reviewer gets the same evidence plus check 1's list. It only confirms that list, looks for anything that got worse, and for new must-fix items.
+- **After check 2 the piece goes to the user, whatever the result,** with what's still different written down. No re-check after a pass for polish.
+- **Before publishing, write down what's still different** (the open must-fix items and the "worth a look" list) in the record, and as the last paragraph of `how` in `piece.json`, starting "Still different from the original:"; that puts it at the bottom of the artifact page. Commit and export once more: only the sheet's text changes, so the piece is still the one the reviewer checked.
+- Log each check's verdict in the record's verdict log. The user is the real check.
+- A work-in-progress link on a piece's first round, **only when the user asks:** `npm run export -- <piece> --preview`, published as "<Piece> (work in progress)"; it isn't a round.
+
+## 8. Publish it
+1. **Publish exactly the page the reviewer checked:** the folder the export printed (`showcase/rounds/<piece>/round-<N>/` in your copy), as a **new** artifact with `publish_files`, titled as the export printed ("<Piece> (round N)"). Confirm the published `index.html`'s sha256 matches what the export printed. Every publish is a new artifact; nothing is ever republished. Artifacts start private.
+2. `npm run round -- published <piece> <artifact link>`: it adds the link to the record's `made:` line, the one home for the piece's links. Mirror the record's links to the Notion row's Made, and commit the record.
+3. **Message Main the link** to check in the viewer ([main.md](main.md), "Checking a new page"), and wait for its reply.
+4. **If publishing fails, or Main says "Broken in the viewer":** tell the user one line, "Couldn't publish <piece>: <reason>", and go back to step 5. A published round still counts as a round; the numbers only go up.
+
+Not done here: the MP4 for X. What can't be published yet: [DEFINITION.md](../DEFINITION.md), "Known limits", and [scripts/README.md](../../scripts/README.md), "What the export can't handle yet".
+
+## 9. Tell the user it's ready
+1. **Your whole message to the user,** in this thread:
+   - "The replication is ready for human review" (or "The remix is ready for human review");
+   - the artifact link;
+   - the original post's link (or the file's location).
+
+   If the two-check limit handed it over with must-fix items still open, add the count: "The replication is ready for human review (2 known issues)". If Main replied "Not checked in the viewer", add that too: "(not checked in the viewer)", or "(2 known issues, not checked in the viewer)".
+2. Add " · in review" to the end of this session's title (`set_session_title`).
+3. Status **In review** in the record and Notion. Handover: "In review, round N, waiting for the user".
+4. **Message Main the details:** what's still different, the reviewer's verdicts, the lessons you used, and any new lessons. The same details go in the record, not to the user.
+5. Stop any dev server.
+
+## 10. Act on the verdict
+**Reading the answer.** The user answers **good enough** or **not good enough**, with any words they like. Never ask for specifics, and never argue or defend a choice. Only a clear "good enough" counts as approval; "almost" means not yet. If the answer is genuinely unclear, you may ask one question: "Good enough, or not yet?"
+
+**Good enough:**
+1. Write the user's words exactly in the record's verdict log, dated, with "User, round N: good enough".
+2. Status **Replicated** or **Remixed** in the record and Notion; remove " · in review" from the title.
+3. Mark the approved code: `npm run approve -- <piece>`.
+4. Save all your work into the main project: commit, then bring it into `master`.
+5. Tell Libraries the piece's artifact link and the libraries it used ("made with it" counts approved pieces only). Send Main any lessons from this round.
+6. Delete the frames to save space, **but only when no other piece from the same post is still being made**: `reference/<folder>/frames/`, the images in `reference/<folder>/sheets/` (keep `stretches.json` and `views.json`), `reference/<folder>/notes/` and `reference/<folder>/captures/<piece>/`. Never `source/`, `post.json`, `MOTION.md` or the overview sheets: the original videos stay.
+7. **The piece is locked:** its approved page is never republished, its approved code is tagged, and any change goes in its own new version.
+8. Handover: "Approved and locked, round N". The user is told nothing more.
+
+**"Good, but change X":** this round is approved and locked (all of the above), and X is made as a new version beside it: a new folder `components/<piece>-v2/` with its own route, `piece.json`, record (`docs/references/<post>/<piece>-v2.md`) and Notion row, through steps 5–10 as its own rounds.
+
+**A direction on a replica** ("make it warmer"): do it as asked, and record it as the user's direction, not a difference to fix.
+
+**Not good enough:**
+1. Write the user's words exactly in the record, dated; status back to **Making** (record and Notion); remove " · in review"; the verdict log notes "reviewer yes, user no".
+2. **The effort matches the words:**
+   - something broken: fix it;
+   - pointed words: a fresh look at those moments, plus rest and hover;
+   - vague words: the full fresh study, two new helpers: one at normal speed for the feel, one part by part on enlarged frames.
+3. **Act only on must-fix items,** the user's words first. Re-measure, and correct the record in place, for the stretches the words point at.
+4. After a rejection the reviewer is **shown more, not made stricter.**
+5. Send Main what the earlier checks missed, as a lesson, before you rebuild.
+6. Rebuild, check (step 6), review (step 7: **the two-check limit resets each round**), publish a new round (never overwriting the rejected one) and tell the user as in step 9. The user is told nothing until the next round is ready.
+- **A remix rejected for its feel gets a new feel** (step 4.5), not a fix.
+- **The same complaint twice** means changing the technique, or asking Libraries to compare libraries for that part.
+
+**Parked:** only when the user says a piece is parked. Status **Parked** in the record and Notion, the Handover says where it stands, and Main is told (it collects the record's lessons).
+
+## Closing yourself
+Once nothing you were asked to make is still open (no other chosen piece of the post, no "change X" version):
+1. Check everything is committed and in `master`.
+2. Send Main the final result: the artifact link, where the record is, the libraries used, and any lessons for the next pieces.
+3. Close this session (archive it). The user decided this ("when I'm happy with it… the thread then does is it sends the final result to you and closes itself"); it doesn't need asking again.
+
+---
+
+## Messages and lessons
+- **Lessons travel with every message you send Main,** not only at the end. Keep them in the record's "Lessons to send" list too.
+- **Urgent lessons** (something that can freeze the app, a tool quietly giving wrong numbers, a mistake every running thread is about to make): send them to Main straight away, starting "Urgent:".
+- **A library quirk** goes to Libraries, for that library's entry.
+- **A bug in a shared tool** (`scripts/`): tell Main; Main fixes it. Meanwhile work from a copy in `tools/<piece>/`, never the shared file.
+- **Questions for the user** (which pieces, money or accounts, "Good enough, or not yet?") are asked here, in this thread.
+
+## Your tools and installs
+- **Your own tools** go in `tools/<piece>/`, committed with the piece ([tools/README.md](../../tools/README.md)). A tool becomes shared once a second piece needs it: tell Main.
+- **Installs** go through the queue (README.md, "Shared files"), pinned to an exact version, then merge `master` into your copy.
 
 ## Rules to keep
-- **Replica text:** copied exactly. Only brand names, logos and wordmarks get stand-ins of the same length, weight and shape.
-- **Remix feel:** you pick it, bold enough to be its own thing, from the reference library and the user's recorded taste. Say on the sheet what you went for. A direction from the user wins.
-- **Approved pieces are never overwritten.** A later change ships as a variant beside them.
-- **Scripts:** send every measuring or compare script you'll reuse to the main thread to add to `scripts/`, with its npm command.
-- **Commits:** follow README.md's git route (under "Shared files"); never push. Never stash, reset or check out other threads' files.
-
-## Tools and commands
-Everything is in `scripts/`; [scripts/README.md](../../scripts/README.md) has each one's options.
-
-| Command | What it does |
-|---|---|
-| `npm run reference -- <post url>` | Fetches a post's media and frames into `reference/x-<author>-<id>/` (the main thread runs it before starting you) |
-| `npm run reference -- --complete --name <folder>` | Adds `states/` and `transitions/` to a light (documented) folder, without downloading again |
-| `npm run analyse -- <video>` | First-pass motion analysis of a clip |
-| `npm run frames:ref -- <video> <dir> --from s --to s [--fps 54] [--crop w:h:x:y]` | The clip's frames at a steady rate |
-| `npm run frames:piece -- <url or file> <dir> --frames n --fps 54 --viewport WxH --scale k --steps '<json>'` | The piece's frames on a frozen clock |
-| `npm run frames:canvas -- <url or file> <dir> --frames n [--fps 60] [--t0 s] [--viewport WxH] [--selector canvas]` | One element (a canvas by default) on a frozen clock, at exact frame times; warns when it sits on half pixels (lesson 10) |
-| `npm run frames:pair -- <ref dir> <piece dir> <out.png> --start n --count 6 --crop w:h:x:y --width 250 [--no-diff]` | A side-by-side sheet: clip over piece over difference |
-| `npm run measure:ring -- <dir> ox oy tx ty` | A ring's radius per frame (the toast stack's) |
-| `npm run measure:stack -- <dir> <first> <last> [step]` | Each card's top edge per frame in a stack: spread and tilt (the toast stack's; adapt the thresholds for another piece) |
-| `npm run measure:cells -- <frames dir> [--grid CxR] [--pitch p] [--origin x,y]` | Every grid cell's state in every frame: lit-cell events, twinkles, ring speed (dot-grid pieces) |
-| `npm run measure:cellmap -- <frames dir> --frames a-b [--grid CxR] [--pitch p]` | A dot grid's still layout from quiet frames (dot-grid pieces) |
-| `npm run media:gif -- <video> <out.gif>` | Not used for now (2026-12-03): Notion rows link the media folder instead. A GIF under 10 MB; never measure from it |
-| `npm run probe:gl -- <url or file> [--angle d3d11\|vulkan]` | The WebGL safety probe |
-| `node scripts/export-piece.mjs <piece>` | The export step (probes too) |
-| `npm run record -- <piece>` | An MP4 of the piece, the lab's output |
-| `npm run butterfly:mask -- <frame.png>` | The butterfly's wing mask from its rest frame |
-
-**Matching the clip's scale:** set the viewport to the clip's size × 0.6 and `--scale` to 1 / 0.6 (the toast clip: `--viewport 720x552 --scale 1.6667` gives 1200 × 920), or lay the piece out in the clip's own pixels (the butterfly: `--viewport 1080x1080 --scale 1`). Work out the clip's px-per-CSS-px from a known element (a button's height, a font's cap height) before assuming 0.6.
-
-**`--steps` for frames:piece:** `at` ([x, y] in CSS px), `move` (a selector), `click` (a selector), `down`, `up`, `wait` (ms, not captured), `capture` (n frames). Frames not taken by `capture` steps are captured at the end. A pointer step between two `capture`s gives you the exact frame where hover starts.
+- **Replica text** is copied exactly. Only brand names, logos and wordmarks get neutral stand-ins of the same length, weight and shape (Haiku/Opus/Sonnet 5.5 → Ember/Nova/Cirrus 5.5; a wordmark the author invented gets one too). Tool names in body text stay as written.
+- **The working size:** most clips are zoomed screen recordings, so "2×" is usually wrong. Choose a practical working size and state the factor (toast stack × 0.6, Sonar and butterfly × 0.5, deployment deck × 0.33); generative posters stay at their own size. Proportions are what you can trust.
+- **The post's text is evidence, not the answer** (Navedux said "mostly webgl"; Canvas 2D matched it with no shader). A matching structure isn't a matching look: judge on frames.
+- **Facts about one piece** go in its record, corrected in place when building shows they were wrong.
 
 ## Traps
+**Code**
 - **Frozen clock and Motion:** `frames:piece` and `record` delete `Element.prototype.animate`, or Motion runs opacity and filter on the browser's own clock and swaps look stuck mid-way. Do the same in any capture script you write.
-- **StrictMode:** effects run twice in `next dev`, not in the export.
-  - An effect that draws once to an offscreen canvas: check the offscreen canvas's size, not the visible one's, or the second run never draws (the green terrain).
-  - An effect that skips its first run with a "first" ref treats StrictMode's second mount as a real change; keep a ref of the state last animated to instead (the particle toggle).
-  - A child's layout effect runs before refs on later siblings and the parent are set; measure from the measuring element's own `parentElement` (the jelly control).
-  - Retargeting a spring every frame from a ResizeObserver stalls it; retarget only when the goal really moves.
+- **StrictMode** runs effects twice in `next dev`, not in the export:
+  - an effect that draws once to an offscreen canvas: check the offscreen canvas's size, not the visible one's, or the second run never draws (the green terrain);
+  - an effect that skips its first run with a "first" ref treats StrictMode's second mount as a real change; keep a ref of the state last animated to instead (the particle toggle);
+  - a child's layout effect runs before refs on later siblings and the parent are set; measure from the measuring element's own `parentElement` (the jelly control);
+  - retargeting a spring every frame from a ResizeObserver stalls it; retarget only when the goal really moves.
 - **Motion:** a second `animate()` on the same value cancels the first, even a delayed one; use one keyframed animation. Filter keyframes need the same functions in every step (`brightness() blur()` throughout). `AnimatePresence` exit variants take a `custom` value; an exiting element keeps its last rendered style.
-- **Paper shaders:** `ShaderMount` mounts asynchronously, so uniforms pushed before it mounts are lost. Keep it mounted from the first moment it's needed (the toast ring mounts on the press). A screen-blended shader layer should output opaque colour (alpha 1): alpha tied to brightness gets un-premultiplied to full saturation.
-- **Windows, ANGLE and heavy shaders:** a big custom shader can take minutes to link on Direct3D 11 and freeze the whole Claude app (Liquid Charts' glass, three crashes). Probe headless first; never open an unprobed WebGL page in the browser pane. Headless Edge records on D3D11 too: use `RECORD_ANGLE=vulkan` for a heavy shader.
-- **The browser pane:** Chrome 156, too old for HTML-in-canvas. When it's hidden, rAF drops to 3–15 fps, so no timing measured there means anything. Prefer headless captures; for effects the pane can't show, ask the user to look in their own browser (Brave).
-- **X clips:** often variable frame rate (resample), H.264 with 8×8 blocks and chroma subsampling. Alternating column colours at an odd pitch are subsampling, not design. Low-contrast detail is blocky: fit edges over many columns, not one pixel. Colour samples: use the brightest ~5% of a surface's cells, or average a 3×3 patch at refitted centres.
+- **Paper shaders:** `ShaderMount` mounts asynchronously, so uniforms pushed before it mounts are lost; keep it mounted from the first moment it's needed. A screen-blended shader layer should output opaque colour (alpha 1).
+- **Windows, ANGLE and heavy shaders:** a big custom shader can take minutes to link on Direct3D 11 and freeze the whole app. Probe headless first. Headless Edge records on D3D11 too: use `RECORD_ANGLE=vulkan` for a heavy shader.
+- **Node edit scripts on Windows:** files have CRLF line endings; normalise before matching and write back the way they came. Check every anchor before writing anything. Avoid backslash escapes inside shell heredocs; write the script to a file instead.
+
+**Capture and browser**
+- **The browser pane** is Chrome 156 (too old for HTML-in-canvas), and when it's hidden rAF drops to 3–15 fps, so no timing measured there means anything. Prefer headless captures; for effects the pane can't show, ask the user to look in their own browser.
 - **Recordings repeat frames:** a one-frame offset against the clip isn't a difference on its own.
-- **Worktrees:** a hook blocks edits to the main folder from a worktree, so follow README.md's git route. Turbopack refuses the worktree's junctioned `node_modules`, so the Next app runs only from the main folder, and it shows your edits only after you've fast-forwarded master.
-- **Node edit scripts on Windows:** files have CRLF line endings; normalise before matching (`s.replace(/\r\n/g, "\n")`) and write back the way they came. Check every anchor before writing anything, or a missing one half-applies the edit across files. Avoid backslash escapes inside shell heredocs (they get mangled); write the script to a file instead.
-- **Exports and publishing:** build the export and publish it from the main folder, by full path, after fast-forwarding master. `showcase/export/` is kept out of git, so an export built in a worktree is lost when the worktree is cleaned up.
+- **Worktrees:** the Next app shows your edits only after they're in `master` (README.md, "Where you work").
 
-## Shared files
-These are used by every piece. The main thread owns them for now (see README.md). Change them only as below, through the main thread, in a commit of their own. (The one exception: add your own piece's row to `showcase/export/README.md` yourself.)
-
-| File | What it is | What depends on it | Changing it safely |
-|---|---|---|---|
-| `package.json` and the lockfile | Dependencies (pinned versions) and the npm commands | Every piece, every script, the export (it reads versions for the sheet) | Add, don't bump: pin new packages exactly. A version bump can change every piece's look; re-export and re-check any piece it touches. Keep script names stable; other briefs cite them. |
-| `app/globals.css` | Tailwind v4 theme: shadcn tokens, then existing pieces' `--<piece>-*` tokens, each in its own commented block (new pieces use their own CSS file) | Every piece's colours; the export compiles it for each piece | Existing pieces' blocks only: edit only your piece's block. Never rename a token another piece uses. |
-| `components/ui/` | shadcn components | Ordinary UI around pieces (the deck's controls, the lab pages) | Install with the shadcn CLI; don't hand-edit. A change here changes every page using it. |
-| `.claude/launch.json` | Dev-server configs: next-dev (3000), next-dev-libraries (3010), piece-slot-1 to 6 (3040–3090) | Each thread's preview | Add a config with its own port; don't change another thread's. Several `next dev` servers share the folder thanks to per-port build dirs in `next.config.ts`. |
-| `next.config.ts` | Next config, including a build dir per port | Every dev server | Keep the per-port build dirs, or two servers corrupt each other's builds. |
-| `tsconfig.json`, `AGENTS.md` | TypeScript config; the Next 16 warning that `next dev` re-adds | Everything | Leave alone. |
-| `scripts/` | The tools above | Every piece's study, check, gate and export | See [scripts/README.md](../../scripts/README.md): keep flags and outputs stable, test against an existing piece before committing. |
-| `showcase/export/README.md` | The table of every exported artifact and what the export can't handle | The user, the main thread | Add rows; never edit another piece's row except to mark it superseded. |
+**Measuring**
+- **X clips** are H.264 with 8×8 blocks and chroma subsampling. Alternating column colours at an odd pitch are subsampling, not design. Low-contrast detail is blocky: fit edges over many columns, not one pixel.
+- **Low-contrast edges don't track.** Write "not measured" rather than an estimate (an eyeballed "~10 px press sink" didn't exist).
+- **Samples land between marks** on dot, LED and cell fields: sample at the centres of marks, or take each tone's brightest ~5% of cells. The brightest single pixels are compression ringing.
+- **Layouts move:** re-find the element in each frame before sampling.
+- **Count grids at full resolution:** on scaled frames the deck's LED grid came out 122 × 10 instead of ~178 × 16. Give a grid as columns × rows, plus pitch and offset.
+- **Estimated colours run saturated and bright.** Sample, or say "estimated".
+- **Describe what's on screen,** not the algorithm you imagine behind it (the terrain's "band" was a ring).

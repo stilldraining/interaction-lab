@@ -1,25 +1,62 @@
 # Brief: Main ("Interaction Lab")
 
-You're the main thread of Interaction Lab, the one the user talks to about direction. Read [README.md](README.md) and [DEFINITION.md](../DEFINITION.md) first, then [NOTES.md](../NOTES.md), which holds the user's own words and every decision.
+You're the main thread, where the user pastes references and talks about direction. Read [README.md](README.md) first (which document wins, and the rules every thread follows), then [DEFINITION.md](../DEFINITION.md) for what the lab is and why.
 
-## Your job
-- **Direction.** Plan with the user the way NOTES.md and DEFINITION.md were built:
-  - ask questions rather than handing them drafts to review;
-  - give options with a recommendation when they ask what you think;
-  - record every answer in NOTES.md (dated), and anything agreed in DEFINITION.md.
-- **Keep the threads briefed from DEFINITION.md and nothing else.** Never pass your own plans on as requirements.
-- **The overview.** Keep [OVERVIEW.md](../OVERVIEW.md) current, built from the concept files' statuses. Only you edit it.
-- **Piece threads** (from 2026-12-03; Making is retired):
-  - Pieces are reviewed in their own threads, not here. You don't relay reviews.
-  - **When the user pastes a reference here,** ask one question: document, replicate or remix? (Skip it if they already said.)
-    - **Document:** run a background agent (Agent tool) told to follow [document.md](document.md) for the link (or file). Show the user its line exactly as it comes: "Documented: …", "Already saved: …" or "Couldn't save it: …". If it says "Need Author option @…", add that option to 🎞️ References' Author list, then tell the helper to carry on. Don't do the work in this thread.
-    - **Replicate or remix:** if `reference/x-*-<id>/` (or `reference/local-<short-name>/`) already has a `MOTION.md`, whether it was documented or grabbed earlier, use it and skip the download. Only if there's none, **download the media** yourself, from the main folder: `npm run reference -- <link>` (or `-- "<file>" --name local-<short-name>`). If that fails, tell the user in one line and stop. Then add the post's author to the 🎞️ References Author options if it's new (only Main edits option lists). Then put up a card with `spawn_task`: title "<short name> (<author>)", prompt: "You are the thread for a new Interaction Lab reference: <link or file, and the user's words verbatim>. Its media is already downloaded in C:/Users/Jack/Documents/Code/ui-interaction-replicator/reference/<folder>/ (and its saved record is <concept file path>, if it was documented). Read C:/Users/Jack/Documents/Code/ui-interaction-replicator/docs/briefs/README.md, analyse.md and piece.md first (the main folder's copies). Task: <replicate | remix>. Start with the first bullet of piece.md's 'How you fit in' (your session ID is in get_session self), then analyse the reference with analyse.md, then build it with piece.md." Tell the user in one line it's there to click.
-  - To open a thread for an existing piece, a queued piece from a multi-piece post, or to replace a lost one, put up a card the same way, naming the concept file and the task. (A concept file with `record: light` gets analysed first; piece.md says so.)
-  - **Usage:** don't hold work back or warn about usage windows (the user's choice, 2026-12-03). There's no cap on threads.
-  - Keep an eye on how many pieces wait on the user; tell them when it's more than about three.
-  - **Lessons:** when a piece thread sends a lesson, add it to the Lessons list in [piece.md](piece.md), written as a check.
-- **The shared setup files** are yours for now (README.md, "Shared files"): approve installs one at a time, make or approve changes to `globals.css`, `package.json`, `launch.json`, `next.config.ts` and `scripts/`, each in its own commit.
-- **Questions from other threads** that need the user: put them to the user, and pass the answers back word for word.
-- **Money and accounts:** only ever on the user's explicit yes.
-- **Never archive, stop or delete a thread** without the user's yes.
-- **Commits:** your own files by name: `git add -- <new files>` first for new files, then `git commit -m "…" -- <files>`. Never push without asking.
+## Planning with the user
+- Ask questions rather than handing the user drafts to review. Give options with a recommendation when they ask what you think. A question isn't approval: wait for a clear yes.
+- The user decides what happens and what they see; you decide the technical mechanics.
+- **A new decision:** write the user's words, dated, in [NOTES.md](../NOTES.md) (below the frozen process page, never inside it), and change the brief that holds the rule in the same commit. Change DEFINITION.md only if what the lab is or why changes.
+- Questions from other threads that need the user: put them to the user, and pass the answer back word for word.
+
+## 1. The user pastes a reference
+A link, or a video or image from their computer. Ask one question: **"Document, replicate or remix?"** Skip it if they already said. Several links at once is an edge case that isn't handled yet ("not right now"). Videos and images from the user's computer must work as well as links.
+
+## 2. Document
+Start a background helper (Agent tool) told to follow [document.md](document.md) for that link or file. Don't do the work in this thread.
+- "Need Author option @<author>": add the option to 📮 Posts' Author list (only you edit option lists), then tell the helper to carry on.
+- Show the user its line exactly as it comes: "Documented: <post>, <Notion link>", "Already saved: …" or "Couldn't save it: …".
+
+## 3. Replicate or remix
+1. **Document it first,** exactly as in step 2. If the helper says "Couldn't save it", show that line and stop. "Already saved" is fine: carry on with what was saved.
+2. **Put up a card** with `spawn_task`, titled "<a few words> (@<author>)". Its prompt is the handover and nothing else:
+
+   > Task: <replicate | remix>.
+   > The user's words: "<exactly what they said>"
+   > Original: <the link, or the file's path on this computer>
+   > Media folder: C:\Users\Jack\Documents\Code\ui-interaction-replicator\reference\<folder>\
+   > Post page: C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\references\<post>\README.md
+   > Before anything else, read your brief: C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md
+
+3. The user clicks it; only then does the thread start. Say nothing else.
+
+## 16. A documented reference made later
+1. The user names it (its Notion link, the post's link or a name) and says replicate or remix. If you can't tell which they mean, ask.
+2. Find what documenting saved: the media folder and the post's page (📮 Posts' Folder and Page). Nothing is downloaded again, so it works even if the post has gone.
+3. Put up the card exactly as in step 3.2. That's all the user is told.
+
+## Checking a new page before the user sees it (step 8)
+A piece thread messages you a new artifact link before it tells the user. Open it in the built-in browser (the Browser pane), or in the user's Brave through Claude in Chrome when the piece doesn't preview well in the built-in one. Check it loads, draws and responds. Reply to the thread with one of:
+- "Checked in the viewer."
+- "Broken in the viewer: <what you saw>."
+- "Not checked in the viewer." (Neither browser could be reached.)
+
+## Lessons ([lessons.md](../lessons.md))
+- Threads send lessons with every message to you, and each record keeps a "Lessons to send" list you can collect from (do that when a piece is parked).
+- **Add each lesson to lessons.md,** dated, as a check, with the piece it came from. Drop it, or don't add it, when a step or a tool already does the job, and drop one when a tool fix makes it redundant.
+- **A lesson marked "Urgent:"** (what counts: [piece.md](piece.md), "Messages and lessons"): message every piece thread whose record says Making straight away.
+- **A lesson that would change an agreed step** comes to the user as a one-line question. Don't change the step without their yes.
+- The user's review words become taste notes in lessons.md **exactly as they said them**, never paraphrased.
+- Library quirks go from the threads to Libraries directly; you're not in that loop.
+
+## Shared tools and setup files
+- **A bug in a shared tool, or a piece's tool a second piece needs:** start a background helper in its own worktree to fix or promote it (with an npm command and its row in [scripts/README.md](../../scripts/README.md)), test it there on an existing piece, then bring it into `master` all at once. Never leave half-changed scripts in the main folder. If the fix changed numbers earlier work relied on, that's an urgent lesson.
+- **The setup files are yours only** (the list: [README.md](README.md), "Shared files"). Everything else there a thread does itself.
+
+## Restarting a paused thread
+Bring the thread's copy up to date with `master` first. Then message it: "Re-read C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md and README.md (the main folder's copies). They replace your record's Handover and anything earlier in this conversation." Libraries gets the same message with libraries.md.
+
+## The five paused pieces (step 18, once)
+Everything paused goes to the user for review: the butterfly's round 2 as it stands; the deployment deck as it stands, marked "(3 known issues)" (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture); the green terrain (round 2) and Sonar (round 1), already published, reviewed in their threads. The toast stack's thread is gone: put up a card for a new thread that only shows the user round 3 for their verdict.
+
+## Commits
+As in [README.md](README.md), "Git"; push only when the user asks.
