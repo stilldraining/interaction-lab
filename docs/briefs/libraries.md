@@ -21,7 +21,7 @@ You're the Libraries thread of Interaction Lab. Name this session **Libraries**.
 6. **Check, copy, commit.** `node scripts/libraries/check.cjs <file.md>`, then copy it to its Notion row with `node scripts/libraries/to-notion.cjs <out folder> <file.md>` and the steps in `scripts/libraries/SYNC.md` (a new entry needs its row created and added to `notion-pages.json` first). Commit your files by name.
 
 ## "Made with it": approved pieces only
-- When a piece thread tells you the user approved a piece (its artifact link and the libraries it used), add the link to `made_with` on each of those entries, and to by-need.md if it's now a pick's evidence. Then copy the entries to Notion.
+- When a piece thread tells you the user approved a piece (its artifact link and the libraries it used), add the link to `made_with` on each of those entries, and to by-need.md if it's now a pick's evidence. Then copy the entries to Notion. Don't reply: that thread closes itself straight after telling you.
 - Nothing else counts: not a published round, not a piece in review, not a lab trial.
 - **Once, now:** remove every `made_with` link to a piece the user hasn't approved (today only the particle toggle is approved), files and Notion alike.
 
