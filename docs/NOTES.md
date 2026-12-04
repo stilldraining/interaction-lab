@@ -654,3 +654,5 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 # Decisions after the freeze
 
 *Dated decisions made after the process page was frozen go here, and into the brief that holds the rule, in the same commit.*
+
+- **Libraries skips the remocn trial for now** (2026-12-04). Libraries proposed trying remocn (and remotionui) to render pieces straight to MP4. Claude recommended skipping it: `npm run record` already renders a piece frame by frame on a frozen clock to an MP4 X accepts, and Remotion only helps for pieces written as Remotion compositions. Asked whether Libraries should do its two small leftovers, skip remocn and wait for requests, you said: "Yes." No brief changes: it's a one-off direction, and requests already come first in libraries.md.
