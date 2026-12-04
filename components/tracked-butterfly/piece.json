@@ -8,9 +8,12 @@
   ],
   "how": [
     "Canvas 2D on a fixed cell grid (7 × 9.45 px at the clip's size). The wing's shape and every cell's colour are sampled from the clip's own rest frame; each frame the butterfly is moved, folded and lifted, then re-sampled onto the grid, so its edges step cell by cell as in the clip. Cells are a bright core in a dim block with a blurred glow pass.",
-    "Measured from the clip at 60 fps: the flap's width curve and its irregular gaps, the pause after a wave, the wave's speed and colour bands, the drift toward the pointer, and the HUD's sizes and greys. The clip's maker says WebGL; with a few thousand flat cells and no per-pixel effect, Canvas 2D gets the same look. Laid out in the clip's 1080 px and scaled to fit; the HUD's coordinates read in those pixels."
+    "Measured from the clip at 60 fps: the flap's width curve and its irregular gaps, the pause after a wave, the wave's speed and colour bands, the drift toward the pointer, and the HUD's sizes and greys. The clip's maker says WebGL; with a few thousand flat cells and no per-pixel effect, Canvas 2D gets the same look. Laid out in the clip's 1080 px and scaled to fit; the HUD's coordinates read in those pixels.",
+    "Still different from the original: the last side-by-side check found seven things visible at normal speed. Each was adjusted afterwards, but the adjustments haven't been checked against the clip again. The extra tracking lines on the scan half ended in the wrong places. The wings lit up a few frames early and greyer as they folded, and the hindwing barely paled. The first click's ring on the scan half was thinner and patchier. The band crossing the rendered wing left a faint dark wake. The click flashes were pinker and shorter than the original's pink-white. The third click's ring lost its magenta core as it reached the scan half. The scan half sat a little brighter at rest. Smaller differences, only visible frame by frame: flaps 2–4 run a few frames off, the drift toward the pointer is a little shorter, and the antennae sway slightly less."
   ],
-  "libraryNotes": { "react": "" },
+  "libraryNotes": {
+    "react": ""
+  },
   "reference": {
     "url": "https://x.com/Navedux/status/2119808000768741439",
     "author": "@Navedux"

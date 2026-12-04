@@ -160,6 +160,35 @@ No audio track.
 - **Changes (feel):** the creature, the palettes of both halves, the cell shapes, the HUD style and texts, the ripple colours and speed, the flap timing.
 
 ## What we made from it
+### Round 2 (2026-12-04): published as it stands
+
+Round 2 was built to the study above (the clip's frames at 60 fps, the blind table and the merged list), then checked by four side-by-side reviews. Each found differences, and each round of fixes was measured on the clip's frames before the next review. Then, per Main's note, it was published as it stands with no further checks.
+
+**Verdict log**
+- Review 1 (2026-12-03): not good enough. 12 differences: the fold stayed blue, the scan's waves were flat stripes, the cells were hazy (they sat half a pixel off the clip's grid), the right-wing pings were the wrong shape, and more.
+- Review 2: not good enough. The waves popped on too big and blocky, there were no white highlights, the fold had no glints, and the scan was too sparse.
+- Review 3: not good enough. The scan ring's pink was too weak, the rendered band was too pink, the clip's small flap when the pointer leaves was missing, the scan's lines ran on past their points, and the scan was too bright.
+- Review 4: not good enough. Seven things visible at normal speed (below); fixed afterwards, not re-checked.
+- Reviews 2–4 contradicted earlier ones three times (wave start size, scan brightness, fold whiteness, the upstroke's speed). Each was settled by measuring the clip's frames and set between the two.
+
+**Still different (known issues, 7):** the last review found these visible at normal speed. Each was adjusted afterwards (4630ce2 and the commit after it), but not re-checked:
+1. the extra tracking lines on the scan half ended in the wrong places (now drawn from unmarked points at the wing's edge);
+2. the fold lit up early and greyer, and the hindwing barely paled (now lags ~5 frames and pales both wings);
+3. wave 1's ring on the scan was thinner and patchier (widened);
+4. a faint dark wake behind the band on the rendered wing (shortened, dimmed less);
+5. click flashes pinker and shorter than the clip's pink-white (now pink-white for ~0.25 s, building over ~6 frames);
+6. wave 3 lost its magenta core entering the scan (pink window moved with the accelerating front);
+7. the scan half a little bright at rest (dimmed).
+
+Frame-only: flaps 2–4 a few frames off, the drift ~8–10 px short, the antennae sway slightly less.
+
+**Measured and built in round 2** (beyond the Handover's list): cells pixel-aligned to the clip's grid (cores on pixels 7k + 3 and 7k + 4); every rendered cell's colour sampled from the rest frame (`npm run butterfly:mask` now writes `colour` too); the flap's width curve with irregular gaps (deepest folds f38, 108, 182, 254, 685) and the pause ~1.5 s after a wave's front leaves the wing; a shallow flap when the pointer leaves; the hindwings narrowing less than the forewings; the wave's front at 60 + 370t + 20t² px, pink only in its first ~0.4 s on the scan; the drift at 0.13 × with a 22-frame lag.
+
+**Lessons to send**
+- Reviewers contradicted each other three times; measuring the clip settled each one (lesson 8 held). The near-white counts on shrunk sheets and at full size pointed opposite ways, because the clip's glow spreads over whole cells.
+- A cell grid drawn half a pixel off doubles the haze: check one cell's pixels against the clip before tuning colours.
+- A capture script that starts the piece's clock on the clip's frame 1 (and replays its pointer path) made every comparison frame-exact; `frames:piece` runs 0.8 s before its first frame.
+
 ### Handover (Making, 2026-12-03)
 
 > **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built and went through four review gates after this Handover was written (2a54705, a613713, d62c463, 4630ce2 "gate 4 fixes"); it has not been exported. The thread was paused there. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact for the user's review (round 1 stays as it is); no more gates. Steps 1–11 below are done or dropped. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
