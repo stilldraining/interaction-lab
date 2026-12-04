@@ -6,6 +6,7 @@ media: reference/x-<author>-<id>/
 notion:                                   # the 📮 Posts row's link
 ---
 
+<!-- For a file from the user's computer, the title is "# <a few words> (local file)". -->
 # @<author>: <a few words for the post>
 
 > <The post's text, word for word from post.json.>

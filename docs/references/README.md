@@ -16,12 +16,12 @@ docs/references/
 ```
 
 - **Folder names.** The grabber names an X post's media folder `reference/x-<author>-<post id>/`: lowercase, anything that isn't a letter or digit turned into a hyphen (@disarto_max → `x-disarto-max-<id>`). The post's folder here, `<post>`, is the same name without `x-`. A file from the user's computer uses `local-<short-name>` in both places, and has no author.
-- **A piece's record is named after its code folder:** `<piece>.md` for `components/<piece>/`. That's how the export finds it.
+- **A new piece's record is named after its code folder:** `<piece>.md` for `components/<piece>/`. That's how the export finds it. Older records keep their names (`tracked-pixel-butterfly.md`, `ascii-threat-map-hero.md`, `pixel-day-night-toggle.md`); the `record` field in the piece's `piece.json` links them.
 - **The media stays local.** Everything in `reference/<folder>/` is other people's work: kept out of git and out of anything published. The records point to it by path.
 - **Older files.** Records written before 2026-12-04 have older front matter (`concept:`, `slot:`, `looks:`, S/F marks). A piece thread that takes one over brings it to the template's shape. Two older piece files with status Documented (orange lattice, violet glyph web) are reused, not duplicated, if those pieces are made.
 
 ## The post's page
-[_template/post.md](_template/post.md): the link (or the file's path), the author, the post's text word for word, and the list of media. Its title, "@author: a few words", is also its Notion row's Name.
+[_template/post.md](_template/post.md): the link (or the file's path), the author, the post's text word for word, and the list of media. Its title, "@author: a few words" (or "<a few words> (local file)"), is also its Notion row's Name.
 
 ## A piece's record
 [_template/piece.md](_template/piece.md). Short. Front matter:
@@ -62,7 +62,7 @@ Two databases under Work in the Second Brain. The project's files are the master
 
 | Column | Holds |
 |---|---|
-| Name | "@author: a few words", the post page's title |
+| Name | "@author: a few words" (or "<a few words> (local file)"), the post page's title |
 | Post | The link (blank for a file from the user's computer) |
 | Author | The X handle with @ (an existing option; empty for a local file) |
 | Folder | The full path of the media folder, e.g. `C:\Users\Jack\Documents\Code\ui-interaction-replicator\reference\x-<author>-<id>` |

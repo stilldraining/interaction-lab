@@ -5,11 +5,11 @@ You're the main thread, where the user pastes references and talks about directi
 ## Planning with the user
 - Ask questions rather than handing the user drafts to review. Give options with a recommendation when they ask what you think. A question isn't approval: wait for a clear yes.
 - The user decides what happens and what they see; you decide the technical mechanics.
-- **A new decision:** write the user's words, dated, in [NOTES.md](../NOTES.md) (below the frozen process page, never inside it), and change the brief that holds the rule in the same commit. Change DEFINITION.md only if what the lab is or why changes.
+- **A new decision:** write the user's words, dated, in [NOTES.md](../NOTES.md), under "# Decisions after the freeze" (never inside the frozen process page), and change the brief that holds the rule in the same commit. Change DEFINITION.md only if what the lab is or why changes.
 - Questions from other threads that need the user: put them to the user, and pass the answer back word for word.
 
 ## 1. The user pastes a reference
-A link, or a video or image from their computer. Ask one question: **"Document, replicate or remix?"** Skip it if they already said. Several links at once is an edge case that isn't handled yet ("not right now"). Videos and images from the user's computer must work as well as links.
+A link, or a video or image from their computer. Ask one question: **"Document, replicate or remix?"** Skip it if they already said. Several links at once is an edge case ("not right now"): take them one at a time, asking about each. Videos and images from the user's computer must work as well as links.
 
 ## 2. Document
 Start a background helper (Agent tool) told to follow [document.md](document.md) for that link or file. Don't do the work in this thread.
@@ -17,8 +17,8 @@ Start a background helper (Agent tool) told to follow [document.md](document.md)
 - Show the user its line exactly as it comes: "Documented: <post>, <Notion link>", "Already saved: …" or "Couldn't save it: …".
 
 ## 3. Replicate or remix
-1. **Document it first,** exactly as in step 2. If the helper says "Couldn't save it", show that line and stop. "Already saved" is fine: carry on with what was saved.
-2. **Put up a card** with `spawn_task`, titled "<a few words> (@<author>)". Its prompt is the handover and nothing else:
+1. **Document it first,** exactly as in step 2. If the helper says "Couldn't save it", show that line and stop. "Already saved" is fine: carry on with what was saved (where the media folder and page come from: step 16.2).
+2. **Put up a card** with `spawn_task`, titled "<a few words> (@<author>)", or "<a few words> (local file)" for a file from the user's computer. Its prompt is the handover and nothing else:
 
    > Task: <replicate | remix>.
    > The user's words: "<exactly what they said>"
@@ -53,10 +53,18 @@ A piece thread messages you a new artifact link before it tells the user. Open i
 - **The setup files are yours only** (the list: [README.md](README.md), "Shared files"). Everything else there a thread does itself.
 
 ## Restarting a paused thread
-Bring the thread's copy up to date with `master` first. Then message it: "Re-read C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md and README.md (the main folder's copies). They replace your record's Handover and anything earlier in this conversation." Libraries gets the same message with libraries.md.
+Bring the thread's copy up to date with `master` first. Then message it: "Re-read C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md and C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\README.md (the main folder's copies). They replace your record's Handover and anything earlier in this conversation, except the dated 'Superseded' line at the top of your Handover: it says your next step." Libraries gets the same message with C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\libraries.md instead of piece.md.
 
 ## The five paused pieces (step 18, once)
-Everything paused goes to the user for review: the butterfly's round 2 as it stands; the deployment deck as it stands, marked "(3 known issues)" (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture); the green terrain (round 2) and Sonar (round 1), already published, reviewed in their threads. The toast stack's thread is gone: put up a card for a new thread that only shows the user round 3 for their verdict.
+Everything paused goes to the user for review:
+- **Butterfly:** round 2, published as it stands.
+- **Deployment deck:** published as it stands, marked "(3 known issues)" (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture), or "(2 known issues)" if the thread finds that commit 5fa34d4 fixed the early reset.
+- **Green terrain** (round 2) and **Sonar** (round 1): already published. In the restart message, also tell each to send the user the step 9 message again and add " · in review" to its title.
+- **Toast stack:** its thread is gone. Put up a card titled "Task toast stack (review)", whose prompt is exactly:
+
+  > Task: review only. Piece: task-toast-stack, round 3 (https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY), already published.
+  > Record: C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\references\a1x45h-2125954480701329717\task-toast-stack.md
+  > Before anything else, read your brief: C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md
 
 ## Commits
 As in [README.md](README.md), "Git"; push only when the user asks.

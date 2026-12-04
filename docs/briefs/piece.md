@@ -12,7 +12,9 @@ Main's card handed you: the task (replicate or remix), the user's words exactly,
 4. The quality bar is the particle toggle (`components/particle-toggle/`, https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR).
 5. Name this session after the post's piece (`set_session_title`), e.g. "Task toast stack".
 
-**Restarted or picking up a paused piece?** Your record's Handover says where you were. This brief beats the Handover and anything earlier in your conversation.
+**Restarted or picking up a paused piece?** Your record's Handover says where you were. This brief beats the Handover and anything earlier in your conversation, except a dated "Superseded" line from Main at the top of the Handover: do what it says first. "Publish as it stands" means: write the known issues down (step 7, "Before publishing"), export (step 6.1), then steps 8–10, with no reviewer checks.
+
+**Task "review only"** (a card for a piece that's already published): put your session ID in the record's `thread:` (below, step 3), then start at step 9 with the round the card names.
 
 ## What's yours
 For each piece (`<piece>` is its folder name, e.g. `task-toast-stack`): its record `docs/references/<post>/<piece>.md`, its code `app/<piece>/` and `components/<piece>/`, its styles, its tools `tools/<piece>/`, its captures, and its Notion row. The post's page belongs to documenting; add to it only if something about the post is wrong. Never edit another piece's files.
@@ -22,10 +24,10 @@ For each piece (`<piece>` is its folder name, e.g. `task-toast-stack`): its reco
 ## 1. Which pieces to make
 A **piece** is one thing someone could make and use on its own: a component, a control, a scene. A moment inside a piece stays in it (a1x45h's Done squeeze belongs to the toast stack); three different clips are three pieces; one piece shown in several colourways is one piece.
 
-If the post has several pieces, ask the user which to make, one line each, unless the card already says. **You make the chosen pieces one after another,** each through steps 2–10 and reviewed on its own; start the next one once the previous one is with the user for review.
+If the post has several pieces, ask the user which to make, one line each, unless the card already says. **Step 2 is done once, for all the chosen pieces' videos,** with stretches for every chosen piece. **Then you make the chosen pieces one after another,** each through steps 3–10 and reviewed on its own; start the next one once the previous one is with the user for review.
 
 ## 2. Get the media ready
-*Image only (no video):* there are no frames or sheets. Look at the image itself; the only stretch is the resting state. Go to step 3.
+*Image only (no video):* there are no frames or sheets. Look at the image itself; the only stretch is the resting state. Go to step 3. At step 6 the check compares one still capture of the piece at rest (`frames:piece` with one frame) with the image; no sheets.
 
 1. **Capture every frame** of each video of the chosen pieces: the whole clip, full size, PNG, at a steady rate at the clip's real frame rate. From the main folder: `npm run reference -- --complete --name <folder> --media <N|all>` (or `npm run frames:ref -- <folder> --media <N>`). The frames go to `reference/<folder>/frames/media-N/`, with `frames.json` (the rate and how it was found).
 2. **Note whether the clip has sound** (`frames.json` says so). Frames don't capture it.
@@ -46,7 +48,7 @@ If the post has several pieces, ask the user which to make, one line each, unles
 ## 3. Understand the reference
 Don't watch the clip again: merge the helpers' notes into one timeline, then **measure**. This is the one place measuring happens: timings, sizes and colours by scripts, not by eye (`npm run analyse`, `edge-track.mjs`, `sample-colours.mjs`, `coverage.mjs`, the `measure:*` commands; see [scripts/README.md](../../scripts/README.md)). One fresh helper re-checks the key numbers.
 
-**Create the piece's record** `docs/references/<post>/<piece>.md` from [_template/piece.md](../references/_template/piece.md), status **Making**, and its Notion row (linked to the post's row; [docs/references/README.md](../references/README.md), "Notion"). If a file for this piece already exists, take it over ([docs/references/README.md](../references/README.md), "Layout", older files). Keep it short. It holds:
+**Create the piece's record** `docs/references/<post>/<piece>.md` from [_template/piece.md](../references/_template/piece.md), status **Making**, and its Notion row (linked to the post's row; [docs/references/README.md](../references/README.md), "Notion"). If a file for this piece already exists, take it over ([docs/references/README.md](../references/README.md), "Layout", older files). Put your session ID in `thread:` (find it with the session tools, e.g. `list_sessions` or `get_session`, matched on your own title). Commit the record and bring it into `master` straight away ([README.md](README.md), "Git"), and do the same after every status change, so Main and Libraries can see it. Keep the record short. It holds:
 - what it is (one line) and what it's like to watch; what makes it good; what a viewer notices first;
 - what happens and when; how it moves (the feel in words, plus measured timings);
 - what it's made of; what it's drawn with; the layout and the working size;
@@ -66,10 +68,10 @@ Every value is marked **measured, estimated or invented**. No "structure or feel
 3. **The recipe is a starting point,** not a decision. If it can't reach the look, change it and record why.
 4. **Comparisons are rare and small:** only when the look is the whole point, a library's own demo really rivals the reference, and that kind of look hasn't been compared before. Then at most 2–3 candidates plus ours, judged on step 3's stretches, rest and hover included.
 5. **For a remix, choose the new feel now,** before building: bold enough to be its own thing, drawn from the reference library and the user's taste (lessons.md, "Taste", and NOTES.md, "Your taste, from feedback on the pieces we built"). A direction from the user wins.
-6. If a part needs a library learned or compared, ask Libraries and wait for its answer.
+6. If a part needs a library learned or compared, ask Libraries, giving your session ID, and wait for its answer.
 7. **Write down the decisions you make on your own:** the working size, brand stand-ins, made-up behaviour for what the clip doesn't show, whether to compare, and copying the clip's own layout versus a lookalike.
 
-**What the user is told at steps 3–4:** nothing, normally. One line if a library costs money or needs an account, and wait for their yes. For a remix, one line naming the feel before building starts, **only when they ask**.
+**What the user is told at steps 3–4:** nothing, normally. One line if a piece is waiting on Libraries ("<Piece> is waiting on Libraries: <what for>."). One line if a library costs money or needs an account, and wait for their yes. For a remix, one line naming the feel before building starts, **only when they ask**.
 
 ## 5. Build it
 - **Build to step 3's list.** Every measured value goes into the piece, marked measured, estimated or invented. Every state on the list gets built (rest, hover, press, things that follow the pointer), and so does any made-up behaviour.
@@ -101,9 +103,9 @@ Step 6 gathers the evidence and makes one round of fixes. Step 7 gives the only 
 Helpers in batches only when there are too many sheets for one reviewer; they report must-fix items only.
 
 ## 7. The independent reviewer's verdict: at most two checks
-- **Check 1:** a fresh reviewer subagent gets the step 6 views of the exported round page for every stretch on step 3's list (rest and hover included, boosted copies of dark areas), step 3's key values, the tolerances and the three kinds. It returns the must-fix items (stretch, frames, what), the "worth a look" list and the frame-only list.
-- **No must-fix:** go to step 8.
-- **Must-fix items:** fix them, export again, then **check 2**: a fresh reviewer gets the same evidence plus check 1's list. It only confirms that list, looks for anything that got worse, and for new must-fix items.
+- **Check 1:** film the round page as last exported again and remake the views (6.2–6.3). A fresh reviewer subagent gets those views for every stretch on step 3's list (rest and hover included, boosted copies of dark areas), step 3's key values, the tolerances and the three kinds. It returns the must-fix items (stretch, frames, what), the "worth a look" list and the frame-only list.
+- **No must-fix:** write down what's still different (below), then go to step 8.
+- **Must-fix items:** fix them, export again, film and remake the views (6.2–6.3), then **check 2**: a fresh reviewer gets the new views plus check 1's list. It only confirms that list, looks for anything that got worse, and for new must-fix items.
 - **After check 2 the piece goes to the user, whatever the result,** with what's still different written down. No re-check after a pass for polish.
 - **Before publishing, write down what's still different** (the open must-fix items and the "worth a look" list) in the record, and as the last paragraph of `how` in `piece.json`, starting "Still different from the original:"; that puts it at the bottom of the artifact page. Commit and export once more: only the sheet's text changes, so the piece is still the one the reviewer checked.
 - Log each check's verdict in the record's verdict log. The user is the real check.
@@ -113,7 +115,10 @@ Helpers in batches only when there are too many sheets for one reviewer; they re
 1. **Publish exactly the page the reviewer checked:** the folder the export printed (`showcase/rounds/<piece>/round-<N>/` in your copy), as a **new** artifact with `publish_files`, titled as the export printed ("<Piece> (round N)"). Confirm the published `index.html`'s sha256 matches what the export printed. Every publish is a new artifact; nothing is ever republished. Artifacts start private.
 2. `npm run round -- published <piece> <artifact link>`: it adds the link to the record's `made:` line, the one home for the piece's links. Mirror the record's links to the Notion row's Made, and commit the record.
 3. **Message Main the link** to check in the viewer ([main.md](main.md), "Checking a new page"), and wait for its reply.
-4. **If publishing fails, or Main says "Broken in the viewer":** tell the user one line, "Couldn't publish <piece>: <reason>", and go back to step 5. A published round still counts as a round; the numbers only go up.
+4. **If publishing fails:** tell the user one line, "Couldn't publish <piece>: <reason>", and go back to step 5.
+5. **If Main says "Broken in the viewer":** the user isn't told. Go back to step 5, fix it, and publish a new round. If Main reports the same page broken twice, stop and tell Main (Main looks); still nothing to the user.
+
+A published round still counts as a round; the numbers only go up.
 
 Not done here: the MP4 for X. What can't be published yet: [DEFINITION.md](../DEFINITION.md), "Known limits", and [scripts/README.md](../../scripts/README.md), "What the export can't handle yet".
 
@@ -123,7 +128,7 @@ Not done here: the MP4 for X. What can't be published yet: [DEFINITION.md](../DE
    - the artifact link;
    - the original post's link (or the file's location).
 
-   If the two-check limit handed it over with must-fix items still open, add the count: "The replication is ready for human review (2 known issues)". If Main replied "Not checked in the viewer", add that too: "(not checked in the viewer)", or "(2 known issues, not checked in the viewer)".
+   If it's handed over with must-fix items still open (the two-check limit, or a paused piece published as it stands), add the count: "The replication is ready for human review (2 known issues)". If Main replied "Not checked in the viewer", add that too: "(not checked in the viewer)", or "(2 known issues, not checked in the viewer)".
 2. Add " · in review" to the end of this session's title (`set_session_title`).
 3. Status **In review** in the record and Notion. Handover: "In review, round N, waiting for the user".
 4. **Message Main the details:** what's still different, the reviewer's verdicts, the lessons you used, and any new lessons. The same details go in the record, not to the user.
@@ -137,29 +142,30 @@ Not done here: the MP4 for X. What can't be published yet: [DEFINITION.md](../DE
 2. Status **Replicated** or **Remixed** in the record and Notion; remove " · in review" from the title.
 3. Mark the approved code: `npm run approve -- <piece>`.
 4. Save all your work into the main project: commit, then bring it into `master`.
-5. Tell Libraries the piece's artifact link and the libraries it used ("made with it" counts approved pieces only). Send Main any lessons from this round.
-6. Delete the frames to save space, **but only when no other piece from the same post is still being made**: `reference/<folder>/frames/`, the images in `reference/<folder>/sheets/` (keep `stretches.json` and `views.json`), `reference/<folder>/notes/` and `reference/<folder>/captures/<piece>/`. Never `source/`, `post.json`, `MOTION.md` or the overview sheets: the original videos stay.
+5. Tell Libraries the piece's artifact link and the libraries it used ("made with it" counts approved pieces only). Send Main any lessons from this round, with the user's review words exactly (for lessons.md, "Taste").
+6. Delete the frames to save space, **but only when nothing else from this post is still being made here** (another chosen piece, or a "change X" version): `reference/<folder>/frames/` and the images in `reference/<folder>/sheets/` (keep `stretches.json` and `views.json`). Keep everything else: the helpers' notes, `source/`, `post.json`, `MOTION.md`, the overview sheets; the original videos stay.
 7. **The piece is locked:** its approved page is never republished, its approved code is tagged, and any change goes in its own new version.
 8. Handover: "Approved and locked, round N". The user is told nothing more.
 
-**"Good, but change X":** this round is approved and locked (all of the above), and X is made as a new version beside it: a new folder `components/<piece>-v2/` with its own route, `piece.json`, record (`docs/references/<post>/<piece>-v2.md`) and Notion row, through steps 5–10 as its own rounds.
+**"Good, but change X":** this round is approved and locked (all of the above), and X is made as a new version beside it: a new folder `components/<piece>-v2/` with its own route, `piece.json`, record (`docs/references/<post>/<piece>-v2.md`) and Notion row, through steps 5–10 as its own rounds. The v2 record starts as a copy of the approved one, with X written in as the user's direction; the checks don't count X as a difference.
 
 **A direction on a replica** ("make it warmer"): do it as asked, and record it as the user's direction, not a difference to fix.
 
 **Not good enough:**
-1. Write the user's words exactly in the record, dated; status back to **Making** (record and Notion); remove " · in review"; the verdict log notes "reviewer yes, user no".
+1. Write the user's words exactly in the record, dated; status back to **Making** (record and Notion); remove " · in review"; the verdict log notes "User, round N: not good enough", beside what the last check said (for example "reviewer: no must-fix" or "handed over with 2 known issues").
 2. **The effort matches the words:**
    - something broken: fix it;
    - pointed words: a fresh look at those moments, plus rest and hover;
    - vague words: the full fresh study, two new helpers: one at normal speed for the feel, one part by part on enlarged frames.
 3. **Act only on must-fix items,** the user's words first. Re-measure, and correct the record in place, for the stretches the words point at.
 4. After a rejection the reviewer is **shown more, not made stricter.**
-5. Send Main what the earlier checks missed, as a lesson, before you rebuild.
+5. Send Main what the earlier checks missed, as a lesson, with the user's review words exactly (for lessons.md, "Taste"), before you rebuild.
 6. Rebuild, check (step 6), review (step 7: **the two-check limit resets each round**), publish a new round (never overwriting the rejected one) and tell the user as in step 9. The user is told nothing until the next round is ready.
 - **A remix rejected for its feel gets a new feel** (step 4.5), not a fix.
 - **The same complaint twice** means changing the technique, or asking Libraries to compare libraries for that part.
+- **Words about the artifact page itself** ("I don't like how we're presenting this") change the page, not the piece. How the page looks is still to be decided later.
 
-**Parked:** only when the user says a piece is parked. Status **Parked** in the record and Notion, the Handover says where it stands, and Main is told (it collects the record's lessons).
+**Parked:** only when the user says a piece is parked. Status **Parked** in the record and Notion, the Handover says where it stands, and Main is told (it collects the record's lessons). You stay open; a parked piece doesn't close you.
 
 ## Closing yourself
 Once nothing you were asked to make is still open (no other chosen piece of the post, no "change X" version):
