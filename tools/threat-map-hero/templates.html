@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=block">
+<style>body{margin:0;background:#000}</style></head><body><canvas id="piece" width="1500" height="120"></canvas>
+<script>
+// Geist Mono 400 at 11 px, each glyph centred (textAlign center, textBaseline middle) in a 30 px slot.
+// Captured by: npm run frames:piece -- tools/threat-map-hero/templates.html <dir> --frames 1 --fps 30 --viewport 1500x120 --scale 1
+const chars = "+\u00d7\u00b7@#$%&?[]{}<>/=;:!01()_.\"*^~,'-|23456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+document.fonts.load("400 11px 'Geist Mono'").then(() => {
+  const c = document.getElementById("piece").getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, 1500, 120); c.fillStyle = "#fff";
+  c.textAlign = "center"; c.textBaseline = "middle"; c.font = "400 11px 'Geist Mono'";
+  for (let k = 0; k < chars.length; k++) c.fillText(chars[k], 16 + (k % 48) * 30, 16 + Math.floor(k / 48) * 30);
+});
+</script></body></html>

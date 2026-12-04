@@ -78,13 +78,13 @@ None needed as ranges: the field is copied cell for cell from the clip, so every
 ## Exact text
 | Where | Text | Stand-in (brand names only) |
 |---|---|---|
-| Wordmark | Hypen | Vypex |
+| Wordmark | Hypen | Mypex |
 | Status | AI PENTEST AGENT / ALL AGENTS ONLINE | |
 | Code (rows 23–29, cols 6/10/14/18) | `def detect_threat(network):` / `for node in network:` / `if node.risk_score > 0.8:` / `flag(node)` / `isolate(node)` / `return "THREAT CONTAINED"` / `return "SYSTEM SECURE"` | |
-| Violet panel | // RECON · ATTACK SURFACE / Every exposure, / found first. / Hypen finds every system you expose to the internet, then / attacks it daily so you see it first. | Hypen → Vypex |
+| Violet panel | // RECON · ATTACK SURFACE / Every exposure, / found first. / Hypen finds every system you expose to the internet, then / attacks it daily so you see it first. | Hypen → Mypex |
 | Orange panel | // EXPLOIT · VERIFIED FINDINGS / Threats found. / Breaches stopped. / Agents map your attack surface, exploit what’s real and ship / the exact fix, before anyone else finds it. | |
-| Grey panel | // SECURITY · CONTINUOUS PENTEST / Attacked daily. / Fixed by morning. / Hypen’s AI agents attack every internet-facing system you / own, every day, and hand back verified fixes. | Hypen → Vypex |
-| Footer | RECON · EXPLOIT · VERIFIED FIX … HYPEN | HYPEN → VYPEX |
+| Grey panel | // SECURITY · CONTINUOUS PENTEST / Attacked daily. / Fixed by morning. / Hypen’s AI agents attack every internet-facing system you / own, every day, and hand back verified fixes. | Hypen → Mypex |
+| Footer | RECON · EXPLOIT · VERIFIED FIX … HYPEN | HYPEN → MYPEX |
 | Tags, violet | ■ NEW HOST  api-7 · ■ EXPOSURE FOUND · ■ AGENT ATTACHED | |
 | Tags, orange | ■ AUTH BYPASS  VERIFIED · ■ FIX READY · ■ RE-TEST CLEAN | |
 | Tags, grey | ■ EXPLOIT VERIFIED · ■ ASSET FOUND  1,284 · ■ PATCH SHIPPED | |
@@ -104,12 +104,12 @@ No sound track (measured).
 | Panel, rules, boxes | DOM text and boxes | — | yes | strong |
 | Colourway | nuqs `?colourway=` and a shadcn toggle group | — | — | strong |
 
-**Decisions made without the user:** the working size (× 0.5, drawn at DPR 2); one piece in three colourways (the brief: one piece in several colourways is one piece); copying the field cell by cell instead of re-generating it, because the clip's band shapes, bead colours and glyph placements are what a viewer compares; the tags drawn from per-frame tables instead of Motion, so they stay in step with the field; Vypex for the invented brand Hypen (five letters, a capital and two descenders, about its width); a colourway toggle under the poster (invented).
+**Decisions made without the user:** the working size (× 0.5, drawn at DPR 2); one piece in three colourways (the brief: one piece in several colourways is one piece); copying the field cell by cell instead of re-generating it, because the clip's band shapes, bead colours and glyph placements are what a viewer compares; the tags drawn from per-frame tables instead of Motion, so they stay in step with the field; Mypex for the invented brand Hypen (five letters, a capital and two descenders, about its width); a colourway toggle under the poster (invented).
 **Sent to Libraries:** nothing.
 **Reduced motion:** not handled yet.
 
 ## Handover
-Making, round 1. Study done (frames, sheets, 15 helpers' notes, measurements), field transcribed and encoded, first build written. Next: film the export at the clip's rate and scale, put it beside the clip (`frames:sheets --piece`), tune the text, grain and bead drawing, then step 6.
+Making, round 1. Built and self-checked against all three clips (offset 0 px, colours within ~1.5 levels, text ink boxes within 1–2 px, tags matched). Next: commit, export round 1, film it, make the sheets, then the reviewer's check 1 (step 7).
 
 ## Still different
 

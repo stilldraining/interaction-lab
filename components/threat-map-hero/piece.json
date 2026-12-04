@@ -1,0 +1,23 @@
+{
+  "title": "Threat Map Hero",
+  "kind": "Replica",
+  "entry": "app/threat-map-hero/page.tsx",
+  "what": [
+    "A security product's hero: a live map made of text above a still headline. Bands drift and reshape across a monospace grid, their edges strung with coloured beads, while a scanning column sweeps right and a code snippet types itself in the gaps. Every two and a half seconds the system finds something: a disc of punctuation bursts open into a ring that slows as it grows, an @ cluster marks the spot and a tag drops beside it.",
+    "Three colourways, as in the original post: violet, orange and grey, each with its own copy and tags."
+  ],
+  "how": [
+    "The field is a cell video read from the original clip frame by frame: for each of its 83 × 62 cells (13 px apart) and each of its 240 frames, the cell's colour, its glyph and the glyph's colour, and any bead with its colour. A canvas draws them at 30 frames a second in Geist Mono 11 px, the original's typeface and size, so the bands, beads, rings, sweep and typing land on the same cells at the same moments.",
+    "The headline, body, wordmark, status, footer, rules and tags are real text and boxes over the canvas, placed and timed from the clip. The tags step with the field's frames: in over three frames, out over four. Set in Geist and Geist Mono."
+  ],
+  "libraryNotes": {
+    "nuqs": "the colourway in the URL",
+    "radix-ui": "under the shadcn toggle group",
+    "react": ""
+  },
+  "reference": {
+    "url": "https://x.com/dakshpixelup/status/2127364588459200705",
+    "author": "@dakshpixelup"
+  },
+  "record": "docs/references/dakshpixelup-2127364588459200705/threat-map-hero.md"
+}
