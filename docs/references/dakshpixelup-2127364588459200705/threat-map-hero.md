@@ -6,7 +6,7 @@ status: Making
 thread: local_bb2d0501-6d62-4bb2-9c3d-ad6bf6ff8b09
 notion: https://app.notion.com/p/42c2b168f27f81d38505d9daf3c4d6a8
 libraries: [nuqs, shadcn/ui]
-made: []
+made: [https://claude.ai/artifact/YSZaSE9j6ZHG4CdmvGuMxd]
 added: 2026-12-04
 ---
 
