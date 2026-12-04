@@ -42,7 +42,7 @@ The Libraries thread explores libraries, tries them and records what each can do
 ## Known limits (told once)
 - Pieces are built and checked at one size, in desktop Chrome. Phones, Safari and Firefox have never been checked. If you review on your iPhone and something looks broken, just say "it's broken on my phone".
 - 3D and splat pieces (Last Signal) can't be published as artifacts yet.
-- The MP4 for X isn't made as part of a piece's review.
+- The MP4 for X isn't made as part of a piece's review; it's made once you approve the piece, and kept in the project (`showcase/videos/`).
 - The butterfly's wing and the terrain's map, copied from the original clips, appear on their published pages; that only matters if you share an artifact.
 
 ## Later, not MVP

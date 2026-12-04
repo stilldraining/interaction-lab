@@ -36,6 +36,7 @@ docs/references/
 | `notion` | The piece's Notion row link |
 | `libraries` | Library names exactly as in `docs/libraries/` |
 | `made` | Every published round's artifact link, on one line: `made: [link, link]`. Filled by `npm run round -- published`; the one home for a piece's links |
+| `video` | Once approved: the approved round's MP4 as a `file:///` link, `file:///C:/Users/Jack/Documents/Code/ui-interaction-replicator/showcase/videos/<piece>-round-<N>.mp4` (piece.md, step 10) |
 | `added` | The date the record was made |
 
 **Every value is marked how it's known:**
@@ -80,6 +81,7 @@ Two databases under Work in the Second Brain. The project's files are the master
 | Status | As in the record |
 | Made | The record's `made:` links, updated every round |
 | Analysis | The record's path, `docs/references/<post>/<piece>.md` |
+| Video | The record's `video:` link, once approved. The MP4 itself stays in the project (`showcase/videos/`), never uploaded: Notion has a file limit |
 | Added | The date |
 
 Other columns (Looks, Media, Kind and the rest) are from before 2026-12-04: leave them as they are.

@@ -7,6 +7,7 @@ thread:                 # this piece thread's session ID
 notion:                 # the 🤖 References row's link
 libraries: []           # names exactly as in docs/libraries/
 made: []                # every published round's link, on this one line (npm run round -- published)
+video:                  # once approved: file:/// link to showcase/videos/<piece>-round-<N>.mp4
 added: YYYY-MM-DD
 ---
 

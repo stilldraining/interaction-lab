@@ -120,7 +120,7 @@ Helpers in batches only when there are too many sheets for one reviewer; they re
 
 A published round still counts as a round; the numbers only go up.
 
-Not done here: the MP4 for X. What can't be published yet: [DEFINITION.md](../DEFINITION.md), "Known limits", and [scripts/README.md](../../scripts/README.md), "What the export can't handle yet".
+Not done here: the MP4 for X (it's made once the user approves, step 10). What can't be published yet: [DEFINITION.md](../DEFINITION.md), "Known limits", and [scripts/README.md](../../scripts/README.md), "What the export can't handle yet".
 
 ## 9. Tell the user it's ready
 1. **Your whole message to the user,** in this thread:
@@ -141,11 +141,12 @@ Not done here: the MP4 for X. What can't be published yet: [DEFINITION.md](../DE
 1. Write the user's words exactly in the record's verdict log, dated, with "User, round N: good enough".
 2. Status **Replicated** or **Remixed** in the record and Notion; remove " · in review" from the title.
 3. Mark the approved code: `npm run approve -- <piece>`.
-4. Save all your work into the main project: commit, then bring it into `master`.
-5. Tell Libraries the piece's artifact link and the libraries it used ("made with it" counts approved pieces only). Send Main any lessons from this round, with the user's review words exactly (for lessons.md, "Taste").
-6. Delete the frames to save space, **but only when nothing else from this post is still being made here** (another chosen piece, or a "change X" version): `reference/<folder>/frames/` and the images in `reference/<folder>/sheets/` (keep `stretches.json` and `views.json`). Keep everything else: the helpers' notes, `source/`, `post.json`, `MOTION.md`, the overview sheets; the original videos stay.
-7. **The piece is locked:** its approved page is never republished, its approved code is tagged, and any change goes in its own new version.
-8. Handover: "Approved and locked, round N". The user is told nothing more.
+4. **Record the MP4 of the approved round:** write `tools/<piece>/video.json` (what to film: size, steps, length; tools/README.md) if the piece needs input or a set length, then `npm run record -- <piece> --round <N>`. It films the saved round page and saves `showcase/videos/<piece>-round-<N>.mp4`, which is committed with your work (it's the lab's output for X). Look at a few of its frames: the piece, not a blank or cropped stage. Put its full path as a `file:///` link in the record's `video:` and the Notion row's Video column.
+5. Save all your work into the main project: commit, then bring it into `master`.
+6. Tell Libraries the piece's artifact link, its video's `file:///` link and the libraries it used ("made with it" counts approved pieces only). Send Main any lessons from this round, with the user's review words exactly (for lessons.md, "Taste").
+7. Delete the frames to save space, **but only when nothing else from this post is still being made here** (another chosen piece, or a "change X" version): `reference/<folder>/frames/` and the images in `reference/<folder>/sheets/` (keep `stretches.json` and `views.json`). Keep everything else: the helpers' notes, `source/`, `post.json`, `MOTION.md`, the overview sheets; the original videos stay.
+8. **The piece is locked:** its approved page is never republished, its approved code is tagged, and any change goes in its own new version.
+9. Handover: "Approved and locked, round N". The user is told nothing more.
 
 **"Good, but change X":** this round is approved and locked (all of the above), and X is made as a new version beside it: a new folder `components/<piece>-v2/` with its own route, `piece.json`, record (`docs/references/<post>/<piece>-v2.md`) and Notion row, through steps 5–10 as its own rounds. The v2 record starts as a copy of the approved one, with X written in as the user's direction; the checks don't count X as a difference.
 
