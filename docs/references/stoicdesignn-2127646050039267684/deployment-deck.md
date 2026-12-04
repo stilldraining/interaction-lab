@@ -53,10 +53,11 @@ Stages run 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report. Times below are cl
 
 | What moves | How it moves | Speed, period or range | How known |
 |---|---|---|---|
-| Filled LEDs | Lit cells follow chevrons (">>>", period ~28 cells) whose density field drifts right; seen through fixed per-cell thresholds, so cells toggle in place | field ~60 px/s; ~5 % of cells toggle a frame | measured (round 2) |
+| Filled LEDs | An ordered (4 × 4 Bayer) dither of a 28-cell cosine band per row; the bands drift right while a 7-row wave of offsets travels up the rows: a swaying herringbone. Cells toggle in place | bands ~22 cells/s (~66 px/s); wave 6.3 cells, 1.44 rows/s | measured (round 3) |
+| Pulse | A soft pale band runs through the lit cells | every 1.92 s from 0.5 s into the stage; 125 cells/s | measured (round 3) |
 | Leading edge | A bright full-height column of cells at the fill edge | moves with the fill | measured (frames) |
 | Unfilled LEDs | Dim grey; random cells twinkle brighter | sparse | measured (frames) |
-| Spark | As a stage starts, a bright column ~3 cells wide sweeps the whole bar from its left end | ~965 px/s, ~0.55 s | measured (round 2) |
+| Spark | As a stage starts, a soft comet in the edge colour, ~7 cells long, sweeps the unfilled cells from the left | ~965 px/s, ~0.55 s | measured (round 3) |
 | Spinner | A ~90° arc of the stage colour on a faint track, turning clockwise | 1 turn a second | measured (round 2) |
 | Timer | Counts whole seconds | 1 s steps | measured |
 
@@ -67,7 +68,7 @@ Stages run 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report. Times below are cl
 | Redeploy during a run | Disabled until the run ends (the clip shows its label grey during a run) | The clip shows the disabled look |
 | After a failure | Redeploy enabled; unticking the box lets the next run succeed | Matches the success path |
 | Keyboard | The checkbox and button are focusable; the stage list is an ordered list with a live status line | Skecher's version does this |
-| Reduced motion | No chevron or twinkle; stages swap with a fade | Standard practice |
+| Reduced motion | The pattern stands still (no drift, sway, pulse, spark or twinkle); the fill still grows; stages swap with a fade | Standard practice |
 
 ## Properties
 
@@ -137,9 +138,9 @@ Stages run 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report. Times below are cl
 | Page | F | Black | #040404 | measured (sampled) |
 | Card | F | Charcoal with a faint 1 px lighter border | #161616 | measured (sampled) |
 | Bar well | F | Slightly lighter inset, 1 px border, rounded corners | #181818, border #272727, corner radius ~8 px (the border curves over ~23 clip px; round 2's 7 px radius curved over ~16) | measured (round 3, full resolution) |
-| Stage colours | F | One per stage, muted rather than saturated | lit cells / edge column: Initializing #49889f / #53b9d8 · Cloning #7465a8 / #b9a8e8 · Installing #9c527a / #c9639b · Building #9d894c / #d2b444 · Deploying #4f9679 / #5dd3a1 · failure red #eb5271 | measured (round 2) |
+| Stage colours | F | One per stage, muted rather than saturated | lit cells / edge column: Initializing #4383a1 / #4ab1db · Cloning #746aab / #baadea · Installing #a25b7b / #d1709c · Building #a08749 / #d6b03f · Deploying #498d79 / #53c5a1 · failure red #f86370 | measured (round 2), converted to the browser's decode in round 3 (BT.709; the frames had been decoded as BT.601). Re-measured from browser-decoded frames, the lit means agree within 3 levels |
 | Text | F | Title white, rows grey, logs: timestamp white, message grey | title #fbfbfb, row titles #969696, row times #737373, timer #f5f5f5, timestamp #f9f9f9, message #9d9d9d | measured (round 2) |
-| Failed card | F | Red border and title, red log message | #eb5271 | measured (by Making) |
+| Failed card | F | Red border and title, red log message | #f86370 | measured (by Making), converted to the browser's decode (round 3) |
 
 ### Drawn with
 
@@ -206,6 +207,7 @@ The user's four points were all about the bar, so the bar was studied again at t
 - **The unfilled end.** The "subtle gradient" is the field fading over its last ~7.5 columns into the well; twinkles there fade too.
 - **Found at working size:** the well glows around the edge, between the cells too (gap luma +16 at the edge, gone by ±22 cells); round 3 adds it. The spark's gaps stay dark, so it is drawn on the cells only.
 - **Also re-measured:** the edge (4 solid columns shading edge → lit colour; round 2 had a 13-cell density ramp), the haze ahead (18 % at the edge; round 2's was up to ~56 %), the spark (a comet in the edge colour, not a crisp 3-cell column) and twinkles (#7c7c7c, 1.5 %, 8–9 frames).
+- **Colours in the browser's decode.** Main found that our frames were decoded as BT.601 where browsers use BT.709 (2026-12-04). Every stage colour and the failure red are converted (e.g. Installing #9c527a → #a25b7b); greys don't change. Clip views for the review are re-extracted the browser's way.
 - **Checked against the clip at the same moments** (`tools/deployment-deck/compare.mjs`, piece captured at 3× from mount): lit cells agree 97.4 % (Init, 1.5 s), 96.4 % (Cloning, 3.9 s), 96.6 % (Installing, 7.0 s), 93.4 % (Building, 10.0 s), 95.1 % (Deploying, 14.8 s); lit and gap colours within a few levels. The failure still matches (red static, red border, title and log line). The fold's tilt still shows.
 
 ### Handover (round 2, piece thread, 2026-12-03)

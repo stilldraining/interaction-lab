@@ -287,7 +287,7 @@ export function DeploymentDeck() {
         <p className={`absolute flex overflow-hidden text-[11.7px] whitespace-nowrap ${mono}`} style={{ top: card.logTop, left: card.padX, right: card.padX }}>
           <span className="shrink-0 text-[#f9f9f9]">{stamp === null ? "--:--:--.---" : clock(stamp)}</span>
           <span className="ml-[13px] min-w-0 flex-1">
-            <Swap id={`${run}-${i}-${message}`} className={failed ? "text-[#eb5271]" : "text-[#9d9d9d]"}>
+            <Swap id={`${run}-${i}-${message}`} className={failed ? "text-[#f86370]" : "text-[#9d9d9d]"}>
               {message}
             </Swap>
           </span>
@@ -428,7 +428,7 @@ export function DeploymentDeck() {
                     originY: 0,
                   }}
                   initial={prev === undefined ? { y: target.y, scale: target.scale } : st === null ? { ...place(-1, prev.rows, dpr), opacity: 0.6 } : prev.level < -3 ? place(-3, prev.rows, dpr) : false}
-                  animate={{ y, scale, opacity, rotateX, transformPerspective, zIndex, borderColor: red ? "rgba(235,82,113,0.6)" : "#2b2b2b" }}
+                  animate={{ y, scale, opacity, rotateX, transformPerspective, zIndex, borderColor: red ? "rgba(248,99,112,0.6)" : "#2b2b2b" }}
                   transition={{ transformPerspective: { duration: 0 }, ...transition, borderColor: { duration: 0.28 }, zIndex: { duration: 0 } }}
                 >
                   {st ? header(st, level, i, entering) : doneHeader()}
