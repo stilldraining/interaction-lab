@@ -57,6 +57,18 @@ const already = copies.find((r) => r.artifact)
 if (already) fail(`round ${wanted} is already published: ${already.artifact}. Every publish is a new round: export again for the next one.`)
 for (const ix of [...byRound.values()].flat()) if (ix.artifact === link) fail(`${link} is already round ${ix.n}`)
 
+// Every saved copy (the main folder's and the exporting folder's) must be the page that
+// passed the checks: the same bytes, the same round. Otherwise refuse, before anything
+// is marked.
+const expected = copies[0].sha256
+for (const r of copies) {
+  const page = path.join(path.dirname(r.file), `round-${wanted}`, "index.html")
+  if (!existsSync(page)) fail(`round ${wanted}'s page is missing at ${page}; export again`)
+  const now = createHash("sha256").update(readFileSync(page)).digest("hex")
+  if (r.sha256 !== expected || now !== expected)
+    fail(`round ${wanted}'s saved copies differ (${copies.map((c) => path.dirname(c.file)).join(" and ")}): the page at ${page} isn't the one that passed the checks (sha256 ${now}, checked ${expected}). Export again and publish the new round.`)
+}
+
 const today = new Date().toLocaleDateString("en-CA")
 for (const r of copies) {
   const { n: _n, file, ...info } = r // eslint-disable-line @typescript-eslint/no-unused-vars
@@ -65,9 +77,4 @@ for (const r of copies) {
 const added = addMade(recordFile, link)
 console.log(`round ${wanted} of ${piece} is published: ${link}`)
 console.log(added ? `  added to the made: line of ${recordRel} (commit it with your work)` : `  ${recordRel} already lists it`)
-const sha = copies[0].sha256
-if (sha && existsSync(path.join(path.dirname(copies[0].file), `round-${wanted}`, "index.html"))) {
-  const local = readFileSync(path.join(path.dirname(copies[0].file), `round-${wanted}`, "index.html"))
-  const now = createHash("sha256").update(local).digest("hex")
-  console.log(now === sha ? `  saved page unchanged since its checks (sha256 ${sha})` : `  WARNING: the saved page changed after its checks (sha256 now ${now}, checked ${sha})`)
-}
+console.log(`  every saved copy is the checked page (sha256 ${expected}, ${copies.length} cop${copies.length === 1 ? "y" : "ies"})`)

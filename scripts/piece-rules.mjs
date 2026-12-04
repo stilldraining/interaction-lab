@@ -35,10 +35,18 @@ const internalNames = [
   [/\bMaking's\b|\bMain's\b/, "Making or Main"],
   [/(?<![.!?]\s|^)\bMaking\b/, "Making"], // the retired thread's name mid-sentence; "Making it…" at a sentence's start is fine
   [/(?<![.!?]\s|^)\bMain\b/, "Main"],
+  // "Main" starting a sentence, doing what the thread does ("Main measured…", "Main
+  // asked…"); "Main controls sit…" or "the main ring" stay fine.
+  [/(?:^|[.!?]\s+)Main (?:measured|checked|built|made|fixed|asked|said|found|decided|approved|reviewed|ran|tested|wrote|published|pulled|rejected|kept|merged|has|had|did|will|would|can|could)\b/, "Main"],
   [/\breview gates?\b|\bgate [0-9]\b/i, "a review gate"],
   [/\bhandover\b|\bhand-off\b/i, "a handover"],
   [/\bworktrees?\b|\bpiece-slot\b|\bpreview slot\b/i, "worktrees or slots"],
 ]
+
+// Licensing given as a reason, with or without the word: licence names, open-source
+// and commercial-use terms. (The user ruled out licences as a reason for anything.)
+const licensing =
+  /[Ll][Ii][Cc][Ee][Nn][CcSs]|[Cc]opy(?:right|left)|\b(?:MIT|BSD|GPL|LGPL|AGPL|MPL)\b|\bApache[- ]2(?:\.0)?\b|Commons Clause|[Oo]pen[- ]source (?:code|terms|rules|reasons?)|[Cc]ommercial[- ]use|[Nn]on[- ]commercial|\b[Pp]roprietary\b|[Tt]erms of (?:use|service)/ // acronyms case-sensitive, so ordinary words pass
 
 /** Each check: { rule, ok, detail }. `libraries` (names in the bundle) is optional. */
 export function checkDescription(sheet, libraries) {
@@ -66,7 +74,7 @@ export function checkDescription(sheet, libraries) {
   const empty = ["what", "how"].filter((k) => !(Array.isArray(sheet[k]) ? sheet[k] : [sheet[k]]).some((p) => String(p ?? "").trim()))
   const blankPara = parts.find((p) => /^(what|how) ¶/.test(p.where) && !p.text.trim())
   check("what it is and how it's built are written", empty.length ? `${empty.join(" and ")} ${empty.length > 1 ? "are" : "is"} empty` : blankPara ? `${blankPara.where} is empty` : null)
-  check("no licensing reasons (licence, license, copyright)", find(/licen[cs]|copyright/i))
+  check("no licensing reasons (licences, copyright, MIT/Apache/GPL, open source, commercial use)", find(licensing))
   let named = null
   for (const [re, what] of internalNames) {
     const hit = find(re)

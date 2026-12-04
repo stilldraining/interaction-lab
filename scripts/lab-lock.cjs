@@ -15,8 +15,11 @@
 // A child process started by a job that holds the lock inherits LAB_LOCK_TOKEN, and its
 // own acquire() sees the lock is already its parent's and doesn't wait (the export runs
 // the probe this way). The lock is released when the job ends, fails, throws, or is
-// stopped with Ctrl+C. A lock whose process is gone (crashed, killed) is taken over
-// automatically; so is one whose holder stopped updating it for 10 minutes.
+// stopped with Ctrl+C, unless the command it started (release.setChild(pid)) is still
+// running: then the lock stays until that ends too. On this machine a lock is stale
+// only when both its process and its command are gone (crashed, killed), and is then
+// taken over automatically; a lock from another machine goes stale after 10 minutes
+// without its heartbeat.
 
 const { execFileSync } = require("node:child_process")
 const crypto = require("node:crypto")
@@ -96,8 +99,15 @@ function staleReason(lock, file) {
       return null
     }
   }
-  if (lock.host === os.hostname() && !alive(lock.pid)) return `its process (pid ${lock.pid}) is gone`
-  if (Date.now() - lock.mtime > STALE_MS) return `it hasn't been updated for ${Math.round((Date.now() - lock.mtime) / 60_000)} min`
+  // On this machine, a lock is live while its job or the command it started is alive,
+  // however long that takes. Only a lock from another (or an unknown) machine can go
+  // stale by age.
+  if (lock.host === os.hostname()) {
+    if (alive(lock.pid)) return null
+    if (lock.childPid && alive(lock.childPid)) return null
+    return `its process (pid ${lock.pid}${lock.childPid ? `, and its command's pid ${lock.childPid}` : ""}) is gone`
+  }
+  if (Date.now() - lock.mtime > STALE_MS) return `it's from ${lock.host ?? "an unknown machine"} and hasn't been updated for ${Math.round((Date.now() - lock.mtime) / 60_000)} min`
   return null
 }
 
@@ -138,7 +148,7 @@ async function acquire({ job, from = process.cwd(), quiet = false }) {
   const inherited = process.env.LAB_LOCK_TOKEN
   if (inherited) {
     const lock = read(p.lock)
-    if (lock && lock.token === inherited) return () => {}
+    if (lock && lock.token === inherited) return Object.assign(() => {}, { setChild: () => {} })
   }
 
   const token = crypto.randomUUID()
@@ -186,22 +196,40 @@ async function acquire({ job, from = process.cwd(), quiet = false }) {
   beat.unref()
 
   let released = false
+  let childPid = null
   const release = (result = {}) => {
     if (released) return
     released = true
     clearInterval(beat)
     const lock = read(p.lock)
+    const how = result.exit === undefined ? "done" : `exit ${result.exit}`
+    // Ending early (an error, Ctrl+C) while the command it started is still running:
+    // keep the lock for that command. It goes stale, and is taken over, when it ends.
+    if (result.early && childPid && alive(childPid)) {
+      log("end-kept", `${job} (${how}; the lock stays with its command, pid ${childPid}, until that ends)`, from)
+      return
+    }
     if (lock && lock.token === token) fs.rmSync(p.lock, { force: true })
     if (process.env.LAB_LOCK_TOKEN === token) delete process.env.LAB_LOCK_TOKEN
-    const how = result.exit === undefined ? "done" : `exit ${result.exit}`
     log("end", `${job} (${how}, ran ${minutes(Date.now() - t1)})`, from)
   }
-  // However the process ends, the lock goes with it.
-  process.on("exit", (code) => release({ exit: code }))
+  // The command the job starts (npm, the probe): the lock stays live while it runs,
+  // even if the job itself is killed.
+  release.setChild = (pid) => {
+    childPid = pid ?? null
+    const lock = read(p.lock)
+    if (!lock || lock.token !== token) return
+    const { mtime: _mtime, ...rest } = lock // eslint-disable-line @typescript-eslint/no-unused-vars
+    const next = { ...rest, childPid }
+    if (!childPid) delete next.childPid
+    fs.writeFileSync(p.lock, JSON.stringify(next, null, 2))
+  }
+  // However the process ends, the lock goes with it (or with its still-running command).
+  process.on("exit", (code) => release({ exit: code, early: true }))
   for (const sig of ["SIGINT", "SIGTERM", "SIGBREAK", "SIGHUP"]) {
     try {
       process.once(sig, () => {
-        release({ exit: sig })
+        release({ exit: sig, early: true })
         process.exit(130)
       })
     } catch {
@@ -225,4 +253,20 @@ function status(from = process.cwd()) {
   return { dir: p.dir, lockFile: p.lock, log: p.log, lock, stale, tail }
 }
 
-module.exports = { acquire, status, mainDir, who, log, paths }
+// The files git sees as changed in a folder: path -> its two-letter status. Read with
+// -z, so no path is ever trimmed or quoted (a leading space is part of the status).
+function changedFiles(dir) {
+  const out = execFileSync("git", ["-C", dir, "status", "--porcelain=v1", "-z", "--untracked-files=all"], { encoding: "utf8" })
+  const parts = out.split("\0")
+  const files = new Map()
+  for (let i = 0; i < parts.length; i++) {
+    const entry = parts[i]
+    if (entry.length < 4) continue
+    const xy = entry.slice(0, 2)
+    files.set(entry.slice(3), xy)
+    if (xy[0] === "R" || xy[0] === "C") i++ // a rename or copy is followed by its old path
+  }
+  return files
+}
+
+module.exports = { acquire, status, mainDir, who, log, paths, changedFiles }

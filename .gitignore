@@ -62,8 +62,17 @@ showcase/rounds/
 # The install queue's lock and log (scripts/lab-lock.cjs), in the main folder
 /.lab-queue/
 
-# Never ignored: each piece thread's saved tools (tools/<piece>/, see tools/README.md)
-!tools/
+# Each piece thread's saved tools (tools/<piece>/, see tools/README.md) are in git,
+# but never media: a frame or clip from a reference must not be committed from there
+tools/**/*.png
+tools/**/*.jpg
+tools/**/*.jpeg
+tools/**/*.gif
+tools/**/*.webp
+tools/**/*.mp4
+tools/**/*.mov
+tools/**/*.webm
+tools/**/*.mkv
 
 # Side-by-side comparisons that include frames of third-party reference videos
 reference/*-compare.png

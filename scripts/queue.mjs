@@ -24,7 +24,7 @@ import { createRequire } from "node:module"
 import path from "node:path"
 
 const require = createRequire(import.meta.url)
-const { acquire, status, mainDir, who } = require("./lab-lock.cjs")
+const { acquire, changedFiles, status, mainDir, who } = require("./lab-lock.cjs")
 
 const fail = (msg) => {
   console.error(`queue: ${msg}`)
@@ -110,14 +110,8 @@ const quote = (a) => (/^[\w@%+=:,./\\-]+$/.test(a) ? a : `"${a.replace(/"/g, '\\
 const line = command.map(quote).join(" ")
 const job = `${dryRun ? "(dry run) " : ""}${here ? "" : "[main folder] "}${line}`
 
-// The files git sees as changed in the main folder, path -> status line.
-const porcelain = () =>
-  new Map(
-    gitMain("status", "--porcelain", "--untracked-files=all")
-      .split("\n")
-      .filter(Boolean)
-      .map((l) => [l.slice(3).replace(/^"|"$/g, ""), l.slice(0, 2)]),
-  )
+// The files git sees as changed in the main folder, path -> status.
+const porcelain = () => changedFiles(main)
 
 const release = await acquire({ job })
 let exit = 1
@@ -131,20 +125,42 @@ try {
   } else {
     console.log(`queue: running in ${cwd}:\n  ${line}`)
     exit = await new Promise((resolve) => {
-      const child = spawn(line, { cwd, shell: true, stdio: "inherit" })
+      const [file, fileArgs, shell] = direct(command)
+      const child = shell ? spawn(line, { cwd, shell: true, stdio: "inherit" }) : spawn(file, fileArgs, { cwd, stdio: "inherit" })
+      release.setChild(child.pid) // the lock stays live while it runs, even if the queue is killed
       child.on("error", (e) => {
         console.error(`queue: couldn't start it: ${e.message}`)
         resolve(1)
       })
       child.on("exit", (code, signal) => resolve(code ?? (signal ? 1 : 0)))
     })
-    if (exit === 0 && commitFiles) commit(before)
+    release.setChild(null)
+    if (exit === 0 && commitFiles) {
+      try {
+        commit(before)
+      } catch (e) {
+        const msg = String(e.stderr || e.message || e).trim().split("\n")[0]
+        console.log(`queue: installed, but the commit in the main folder failed (${msg}). Tell Main: package.json, package-lock.json and any new components/ui files need committing.`)
+      }
+    }
   }
 } finally {
   release({ exit })
 }
 if (exit !== 0) console.error(`queue: the command failed (exit ${exit}); the lock is released`)
 process.exit(exit)
+
+// npm, npx and node run as the queue's own child, not through a shell. On Windows a
+// child dies with the queue (Node puts it in a job), but a shell's command doesn't: so
+// with a shell, killing the queue would leave npm running with the lock freed. Other
+// commands go through a shell, and a command they start can outlive a killed queue.
+function direct(cmd) {
+  const [first, ...rest] = cmd
+  const cli = (name) => process.env.LAB_NPM_CLI_DIR ? path.join(process.env.LAB_NPM_CLI_DIR, `${name}-cli.js`) : path.join(path.dirname(process.execPath), "node_modules", "npm", "bin", `${name}-cli.js`)
+  if ((first === "npm" || first === "npx") && existsSync(cli(first))) return [process.execPath, [cli(first), ...rest], false]
+  if (first === "node") return [process.execPath, rest, false]
+  return [null, null, true]
+}
 
 function commit(before) {
   const branch = gitMain("rev-parse", "--abbrev-ref", "HEAD")

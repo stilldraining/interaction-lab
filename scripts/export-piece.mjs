@@ -129,6 +129,24 @@ if (borrowed.length)
       `Allowed: components/${piece}/, ${entryDir}/, components/ui/, lib/, hooks/, components/theme-provider.tsx and packages.`,
   )
 
+// Nothing from the reference media, and nothing git ignores: an imported image is
+// inlined into the page, and an ignored file (reference/, frames, a local scratch
+// file) would get into a saved round without the uncommitted-changes check seeing it.
+// A new file that's untracked but not ignored is fine for a preview; a round needs it
+// committed (the uncommitted check below makes such an export a preview).
+{
+  const own = ownFiles.map(rel)
+  const media = own.filter((f) => f.startsWith("reference/"))
+  if (media.length) fail(`${piece} bundles files from reference/ (third-party media never goes on a page): ${media.join(", ")}`)
+  let ignored = ""
+  try {
+    ignored = execSync("git check-ignore --stdin", { cwd: root, input: own.join("\n"), encoding: "utf8", stdio: ["pipe", "pipe", "ignore"] })
+  } catch (e) {
+    if (e.status !== 1) fail(`couldn't ask git which files it ignores (exit ${e.status})`) // 1: none ignored
+  }
+  if (ignored.trim()) fail(`${piece} bundles files git ignores, which can't be traced or checked: ${ignored.trim().split(/\r?\n/).join(", ")}`)
+}
+
 // The packages it lists: this copy's package.json, plus the main folder's (an install
 // through the queue lands there first).
 const pkgOf = (dir) => {
@@ -250,7 +268,8 @@ const git = (cmd) => {
 const commit = git("rev-parse --short HEAD") || "unknown"
 const fullCommit = git("rev-parse HEAD") || "unknown"
 const tracked = [entry, globalsPath, sheetPath, ...ownFiles].map((f) => JSON.stringify(rel(f))).join(" ")
-const changed = git(`status --porcelain -- ${tracked}`)
+// Changed or untracked: either way the round couldn't be traced to a commit.
+const changed = git(`status --porcelain --untracked-files=all -- ${tracked}`)
 const today = new Date().toLocaleDateString("en-CA")
 
 // 4. Which round. Every published page is a round, and the numbers only go up: the
@@ -260,7 +279,7 @@ const { round, made } = nextRound(root, piece, recordFile)
 const notRound = previewAsked
   ? "you asked for a preview"
   : changed
-    ? "some of its files have uncommitted changes (a round is kept only from committed code, so it can be traced)"
+    ? "some of its files are uncommitted or untracked (a round is kept only from committed code, so it can be traced)"
     : approval
       ? `it's approved (${approval.tag}), and an approved page is never republished`
       : null
@@ -340,6 +359,8 @@ if (changed) console.log("  note: some of these files have uncommitted changes")
 const runProbe = () =>
   new Promise((resolve) => {
     const child = spawn(process.execPath, [path.join(root, "scripts", "probe-gl.cjs"), outFile], { env: process.env })
+    release.setChild(child.pid) // the lock stays live while the probe runs
+    child.on("exit", () => release.setChild(null))
     let out = ""
     child.stdout.on("data", (d) => (out += d))
     child.stderr.on("data", (d) => (out += d))
