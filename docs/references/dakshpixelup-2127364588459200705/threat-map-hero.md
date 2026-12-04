@@ -109,11 +109,25 @@ No sound track (measured).
 **Reduced motion:** not handled yet.
 
 ## Handover
-Making, round 1. Built and self-checked against all three clips (offset 0 px, colours within ~1.5 levels, text ink boxes within 1–2 px, tags matched). Next: commit, export round 1, film it, make the sheets, then the reviewer's check 1 (step 7).
+Making, round 1. Check 1's three must-fix items are fixed (commit 09b1c06) and round 1 is re-exported; check 2 is running on `captures/threat-map-hero/r1b-*`. Next: write down what's still different (record and piece.json), export once more, publish, tell the user. Before this worktree is deleted, remove its `node_modules` junction on its own first (it points at the main folder's).
 
 ## Still different
 
 ## Verdict log
+- 2026-12-04, reviewer check 1 (round 1): three must-fix.
+  1. A frame skipped every 12 frames: `floor(t × 30)` on whole-millisecond clocks. Fixed by rounding and sampling half a frame off the boundary.
+  2. The beads were the wrong shape (10 px, dark rim, dash centre). Fixed: 12.4 px crisp disc, faint edge, small dark dot, colour stored as 16-bit (the shared palette was ~12 levels off).
+  3. A 5 px dead strip at the field's right edge. Fixed: the last column runs to x 1079.
+
+  Worth a look, also fixed or tuned:
+  - the cell mosaic in the bands: the cell colours are now drawn as a smooth upscale, with flat cells only on band edges;
+  - the body's weight and width;
+  - the footer's spacing;
+  - the wordmark's tint and box, with the rules drawn over the boxes;
+  - a uniform 2 px vertical offset, fixed at the root;
+  - the tag fade-in strength and width, and the paper level.
+
+  Left: the headline's proportions (cap height 61 against 64, a shorter descender). The type is Geist at the clip's measured width; the clip's cut may differ.
 
 ## Lessons to send
 - The worktree hook blocks subagents from writing into the main folder's `reference/` too: helpers wrote their notes to the scratchpad and the thread copied them across. Brief helpers to write to the scratchpad from the start.
