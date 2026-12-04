@@ -24,7 +24,7 @@ Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
 | Shape morph | [flubber](flubber.md) driven by a Motion value | trial ([flubber](flubber.md#what-we-tried)) | [Motion](motion.md) path tween when the path commands match | Motion's `d` tween between unrelated shapes (jumps or warps) | — |
-| Morphing surface (an island, a panel that grows from its trigger) | [Motion](motion.md) layout and width morphs | proven in a piece: Collapsing Sidebar (showcase) | — | — | **#13** [Hairline UI](hairline-ui.md); [Kinematic](kinematic.md), [Cloudlet](cloudlet.md), [Rhoe UI](rhoe-ui.md) |
+| Morphing surface (an island, a panel that grows from its trigger) | [Motion](motion.md) layout and width morphs | trial: Collapsing Sidebar, old showcase | — | — | **#13** [Hairline UI](hairline-ui.md); [Kinematic](kinematic.md), [Cloudlet](cloudlet.md), [Rhoe UI](rhoe-ui.md) |
 
 ## Controls and dials
 
@@ -56,7 +56,7 @@ Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Kinetic type | [Motion](motion.md) (blur text swaps, slot rolls) | proven in a piece: Reveal to Copy and Segmented Nav (showcase) | — | — | **#12** [0nlyType](0nlytype.md) text wakes and calligrams; [Corsair UI](corsair-ui.md) scramble and dissolve |
+| Kinetic type | [Motion](motion.md) (blur text swaps, slot rolls) | trial: Reveal to Copy and Segmented Nav, old showcase | — | — | **#12** [0nlyType](0nlytype.md) text wakes and calligrams; [Corsair UI](corsair-ui.md) scramble and dissolve |
 
 ## Glass and refraction
 
@@ -82,7 +82,7 @@ Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Dot-matrix display or loader | DOM dots (our custom technique) | proven in a piece: Halogen Timer (showcase) | [Doto UI](doto-ui.md) dots and dot font; [ns-ui](ns-ui.md) meter-matrix-scan | — | **#9** [AtomLoader](atomloader.md); [dotmatrix](dotmatrix.md), [Soonish](soonish.md), [Benday](benday.md), [Shadcn Loaders](shadcn-loaders.md) |
+| Dot-matrix display or loader | DOM dots (our custom technique) | trial: Halogen Timer, old showcase | [Doto UI](doto-ui.md) dots and dot font; [ns-ui](ns-ui.md) meter-matrix-scan | — | **#9** [AtomLoader](atomloader.md); [dotmatrix](dotmatrix.md), [Soonish](soonish.md), [Benday](benday.md), [Shadcn Loaders](shadcn-loaders.md) |
 
 ## Glyph and ASCII fields
 
