@@ -187,9 +187,20 @@ No audio track.
 
 > "The actual progress bar looks slightly lower resolution than the reference. Also, the border radius of the corners of the progress bar is sharper than the reference. The pattern within the progressing progress bar is different than the reference. There is a subtle gradient at the end of the progress bar, the part that is not filled yet, that we have not replicated."
 
-**Handover: Making, round 3.** The bar is re-measured and rebuilt (below); next is step 6: commit, export round 3, film, the reviewer's check, then publish round 3 as a new artifact. Rounds 1 and 2 stay as they are.
+**Handover: Making, round 3.** Built, checked twice and exported; next is publishing round 3 as a new artifact (step 8). Rounds 1 and 2 stay as they are.
 
-- **Verdict log:** User, round 2: not good enough (handed over with 5 known issues; the pattern was known issue 1).
+- **Verdict log:**
+  - User, round 2: not good enough (handed over with 5 known issues; the pattern was known issue 1).
+  - Check 1, round 3 (2026-12-04, fresh reviewer, full-size bar views at six moments, bar motion at working size, whole-deck fold, Deployed and failure): the user's four points match. Must-fix: the pulse never washed over the solid edge block, leaving a darker stripe behind the edge. Worth a look: the edge glow spilled into the well's margins, plus the items below.
+  - Fixed: the pulse washes over the edge block and rests there 0.3 s, then fades over 0.15 s; the glow stays on the cell rows.
+  - Check 2, round 3: both fixed, nothing worse, no new must-fix. New worth a look: the pale edge comes a little early and long in Installing, and shows at Init 1.5 s and Cloning 4.55 s where the clip's edge stays saturated.
+- **Still different (round 3, open, worth a look; the same text ends the sheet's `how`):**
+  1. The pulse is narrower (~17 cells pale against ~28 at working size); on the edge it rests a little early and long, and sometimes where the clip's edge stays fully coloured.
+  2. The stage-start spark is narrower and crisper (~5–6 cells against ~8; the clip's gaps glow inside it at working size, maybe its own blur).
+  3. At a hand-over the outgoing card shrinks into its row ~0.1 s early and without the clip's colour wash (round 2's known issue 3).
+  4. Failure: the static is busier (~34 % bright cells against ~21 %) with some whitish cells; cells ahead of the edge never switch fully off; the red outline arrives ~0.25 s early and ~1.7× brighter.
+  5. Text renders slightly brighter and heavier, the Redeploy label most (round 2's known issue 5).
+  - Frame-only: rows 8–9 one px further apart at 1:1; a harder well border line; twinkles all one brightness; the Deployed hand-over at 15.75 s ~0.05–0.1 s early; the Initializing row ~4 px further tucked; a centre dot in the check circle at 16.10 s; lit pink and yellow ~10 levels bluer.
 
 ### 2026-12-04: round 3, the LED bar re-measured cell by cell
 
