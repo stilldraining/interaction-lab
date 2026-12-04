@@ -47,3 +47,5 @@ and the text below them is its page body, word for word. "📌 By need" mirrors 
   "Try next" view. Change it there by hand when the README's Try next list changes.
 - The views are All, one per category in by-need order, then Try next. Each category view filters on Category,
   sorts tried first then by name, and shows the 8 columns. There's no tool to delete a view; reuse one instead.
+- Notion can't store a `file:///` link: it turns it into a broken `app.notion.com` link. So a piece's video in
+  `made_with` (a real link in the file) goes to Notion as code text, which can be copied into a browser.

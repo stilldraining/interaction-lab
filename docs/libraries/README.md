@@ -89,7 +89,7 @@ use_it_for:  # one plain line: what you'd make with it, as an outcome
 category: [] # 1 or 2 of the 25 categories in by-need.md; the first is the main one
 tags: []     # 5 to 12, only from TAGS.md: what it draws and what you'd see
 tried: no    # yes once we've run it ourselves (a lab page, a trial or a comparison build)
-made_with: [] # links to approved pieces (artifacts) that use it; unapproved rounds and lab trials don't count
+made_with: [] # approved pieces that use it, each "[Piece](artifact link) ([video](file:///…/showcase/videos/<piece>-round-N.mp4))"; unapproved rounds and lab trials don't count
 link:        # the page where you can see it move
 price:       # one plain line of today's facts: "Free", or "Free; Pro $249 one-off"
 ---

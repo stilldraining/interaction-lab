@@ -11,7 +11,7 @@ Start here when a reference needs a part. Each section is one of the 25 categori
 
 **Rules:** only a comparison changes a pick, runner-up or Avoid. A solo trial can fill an empty pick, but not displace one. "Not tried yet" can be filled from reading alone. A **#n** is that library's place on the Try next list in [README.md](README.md#try-next).
 
-Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR), [Green dot terrain](https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9)
+Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR) ([video](file:///C:/Users/Jack/Documents/Code/ui-interaction-replicator/showcase/videos/particle-toggle-round-1.mp4)), [Green dot terrain](https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9) ([video](file:///C:/Users/Jack/Documents/Code/ui-interaction-replicator/showcase/videos/green-dot-terrain-round-3.mp4))
 
 ## Interface motion
 

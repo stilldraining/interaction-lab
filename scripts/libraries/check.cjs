@@ -1,6 +1,6 @@
 // Checks library entries against the shape in docs/libraries/README.md ("How an entry is written"):
 // the 8 front-matter fields in order, categories from the 25, 5 to 12 tags from TAGS.md, the body sections,
-// a Source: line, seen/read marks, "What we tried" empty exactly when tried: no, no em dashes, LF endings.
+// made_with as artifact link plus video, a Source: line, seen/read marks, "What we tried" empty exactly when tried: no, no em dashes, LF endings.
 //
 // Usage (from the project folder):
 //   node scripts/libraries/check.cjs                     every entry in docs/libraries/
@@ -39,7 +39,7 @@ for (const f of files) {
   for (const t of d.tags || []) if (!TAGS.has(t)) errs.push("tag not in TAGS.md: " + t)
   for (const c of d.category || []) if (TAGS.has(c.toLowerCase())) errs.push("category used as tag: " + c)
   if (!["yes", "no"].includes(d.tried)) errs.push("tried must be yes or no")
-  for (const m of d.made_with || []) if (!/^\[[^\]]+\]\(https:\/\/claude\.ai\/artifact\/\w+\)$/.test(m)) errs.push("made_with not an artifact link: " + m)
+  for (const m of d.made_with || []) if (!/^\[[^\]]+\]\(https:\/\/claude\.ai\/artifact\/\w+\) \(\[video\]\(file:\/\/\/[^)\s]+\.mp4\)\)$/.test(m)) errs.push("made_with not '[Piece](artifact link) ([video](file:///....mp4))': " + m)
   const heads = [...body.matchAll(/^## (.+)$/gm)].map((m) => m[1])
   const want = /\n## Not this\n/.test(body) ? [...SECTIONS, "Not this"] : SECTIONS
   if (heads.join("|") !== want.join("|")) errs.push("sections: " + heads.join(" | "))

@@ -9,7 +9,7 @@
 // Writes <out>/<name>.json ({ file, page, properties, content }) and <out>/list.txt (one <name>.md per line).
 // Category and Tags are JSON strings, which is what update-page wants for a multi-select.
 // Links to other entries become links to their Notion rows (from notion-pages.json); links to other project
-// files become their path in code, since Notion can't open them.
+// files become their path in code, since Notion can't open them; so do file:/// links (a piece's video).
 // An entry with no row in notion-pages.json is listed at the end: create its row first, add it to the map.
 const fs = require("fs")
 const path = require("path")
@@ -38,6 +38,9 @@ if (args[0] === "--since") {
   files = fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !SKIP.includes(f))
 }
 
+// Notion turns a file:/// link into a broken app.notion.com link, so a local file (a piece's video) goes in as code text.
+const fileLinks = (s) => s.replace(/\[([^\]]+)\]\((file:\/\/\/[^)\s]+)\)/g, (m, text, href) => `${text} \`${href}\``)
+
 fs.mkdirSync(out, { recursive: true })
 const list = []
 const missing = []
@@ -48,6 +51,7 @@ for (const f of files.sort()) {
   let body = parts.slice(2).join("---").replace(/^\s*# [^\n]*\n/, "").trim()
   body = body.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, href) => {
     if (/^https?:/.test(href)) return m
+    if (/^file:/.test(href)) return `${text} \`${href}\``
     const [file, anchor] = href.split("#")
     const base = path.basename(file)
     if (file.endsWith(".md") && !file.includes("/") && pageOf[base]) return `[${text}](${pageOf[base]})`
@@ -67,7 +71,7 @@ for (const f of files.sort()) {
       Category: JSON.stringify(d.category),
       Tags: JSON.stringify(d.tags),
       "Tried by us": d.tried === "yes" ? "__YES__" : "__NO__",
-      "Made with it": (d.made_with || []).join(", "),
+      "Made with it": (d.made_with || []).map(fileLinks).join(", "),
       Link: d.link ?? null,
       Price: d.price,
     },

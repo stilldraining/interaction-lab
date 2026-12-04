@@ -4,7 +4,7 @@ use_it_for: URL state for variants and presets
 category: [Tools and directories]
 tags: [plain ui, switch, still, flat, css]
 tried: yes
-made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)"]
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR) ([video](file:///C:/Users/Jack/Documents/Code/ui-interaction-replicator/showcase/videos/particle-toggle-round-1.mp4))"]
 link: "https://nuqs.dev"
 price: Free
 ---
