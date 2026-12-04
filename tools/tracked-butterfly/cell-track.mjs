@@ -1,11 +1,12 @@
 // Per-frame core colour of fixed grid cells in the clip: do they change in steps or gradually?
+import { framePath } from "./frame-path.mjs"
 import { createRequire } from "node:module"
 const req = createRequire("C:/Users/Jack/Documents/Code/ui-interaction-replicator/package.json")
 const sharp = req("sharp")
 const [dir, from, to, j = "20", k0 = "95", k1 = "105", ch = "b"] = process.argv.slice(2)
 const y = Math.round(+(process.env.Y0||406.4) + +(process.env.DY||9.45) * +j)
 for (let n = +from; n <= +to; n++) {
-  const f = `${dir}/f${String(n).padStart(3, "0")}.png`
+  const f = framePath(dir, n)
   const { data, info } = await sharp(f).raw().toBuffer({ resolveWithObject: true })
   const row = []
   for (let k = +k0; k <= +k1; k++) {

@@ -1,5 +1,6 @@
 // Where do the scan's mint sparkles go next? For lit mint cells at frame n, count lit cells at
 // (k+dk, j+dj) at frame n+lag that weren't lit at n. Negative dk = away from the body (outward).
+import { framePath } from "./frame-path.mjs"
 import { createRequire } from "node:module"
 const req = createRequire("C:/Users/Jack/Documents/Code/ui-interaction-replicator/package.json")
 const sharp = req("sharp")
@@ -9,7 +10,7 @@ const lag = +(process.argv[4] || 1)
 const lit = new Map()
 async function frame(n) {
   if (lit.has(n)) return lit.get(n)
-  const { data, info } = await sharp(`${dir}/f${String(n).padStart(3, "0")}.png`).raw().toBuffer({ resolveWithObject: true })
+  const { data, info } = await sharp(framePath(dir, n)).raw().toBuffer({ resolveWithObject: true })
   const s = new Set()
   for (let j = -2; j < 54; j++) {
     const y = Math.round(351.41 + 9.3986 * j)

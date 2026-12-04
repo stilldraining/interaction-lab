@@ -2,6 +2,9 @@
 // 60 fps). Laid out in the clip's own pixels and scaled to fit; the coordinate
 // labels read in those pixels, as in the clip. Round 2, 2026-12-03: every value
 // here is measured on the clip's frames unless it says "estimated".
+// Colours (2026-12-04): the frames used until round 3 were decoded as BT.601, a
+// browser decodes the clip as BT.709. Every colour value below has been converted to
+// the browser's decode; hex values quoted in the comments are the old frames' readings.
 
 export const stage = 1080
 const f = (frames: number) => frames / 60 // the clip's frames, in seconds
@@ -77,20 +80,20 @@ export const regions = [
 export const ink = {
   stage: "#010101",
   grid: "#0d0d0d", // 1 px every 96 px
-  lit: [188, 186, 255], // a folded wing turns pale periwinkle, keeping its blue // a fully folded wing turns pale lavender-white (#cac9f5 / #dcc5f6)
-  navyLit: [92, 105, 208], // the navy cells by the body in the fold (#5c69d0)
-  scan: [24, 52, 41], // a scan cell at its brightest (#1a382c averaged over 390 cells, lifted to the clip's mean green)
-  sparkle: [[92, 178, 148], [104, 192, 160], [120, 212, 178], [150, 242, 210]], // the scan's mint (round 3: lit cells measured mean (109, 192, 163), brightest tenth (156, 244, 213))
-  antenna: "#c5c5e1",
-  line: "rgba(226, 226, 236, 0.3)",
-  lineFar: "rgba(226, 226, 236, 0.18)", // the tracking lines, peak #646464–#737373
-  point: "#b0b0c6", // the tracked points' squares
+  lit: [187, 190, 255], // a folded wing turns pale periwinkle, keeping its blue // a fully folded wing turns pale lavender-white (#cac9f5 / #dcc5f6)
+  navyLit: [89, 110, 212], // the navy cells by the body in the fold (#5c69d0)
+  scan: [22, 49, 41], // a scan cell at its brightest (#1a382c averaged over 390 cells, lifted to the clip's mean green)
+  sparkle: [[85, 168, 148], [97, 182, 160], [113, 201, 178], [142, 231, 210]], // the scan's mint (round 3: lit cells measured mean (109, 192, 163), brightest tenth (156, 244, 213))
+  antenna: "#c5c7e2",
+  line: "rgba(226, 227, 236, 0.3)",
+  lineFar: "rgba(226, 227, 236, 0.18)", // the tracking lines, peak #646464–#737373
+  point: "#b0b1c7", // the tracked points' squares
   rect: "#363636", // the hindwing rectangles
   tab: "#55555c", // the label tabs' borders
   corner: "#3a3a3e", // the corner label's border
-  box: "#6ae4c0", // the hub box
-  tick: "#78a297",
-  text: { lock: "#ceceda", coords: "#b5b3bd", region: "#a9a7bb", corner: "#83818b" },
+  box: "#60d6c0", // the hub box
+  tick: "#759d97",
+  text: { lock: "#cecfdb", coords: "#b5b4bd", region: "#a9a8bc", corner: "#83828b" },
 }
 
 // Cells: each pixel is its cell's colour times the measured cell shape (wing-cells.ts):
@@ -101,7 +104,7 @@ export const cells = {
   // How bright a lit cell runs against its colour, and how much it blooms over its block
   // (round 3: matched to the wave cells' measured cores and glow, ~(150, 140, 212) with
   // glow ~75 on the rendered half, ~(95, 155, 155) with glow ~58 on the scan).
-  hot: { scan: 0.9, rendered: 0.95 },
+  hot: { scan: 1.0, rendered: 0.95 },
   bloom: { scan: 0.06, rendered: 0.04 },
   // Sparkles: mint streaks run out from the body across the scan, lighting its cells
   // hard as they pass. Measured (round 3): a lit cell's successor is most often the
@@ -133,21 +136,21 @@ export const wave = {
   fadeRendered: 1.2, // the band on the rendered half softens as it goes (to half by ~1.2 s)
   // Each half's band, from the front inward (px): where each colour ends, then the
   // dark wake (cells at `dim`) and where they're back to full.
-  flash: [246, 172, 230], // the first ~0.3 s of a wave are pink-white
+  flash: [252, 183, 231], // the first ~0.3 s of a wave are pink-white
   // (round 3: the band's cells measured lavender-violet, mean core ~(150, 140, 212), the
   // brightest tenth ~(210, 197, 246); round 2's ran pinker and near-white)
   rendered: { front: 12, core: 54, back: 76, wake: 108, recover: 146, dim: 0.85, strength: 1, far: 0.8,
-    colours: { front: [212, 200, 252], core: [206, 182, 248], pink: [196, 150, 240], white: [240, 218, 255], late: [186, 170, 246], back: [146, 120, 230], inner: [120, 214, 210] } },
+    colours: { front: [212, 204, 254], core: [207, 188, 250], pink: [199, 160, 243], white: [241, 222, 255], late: [186, 176, 249], back: [147, 129, 234], inner: [112, 205, 211] } },
   scan: { front: 20, core: 62, back: 125, wake: 104, recover: 150, dim: 0.05, strength: 1, far: 0.9,
-    colours: { front: [96, 244, 240], core: [250, 120, 206], late: [112, 244, 228], back: [27, 184, 180] } },
+    colours: { front: [83, 229, 242], core: [255, 138, 208], late: [101, 230, 229], back: [13, 169, 182] } },
   // The scan's gaps: only some light as a wave passes, dimmer (its cells keep their pattern).
-  gaps: { share: 0.3, strength: 0.55 },
+  gaps: { share: 0.36, strength: 0.6 },
   // The body stops a wave that crosses it. When the ring reaches the body, the body
   // flares (to ~1.75× at f309) and the far wing's band starts from the body as a
   // straight front, running out at the wave's speed; then the body drops below rest
   // (~0.77×, f321–325) and recovers by ~f335. A click within `near` px of the body
   // stays one circle. Measured (round 3, waves 1 and 3).
-  body: { near: 30, half: 11, flash: [226, 232, 255], gain: 0.75, rise: 0.12, hold: 0.08, fall: 0.25, dim: 0.77, dimUntil: 0.36, recover: 0.52 },
+  body: { near: 30, half: 11, flash: [225, 233, 255], gain: 0.75, rise: 0.12, hold: 0.08, fall: 0.25, dim: 0.77, dimUntil: 0.36, recover: 0.52 },
 }
 
 // Pings: one tracked point at a time lights up, 1–3 at once, each ~27 frames.
@@ -160,10 +163,10 @@ export const ping = {
   gap: [0.12, 0.55] as [number, number],
   box: 25,
   ring: [15, 45] as [number, number],
-  cyan: [80, 236, 236],
-  teal: [20, 120, 112],
-  pink: [252, 206, 242],
-  pinkDim: [120, 60, 120],
+  cyan: [67, 221, 238],
+  teal: [11, 110, 113],
+  pink: [255, 213, 243],
+  pinkDim: [124, 69, 122],
   // Running on the clip's first frame: (375, 628) 14 frames in, (812, 683) 2 in.
   start: [[20, f(14)], [12, f(2)]] as [number, number][],
 }

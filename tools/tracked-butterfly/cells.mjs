@@ -11,6 +11,7 @@
 // Cells under a ping running on f1–f2 take their neighbours' colour. The cell's shape (its glow
 // around the core, by pixel) is averaged over the wing's interior and stored per half.
 
+import { framePath } from "./frame-path.mjs"
 import { createRequire } from "node:module"
 import { writeFileSync } from "node:fs"
 import path from "node:path"
@@ -39,7 +40,7 @@ const pings = [
 ]
 
 const load = async (n) => {
-  const { data, info } = await sharp(path.join(dir, `f${String(n).padStart(3, "0")}.png`)).raw().toBuffer({ resolveWithObject: true })
+  const { data, info } = await sharp(framePath(dir, n)).raw().toBuffer({ resolveWithObject: true })
   return (x, y) => {
     const i = (y * info.width + x) * info.channels
     return [data[i], data[i + 1], data[i + 2]]

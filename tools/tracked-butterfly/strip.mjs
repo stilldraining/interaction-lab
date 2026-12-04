@@ -1,4 +1,5 @@
 // A strip of crops from consecutive frames, zoomed, labelled: node strip.mjs <dir> <from> <to> <step> <x> <y> <w> <h> <zoom> <out> [cols]
+import { framePath } from "./frame-path.mjs"
 import { createRequire } from "node:module"
 const req = createRequire("C:/Users/Jack/Documents/Code/ui-interaction-replicator/package.json")
 const sharp = req("sharp")
@@ -10,7 +11,7 @@ const cols = +(colsArg || frames.length)
 const rows = Math.ceil(frames.length / cols)
 const comp = []
 for (const [i, n] of frames.entries()) {
-  const f = `${dir}/f${String(n).padStart(3, "0")}.png`
+  const f = framePath(dir, n)
   const img = await sharp(f).extract({ left: +x, top: +y, width: +w, height: +h }).resize(W, H, { kernel: "nearest" }).png().toBuffer()
   const lab = Buffer.from(`<svg width="${W}" height="18"><rect width="60" height="18" fill="black"/><text x="3" y="14" font-size="14" fill="white" font-family="monospace">f${n}</text></svg>`)
   comp.push({ input: img, left: (i % cols) * (W + 4), top: Math.floor(i / cols) * (H + 4) })
