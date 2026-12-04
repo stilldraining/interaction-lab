@@ -10,6 +10,7 @@ motion_feel: [Smooth, Springy]
 libraries: [Motion]
 status: Replicated
 made: [https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR, https://claude.ai/artifact/Unc7822CWgFuA9zZhNtP3H]
+video: file:///C:/Users/Jack/Documents/Code/ui-interaction-replicator/showcase/videos/particle-toggle-round-1.mp4
 analysed: 2026-12-02
 ---
 
