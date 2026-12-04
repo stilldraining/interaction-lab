@@ -11,7 +11,7 @@ libraries: [Motion]
 status: Making
 thread: local_577f87b4-14f1-41b4-be38-668c2124b2b3
 slot: none (freed 2026-12-03; paused, next step is publish as it stands)
-made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev]
+made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev, https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX]
 analysed: 2026-12-02
 ---
 
