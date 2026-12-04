@@ -145,7 +145,7 @@ No audio track.
 ## What we made from it
 ### Handover (piece thread, 2026-12-04)
 
-**Now:** round 2 was not good enough (the user's words are in round 2's verdict log). Making round 3: colours re-sampled as the browser shows the clip, and the poster framed as a rectangle on a black page.
+**Now:** round 3 is built and passed check 1 with no must-fix; publishing it. Round 2 was not good enough (the user's words are in round 2's verdict log).
 
 **Where the code lives:**
 - `app/green-dot-terrain/page.tsx` and `components/green-dot-terrain/`. Canvas 2D, no libraries.
@@ -156,10 +156,16 @@ No audio track.
 - `noise.ts` is also used by the Sonar remix, the butterfly and the deployment deck: don't change its signatures.
 
 **State:**
-- **Round 2** (https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa) is **In review** with the user. It passed review gates 1 and 2, with nothing visible at normal speed.
+- **Round 3**: colours sampled from the clip as a browser plays it (BT.709), small dots with their own paler colours, and the poster on a black stage with a margin. Check 1: no must-fix.
+- Round 2 (https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa): not good enough (colours, framing).
 - Round 1 (https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj) is kept as it was; the user never reviewed it.
 
-**Still different from the clip (all frame-only, per gate 2):**
+**Still different from the clip (round 3's check 1: nothing must-fix):**
+- Worth a look: ffmpeg's BT.709 decode reads the clip's ground 2 levels darker (#002012) than Edge's own playback (#002213, what the piece uses). The truth is how the viewer's browser shows it; a different player may differ by a level or two.
+- The ring's far sparkle is ~12–16% thinner in the top corners at f80.
+- In the clip, compression leaves a few dots tinted for 8+ frames after the ring, and speckle inside white dots; not copied.
+
+From gate 2 (round 2), unchanged since:
 - The ring's first frame lights a few more dots, then it's about a frame early for 2–3 frames.
 - The drain is about a frame quicker in the upper right and 1–2 frames slower in the bottom right.
 - The afterglow dots are one saturated gold; the clip's mix gold with duller olive tints (compression, most likely). There are ~165 a ring against ~155.
@@ -168,15 +174,28 @@ No audio track.
 
 **Never checked:** phones and narrow panes, reduced motion (it draws the still map only).
 
-**Next step:** wait for the user's verdict in this thread. On "not good enough", follow piece.md "After a not good enough".
+**Next step:** publish round 3, check with Main, tell the user (piece.md steps 8–9).
 
-**How it was measured** (scripts are in the session's scratch folder, so they're temporary; worth adopting into `scripts/`):
-- A per-cell timeline (white, yellow or base for each cell in each frame).
-- A median-of-quiet-frames map sampler.
-- A canvas capture at 1080 × 1350 on a frozen clock. Use a 540 × 901 viewport at ×2, so the canvas sits on whole pixels: at 900 it's shifted 2 px.
-- To compare colours like for like, encode our frames with H.264 4:2:0 first.
+**How it was measured:** `npm run measure:cells`, `measure:cellmap`, `frames:canvas` (in `scripts/`), and `tools/green-dot-terrain/` (colours as the browser shows them, review sheets, the filming setup: 572 × 1001 at ×2 from round 3).
 
-**StrictMode trap:** the land is drawn once to an offscreen canvas. Check the offscreen canvas's size, not the visible one's, or StrictMode's second run never draws. Round 2 was checked in the Next app (dev, StrictMode): pixel-identical to the export.
+**StrictMode trap:** the land is drawn once to an offscreen canvas. Check the offscreen canvas's size, not the visible one's, or StrictMode's second run never draws. Round 2 was checked in the Next app (dev, StrictMode): pixel-identical to the export. Round 3 too: black stage, ground #002213, the map drawn.
+
+### 2026-12-04: round 3
+
+Built at commit e970823. Libraries: none.
+
+- **Fixed: colours.** The clip has no colour tag; browsers decode it as BT.709, while every earlier sample came from ffmpeg frames decoded as BT.601. Re-sampled from the clip played in Edge (13 quiet frames, 6 ring frames): the ground goes from #022512 to #002213 (darker), and the large dots are a touch darker and less vivid.
+- **Fixed: small dots.** They now have their own colours, paler than the large ones (mint #8ec8a0 against #7dd38f), as the video shows them. Round 2 kept the true palette because the paleness is only compression; the viewer sees it, so the replica copies it.
+- **Fixed: framing.** The stage was the poster's own ground colour, so the poster's edge vanished. It's now black with a margin, so the poster reads as its rectangle.
+- Timing re-measured on round 3's frames: unchanged (rings at 0.566, 2.180 and 3.674 s).
+
+**Verdict log:**
+
+| Check | Build | Verdict | Notes |
+|---|---|---|---|
+| Check 1 | e970823 (exported) | no must-fix | 1 worth a look (the ground in ffmpeg's BT.709 decode reads 2 levels darker than in Edge; Edge is what the user sees), 3 frame-only. All three of the user's points: colours fixed, framing fixed |
+
+**Lessons, how each was applied:** sample colours as the browser shows the clip (not ffmpeg frames); copy the colours the viewer sees, compression's paleness included; a poster sits on a neutral stage. All three went to Main on 2026-12-04, with the user's words.
 
 ### 2026-12-03: round 2, https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa
 
