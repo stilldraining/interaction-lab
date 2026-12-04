@@ -1,14 +1,28 @@
 // Records a component interaction to an MP4 that X accepts (H.264, yuv420p, faststart).
 //
-//   npm run record -- pill-nav [--url http://localhost:3000]
+//   npm run record -- <piece> --round <N>        a saved round's exact page (below)
+//   npm run record -- pill-nav [--url http://localhost:3000]   a named recipe
 //
-// Needs the dev server running. The page's clock is frozen and stepped one frame at a
-// time, with a high-DPI screenshot of the component after each step, so every frame of
-// the animation is captured at an exact 60fps. ffmpeg-static encodes the frames, as
-// BT.709 limited range with the tags that say so (video-colour.mjs).
+// The page's clock is frozen and stepped one frame at a time, with a high-DPI screenshot
+// of the component after each step, so every frame of the animation is captured at an
+// exact 60fps. ffmpeg-static encodes the frames, as BT.709 limited range with the tags
+// that say so (video-colour.mjs). Holds the lab's heavy-job lock (lab-lock.cjs).
+//
+// --round: the video of an approved (or any saved) round. Opens the main folder's
+// showcase/rounds/<piece>/round-<N>/index.html as a file (no dev server), from the
+// piece's first frame (the clock is paused before the page loads, as piece-frames'
+// PIECE_FROM_MOUNT=1), stepped in whole ms at 60 fps, and writes
+// showcase/videos/<piece>-round-<N>.mp4 in the folder it runs from (in git; from a
+// worktree it reaches the main folder when the branch is merged). Framing and input come
+// from tools/<piece>/video.json (see tools/README.md); without one, the page's #piece
+// stage at 1280 × 900, scale 2, 8 s, no input.
+//
+// Named recipes need the dev server running, and write showcase/media/<name>.mp4.
 
 import { execFileSync } from "node:child_process"
+import { existsSync, readFileSync, statSync } from "node:fs"
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises"
+import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
@@ -17,6 +31,8 @@ import ffmpeg from "ffmpeg-static"
 import { chromium } from "playwright"
 
 import { BROWSER_ENCODE, BROWSER_TAGS } from "./video-colour.mjs"
+
+const { acquire, mainDir } = createRequire(import.meta.url)("./lab-lock.cjs")
 
 // One entry per clip: where it lives, what frames it, and the taps to perform.
 const pillNavSteps = ["Saved", "Inbox, 2 unread", "Profile", "Home"].map(
@@ -302,12 +318,19 @@ const recipes = {
 const args = process.argv.slice(2)
 const name = args.find((arg) => !arg.startsWith("--"))
 const base = args.includes("--url") ? args[args.indexOf("--url") + 1] : "http://localhost:3000"
+
+if (args.includes("--round")) {
+  const ok = await recordRound(name, Number(args[args.indexOf("--round") + 1]))
+  process.exit(ok ? 0 : 1)
+}
+
 const recipe = recipes[name]
 
 if (!recipe) {
-  console.error(`Usage: npm run record -- <${Object.keys(recipes).join("|")}> [--url ${base}]`)
+  console.error(`Usage: npm run record -- <piece> --round <N>\n       npm run record -- <${Object.keys(recipes).join("|")}> [--url ${base}]`)
   process.exit(1)
 }
+const releaseLock = await acquire({ job: `record ${name}` })
 
 // Playwright's fake clock runs requestAnimationFrame every 16ms, so at 60fps a JS-driven
 // animation (Motion) steps unevenly between frames. A recipe can set fps: 62.5 to match
@@ -495,4 +518,190 @@ try {
 } finally {
   await browser.close()
   await rm(workDir, { recursive: true, force: true })
+  releaseLock()
+}
+
+// ---------------------------------------------------------------------------------------
+// --round: a saved round's page, framed and driven by tools/<piece>/video.json.
+
+function fail(message) {
+  console.error(`record: ${message}`)
+  return false
+}
+
+// tools/<piece>/video.json, from this folder first (a thread's worktree), then the main one.
+function readVideoConfig(piece, main) {
+  for (const root of [process.cwd(), main]) {
+    const file = path.join(root, "tools", piece, "video.json")
+    if (existsSync(file)) return { file, config: JSON.parse(readFileSync(file, "utf8")) }
+  }
+  return { file: null, config: {} }
+}
+
+async function recordRound(piece, round) {
+  if (!piece || !Number.isInteger(round) || round < 1) return fail("usage: npm run record -- <piece> --round <N>")
+  const main = mainDir()
+  const pageFile = path.join(main, "showcase", "rounds", piece, `round-${round}`, "index.html")
+  if (!existsSync(pageFile)) return fail(`no saved round at ${pageFile}. Rounds are kept by npm run export (npm run round -- list ${piece} shows them).`)
+
+  const { file: configFile, config } = readVideoConfig(piece, main)
+  const fps = config.fps ?? 60
+  const frameMs = 1000 / fps
+  const [vw, vh] = String(config.viewport ?? "1280x900").split("x").map(Number)
+  const scale = config.scale ?? 2
+  const selector = config.crop ? null : (config.selector ?? "#piece")
+  const steps = config.steps ?? []
+  const duration = config.duration ?? 8
+  const colorScheme = config.colorScheme ?? "dark"
+  const out = path.resolve("showcase", "videos", `${piece}-round-${round}.mp4`)
+  console.log(`record: ${path.relative(main, pageFile)}, ${configFile ? path.relative(process.cwd(), configFile) : "no video.json (defaults)"}`)
+
+  const release = await acquire({ job: `record ${piece} round ${round}` })
+  const workDir = await mkdtemp(path.join(tmpdir(), "record-"))
+  const angle = process.env.RECORD_ANGLE
+  const browser = await chromium.launch({
+    channel: process.env.RECORD_BROWSER ?? "msedge",
+    args: angle ? [`--use-angle=${angle}`, "--enable-gpu", "--ignore-gpu-blocklist"] : [],
+  })
+  try {
+    const page = await browser.newPage({ viewport: { width: vw, height: vh }, deviceScaleFactor: scale, colorScheme })
+    // From mount: the clock is paused before the page loads, so the first frame is the
+    // piece's first frame and performance.now() starts near 0 (a looping piece starts
+    // at the top of its loop).
+    const t0 = Math.floor(Date.now() / 1000) * 1000
+    await page.clock.install({ time: t0 })
+    await page.clock.pauseAt(t0 + 1)
+    // Motion hands opacity and filter to the browser's own animation clock, which the
+    // frozen clock doesn't advance: remove the API so it runs on its own frame loop.
+    await page.addInitScript(() => {
+      delete Element.prototype.animate
+    })
+    await page.goto(pathToFileURL(pageFile).href, { waitUntil: "networkidle" })
+    await page.evaluate(() => document.fonts.ready)
+
+    // Wait (in real time, the page's clock stays put) for the stage to be there.
+    const waitFor = config.crop ? null : selector
+    for (let tries = 0; waitFor && tries < 50; tries++) {
+      if (await page.evaluate((s) => !!document.querySelector(s), waitFor)) break
+      await new Promise((r) => setTimeout(r, 100))
+    }
+
+    // The frame: a crop "w:h:x:y" in CSS px, or the selector's box within the viewport.
+    let clip
+    if (config.crop) {
+      const [w, h, x, y] = String(config.crop).split(":").map(Number)
+      clip = { x, y, width: w, height: h }
+    } else {
+      const box = await page.locator(selector).first().boundingBox()
+      if (!box) throw new Error(`${selector} isn't on the page (set "selector" or "crop" in tools/${piece}/video.json)`)
+      const off = (v) => Math.abs(v - Math.round(v)) > 0.01
+      if (off(box.x) || off(box.y) || off(box.width) || off(box.height))
+        console.warn(`warning: ${selector} is at ${box.x}, ${box.y} (${box.width} × ${box.height}) css px, not on whole pixels: the frame is rounded. Pick another viewport`)
+      const x = Math.max(0, Math.round(box.x))
+      const y = Math.max(0, Math.round(box.y))
+      clip = { x, y, width: Math.min(vw, Math.round(box.x + box.width)) - x, height: Math.min(vh, Math.round(box.y + box.height)) - y }
+    }
+    if (clip.width <= 0 || clip.height <= 0) throw new Error(`the frame is empty (${JSON.stringify(clip)})`)
+
+    // Whole-millisecond steps against a running total (Playwright rounds runFor(16.667)
+    // up to 17 ms, which ran 60 fps captures ~2% fast), as piece-frames.mjs does.
+    let clockTarget = 0
+    let clockMs = 0
+    const advance = async (ms) => {
+      clockTarget += ms
+      const next = Math.round(clockTarget)
+      const by = next - clockMs
+      if (by > 0) {
+        await page.clock.runFor(by)
+        // CSS animations and transitions run on real time: hold them and step them too.
+        await page.evaluate((step) => {
+          for (const animation of document.getAnimations()) {
+            if (!animation.__stepped) {
+              animation.__stepped = true
+              animation.pause()
+              animation.currentTime = (animation.currentTime ?? 0) + step
+              continue
+            }
+            const end = animation.effect?.getComputedTiming().endTime ?? 0
+            const next = (animation.currentTime ?? 0) + step
+            if (Number.isFinite(end) && next >= end) animation.finish()
+            else animation.currentTime = next
+          }
+        }, by)
+      }
+      clockMs = next
+    }
+    let frame = 0
+    const shoot = async () => {
+      await advance(frameMs)
+      const file = path.join(workDir, `frame-${String(frame++).padStart(5, "0")}.png`)
+      await writeFile(file, await page.screenshot({ clip, animations: "allow", caret: "initial" }))
+    }
+    const film = async (ms) => {
+      for (let i = Math.round(ms / frameMs); i > 0; i--) await shoot()
+    }
+
+    // Steps, as piece-frames' (CSS px): at [x, y], move "selector" (to its centre),
+    // down, up, click "selector" (press, a short hold, release), wait ms (filmed here),
+    // capture n (n frames). "ms" on at/move glides the pointer there over that long.
+    let pointer = [0, 0]
+    const centre = async (sel) => {
+      const box = await page.locator(sel).first().boundingBox()
+      if (!box) throw new Error(`step: ${sel} isn't on the page`)
+      return [box.x + box.width / 2, box.y + box.height / 2]
+    }
+    const moveTo = async (to, ms) => {
+      const frames = Math.round((ms ?? 0) / frameMs)
+      if (frames < 1) await page.mouse.move(to[0], to[1])
+      const from = pointer
+      for (let i = 1; i <= frames; i++) {
+        const t = i / frames
+        const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2
+        await page.mouse.move(from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e)
+        await shoot()
+      }
+      pointer = to
+    }
+    for (const step of steps) {
+      if (step.at) await moveTo(step.at, step.ms)
+      if (step.move) await moveTo(await centre(step.move), step.ms)
+      if (step.down) await page.mouse.down()
+      if (step.up) await page.mouse.up()
+      if (step.click) {
+        // A real pointer press and release at its centre (Playwright's click() waits on
+        // actionability checks that stall on a frozen clock).
+        await moveTo(await centre(step.click))
+        await page.mouse.down()
+        await film(step.press ?? 90)
+        await page.mouse.up()
+      }
+      if (step.wait) await film(step.wait)
+      for (let i = 0; i < (step.capture ?? 0); i++) await shoot()
+    }
+    while (frame < Math.round(duration * fps)) await shoot()
+
+    await mkdir(path.dirname(out), { recursive: true })
+    execFileSync(ffmpeg, [
+      "-y", "-loglevel", "error",
+      "-framerate", String(fps), "-i", path.join(workDir, "frame-%05d.png"),
+      "-vf", BROWSER_ENCODE, ...BROWSER_TAGS,
+      "-c:v", "libx264", "-preset", "slow", "-crf", String(config.crf ?? 19),
+      "-movflags", "+faststart", "-an",
+      out,
+    ])
+    const mb = (statSync(out).size / 1024 / 1024).toFixed(2)
+    const w = Math.floor((clip.width * scale) / 2) * 2
+    const h = Math.floor((clip.height * scale) / 2) * 2
+    console.log(`record → ${out}`)
+    console.log(`  ${mb} MB, ${w} × ${h}, ${frame} frames at ${fps} fps (${(frame / fps).toFixed(2)} s)`)
+    if (path.resolve(process.cwd()) !== path.resolve(main))
+      console.log("  In this worktree's showcase/videos/: commit it with the piece's work; it reaches the main folder when the branch is merged.")
+    return true
+  } catch (error) {
+    return fail(error.message)
+  } finally {
+    await browser.close()
+    await rm(workDir, { recursive: true, force: true })
+    release()
+  }
 }

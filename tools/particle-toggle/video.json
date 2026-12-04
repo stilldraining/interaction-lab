@@ -1,0 +1,18 @@
+{
+  "about": "Round videos (npm run record -- particle-toggle --round N): night, day, night, day, night, with rests between, framed like the clip's crop (the track in the middle with room for its glow), 1200 x 780.",
+  "viewport": "400x260",
+  "scale": 3,
+  "selector": "main",
+  "duration": 6.5,
+  "steps": [
+    { "wait": 900 },
+    { "click": "[role=switch]" },
+    { "wait": 1300 },
+    { "click": "[role=switch]" },
+    { "wait": 1300 },
+    { "click": "[role=switch]" },
+    { "wait": 1300 },
+    { "click": "[role=switch]" },
+    { "wait": 1500 }
+  ]
+}

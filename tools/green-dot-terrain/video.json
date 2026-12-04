@@ -1,0 +1,7 @@
+{
+  "about": "Round videos (npm run record -- green-dot-terrain --round N): one full 6 s loop, the canvas alone at the clip's 1080 x 1350 (540 CSS px wide at x2, on whole pixels at 16, 163). No input: it's a poster.",
+  "viewport": "572x1001",
+  "scale": 2,
+  "selector": "canvas",
+  "duration": 6
+}
