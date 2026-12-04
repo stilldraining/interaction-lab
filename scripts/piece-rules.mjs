@@ -86,8 +86,8 @@ export function checkDescription(sheet, libraries) {
   check("no internal names (Making, Main, Lab Inbox, threads, review gates, handovers, worktrees)", named)
   const ref = sheet.reference ?? {}
   check(
-    "the original post is linked (reference.url and reference.author)",
-    !/^https:\/\/\S+$/.test(ref.url ?? "") ? "reference.url is missing or not a link" : !/^@\S+/.test(ref.author ?? "") ? "reference.author should be the @handle" : null,
+    "the original post is linked (reference.url and reference.author; or reference.local for a file from the user's computer)",
+    ref.local === true ? null : !/^https:\/\/\S+$/.test(ref.url ?? "") ? "reference.url is missing or not a link (for a video or image from the user's computer, set reference.local: true and give piece.json a record)" :!/^@\S+/.test(ref.author ?? "") ? "reference.author should be the @handle" : null,
   )
   check("no local paths or reference media (reference/, frames/, video files, drive paths)", find(/\breference\/|\/frames\/|\.(mp4|mov|webm|mkv)\b|[A-Z]:\\|scratchpad/i))
   if (sheet.kind === "Remix") check("a remix names its feel (the word \"feel\")", find(/\bfeel\b/i) ? null : "nothing says what the remix's feel is")

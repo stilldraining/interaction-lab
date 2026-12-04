@@ -76,7 +76,7 @@ In order:
 | `what` | What it is, one or more short paragraphs |
 | `how` | How it's built, one or more short paragraphs. `backticks` become code |
 | `libraryNotes` | Optional. A few words per library on what it does in the piece |
-| `reference` | `url` and `author` of the post |
+| `reference` | `url` and `author` of the post; for a video or image from the user's computer, `local: true` instead (no link; give `record` too) |
 | `record` | Optional. `docs/references/<post>/<concept>.md`, when the export can't find it from the post |
 
 **What the export can't handle yet.** Proven on the particle toggle (React, Motion, a shadcn Radix control, nuqs, a 2D canvas, Tailwind theme values) and the task-toast stack (a WebGL shader on Paper's `ShaderMount`, an SVG filter drawn from a canvas, a stylesheet the piece imports itself with its fonts inlined, lucide icons), and since on canvas pieces (terrain, Sonar, butterfly, deck).

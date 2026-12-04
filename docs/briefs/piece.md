@@ -69,7 +69,7 @@ Every value is marked **measured, estimated or invented**. No "structure or feel
 6. If a part needs a library learned or compared, ask Libraries and wait for its answer.
 7. **Write down the decisions you make on your own:** the working size, brand stand-ins, made-up behaviour for what the clip doesn't show, whether to compare, and copying the clip's own layout versus a lookalike.
 
-**What the user is told at steps 3–4:** nothing, normally. One line if a piece is waiting on Libraries ("<Piece> is waiting on Libraries: <what for>."). One line if a library costs money or needs an account, and wait for their yes. For a remix, one line naming the feel before building starts, **only when they ask**.
+**What the user is told at steps 3–4:** nothing, normally. One line if a library costs money or needs an account, and wait for their yes. For a remix, one line naming the feel before building starts, **only when they ask**.
 
 ## 5. Build it
 - **Build to step 3's list.** Every measured value goes into the piece, marked measured, estimated or invented. Every state on the list gets built (rest, hover, press, things that follow the pointer), and so does any made-up behaviour.
@@ -77,7 +77,7 @@ Every value is marked **measured, estimated or invented**. No "structure or feel
 - **One settings file per piece for every value** (timings and randomness included), split into `structure` and `feel`, so a remix swaps only the feel.
 - **Small checks while building:** after each part, film just that part, put it beside the clip and measure its key number. If two tries can't close a gap, change technique and write down why.
 - **Make the piece easy to film frame by frame,** and save how it's filmed (viewport, scale, steps) in `tools/<piece>/`; the checks, the reviewer and the final video reuse it.
-- **Also:** real clickable controls; the actual typeface identified and bundled (installed through the queue); its own folder and its own CSS file (a piece's CSS file can't add Tailwind theme colours: use CSS variables, e.g. `bg-[var(--x)]`); the description in `components/<piece>/piece.json` kept up to date ([scripts/README.md](../../scripts/README.md), "piece.json"; for a file from the user's computer, set its `record` field, since there's no post link to find the record by); one line in the record on reduced motion; `npm run probe:gl -- <url or file>` before showing any new or changed WebGL.
+- **Also:** real clickable controls; the actual typeface identified and bundled (installed through the queue); its own folder and its own CSS file (a piece's CSS file can't add Tailwind theme colours: use CSS variables, e.g. `bg-[var(--x)]`); the description in `components/<piece>/piece.json` kept up to date ([scripts/README.md](../../scripts/README.md), "piece.json"; for a file from the user's computer, set `reference.local: true` and its `record` field, since there's no post link); one line in the record on reduced motion; `npm run probe:gl -- <url or file>` before showing any new or changed WebGL.
 - **Update the Handover** in the record at every checkpoint, not just every round.
 - **Where you build:** in your own copy. Build and film the export there (`npm run export -- <piece> --preview`, then capture the page). Your work goes into `master` once per round, at step 6.
 - Pieces are built at one size for desktop Chrome ([DEFINITION.md](../DEFINITION.md), "Known limits").
