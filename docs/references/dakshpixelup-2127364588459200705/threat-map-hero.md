@@ -2,7 +2,7 @@
 piece: Threat map hero
 post: dakshpixelup-2127364588459200705
 task: replicate
-status: Making
+status: In review
 thread: local_bb2d0501-6d62-4bb2-9c3d-ad6bf6ff8b09
 notion: https://app.notion.com/p/42c2b168f27f81d38505d9daf3c4d6a8
 libraries: [nuqs, shadcn/ui]
@@ -109,7 +109,7 @@ No sound track (measured).
 **Reduced motion:** not handled yet.
 
 ## Handover
-Making, round 1. Check 1's three must-fix items are fixed (commit 09b1c06) and round 1 is re-exported; check 2 is running on `captures/threat-map-hero/r1b-*`. Next: write down what's still different (record and piece.json), export once more, publish, tell the user. Before this worktree is deleted, remove its `node_modules` junction on its own first (it points at the main folder's).
+In review, round 1, waiting for the user (https://claude.ai/artifact/YSZaSE9j6ZHG4CdmvGuMxd; checked in the viewer by Main). Before this worktree is deleted, remove its node_modules junction on its own first.
 
 ## Still different
 Round 1, after check 2. No open must-fix in the page; see the verdict log for check 2's top strip.
