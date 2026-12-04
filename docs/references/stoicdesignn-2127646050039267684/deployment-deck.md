@@ -8,7 +8,7 @@ drawn_with: [Plain UI, Dots]
 material: [Matte, Glow]
 motion_feel: [Smooth]
 libraries: [Motion]
-status: Making
+status: In review
 thread: local_a9ac9fd7-cfdb-416d-84b1-388a5fc76a73
 slot: none (freed 2026-12-03; paused, next step is publish as it stands)
 made: [https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy, https://claude.ai/artifact/JkFw2xGUhs4HzuwJHb9Xbq]
@@ -180,6 +180,8 @@ No audio track.
 ### Handover (round 2, piece thread, 2026-12-03)
 
 > **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built; the self-check fixes, the sheet text (ae50686) and the failing-run fix (5fa34d4: a failing run no longer schedules Infinity timers that fire at once, which may be the "early reset") are in master; the licensing sentence is gone from the sheet text (2e14a9b). It has not been exported. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact, marked "(3 known issues)": the wrong stage showing for 1.6 s in run 2, the early reset (check whether 5fa34d4 fixed it), the LED texture. No further self-check or gate. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
+
+**Handover: In review, round 2, waiting for the user** (https://claude.ai/artifact/JkFw2xGUhs4HzuwJHb9Xbq, 5 known issues, checked in the viewer by Main 2026-12-04).
 
 **2026-12-04: round 2 published as it stands.**
 - **Checked before publishing,** as the line above asks: a preview of the current code, filmed through the Redeploy press and run 2's first 2.5 s.
