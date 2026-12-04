@@ -456,6 +456,8 @@ The first Lab Inbox analysed the kaolti toggle without reading our spec, then co
 
 # The process, step by step
 
+*Frozen on 2026-12-04 after the rewrite: the briefs are now the rules. New decisions go dated in NOTES and into the brief in the same commit.*
+
 *The one page we agree the process on (started 2026-12-03). Each step holds its **current answer**, rewritten in place when it changes; the dated words that led to it sit underneath. Nothing else (briefs, DEFINITION, CLAUDE.md, memory) changes until every step here is agreed; then one writer rewrites them all from this page, and a fresh agent reads them back to check.*
 
 *For every step we settle five things: **who** does it, what it **starts from**, what it **produces**, where it's **recorded**, and **who is told, in what words**. You decide what happens and what you see; Claude decides the technical mechanics.*
