@@ -8,7 +8,7 @@ drawn_with: [Dots]
 material: [Flat]
 motion_feel: [Smooth, Stepped]
 libraries: []
-status: In review
+status: Replicated
 thread: local_d8f1f06a-bc8d-468b-9ea9-d1d9dcbc1a72
 slot: none
 made: [https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj, https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa, https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9]
@@ -145,7 +145,7 @@ No audio track.
 ## What we made from it
 ### Handover (piece thread, 2026-12-04)
 
-**Now:** In review, round 3 (https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9), waiting for the user. Checked in the viewer by Main. Round 2 was not good enough (the user's words are in round 2's verdict log).
+**Now:** Approved and locked, round 3 (https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9). Any change ships as a new version beside it.
 
 **Where the code lives:**
 - `app/green-dot-terrain/page.tsx` and `components/green-dot-terrain/`. Canvas 2D, no libraries.
@@ -174,7 +174,7 @@ From gate 2 (round 2), unchanged since:
 
 **Never checked:** phones and narrow panes, reduced motion (it draws the still map only).
 
-**Next step:** wait for the user's verdict here (piece.md step 10).
+**Next step:** none.
 
 **How it was measured:** `npm run measure:cells`, `measure:cellmap`, `frames:canvas` (in `scripts/`), and `tools/green-dot-terrain/` (colours as the browser shows them, review sheets, the filming setup: 572 × 1001 at ×2 from round 3).
 
@@ -194,6 +194,7 @@ Built at commit e970823. Libraries: none.
 | Check | Build | Verdict | Notes |
 |---|---|---|---|
 | Check 1 | e970823 (exported) | no must-fix | 1 worth a look (the ground in ffmpeg's BT.709 decode reads 2 levels darker than in Edge; Edge is what the user sees), 3 frame-only. All three of the user's points: colours fixed, framing fixed |
+| User, round 3 | e970823 | good enough | 2026-12-04: "This is good enough." |
 
 **Lessons, how each was applied:** sample colours as the browser shows the clip (not ffmpeg frames); copy the colours the viewer sees, compression's paleness included; a poster sits on a neutral stage. All three went to Main on 2026-12-04, with the user's words.
 
