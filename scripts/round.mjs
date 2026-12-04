@@ -3,7 +3,7 @@
 //   npm run round -- published <piece> <artifact link> [--round N]
 //       After publishing a round's folder: marks the round published (in the main
 //       folder's copy and this copy's) and adds the link to the piece's record, the
-//       made: line of docs/references/<post>/<concept>.md (the one home for its links).
+//       made: line of docs/references/<post>/<piece>.md (the one home for its links).
 //       Commit the record with your work. Defaults to the latest unpublished round.
 //   npm run round -- list <piece>
 //       Every saved round: number, date, commit, published or not, and where it is.

@@ -133,9 +133,9 @@ export function borrowedCode(metafile, piece, entryDir) {
 }
 
 // ---------------------------------------------------------------------------------
-// The record: docs/references/<post>/<concept>.md, the one home for a piece's links
+// The record: docs/references/<post>/<piece>.md, the one home for a piece's links
 // (its `made:` line). Found from piece.json's `record`, else from the post in
-// `reference.url`: the post folder's only concept, or the one named like the piece,
+// `reference.url`: the post folder's only record, or the one named like the piece,
 // or the one whose text names components/<piece>/.
 
 export function findRecord(root, piece, sheet) {

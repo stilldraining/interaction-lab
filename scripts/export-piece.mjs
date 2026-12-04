@@ -72,7 +72,7 @@ if (descChecks.some((c) => !c.ok)) fail(`the description in ${rel(sheetPath)} fa
 
 // Its record (for the round number) and its approval.
 const recordFile = findRecord(root, piece, sheet)
-if (!recordFile) fail(`can't find the piece's record (docs/references/<post>/<concept>.md) from reference.url; add "record": "docs/references/<post>/<concept>.md" to ${rel(sheetPath)}`)
+if (!recordFile) fail(`can't find the piece's record (docs/references/<post>/<piece>.md) from reference.url; add "record": "docs/references/<post>/<piece>.md" to ${rel(sheetPath)}`)
 const approval = changedSinceApproval(root, piece, sheet)
 if (approval?.changed.length)
   fail(
