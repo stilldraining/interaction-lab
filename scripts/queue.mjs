@@ -13,7 +13,8 @@
 // Installs: exact versions only (no ^, ~, ranges or tags); add, never bump or remove
 // (a second version of a package goes in under an npm alias: name-v2@npm:name@2.0.0);
 // on success package.json and package-lock.json are committed in the main folder, by
-// name, when it's on master and those two files had no other changes. shadcn adds are
+// name, on the lab's current branch (whatever the main folder has checked out), when
+// those two files had no other changes. shadcn adds are
 // committed the same way (the files the add created or changed, if they're the usual
 // ones: components/ui/, lib/utils.ts, package.json, the lockfile, app/globals.css).
 // Removing, bumping or `npm install` with no package is Main's job, not the queue's.
@@ -173,13 +174,14 @@ function commit(before) {
   const what = npmInstall ? `add ${command.filter((a) => !a.startsWith("-")).slice(2).join(", ")}` : `shadcn add ${args.slice(3).filter((a) => !a.startsWith("-")).join(", ")}`
   if (other.length) console.log(`queue: also changed, left for Main to look at: ${other.join(", ")}`)
   if (!files.length) return console.log("queue: nothing to commit")
-  if (branch !== "master" || dirtyBefore.length) {
-    console.log(`queue: installed, but not committed (${branch !== "master" ? `the main folder is on ${branch}, not master` : `${dirtyBefore.join(", ")} already had changes`}). Tell Main: ${files.join(", ")}`)
+  // Commit on the lab's current branch: whichever branch the main folder has checked out.
+  if (branch === "HEAD" || dirtyBefore.length) {
+    console.log(`queue: installed, but not committed (${branch === "HEAD" ? "the main folder isn't on a branch" : `${dirtyBefore.join(", ")} already had changes`}). Tell Main: ${files.join(", ")}`)
     return
   }
   const msg = `deps: ${what}\n\nThrough the install queue, for ${who()}.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
   gitMain("add", "--", ...files)
   gitMain("commit", "-q", "-m", msg, "--", ...files)
-  console.log(`queue: committed on master in the main folder: ${gitMain("log", "--oneline", "-1")}`)
-  console.log("queue: bring it into your copy before you export (git merge master, or rebase), so your package.json lists it")
+  console.log(`queue: committed on ${branch} (the lab's current branch) in the main folder: ${gitMain("log", "--oneline", "-1")}`)
+  console.log(`queue: bring it into your copy before you export (git rebase ${branch}), so your package.json lists it`)
 }
