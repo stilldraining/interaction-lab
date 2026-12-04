@@ -81,26 +81,54 @@ export const deck = {
 export const card = {
   padX: 15,
   header: 32, // header row height; text centred in it
-  bar: { top: 34, height: 55.7, radius: 7 }, // top rounded from 33.7 so the canvas sits on whole pixels
+  // top rounded from 33.7 so the canvas sits on whole pixels. Radius: the clip's well
+  // corner curves over ~23 clip px, 1.5× round 2's 7 px (measured at full size, round 3).
+  bar: { top: 34, height: 55.7, radius: 10 },
   logTop: 98.8,
   chipsTop: 38,
 }
 
-// The LED bar's cells.
+// The LED bar's cells. Round 3 re-measured every value here cell by cell on the clip's
+// full-resolution frames (tools/deployment-deck/cellmap.mjs), all five stages.
 export const led = {
+  // The clip's grid is 180 × 16 on a 2.95 px pitch (measured). Here the pitch is a whole
+  // 3 px, so every cell lands on whole device pixels and stays crisp; 177 columns fill
+  // the same width (invented rounding: the pattern is 1.6 % larger).
   rows: 16,
-  pitch: 2.957,
-  cell: 2.0,
-  padX: 4,
-  padY: 4.7,
+  cols: 177,
+  pitch: 3,
+  cell: 2, // measured: ~6 of 8.86 clip px
   // Fill edge share of the bar: a·(1 − e^(−k·u)), u = share of the stage elapsed.
   fill: { a: 0.959, k: 1.4 },
-  chevron: { period: 28, speed: 20.3, slant: 1.15 }, // cells, cells/s, cells per row
-  ramp: 13, // cells behind the edge that pack denser and brighter
-  glow: 22, // cells ahead of the edge the colour tints
-  spark: { speed: 965, width: 3 }, // px/s, cells
-  twinkle: { every: 0.133, share: 0.02 },
-  unlitCell: "#343434",
+  // The lit pattern (measured; reproduces 94.7 % of the clip's cells). Each row has a
+  // density 0.5 + 0.5·cos(2π(c − x)/period), x = offset + speed·t +
+  // wave.amp·sin(2π(r + wave.speed·t)/wave.rows + wave.phase), t = s since the stage's
+  // bar started; a cell is lit where 16·density beats its 4 × 4 Bayer rank + 0.5.
+  pattern: { period: 28, speed: 22.19, offset: 8.3, wave: { amp: 6.3, rows: 7, speed: 1.44, phase: 3.19 } },
+  bayer: [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ],
+  gap: 0.34, // unlit cells behind the edge: the well's colour this far towards the lit colour (measured)
+  // The edge: the edge column and the three behind it are always lit, shading from the
+  // edge colour to the lit colour (measured, all stages).
+  solid: [0, 0.5, 0.83, 1],
+  // Ahead of the edge the grey cells take the edge colour, most at the edge, fading over
+  // `reach` cells (measured: ~18 % at the edge, gone by ~22).
+  haze: { mix: 0.18, reach: 21 },
+  // A soft whitish pulse runs through the lit cells: its centre passes the first column
+  // `first` s into the stage, then every `every` s, at `speed` cells/s, Gaussian `sigma`
+  // cells; at its peak lit cells go `lit` of the way to `towards`, gaps `gap` (measured).
+  pulse: { first: 0.5, every: 1.92, speed: 125, sigma: 9, lit: 0.5, gap: 0.08, towards: "#b4b4b4" },
+  // The spark sweeps the unfilled cells as a stage starts: a soft comet in the edge
+  // colour, its weights from 4 cells behind its head to 2 ahead (measured).
+  spark: { speed: 327, trail: [0.1, 0.2, 0.45, 0.71, 1, 0.7, 0.25] }, // cells/s
+  twinkle: { every: 0.14, share: 0.015, colour: "#7c7c7c" }, // measured: 8–9 frame lives
+  fade: 7.5, // the last cells fade into the well (measured: gone at the last column)
+  unlitCell: "#333333", // measured
+  well: "#181818",
   staticEvery: 0.1, // s between red static re-rolls on failure
 }
 

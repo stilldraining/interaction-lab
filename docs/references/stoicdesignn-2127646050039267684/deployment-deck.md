@@ -136,7 +136,7 @@ Stages run 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report. Times below are cl
 |---|---|---|---|---|
 | Page | F | Black | #040404 | measured (sampled) |
 | Card | F | Charcoal with a faint 1 px lighter border | #161616 | measured (sampled) |
-| Bar well | F | Slightly lighter inset | #1a1a1a | measured (sampled) |
+| Bar well | F | Slightly lighter inset, 1 px border, rounded corners | #181818, border #272727, corner radius ~8 px (the border curves over ~23 clip px; round 2's 7 px radius curved over ~16) | measured (round 3, full resolution) |
 | Stage colours | F | One per stage, muted rather than saturated | lit cells / edge column: Initializing #49889f / #53b9d8 · Cloning #7465a8 / #b9a8e8 · Installing #9c527a / #c9639b · Building #9d894c / #d2b444 · Deploying #4f9679 / #5dd3a1 · failure red #eb5271 | measured (round 2) |
 | Text | F | Title white, rows grey, logs: timestamp white, message grey | title #fbfbfb, row titles #969696, row times #737373, timer #f5f5f5, timestamp #f9f9f9, message #9d9d9d | measured (round 2) |
 | Failed card | F | Red border and title, red log message | #eb5271 | measured (by Making) |
@@ -145,16 +145,20 @@ Stages run 2.4, 1.9, 3.8, 4.6 and 2.7 s, as the chips report. Times below are cl
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| LED cells | S | Small square cells in a grid; filled ones in the stage colour at varied brightness; unfilled ones dim grey | ~2.9 px pitch | measured (by Making, counted at full resolution) |
+| LED cells | S | Small crisp square cells; lit ones all one stage colour; unlit ones behind the edge the colour, dim; ahead of the edge grey #333333 | 180 × 16 cells, pitch 2.952 × 2.958 px (8.855 × 8.875 clip px), cell ~2 px; first column 4 px inside the well's outer edge. Built as 177 × 16 on a whole 3 px pitch (**invented** rounding, so cells land on whole screen pixels) | measured (round 3) |
+| Field shape | S | The cell field has rounded corners and fades out at the right | the two left corner cells are absent; the last ~7.5 columns fade linearly into the well (0.94, 0.77, 0.62, 0.51, 0.39, 0.33, 0.18, 0 of full) | measured (round 3, all stages) |
 | Red static | F | On failure, filled cells flicker randomly in red | — | measured (frames) |
 
 **How the marks move.**
 
 | Phase | What the marks do | Values | How known |
 |---|---|---|---|
-| Fill | Cells left of the fill edge are lit in the stage colour where a drifting chevron density beats each cell's fixed threshold; unlit ones are the colour, very dark; the ~13 cells behind the edge pack denser and brighter | ~55 % lit; field drifts ~60 px/s | measured (round 2) |
-| Edge | A full-height bright column at the fill edge | 1–2 columns | measured |
-| Twinkle | Random unfilled cells turn pale grey | ~1–3 % at a time, re-rolled every ~8 frames | measured (round 2) |
+| Fill | An ordered dither: each row's density is 0.5 + 0.5·cos(2π(c − x)/28), x = 8.3 + 22.19·t + 6.3·sin(2π(r + 1.44·t)/7 + 3.19) (c column, r row, t s since the stage's bar started); a cell is lit where 16·density beats its standard 4 × 4 Bayer rank + 0.5, the matrix aligned to the grid's first column and row. So bands drift right at ~22 cells/s while a 7-row wave of offsets (amplitude 6.3 cells) travels up the rows at 1.44 rows/s: the herringbone. It restarts with each stage. Unlit cells behind the edge are the well colour 34 % of the way to the lit colour | reproduces 94.7 % of the clip's cells over four stages; ~50 % lit | measured (round 3) |
+| Pulse | A soft pale band runs through the lit cells: lit cells go up to 50 % of the way to #b4b4b4, unlit ones 8 % | Gaussian σ 9 cells, 125 cells/s; centre passes column 0 at 0.5 s into the stage, then every 1.92 s | measured (round 3) |
+| Edge | The edge column and the three behind it are always lit, shading from the edge colour to the lit colour | 0, 50, 83, 100 % of the way to the lit colour | measured (round 3) |
+| Haze | Grey cells ahead of the edge take the edge colour | 18 % at the edge, easing out over ~21 cells | measured (round 3) |
+| Spark | Sweeps the unfilled cells as a stage starts: a soft comet in the edge colour | 327 cells/s (965 px/s); weights 0.1, 0.2, 0.45, 0.71, 1 from 4 cells behind its head, then 0.7, 0.25 ahead | measured (round 3) |
+| Twinkle | Random unfilled cells turn pale grey | #7c7c7c, 1.5 % at a time, each lives 8–9 frames | measured (round 3) |
 | Fail | Filled cells re-randomise in red every 6 frames (some at the half-step); unfilled cells turn dark red; the fill stops | 10 Hz | measured (round 2) |
 
 ### Sound
@@ -181,9 +185,26 @@ No audio track.
 
 > "The actual progress bar looks slightly lower resolution than the reference. Also, the border radius of the corners of the progress bar is sharper than the reference. The pattern within the progressing progress bar is different than the reference. There is a subtle gradient at the end of the progress bar, the part that is not filled yet, that we have not replicated."
 
-**Handover: Making, round 3.** Pointed words, all about the LED bar: a fresh look at the bar (fill, edge, unfilled end, corners) at rest and through a stage, re-measured at full resolution; then rebuild, check, review and publish round 3 as a new artifact. Rounds 1 and 2 stay as they are.
+**Handover: Making, round 3.** The bar is re-measured and rebuilt (below); next is step 6: commit, export round 3, film, the reviewer's check, then publish round 3 as a new artifact. Rounds 1 and 2 stay as they are.
 
 - **Verdict log:** User, round 2: not good enough (handed over with 5 known issues; the pattern was known issue 1).
+
+### 2026-12-04: round 3, the LED bar re-measured cell by cell
+
+The user's four points were all about the bar, so the bar was studied again at the clip's full resolution: every cell's colour read from 60 fps crops of all five stages and the failure (`tools/deployment-deck/cellmap.mjs`, `cells.mjs`; working files in `reference/<folder>/r3/`). The tables above are corrected in place.
+
+- **"Lower resolution": four causes, all ours.**
+  1. The canvas was drawn at 537 × 55.7 px but shown at 535 × 53.7 inside the well's 1 px border, so the browser resampled every cell.
+  2. Every card carried `perspective(1000px)` at rest, which makes it a 3D layer the GPU resamples on 125 % and 150 % screens.
+  3. The card body kept `filter: blur(0px)` after its fade-in.
+  4. Cards and the deck sat on fractional pixels (the deck's anchor is 102.3 px; its −7 px shift is fractional on scaled screens).
+
+  Now the canvas is sized from its bitmap, the perspective is applied only while a card tilts, the filter is removed at rest, cards and the shift are on whole device pixels, and the canvas is drawn pixelated, so any shift left over moves whole pixels. The pitch is a whole 3 px (**invented** rounding of 2.952). Checked headless at 1, 1.25, 1.5, 1.75, 2 and 3× and at odd window sizes: 0 % blended pixels at every scale (round 2: blended at every scale but 1).
+- **Corners.** The clip's well corner curves over ~23 clip px; round 2's over ~16. Radius 7 → 10. The clip's cell field also drops its two left corner cells and fades out over its last ~7.5 columns, so the field itself looks rounded; round 2's field was a hard rectangle up to the right wall.
+- **The pattern.** It's an ordered dither, not noise: the standard 4 × 4 Bayer matrix, aligned to the grid (99.7 % of 2-cell pairs and the 4-cell runs follow its order), over a cosine density band per row with a 28-cell period. Each row's band drifts at its own speed; the speeds form a 7-row sine wave that travels up the rows, which gives the herringbone. Fitted per row and frame: one model with each stage's own clock fits all four stages (row positions to 0.8 cells) and reproduces 94.7 % of the clip's cells. Round 2's random per-cell thresholds made the patchy noise. Also found: a soft pale pulse through the lit cells every 1.92 s, which round 2 didn't have, and unlit cells behind the edge that are much less dark (34 % towards the lit colour, not 18 %).
+- **The unfilled end.** The "subtle gradient" is the field fading over its last ~7.5 columns into the well; twinkles there fade too.
+- **Also re-measured:** the edge (4 solid columns shading edge → lit colour; round 2 had a 13-cell density ramp), the haze ahead (18 % at the edge; round 2's was up to ~56 %), the spark (a comet in the edge colour, not a crisp 3-cell column) and twinkles (#7c7c7c, 1.5 %, 8–9 frames).
+- **Checked against the clip at the same moments** (`tools/deployment-deck/compare.mjs`, piece captured at 3× from mount): lit cells agree 97.4 % (Init, 1.5 s), 96.4 % (Cloning, 3.9 s), 96.6 % (Installing, 7.0 s), 93.4 % (Building, 10.0 s), 95.1 % (Deploying, 14.8 s); lit and gap colours within a few levels. The failure still matches (red static, red border, title and log line). The fold's tilt still shows.
 
 ### Handover (round 2, piece thread, 2026-12-03)
 

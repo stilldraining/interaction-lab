@@ -1,7 +1,7 @@
 "use client"
 
 import { AnimatePresence, motion, MotionConfig } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -37,13 +37,24 @@ function clock(ms: number) {
 // Where a card sits for a level: 0 the front, 1–3 rows above (each a scaled card
 // whose header shows), −1…−3 cards still to come peeking below. CSS px in the
 // deck's fixed box; scale about the card's top centre.
-function place(level: number, rows: number) {
+function place(level: number, rows: number, dpr = 1) {
   const frontTop = deck.anchor + rows * (deck.row / 2)
-  if (level >= 0) return { y: frontTop - level * deck.row, scale: 1 - (level * deck.rowInset * 2) / deck.width }
+  // Cards rest on whole device pixels: a card on a fractional one is resampled when
+  // drawn, which blurs the LED cells on 125 % and 175 % screens.
+  const snap = (y: number) => Math.round(y * dpr) / dpr
+  if (level >= 0) return { y: snap(frontTop - level * deck.row), scale: 1 - (level * deck.rowInset * 2) / deck.width }
   const j = -level
   const scale = 1 - (deck.peekInsets[j - 1] * 2) / deck.width
-  return { y: frontTop + deck.front + j * deck.peekGap - deck.front * scale, scale }
+  return { y: snap(frontTop + deck.front + j * deck.peekGap - deck.front * scale), scale }
 }
+
+// The screen's device pixel ratio, kept current when the window moves between screens.
+const subscribeDpr = (onChange: () => void) => {
+  const query = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+const useDpr = () => useSyncExternalStore(subscribeDpr, () => window.devicePixelRatio || 1, () => 1)
 
 // A blur swap for a line of text.
 function Swap({ id, children, className }: { id: string; children: React.ReactNode; className?: string }) {
@@ -99,6 +110,7 @@ function Cross() {
 // stage colour. It ends on a "Deployed" summary, or, with "Fail the build next
 // time" ticked, on red static at Building.
 export function DeploymentDeck() {
+  const dpr = useDpr()
   const [run, setRun] = useState(0)
   const [phase, setPhase] = useState<Phase>("pending")
   // The front stage, and the one before the last fold (null after a reset), so a
@@ -186,7 +198,7 @@ export function DeploymentDeck() {
   const failed = phase === "failed"
   const rows = Math.min(deck.maxRows, active)
   const remaining = phase === "done" ? 0 : stages.length - 1 - active
-  const frontTop = place(0, rows).y
+  const frontTop = place(0, rows, dpr).y
 
 
   const header = (st: Stage | null, level: number, i: number, enteringAt: boolean) => {
@@ -254,7 +266,8 @@ export function DeploymentDeck() {
       <motion.div
         className="absolute inset-0"
         initial={entering ? { opacity: 0, filter: "blur(6px)" } : false}
-        animate={{ opacity: 1, filter: "blur(0px)" }}
+        // No filter at rest: even blur(0px) makes the browser resample the LED canvas.
+        animate={{ opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
         transition={{ delay: entering ? m.bodyHold : 0, duration: m.bodyIn }}
       >
         <div
@@ -334,7 +347,9 @@ export function DeploymentDeck() {
         <p className="sr-only" aria-live="polite">
           {phase === "done" ? `Deployed in ${Math.round(total)} seconds` : failed ? "Building failed" : `${stages[Math.min(active, stages.length - 1)].label}`}
         </p>
-        <div className="relative" style={{ width: deck.width, height: deck.stageHeight, translate: `${deck.offsetX}px 0` }}>
+        {/* Shifts in whole device pixels: the browser snaps layout to them itself, but not
+            a fractional transform, which would resample the LED cells. */}
+        <div className="relative" style={{ width: deck.width, height: deck.stageHeight, translate: `${Math.round(deck.offsetX * dpr) / dpr}px 0` }}>
           <ol className="contents">
             {cards.map(({ id, st, i }) => {
               const level = active - i
@@ -344,7 +359,7 @@ export function DeploymentDeck() {
               if (level > deck.maxRows + 1 || (level < 0 && !peekShown)) return null
               const key = `${run}-${id}`
               const prev = step.prev === null ? undefined : { level: step.prev - i, rows: Math.min(deck.maxRows, step.prev) }
-              const target = place(Math.min(level, deck.maxRows), rows)
+              const target = place(Math.min(level, deck.maxRows), rows, dpr)
               const evicted = level > deck.maxRows
               const recentred = prev ? prev.rows !== rows : false
               const folded = prev !== undefined && prev.level !== level
@@ -353,14 +368,20 @@ export function DeploymentDeck() {
               const scale = target.scale
               let opacity: number | number[] = 1
               let rotateX: number | number[] = 0
+              // Perspective only while a card tilts: kept at rest it makes every card a 3D
+              // layer, which the browser resamples on 125 % and 150 % screens and blurs
+              // the LED cells. (Motion drops a perspective of 0 from the transform.)
+              let transformPerspective: number | number[] = 0
               if (folded && prev.level === 0 && level === 1) {
                 // The old front card tips back in 3D, lifts past its row slot and settles back.
                 y = [null, target.y - m.lift, target.y]
                 rotateX = [0, m.tilt, m.tilt, 0]
+                transformPerspective = [m.perspective, m.perspective, 0]
                 transition = {
                   y: { duration: m.settle, times: [0, m.liftPeak / m.settle, 1], ease: [[0.15, 0.85, 0.35, 1], "easeInOut"] },
                   scale: { duration: 0.27, ease: "easeInOut" },
                   rotateX: { duration: m.tiltFor, times: [0, 0.3, 0.6, 1], ease: "easeInOut" },
+                  transformPerspective: { duration: m.tiltFor, times: [0, 0.99, 1], ease: "linear" },
                 }
               } else if (folded && level === 0) {
                 // The next card appears just under the old one"s header, grows to full
@@ -377,14 +398,14 @@ export function DeploymentDeck() {
                   opacity: { duration: 0.08 },
                 }
               } else if (evicted) {
-                y = place(deck.maxRows, rows).y
+                y = place(deck.maxRows, rows, dpr).y
                 opacity = 0
                 transition = { opacity: { delay: m.evictFade.at, duration: m.evictFade.duration } }
               } else if (folded && level > 1) {
                 transition = { duration: m.rowMove, ease: recentred ? "easeOut" : "easeInOut", delay: recentred ? 0 : m.rowDelay }
               } else if (folded && level < 0) {
                 // Cards still to come lift with the front ones, then drop to their new slot.
-                y = [null, place(Math.max(prev.level, -3), prev.rows).y - m.lift, target.y]
+                y = [null, place(Math.max(prev.level, -3), prev.rows, dpr).y - m.lift, target.y]
                 transition = {
                   y: { duration: m.settle, times: [0, 0.4, 1], ease: ["easeOut", "easeInOut"] },
                   scale: { duration: m.rowMove, ease: "easeOut" },
@@ -405,11 +426,10 @@ export function DeploymentDeck() {
                     height: deck.front,
                     borderRadius: deck.radius,
                     originY: 0,
-                    transformPerspective: m.perspective,
                   }}
-                  initial={prev === undefined ? { y: target.y, scale: target.scale } : st === null ? { ...place(-1, prev.rows), opacity: 0.6 } : prev.level < -3 ? place(-3, prev.rows) : false}
-                  animate={{ y, scale, opacity, rotateX, zIndex, borderColor: red ? "rgba(235,82,113,0.6)" : "#2b2b2b" }}
-                  transition={{ ...transition, borderColor: { duration: 0.28 }, zIndex: { duration: 0 } }}
+                  initial={prev === undefined ? { y: target.y, scale: target.scale } : st === null ? { ...place(-1, prev.rows, dpr), opacity: 0.6 } : prev.level < -3 ? place(-3, prev.rows, dpr) : false}
+                  animate={{ y, scale, opacity, rotateX, transformPerspective, zIndex, borderColor: red ? "rgba(235,82,113,0.6)" : "#2b2b2b" }}
+                  transition={{ transformPerspective: { duration: 0 }, ...transition, borderColor: { duration: 0.28 }, zIndex: { duration: 0 } }}
                 >
                   {st ? header(st, level, i, entering) : doneHeader()}
                   <AnimatePresence initial={false} custom={phase === "done"}>
