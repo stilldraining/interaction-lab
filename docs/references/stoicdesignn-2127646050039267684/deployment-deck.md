@@ -8,7 +8,7 @@ drawn_with: [Plain UI, Dots]
 material: [Matte, Glow]
 motion_feel: [Smooth]
 libraries: [Motion]
-status: Making
+status: In review
 thread: local_a9ac9fd7-cfdb-416d-84b1-388a5fc76a73
 slot: none (freed 2026-12-03; paused, next step is publish as it stands)
 made: [https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy, https://claude.ai/artifact/JkFw2xGUhs4HzuwJHb9Xbq, https://claude.ai/artifact/8wQEgXoeX8wagQ13QfTyRJ]
@@ -187,7 +187,7 @@ No audio track.
 
 > "The actual progress bar looks slightly lower resolution than the reference. Also, the border radius of the corners of the progress bar is sharper than the reference. The pattern within the progressing progress bar is different than the reference. There is a subtle gradient at the end of the progress bar, the part that is not filled yet, that we have not replicated."
 
-**Handover: Making, round 3.** Built, checked twice and exported; next is publishing round 3 as a new artifact (step 8). Rounds 1 and 2 stay as they are.
+**Handover: In review, round 3, waiting for the user** (https://claude.ai/artifact/8wQEgXoeX8wagQ13QfTyRJ, no must-fix open, checked in the viewer by Main 2026-12-04). Rounds 1 and 2 stay as they are.
 
 - **Verdict log:**
   - User, round 2: not good enough (handed over with 5 known issues; the pattern was known issue 1).
