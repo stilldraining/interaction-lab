@@ -6,18 +6,18 @@ Start here when a reference needs a part. Each section is one of the 25 categori
 
 **Evidence** says why the pick is the pick:
 - **won comparison:** it beat the look-alikes side by side against a reference (the link goes to the comparison);
-- **proven in a piece:** a finished piece uses it (the link goes to the artifact);
-- **trial:** we built with it in the lab and it held up, but nothing has been compared or finished with it yet. That's weaker evidence, and a comparison can overturn it.
+- **proven in a piece:** a piece the user approved uses it (the link goes to the artifact). A piece still in review or only published doesn't count;
+- **trial:** we built with it in the lab and it held up, but nothing has been compared or approved with it yet. A pick used only in pieces not yet approved is a trial too. That's weaker evidence, and a comparison can overturn it.
 
 **Rules:** only a comparison changes a pick, runner-up or Avoid. A solo trial can fill an empty pick, but not displace one. "Not tried yet" can be filled from reading alone. A **#n** is that library's place on the Try next list in [README.md](README.md#try-next).
 
-Finished pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR) · [Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY) · [Green Dot Terrain](https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj) · [Sonar](https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m) · [Tracked Pixel Butterfly](https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev) · [Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)
+Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)
 
 ## Interface motion
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Springs, layout, drag | [Motion](motion.md) | proven in a piece: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR), [Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy) | — | [GSAP](gsap.md) (rejected: Motion covers it) | — |
+| Springs, layout, drag | [Motion](motion.md) | proven in a piece: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR) | — | [GSAP](gsap.md) (rejected: Motion covers it) | — |
 
 ## Morphs and transitions
 
@@ -50,7 +50,7 @@ Finished pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Toast or card stack | [Card stack written with Motion](custom-motion-card-stack.md) (our own) | won comparison: [toast stacks](comparisons/toast-stacks.md), for the Skip fall only (rest and hover weren't compared); in a piece: [Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY) (in review) | [affectUI](affect-ui.md) Notification Stack (closest kit; fixed 320 ms exit) | Kits whose exit is fixed when the reference's isn't theirs: [SmoothUI](smoothui.md) Time Machine, [easeUI](easeui.md), [@abushaidislam](abushaidislam.md); [Aceternity UI](aceternity-ui.md) Card Stack (a timer demo) | [Ding](ding.md), [Kinematic](kinematic.md), [Cloudlet](cloudlet.md) (single morphing toasts; ruled out at screening) |
+| Toast or card stack | [Card stack written with Motion](custom-motion-card-stack.md) (our own) | won comparison: [toast stacks](comparisons/toast-stacks.md), for the Skip fall only (rest and hover weren't compared) | [affectUI](affect-ui.md) Notification Stack (closest kit; fixed 320 ms exit) | Kits whose exit is fixed when the reference's isn't theirs: [SmoothUI](smoothui.md) Time Machine, [easeUI](easeui.md), [@abushaidislam](abushaidislam.md); [Aceternity UI](aceternity-ui.md) Card Stack (a timer demo) | [Ding](ding.md), [Kinematic](kinematic.md), [Cloudlet](cloudlet.md) (single morphing toasts; ruled out at screening) |
 
 ## Kinetic type
 
@@ -68,14 +68,14 @@ Finished pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Shader background or fill | [Paper shaders](paper-shaders.md) (stock, or our own GLSL on `ShaderMount`) | proven in a piece: [Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY) (its ring) | [Crucible UI](crucible-ui.md) OGL backgrounds; [lygia](lygia.md) as GLSL building blocks | [ShaderGradient](shadergradient.md) (covered by Paper); [Unicorn Studio](unicorn-studio.md) (authored outside code) | **#8** [Hazeglow](hazeglow.md) |
-| Ring, sweep or reveal | [Paper shaders](paper-shaders.md) `ShaderMount` with our own GLSL, driven by one Motion value | proven in a piece: [Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY) | [Crucible UI](crucible-ui.md) sonar sweep | Paper's stock `SmokeRing` when the ring must sit on a DOM edge | — |
+| Shader background or fill | [Paper shaders](paper-shaders.md) (stock, or our own GLSL on `ShaderMount`) | trial ([Paper shaders](paper-shaders.md#what-we-tried), lab page `app/lab/paper-shaders/`) | [Crucible UI](crucible-ui.md) OGL backgrounds; [lygia](lygia.md) as GLSL building blocks | [ShaderGradient](shadergradient.md) (covered by Paper); [Unicorn Studio](unicorn-studio.md) (authored outside code) | **#8** [Hazeglow](hazeglow.md) |
+| Ring, sweep or reveal | [Paper shaders](paper-shaders.md) `ShaderMount` with our own GLSL, driven by one Motion value | trial ([Paper shaders](paper-shaders.md#what-we-tried)) | [Crucible UI](crucible-ui.md) sonar sweep | Paper's stock `SmokeRing` when the ring must sit on a DOM edge | — |
 
 ## Dot and dither fields
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Dot, dither or pixel field | [Canvas 2D dot field](custom-canvas-dot-field.md) (our own) | won comparison: [dot fields](comparisons/dot-fields.md); in a piece: [Green Dot Terrain](https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj) | [dotgrain](dotgrain.md) (tied by eye, but 12 layers and an image per frame; borrow its blue-noise edge); [dots-engine](dots-engine.md) (closest flash curve; bakes ahead, ~10 s block) | [Crucible UI](crucible-ui.md) stipple and [Componentry](componentry.md) for round-dot maps (square blocks, no map input) | — |
+| Dot, dither or pixel field | [Canvas 2D dot field](custom-canvas-dot-field.md) (our own) | won comparison: [dot fields](comparisons/dot-fields.md) | [dotgrain](dotgrain.md) (tied by eye, but 12 layers and an image per frame; borrow its blue-noise edge); [dots-engine](dots-engine.md) (closest flash curve; bakes ahead, ~10 s block) | [Crucible UI](crucible-ui.md) stipple and [Componentry](componentry.md) for round-dot maps (square blocks, no map input) | — |
 | Halftone or print texture | [Paper shaders](paper-shaders.md) halftone dots and CMYK | trial ([Paper shaders](paper-shaders.md#what-we-tried)) | [ns-ui](ns-ui.md) chart-bar-halftone (data as ink density) | — | [dotgrain](dotgrain.md) |
 
 ## Dot-matrix displays and loaders
@@ -157,12 +157,12 @@ No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Fr
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Sans and mono for pieces | [Geist and Geist Mono](geist.md) | proven in a piece: [Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY), [Sonar](https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m), [Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy) | — | — | — |
+| Sans and mono for pieces | [Geist and Geist Mono](geist.md) | trial ([Geist](geist.md#what-we-tried)) | — | — | — |
 | Pixel mono for HUD, ASCII and block-character pieces | [Departure Mono](departure-mono.md) | trial ([Departure Mono](departure-mono.md#what-we-tried)) | — | — | — |
 
 ## Kits and sections
 
-No job here has a pick: a kit is a place to look for a part, not a pick in itself. The standard controls come from [shadcn/ui](shadcn-ui.md) on [Radix UI](radix-ui.md), proven in [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR) and [Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy).
+No job here has a pick: a kit is a place to look for a part, not a pick in itself. The standard controls come from [shadcn/ui](shadcn-ui.md) on [Radix UI](radix-ui.md), proven in [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR).
 
 ## Tools and directories
 
