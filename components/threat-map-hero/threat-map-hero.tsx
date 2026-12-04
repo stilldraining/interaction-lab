@@ -109,7 +109,9 @@ export function ThreatMapHero() {
     let raf = 0
     let last = -1
     const tick = () => {
-      const f = Math.floor((performance.now() / 1000) * structure.fps + 1e-6) % ready.frames
+      // round, not floor: whole-millisecond clocks land within a hair of each frame boundary, and floor
+      // tipped every 12th frame into the next one (a 2.5 Hz judder on film)
+      const f = (((Math.round((performance.now() / 1000) * structure.fps) - 1) % ready.frames) + ready.frames) % ready.frames
       if (f !== last) {
         drawFrame(ctx, ready, f)
         setFrame(f)
@@ -145,7 +147,7 @@ export function ThreatMapHero() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-neutral-950 p-6">
       <div id="poster" className="relative overflow-hidden" style={{ width: W / 2, height: H / 2 }} aria-label="Threat map hero">
-        <div className="absolute left-0 top-0 origin-top-left" style={{ width: W, height: H, transform: "scale(0.5)", background: c.panel }}>
+        <div className="absolute left-0 origin-top-left" style={{ top: -1, width: W, height: H + 2, transform: "scale(0.5)", background: c.panel }}>
           {/* the field */}
           <canvas ref={canvasRef} width={W} height={FH} className="absolute left-0 top-0" style={{ width: W, height: FH }} aria-hidden />
           {grain && (
@@ -153,6 +155,9 @@ export function ThreatMapHero() {
           )}
           {/* the panel's paper */}
           {grain && <div className="pointer-events-none absolute left-0" style={{ top: FH, width: W, height: H - FH, backgroundImage: `url(${grain.panel})` }} aria-hidden />}
+          {/* the wordmark's and status's translucent boxes; the rules show through them */}
+          <div className="absolute" style={{ left: structure.wordmarkBox.x, top: structure.wordmarkBox.y, width: structure.wordmarkBox.w, height: structure.wordmarkBox.h, background: c.box }} />
+          <div className="absolute" style={{ left: structure.statusBox.x, top: structure.statusBox.y, width: structure.statusBox.w, height: structure.statusBox.h, background: c.box }} />
           {/* hairline rules and crosses */}
           {structure.rules.x.map((x) => (
             <div key={`x${x}`} className="absolute top-0" style={{ left: x, width: 1, height: H, background: c.rule }} aria-hidden />
@@ -166,12 +171,10 @@ export function ThreatMapHero() {
               <div className="absolute" style={{ left: x, top: y - 6, width: 1, height: 13, background: c.cross }} />
             </div>
           ))}
-          {/* wordmark and status, on translucent boxes */}
-          <div className="absolute" style={{ left: structure.wordmarkBox.x, top: structure.wordmarkBox.y, width: structure.wordmarkBox.w, height: structure.wordmarkBox.h, background: c.box }} />
-          <div className={`absolute ${sans} leading-none`} style={{ left: t.wordmark.x, top: t.wordmark.top, fontSize: t.wordmark.size, color: c.wordmark }}>
+          {/* wordmark and status (their boxes are drawn under the rules) */}
+          <div className={`absolute ${sans} leading-none`} style={{ left: t.wordmark.x, top: t.wordmark.top, fontSize: t.wordmark.size, color: look.wordmark }}>
             {feel.wordmark}
           </div>
-          <div className="absolute" style={{ left: structure.statusBox.x, top: structure.statusBox.y, width: structure.statusBox.w, height: structure.statusBox.h, background: c.box }} />
           <div className={`absolute ${mono} text-right uppercase`} style={{ right: W - t.status.right, top: t.status.top, fontSize: t.status.size, lineHeight: px(t.status.lineHeight), color: c.status }}>
             {feel.status.map((l) => (
               <div key={l}>{l}</div>
@@ -194,8 +197,8 @@ export function ThreatMapHero() {
           <div className={`absolute ${mono} whitespace-pre leading-none`} style={{ left: t.eyebrow.x, top: t.eyebrow.top, fontSize: t.eyebrow.size, letterSpacing: t.eyebrow.tracking, color: c.eyebrow }}>
             {look.eyebrow}
           </div>
-          <div className="absolute" aria-hidden style={{ left: 407, top: 827, width: 13, height: 1, background: look.accent }} />
-          <div className="absolute" aria-hidden style={{ left: 413, top: 821, width: 1, height: 13, background: look.accent }} />
+          <div className="absolute" aria-hidden style={{ left: 407, top: 829, width: 13, height: 1, background: look.accent }} />
+          <div className="absolute" aria-hidden style={{ left: 413, top: 823, width: 1, height: 13, background: look.accent }} />
           <h1 className={`absolute m-0 whitespace-pre ${sans}`} style={{ left: t.head.x, top: t.head.top, fontSize: t.head.size, lineHeight: px(t.head.lineHeight), letterSpacing: t.head.tracking, fontWeight: t.head.weight }}>
             <span className="block" style={{ color: c.head1 }}>{look.head[0]}</span>
             <span className="block" style={{ color: c.head2 }}>{look.head[1]}</span>

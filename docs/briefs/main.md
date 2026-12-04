@@ -49,11 +49,11 @@ A piece thread messages you a new artifact link before it tells the user. Open i
 - Library quirks go from the threads to Libraries directly; you're not in that loop.
 
 ## Shared tools and setup files
-- **A bug in a shared tool, or a piece's tool a second piece needs:** start a background helper in its own worktree to fix or promote it (with an npm command and its row in [scripts/README.md](../../scripts/README.md)), test it there on an existing piece, then bring it into `master` all at once. Never leave half-changed scripts in the main folder. If the fix changed numbers earlier work relied on, that's an urgent lesson.
+- **A bug in a shared tool, or a piece's tool a second piece needs:** start a background helper in its own worktree to fix or promote it (with an npm command and its row in [scripts/README.md](../../scripts/README.md)), test it there on an existing piece, then bring it into the lab branch all at once. Never leave half-changed scripts in the main folder. If the fix changed numbers earlier work relied on, that's an urgent lesson.
 - **The setup files are yours only** (the list: [README.md](README.md), "Shared files"). Everything else there a thread does itself.
 
 ## Restarting a paused thread
-Bring the thread's copy up to date with `master` first. Then message it: "Re-read C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md and C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\README.md (the main folder's copies). They replace your record's Handover and anything earlier in this conversation, except the dated 'Superseded' line at the top of your Handover: it says your next step." Libraries gets the same message with C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\libraries.md instead of piece.md.
+Bring the thread's copy up to date with the lab branch first. Then message it: "Re-read C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md and C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\README.md (the main folder's copies). They replace your record's Handover and anything earlier in this conversation, except the dated 'Superseded' line at the top of your Handover: it says your next step." Libraries gets the same message with C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\libraries.md instead of piece.md.
 
 ## The five paused pieces (step 18, once)
 Everything paused goes to the user for review:
@@ -66,5 +66,15 @@ Everything paused goes to the user for review:
   > Record: C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\references\a1x45h-2125954480701329717\task-toast-stack.md
   > Before anything else, read your brief: C:\Users\Jack\Documents\Code\ui-interaction-replicator\docs\briefs\piece.md
 
-## Commits
-As in [README.md](README.md), "Git"; push only when the user asks.
+## Branches
+The user works in branches: `master` is the version they're happy with; they try things on a branch made from it, merge it into `master` if they like the result, or drop it and keep `master`. Several branches can exist side by side. **The lab branch** is whichever one the main folder has checked out, and every thread saves onto it. Only you change it, and only when the user asks, in plain words ("start a branch called X", "switch to X", "merge X into master", "drop X").
+- **Before any start, switch or merge:** no thread is midway through saving (every copy clean: `git -C <copy> status --short` empty; no job holds the queue's lock, `npm run queue -- --status`).
+- **Names: asteroids, in order of discovery** (1 Ceres, 2 Pallas, 3 Juno, 4 Vesta, 5 Astraea, 6 Hebe, 7 Iris, 8 Flora, 9 Metis, 10 Hygiea, then on through the numbered minor planets), lowercase. A new branch takes the next name not yet used; a name is never reused, even after its branch is dropped. The used names are listed in [NOTES.md](../NOTES.md), "Working in branches".
+- **Start X:** `git -C <main folder> switch -c X master` (from another branch only if the user says so). Once X has its first commit, push it (`git push -u origin X`) and open its pull request, "X → master" (`gh pr create --base master --head X --draft`), so the app's header shows its status; bind it to this session (`bind_pr`). **Switch to X:** `git -C <main folder> switch X`.
+- **Then bring every thread's copy onto the new lab branch:** a copy with no commits of its own, `git -C <copy> reset --hard <lab branch>`; one with commits of its own, `git -C <copy> rebase <lab branch>`. Tell each thread which branch the lab is on now.
+- **Merge X into master:** push X's latest, merge its pull request on GitHub (`gh pr ready`, then `gh pr merge --merge`; never auto-merge), then bring local `master` up to it (`git switch master`, `git merge --ff-only origin/master`). The lab branch is `master` again unless the user says to keep working on X. Bring the copies across as above.
+- **Drop X:** close its pull request (`gh pr close`), switch the main folder to `master` and bring the copies across. Delete the branch itself (here and on GitHub) only on the user's yes, and say first what goes with it: anything made only on X, including a piece approved there (its approval tag keeps a copy of its code).
+
+## Commits and GitHub
+As in [README.md](README.md), "Git". The project is public at github.com/stilldraining/interaction-lab (MIT). **`master` on GitHub changes only by merging a branch's pull request.** Branches go to GitHub with a pull request each (above); after that, push a branch's new work only when the user asks ("push"). Approval tags are pushed with them. Never push `master` directly, never force-push.
+- **Before every push:** the push guard (`scripts/push-guard.mjs`, run by git itself) blocks reference media, secrets, keys, stray recordings, wrong authors and private strings; never bypass it with `--no-verify`. GitHub's own push protection is on too. On top of both, check what's about to go public (`git log -p origin/<branch>..<branch>`, or `origin/master..<branch>` for a new branch, and the files it adds): no reference media or frames, no secrets, keys or `.env` files, nothing of other people's beyond the credited records; and no thread midway through saving. If anything's off, tell the user instead of pushing.

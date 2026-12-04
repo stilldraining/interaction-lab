@@ -48,7 +48,7 @@ If the post has several pieces, ask the user which to make, one line each, unles
 ## 3. Understand the reference
 Don't watch the clip again: merge the helpers' notes into one timeline, then **measure**. This is the one place measuring happens: timings, sizes and colours by scripts, not by eye (`npm run analyse`, `edge-track.mjs`, `sample-colours.mjs`, `coverage.mjs`, the `measure:*` commands; see [scripts/README.md](../../scripts/README.md)). One fresh helper re-checks the key numbers.
 
-**Create the piece's record** `docs/references/<post>/<piece>.md` from [_template/piece.md](../references/_template/piece.md), status **Making**, and its Notion row (linked to the post's row; [docs/references/README.md](../references/README.md), "Notion"). If a file for this piece already exists, take it over ([docs/references/README.md](../references/README.md), "Layout", older files). Put your session ID in `thread:` (find it with the session tools, e.g. `list_sessions` or `get_session`, matched on your own title). Commit the record and bring it into `master` straight away ([README.md](README.md), "Git"), and do the same after every status change, so Main and Libraries can see it. Keep the record short. It holds:
+**Create the piece's record** `docs/references/<post>/<piece>.md` from [_template/piece.md](../references/_template/piece.md), status **Making**, and its Notion row (linked to the post's row; [docs/references/README.md](../references/README.md), "Notion"). If a file for this piece already exists, take it over ([docs/references/README.md](../references/README.md), "Layout", older files). Put your session ID in `thread:` (find it with the session tools, e.g. `list_sessions` or `get_session`, matched on your own title). Commit the record and bring it into the lab branch straight away ([README.md](README.md), "Git"), and do the same after every status change, so Main and Libraries can see it. Keep the record short. It holds:
 - what it is (one line) and what it's like to watch; what makes it good; what a viewer notices first;
 - what happens and when; how it moves (the feel in words, plus measured timings);
 - what it's made of; what it's drawn with; the layout and the working size;
@@ -81,7 +81,7 @@ Every value is marked **measured, estimated or invented**. No "structure or feel
 - **Make the piece easy to film frame by frame,** and save how it's filmed (viewport, scale, steps) in `tools/<piece>/`; the checks, the reviewer and the final video reuse it.
 - **Also:** real clickable controls; the actual typeface identified and bundled (installed through the queue); its own folder and its own CSS file (a piece's CSS file can't add Tailwind theme colours: use CSS variables, e.g. `bg-[var(--x)]`); the description in `components/<piece>/piece.json` kept up to date ([scripts/README.md](../../scripts/README.md), "piece.json"; for a file from the user's computer, set `reference.local: true` and its `record` field, since there's no post link); one line in the record on reduced motion; `npm run probe:gl -- <url or file>` before showing any new or changed WebGL.
 - **Update the Handover** in the record at every checkpoint, not just every round.
-- **Where you build:** in your own copy. Build and film the export there (`npm run export -- <piece> --preview`, then capture the page). Your work goes into `master` once per round, at step 6.
+- **Where you build:** in your own copy. Build and film the export there (`npm run export -- <piece> --preview`, then capture the page). Your work goes into the lab branch once per round, at step 6.
 - Pieces are built at one size for desktop Chrome ([DEFINITION.md](../DEFINITION.md), "Known limits").
 
 ## 6. Check it against the reference
@@ -90,7 +90,7 @@ Step 6 gathers the evidence and makes one round of fixes. Step 7 gives the only 
 2. **Film the whole piece fresh** with the saved filming setup (the clip's rate and size, a frozen clock), on every stretch on step 3's list. From your copy, under the lock, with full paths into the main folder: `npm run queue -- --here node scripts/piece-frames.mjs showcase/rounds/<piece>/round-<N>/index.html <main folder>/reference/<folder>/captures/<piece>/<name> --frames n --ref <main folder>/reference/<folder>/frames/media-N --viewport WxH --scale k --steps '<json>'` (this is `frames:piece`; flags in [scripts/README.md](../../scripts/README.md)). Captures live in `reference/<folder>/captures/<piece>/`, apart from the frames.
 3. **Make the same views as the reference,** from the main folder: `npm run frames:sheets -- <folder> --piece <capture dir>` (clip over piece over difference, same crop, zoom and boost).
 4. **Re-measure every key number** against step 3's values.
-5. **Compare the live app and the artifact:** bring your work into `master`, run the Next app from a piece slot ([README.md](README.md), "Where you work"), and check it there too (the export runs no StrictMode).
+5. **Compare the live app and the artifact:** bring your work into the lab branch, run the Next app from a piece slot ([README.md](README.md), "Where you work"), and check it there too (the export runs no StrictMode).
 6. **Sort every difference into three kinds,** judged at normal speed:
    - **must-fix:** wrong behaviour or mechanism, a bug, wrong at a glance;
    - **worth a look:** only visible side by side;
@@ -142,7 +142,7 @@ Not done here: the MP4 for X (it's made once the user approves, step 10). What c
 2. Status **Replicated** or **Remixed** in the record and Notion; remove " · in review" from the title.
 3. Mark the approved code: `npm run approve -- <piece>`.
 4. **Record the MP4 of the approved round:** write `tools/<piece>/video.json` (what to film: size, steps, length; tools/README.md) if the piece needs input or a set length, then `npm run record -- <piece> --round <N>`. It films the saved round page and saves `showcase/videos/<piece>-round-<N>.mp4`, which is committed with your work (it's the lab's output for X). Look at a few of its frames: the piece, not a blank or cropped stage. Put its full path as a `file:///` link in the record's `video:` and the Notion row's Video column.
-5. Save all your work into the main project: commit, then bring it into `master`.
+5. Save all your work into the main project: commit, then bring it into the lab branch.
 6. Tell Libraries the piece's artifact link, its video's `file:///` link and the libraries it used ("made with it" counts approved pieces only). Send Main any lessons from this round, with the user's review words exactly (for lessons.md, "Taste").
 7. Delete the frames to save space, **but only when nothing else from this post is still being made here** (another chosen piece, or a "change X" version): `reference/<folder>/frames/` and the images in `reference/<folder>/sheets/` (keep `stretches.json` and `views.json`). Keep everything else: the helpers' notes, `source/`, `post.json`, `MOTION.md`, the overview sheets; the original videos stay.
 8. **The piece is locked:** its approved page is never republished, its approved code is tagged, and any change goes in its own new version.
@@ -170,7 +170,7 @@ Not done here: the MP4 for X (it's made once the user approves, step 10). What c
 
 ## Closing yourself
 Once nothing you were asked to make is still open (no other chosen piece of the post, no "change X" version):
-1. Check everything is committed and in `master`.
+1. Check everything is committed and in the lab branch.
 2. Send Main the final result: the artifact link, where the record is, the libraries used, and any lessons for the next pieces.
 3. Close this session (archive it). The user decided this ("when I'm happy with it… the thread then does is it sends the final result to you and closes itself"); it doesn't need asking again.
 
@@ -185,7 +185,7 @@ Once nothing you were asked to make is still open (no other chosen piece of the 
 
 ## Your tools and installs
 - **Your own tools** go in `tools/<piece>/`, committed with the piece ([tools/README.md](../../tools/README.md)). A tool becomes shared once a second piece needs it: tell Main.
-- **Installs** go through the queue (README.md, "Shared files"), pinned to an exact version, then merge `master` into your copy.
+- **Installs** go through the queue (README.md, "Shared files"), pinned to an exact version, then rebase your copy on the lab branch.
 
 ## Rules to keep
 - **Replica text** is copied exactly. Only brand names, logos and wordmarks get neutral stand-ins of the same length, weight and shape (Haiku/Opus/Sonnet 5.5 → Ember/Nova/Cirrus 5.5; a wordmark the author invented gets one too). Tool names in body text stay as written.
@@ -209,7 +209,7 @@ Once nothing you were asked to make is still open (no other chosen piece of the 
 **Capture and browser**
 - **The browser pane** is Chrome 156 (too old for HTML-in-canvas), and when it's hidden rAF drops to 3–15 fps, so no timing measured there means anything. Prefer headless captures; for effects the pane can't show, ask the user to look in their own browser.
 - **Recordings repeat frames:** a one-frame offset against the clip isn't a difference on its own.
-- **Worktrees:** the Next app shows your edits only after they're in `master` (README.md, "Where you work").
+- **Worktrees:** the Next app shows your edits only after they're in the lab branch (README.md, "Where you work").
 
 **Measuring**
 - **X clips** are H.264 with 8×8 blocks and chroma subsampling. Alternating column colours at an odd pitch are subsampling, not design. Low-contrast detail is blocky: fit edges over many columns, not one pixel.

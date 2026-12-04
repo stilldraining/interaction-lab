@@ -78,7 +78,7 @@ Every install or add goes through the install queue first (below): it runs in th
 
 ## How an entry is written
 
-One file per library, `<library>.md`. A custom technique that wins a comparison gets an entry too, `custom-<name>.md`. Files use LF line endings.
+One file per library, `<library>.md`. A custom technique that wins a comparison gets an entry too, `custom-<name>.md`. Git stores them with LF line endings (a Windows checkout may show CRLF; the scripts read either).
 
 **The front matter is exactly these 8 fields, in this order.** They are the 8 columns of the Notion row, and nothing else goes here.
 

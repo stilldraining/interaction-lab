@@ -1,0 +1,2 @@
+# The git hook is a shell script: it must keep Unix line endings in every copy
+.githooks/* text eol=lf
