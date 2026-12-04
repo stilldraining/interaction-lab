@@ -79,3 +79,53 @@ reference/*-compare.png
 
 # Stray logs
 .claude/*.log
+
+# --- Kept out before going public (2026-12-04) ---
+# Local Claude settings and the threads' worktrees
+.claude/settings.local.json
+.claude/settings.json
+.claude/worktrees/
+# Secrets and credentials of any kind
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+*credentials*.json
+*secret*.json
+service-account*.json
+.npmrc
+.netrc
+# Logs and build output
+*.log
+/dist/
+# OS clutter
+Thumbs.db
+desktop.ini
+# Reference media of any kind (other people's posts): only the notes in reference/ are tracked
+reference/**/*.png
+reference/**/*.jpg
+reference/**/*.jpeg
+reference/**/*.gif
+reference/**/*.webp
+reference/**/*.mp4
+reference/**/*.mov
+reference/**/*.webm
+reference/**/*.mkv
+# Downloaded 3D models and splats (Last Signal and others): fetched locally, never committed
+*.glb
+*.gltf
+*.splat
+*.spz
+*.ksplat
+*.ply
+# Recordings: only our own videos in showcase/media/ and showcase/videos/ are tracked
+*.mov
+*.mkv
+*.webm
+/*.mp4
+/app/**/*.mp4
+/components/**/*.mp4
+/public/**/*.mp4
+/docs/**/*.mp4
