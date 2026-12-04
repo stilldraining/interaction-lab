@@ -1,32 +1,19 @@
 ---
-url: https://x.com/<author>/status/<id>
-author: "@<author>"
-posted:          # YYYY-MM-DD if known; post.json has no date, so it's often empty
+url: https://x.com/<author>/status/<id>   # or the file's path, for a file from the user's computer
+author: "@<author>"                       # empty for a file from the user's computer
 added: YYYY-MM-DD
 media: reference/x-<author>-<id>/
-concepts: [<concept-file>, <concept-file>]
+notion:                                   # the 📮 Posts row's link
 ---
 
 # @<author>: <a few words for the post>
 
-> <The post's text, as written.>
+> <The post's text, word for word from post.json.>
 
 **Credit:** the design belongs to @<author>. Their media stays in `reference/` and is never published.
 
 ## Media
 
-| Media | What it shows | Local files |
+| Media | Video or image | Local file |
 |---|---|---|
-| 1 | <video, gif or image, and its length> | `reference/x-<author>-<id>/<media folder or file>` |
-
-## Concepts
-
-| Concept | Kind | In one line |
-|---|---|---|
-| [<Concept name>](<concept-file>.md) | Interface or Generative | <what it is> |
-
-(Each concept's status lives in its own file and its Notion row, not here.)
-
-## Notes
-
-<Anything about the post as a whole that isn't about one concept: how the concepts relate, what the author was showing off. Leave empty if there's nothing.>
+| 1 | <video or image> | `reference/x-<author>-<id>/source/<file>` |
