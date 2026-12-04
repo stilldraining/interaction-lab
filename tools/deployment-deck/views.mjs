@@ -11,7 +11,8 @@ const out = process.argv[2]
 mkdirSync(out, { recursive: true })
 const R = "reference/x-stoicdesignn-2127646050039267684"
 const C = `${R}/captures/deployment-deck`
-const clipFrame = (t) => `${R}/r2/s60/f${String(Math.round(t * 60) + 1).padStart(4, "0")}.jpg`
+// Clip frames decoded like a browser (BT.709, limited range), re-extracted in round 3.
+const clipFrame = (t) => `${R}/r3/709/s60/f${String(Math.round(t * 60) + 1).padStart(4, "0")}.png`
 const label = (text, w, h = 26) => Buffer.from(`<svg width="${w}" height="${h}"><rect width="100%" height="100%" fill="#fff"/><text x="6" y="${h - 8}" font-family="Arial" font-size="16" fill="#000">${text}</text></svg>`)
 const page = async (file, W, items) => {
   let H = 0
@@ -20,12 +21,12 @@ const page = async (file, W, items) => {
 }
 // 1. Full-size bar stills: clip above piece, left and right halves at 1:1.
 const stills = [
-  ["Init 1.5 s", `${R}/r2/full/t1.50.png`, `${C}/r3-stills/f001.png`, 906],
-  ["Cloning 3.9 s", `${R}/r2/full/c3.90.png`, `${C}/r3-stills/f002.png`, 950],
-  ["Installing 7.0 s", `${R}/r2/full/c7.00.png`, `${C}/r3-stills/f003.png`, 994],
-  ["Building 10.0 s", `${R}/r2/full/t10.00.png`, `${C}/r3-stills/f004.png`, 1039],
-  ["Deploying 14.8 s", `${R}/r2/full/c14.80.png`, `${C}/r3-stills/f005.png`, 1039],
-  ["Failed 30.0 s (piece's run 2 starts ~0.12 s earlier)", `${R}/r2/full/t30.00.png`, `${C}/r3-fail3/f001.png`, 1039],
+  ["Init 1.5 s", `${R}/r3/709/full/t1.50.png`, `${C}/r3-stills/f001.png`, 906],
+  ["Cloning 3.9 s", `${R}/r3/709/full/t3.90.png`, `${C}/r3-stills/f002.png`, 950],
+  ["Installing 7.0 s", `${R}/r3/709/full/t7.00.png`, `${C}/r3-stills/f003.png`, 994],
+  ["Building 10.0 s", `${R}/r3/709/full/t10.00.png`, `${C}/r3-stills/f004.png`, 1039],
+  ["Deploying 14.8 s", `${R}/r3/709/full/t14.80.png`, `${C}/r3-stills/f005.png`, 1039],
+  ["Failed 30.0 s (piece's run 2 starts ~0.12 s earlier)", `${R}/r3/709/full/t30.00.png`, `${C}/r3-fail3/f001.png`, 1039],
 ]
 let n = 1
 for (const [name, clip, piece, row] of stills) {

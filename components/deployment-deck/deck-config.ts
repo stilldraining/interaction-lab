@@ -18,26 +18,28 @@ export type Stage = {
 
 // Durations as the clip's chips report them (and as its log clock confirms).
 // Colours: lit cells and the edge column, sampled from each stage's bar, in the
-// browser's decode of the clip (BT.709; round 3 converted them from BT.601).
+// browser's decode of the clip (BT.709; round 3 converted them from BT.601). Lit
+// colours then nudged so the piece, encoded as the clip was (H.264 4:2:0), reads as
+// the clip does (round 3).
 export const stages: Stage[] = [
   {
-    id: "init", label: "Initializing", icon: CogGlyph, seconds: 2.4, colour: "#4383a1", edge: "#4ab1db",
+    id: "init", label: "Initializing", icon: CogGlyph, seconds: 2.4, colour: "#4384a1", edge: "#4ab1db",
     logs: ["Running build in Washington, D.C. (iad1)", "Retrieving list of deployment files…"],
   },
   {
-    id: "clone", label: "Cloning", icon: TrayGlyph, seconds: 1.9, colour: "#746aab", edge: "#baadea",
+    id: "clone", label: "Cloning", icon: TrayGlyph, seconds: 1.9, colour: "#7268a5", edge: "#baadea",
     logs: ["Cloning github.com/acme/storefront (Branch: main, Commit: 3f2c81e)", "Cloning completed: 412ms"],
   },
   {
-    id: "install", label: "Installing", icon: BoxGlyph, seconds: 3.8, colour: "#a25b7b", edge: "#d1709c",
+    id: "install", label: "Installing", icon: BoxGlyph, seconds: 3.8, colour: "#a05b80", edge: "#d1709c",
     logs: ['Running "bun install"', "Resolving 1,284 packages…", "Linked 1,284 packages in 2.1s"],
   },
   {
-    id: "build", label: "Building", icon: LayersGlyph, seconds: 4.6, colour: "#a08749", edge: "#d6b03f",
+    id: "build", label: "Building", icon: LayersGlyph, seconds: 4.6, colour: "#a78a41", edge: "#d6b03f",
     logs: ['Running "next build"', "Creating an optimized production build…", "Compiled successfully", "Collecting page data…"],
   },
   {
-    id: "deploy", label: "Deploying", icon: RocketGlyph, seconds: 2.7, colour: "#498d79", edge: "#53c5a1",
+    id: "deploy", label: "Deploying", icon: RocketGlyph, seconds: 2.7, colour: "#489379", edge: "#53c5a1",
     logs: ["Uploading build outputs…", "Deploying to 18 regions…"],
   },
 ]
