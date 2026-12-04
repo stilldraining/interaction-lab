@@ -4,7 +4,7 @@ use_it_for: Accessible behaviour under shadcn
 category: [Controls and dials]
 tags: [plain ui, switch, popover, still, css]
 tried: yes
-made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)"]
 link: "https://www.radix-ui.com"
 price: Free
 ---

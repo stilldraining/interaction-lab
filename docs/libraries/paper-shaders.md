@@ -4,7 +4,7 @@ use_it_for: Animated shader backgrounds and fills behind DOM UI, and our own GLS
 category: [Shaders and backgrounds, Dot and dither fields]
 tags: [shader, gradient, grain, dither, halftone, noise field, glow, chrome, iridescent, liquid, smooth, webgl2]
 tried: yes
-made_with: ["[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)"]
+made_with: []
 link: "https://shaders.paper.design"
 price: Free
 ---

@@ -4,7 +4,7 @@ use_it_for: Every standard control; the registry format other kits install throu
 category: [Kits and sections, Controls and dials]
 tags: [plain ui, flat, switch, slider, popover, still, css]
 tried: yes
-made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)"]
 link: "https://ui.shadcn.com"
 price: Free
 ---

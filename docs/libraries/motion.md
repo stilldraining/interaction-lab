@@ -4,7 +4,7 @@ use_it_for: "All DOM and SVG motion: springs, layout, drag"
 category: [Interface motion]
 tags: [plain ui, vector, springy, smooth, morph, drag, scroll, blur, rolling digits, toast stack, css, svg]
 tried: yes
-made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)", "[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)", "[Sonar](https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+made_with: ["[Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)"]
 link: "https://motion.dev"
 price: Free
 ---

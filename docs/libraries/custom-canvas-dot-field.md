@@ -4,7 +4,7 @@ use_it_for: Dot maps with several tones and sizes, twinkles and sweeps; won the 
 category: [Dot and dither fields]
 tags: [dots, flat, stepped, noise field, canvas 2d]
 tried: yes
-made_with: ["[Green Dot Terrain](https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj)"]
+made_with: []
 link: null
 price: Free
 ---

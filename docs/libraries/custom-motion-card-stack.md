@@ -4,7 +4,7 @@ use_it_for: Card and toast stacks whose exit is particular to a reference; won t
 category: [Toasts and card stacks]
 tags: [plain ui, toast stack, blur, tilt, smooth, css]
 tried: yes
-made_with: ["[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)"]
+made_with: []
 link: null
 price: Free
 ---

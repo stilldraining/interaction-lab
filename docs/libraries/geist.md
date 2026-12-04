@@ -4,7 +4,7 @@ use_it_for: Text for Vercel-style product UI in a neutral sans and mono that exp
 category: [Fonts]
 tags: [plain ui, flat, still, toast stack, css]
 tried: yes
-made_with: ["[Task Toast Stack](https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY)", "[Sonar](https://claude.ai/artifact/7nZQbg1bsq2fbretB7ec5m)", "[Tracked Pixel Butterfly](https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev)", "[Deployment Deck](https://claude.ai/artifact/JdGfec9yEbNMBW3ZnCmcUy)"]
+made_with: []
 link: "https://vercel.com/font"
 price: Free
 ---
