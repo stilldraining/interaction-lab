@@ -74,7 +74,7 @@ export function GreenDotTerrain() {
         ref={ref}
         role="img"
         aria-label="A dark green dot-matrix map of land, outlined in bright dots, with rings of white light rippling across it"
-        className="aspect-[4/5] w-[min(100vw,80svh)]"
+        className="aspect-[4/5] w-[min(calc(100vw-2rem),72svh)]"
       />
     </main>
   )
