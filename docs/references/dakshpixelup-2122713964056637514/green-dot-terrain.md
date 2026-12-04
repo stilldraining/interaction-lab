@@ -21,7 +21,7 @@ analysed: 2026-12-02
 
 **What it's like to watch:** a still, mossy map on an old phosphor screen. Scattered white and yellow dots sit still on the land, and a few dots blink white for a tenth of a second at a time. Then a ring of white light ripples out from a point in the water, swallowing the land as it spreads, breaking into sparkle at its far edge and leaving a few yellow glints behind. It comes three times, about 1.5 s apart.
 
-**Frames:** `reference/x-dakshpixelup-2122713964056637514/frames60/` (all 360 at a true 60 fps; local only)
+**Frames:** `reference/x-dakshpixelup-2122713964056637514/frames/media-1/` (all 360 at a true 60 fps, decoded as a browser does; local only)
 
 **Scale:** 1080×1350 (4:5 portrait poster), shown at its own size. It's art, not a control, so sizes are canvas px at 1080 wide.
 

@@ -4,12 +4,14 @@
 //
 //   node tools/green-dot-terrain/gate-sheets.mjs <clip frames dir> <piece frames dir> <out dir>
 //
-// Use clip frames decoded as BT.709 (as browsers show the clip), e.g. ffmpeg with
-// scale=in_color_matrix=bt709:in_range=tv:out_range=pc; the default BT.601 shifts colours.
+// Clip frames: reference/x-dakshpixelup-2122713964056637514/frames/media-1 (frames:ref, which
+// decodes as a browser does). Frames are found by the number in their names, any padding.
 import fs from "node:fs"
 import path from "node:path"
 
 import sharp from "sharp"
+
+import { frameIndex } from "../../scripts/frame-files.mjs"
 
 const [clipDir, pieceDir, outDir] = process.argv.slice(2)
 if (!outDir) {
@@ -17,6 +19,8 @@ if (!outDir) {
   process.exit(1)
 }
 fs.mkdirSync(outDir, { recursive: true })
+const clipFrames = frameIndex(clipDir)
+const pieceFrames = frameIndex(pieceDir)
 
 const full = { x: 0, y: 0, w: 1080, h: 1350 }
 // name, frames, crop, scale, boost (gain about the ground level; 1 = none)
@@ -51,12 +55,11 @@ for (const [name, frames, c, k, boost] of views) {
   const rowH = H + 26 + 8
   const parts = []
   for (const [r, f] of frames.entries()) {
-    const n = String(f).padStart(3, "0")
     const top = r * rowH
     parts.push({ input: label(`clip f${f} (${(f / 60).toFixed(3)} s)${boost !== 1 ? `, boost ×${boost}` : ""}`, W), left: 0, top })
     parts.push({ input: label(`piece f${f}${boost !== 1 ? `, boost ×${boost}` : ""}`, W), left: W + 12, top })
-    parts.push({ input: await tile(path.join(clipDir, `f${n}.png`), c, k, boost), left: 0, top: top + 26 })
-    parts.push({ input: await tile(path.join(pieceDir, `f${n}.png`), c, k, boost), left: W + 12, top: top + 26 })
+    parts.push({ input: await tile(clipFrames.get(f), c, k, boost), left: 0, top: top + 26 })
+    parts.push({ input: await tile(pieceFrames.get(f), c, k, boost), left: W + 12, top: top + 26 })
   }
   await sharp({ create: { width: W * 2 + 12, height: rowH * frames.length, channels: 3, background: "#fff" } })
     .composite(parts)
