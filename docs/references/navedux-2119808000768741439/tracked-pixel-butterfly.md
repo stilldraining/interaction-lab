@@ -8,7 +8,7 @@ drawn_with: [Pixels, Dots, Vector]
 material: [Glow, Gradient]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
-status: In review
+status: Making
 thread: local_577f87b4-14f1-41b4-be38-668c2124b2b3
 slot: none
 made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev, https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX]
@@ -170,6 +170,14 @@ Round 2 was built to the study above (the clip's frames at 60 fps, the blind tab
 - Review 3: not good enough. The scan ring's pink was too weak, the rendered band was too pink, the clip's small flap when the pointer leaves was missing, the scan's lines ran on past their points, and the scan was too bright.
 - Review 4: not good enough. Seven things visible at normal speed (below); fixed afterwards, not re-checked.
 - Reviews 2–4 contradicted earlier ones three times (wave start size, scan brightness, fold whiteness, the upstroke's speed). Each was settled by measuring the clip's frames and set between the two.
+- **User, round 2 (2026-12-04): not good enough** (handed over with 7 known issues). The user's words, exactly:
+  > The butterfly does not feel as fluid as the reference. When I drag my mouse around it and the butterfly moves on the canvas, it is skipping and not smooth, as if the butterfly has a low frame rate. In the reference the movement of the butterfly when you move your mouse over it is fluid and smooth.
+  >
+  > The left wing of the butterfly: the resting animation of the bright green rectangles appearing is not the same as the reference. In the reference, these bright green rectangles appear and travel to the outer edge of the wings in a fluid pattern. Ours, the bright green rectangles appear randomly.
+  >
+  > The right wing, specifically the bottom part but also the top: the resting pattern does not match the reference. It is a good first attempt but this still needs some work for it to be slightly higher fidelity than the reference. It also feels a little bit lower resolution than the reference for whatever reason.
+  >
+  > Also when you click one of the wings and the pulse travels from the left wing to the right wing or vice versa, when the pulse hits the body of the butterfly, it affects the pulse in the reference. On ours it doesn't affect the pulse.
 
 **Still different (known issues, 7):** the last review found these visible at normal speed. Each was adjusted afterwards (4630ce2 and the commit after it), but not re-checked:
 1. the extra tracking lines on the scan half ended in the wrong places (now drawn from unmarked points at the wing's edge);
@@ -191,7 +199,9 @@ Frame-only: flaps 2–4 a few frames off, the drift ~8–10 px short, the antenn
 
 ### Handover (Making, 2026-12-03)
 
-> **2026-12-04: In review, round 2, waiting for the user.** Round 2 published as it stands (https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX), checked in the viewer by Main, 7 known issues (see "Round 2" above). Everything below is history.
+> **2026-12-04: Making, round 3.** The user said round 2 is not good enough (their words in the verdict log): the drift skips instead of gliding, the scan's mint sparkles should travel outward to the wing's edge, the rendered wing's resting pattern (hindwing most) and its apparent resolution, and the wave should be changed by the body as it crosses. Next: a fresh look at those moments plus rest and hover, re-measure, fix, check, publish round 3.
+>
+> **2026-12-04 (earlier): In review, round 2, waiting for the user.** Round 2 published as it stands (https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX), checked in the viewer by Main, 7 known issues (see "Round 2" above). Everything below is history.
 
 > **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built and went through four review gates after this Handover was written (2a54705, a613713, d62c463, 4630ce2 "gate 4 fixes"); it has not been exported. The thread was paused there. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact for the user's review (round 1 stays as it is); no more gates. Steps 1–11 below are done or dropped. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
