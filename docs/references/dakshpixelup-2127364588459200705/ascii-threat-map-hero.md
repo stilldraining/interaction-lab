@@ -169,6 +169,9 @@ No audio track.
 
 > **Superseded 2026-12-03 (Main, rollout step 0).** The state is unchanged: the remix "Sonar" (round 1) is published and waits for the user's verdict in this thread (NOTES step 18). Its libraries line is corrected to Motion only (the code imports nothing from textmode.js or d3); it also uses `hash` from `components/green-dot-terrain/noise.ts`, which gets copied into this piece in rollout step 1. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
+**Verdict log:**
+- 2026-12-04, user, round 1 (no reviewer check; built before the gate): "This remix is okay, however, what I would like to do instead is replicate the three references. So it might make sense for you to start the process from the beginning, referencing these MP4s that I downloaded and saved locally (the part that is the beginning of your brief), then follow the rest of your brief for replication tasks)". The replica is its own piece, `threat-map-hero` (record `threat-map-hero.md`), made from all three clips.
+
 **Where the code lives:**
 - `app/sonar-hero/page.tsx`.
 - `components/sonar-hero/`: a Canvas 2D glyph field, with Motion for the tags. It uses `components/green-dot-terrain/noise.ts`.
