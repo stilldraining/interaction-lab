@@ -104,7 +104,6 @@ export function LedBar(props: Props) {
       const roll = Math.floor(t / led.staticEvery)
       const half = Math.floor(t / led.staticEvery + 0.5)
       const head = t * spark.speed
-      // Pulse centres (cells) still on the bar.
       // The well glows in the edge colour around the edge (seen between the cells).
       if (!failed) {
         const { behind, ahead, reach } = led.glow
@@ -117,15 +116,24 @@ export function LedBar(props: Props) {
           g.addColorStop(i / 10, `rgba(${E[0]},${E[1]},${E[2]},${a.toFixed(3)})`)
         }
         ctx.fillStyle = g
-        ctx.fillRect(Math.max(0, ex - span), 0, span * 2, canvas.height)
+        // Only across the cell rows: the well's margins above and below stay dark.
+        ctx.fillRect(Math.max(0, ex - span), ys[0], span * 2, ys[rows - 1] + size - ys[0])
       }
-      const pulses: number[] = []
+      // Pulses on the bar: [centre, strength]. A pulse that reaches the edge rests on the
+      // solid edge block and fades there over `hold` s, as the clip's do.
+      const pulses: [number, number][] = []
       if (!reduced && !failed)
         for (let k = 0; ; k++) {
           const at = (t - pulse.first - k * pulse.every) * pulse.speed
           if (at < -4 * pulse.sigma) break
-          if (at < edgeCol + 4 * pulse.sigma) pulses.push(at)
+          const over = (at - edgeCol) / pulse.speed
+          if (over < pulse.hold) pulses.push([Math.min(at, edgeCol), over > 0 ? 1 - over / pulse.hold : 1])
         }
+      const pulseAt = (c: number) => {
+        let w = 0
+        for (const [p, s] of pulses) w += s * Math.exp(-((c - p) ** 2) / (2 * pulse.sigma ** 2))
+        return Math.min(1, w)
+      }
 
       for (let r = 0; r < rows; r++) {
         const x = pat.offset + pat.speed * tp + pat.wave.amp * Math.sin((2 * Math.PI * (r + pat.wave.speed * tp)) / pat.wave.rows + pat.wave.phase)
@@ -145,13 +153,12 @@ export function LedBar(props: Props) {
               if (n < 0.34) col = mix(n < 0.05 ? mix(red, [255, 225, 232], 0.6) : red, well, 0.5 * (1 - hash(c, r, roll + 3)))
               else col = mix(dark, red, 0.12 + 0.1 * hash(c, r, roll + 9))
             } else if (back < led.solid.length) {
-              col = mix(E, C, led.solid[back])
+              col = mix(mix(E, C, led.solid[back]), toward, pulse.lit * pulseAt(c))
             } else {
               const density = 0.5 + 0.5 * Math.cos((2 * Math.PI * (c - x)) / pat.period)
               const lit = density * 16 > bayer[c % 4] + 0.5
-              let w = 0
-              for (const p of pulses) w += Math.exp(-((c - p) ** 2) / (2 * pulse.sigma ** 2))
-              col = lit ? mix(C, toward, pulse.lit * Math.min(1, w)) : mix(gap, toward, pulse.gap * Math.min(1, w))
+              const w = pulseAt(c)
+              col = lit ? mix(C, toward, pulse.lit * w) : mix(gap, toward, pulse.gap * w)
             }
           } else if (failed) {
             col = mix(dark, red, 0.1)
