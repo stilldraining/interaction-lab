@@ -160,6 +160,18 @@ No audio track.
 - **Changes (feel):** the creature, the palettes of both halves, the cell shapes, the HUD style and texts, the ripple colours and speed, the flap timing.
 
 ## What we made from it
+### Round 3 (2026-12-04): the user's four points, re-measured
+
+Measured on the clip's 60 fps frames (scripts in the thread's scratchpad, to go into `tools/tracked-butterfly/`):
+
+1. **Why ours skips and the clip glides.** The clip re-rasterises onto a fixed grid too, but each cell's colour changes gradually as the butterfly moves (during the glide back, f604–656, cells change a few levels a frame), so the colours are sampled from a smoothly moving image. Ours looked each cell up by nearest neighbour, so the whole pattern jumped a full cell (7 px) at once every few frames. Frame rate wasn't the cause: one draw takes ~3 ms headless. **Measured.**
+2. **The grid's rows are 9.40 px apart, not 9.45.** Fitting all 51 row centres on f2 and f70 gives y = 351.41 + 9.3986 i (±0.4 px, the clip rounding each row to whole pixels); the blind table's 9.40 was right. At 9.45 our rows drifted ~1.5 px out of phase across the wing. **Measured.**
+3. **The cell isn't a flat block.** The clip's average cell (hindwing interior, f2) is a 2 px core ~7 px tall with a glow that falls off on every side: across a row 0.32, 0.37, 0.55 of the core, then the core, then 0.54, 0.37; down a column the glow fades through the gap rows (0.07 at the gap's middle). Ours was a flat block at 0.36 with hard top and bottom edges, so rows read as continuous bands: the "lower resolution" the user saw. The scan's cells are the same shape, dim (core ~45). **Measured.**
+4. **The hindwing at rest:** the clip's outline is rounded, with a faint halo of dim cells outside it, and pink only on scattered rim cells; ours had hard row ends and bright pink-white bars along the bottom rows. **Measured (frames).**
+5. **The scan's mint sparkles travel outward.** For a cell that lights, the cell it most often lights next is the one beside it away from the body (three frames later: 1767 one column out, 1357 two out, 285 one column in). They move ~0.47 columns a frame (~3.3 px a frame, ~200 px/s), straight out on the forewing and out and down on the hindwing, so radially from about the body's middle. Streaks are born and die anywhere on the wing; each cell stays lit 1–6 frames; ~91 cells are lit in an average frame. **Measured** (f1–11, 64–83, 137–152, 208–214, 610–656: no flap, no wave).
+6. **The body changes a wave that crosses it.** Wave 1 (clicked on the scan): the body flares (brightness 136 → 239 at f309), then drops below rest (~105, f321–325) and recovers by ~f335. On the far side the band starts at the body when the ring reaches it (~f308) and runs out as a **straight** front parallel to the body (at f318 its x is 572–606 on every row from y 474 to 774; a circle from the click would bow ~70 px), moving ~6.2 px a frame. Wave 3 (clicked on the rendered wing) does the same into the scan: a straight pink line with cyan behind. Wave 2, clicked on the body, stays circular. **Measured.**
+7. **The wave's bands are narrower and less bright than ours.** On the rendered half the band is violet-lavender with a few white cells, not a wide pink-white swath; on the scan half the wave lights the scan's own cells and leaves its gaps mostly dark, not a solid flood. **Measured (frames).**
+
 ### Round 2 (2026-12-04): published as it stands
 
 Round 2 was built to the study above (the clip's frames at 60 fps, the blind table and the merged list), then checked by four side-by-side reviews. Each found differences, and each round of fixes was measured on the clip's frames before the next review. Then, per Main's note, it was published as it stands with no further checks.
