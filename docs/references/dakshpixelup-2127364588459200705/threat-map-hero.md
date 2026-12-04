@@ -112,6 +112,29 @@ No sound track (measured).
 Making, round 1. Check 1's three must-fix items are fixed (commit 09b1c06) and round 1 is re-exported; check 2 is running on `captures/threat-map-hero/r1b-*`. Next: write down what's still different (record and piece.json), export once more, publish, tell the user. Before this worktree is deleted, remove its `node_modules` junction on its own first (it points at the main folder's).
 
 ## Still different
+Round 1, after check 2. No open must-fix in the page; see the verdict log for check 2's top strip.
+
+Worth a look:
+- **Headline:** cap height 61 px against 64, the "y" descender about 7 px short (a different cut of Geist?); the orange and grey lines are 1–2% narrow.
+- **Body:** 11–13% more ink.
+- **Field texture:**
+  - cell boundaries in the orange bands are 15–45% stronger than the clip's;
+  - fine grain in dark areas is 1.2–2× the clip's;
+  - the large cloudy blotches are weaker.
+- **Wordmark box:**
+  - flat (sd ~1 against 2.5–3.5);
+  - violet slightly dark and desaturated;
+  - orange lighter, with a seam at x ≈ 127: the box cells are filled from the nearest cell left or right, so the halves differ.
+
+Frame-only:
+- **Beads:** 10–22% more bright pixels, with harder gaps.
+- **Glyphs:** a few read as another character.
+- **Tags:** event 3's tag fades out 1 frame late; event 2's 1 frame early in violet and orange.
+- **Edges and fine marks:**
+  - the last 5 columns repeat column 1074, so the clip's partial 84th column is missing;
+  - the orange sweep line at x 743 is 7 levels bright;
+  - the cross at (743, 1261) is 1 px long.
+- **Vertical position:** the whole poster's contents sit 1 CSS px (2 clip px) above the clip's layout. See check 2 below.
 
 ## Verdict log
 - 2026-12-04, reviewer check 1 (round 1): three must-fix.
@@ -128,6 +151,12 @@ Making, round 1. Check 1's three must-fix items are fixed (commit 09b1c06) and r
   - the tag fade-in strength and width, and the paper level.
 
   Left: the headline's proportions (cap height 61 against 64, a shorter descender). The type is Geist at the clip's measured width; the clip's cut may differ.
+- 2026-12-04, reviewer check 2 (round 1).
+  - **Check 1's list:** 9 of 15 fixed (all three must-fix among them: frames in step on all 239 frames, beads, the right edge), 5 better but still off, 1 not fixed (the headline).
+  - **Motion and events:** nothing new.
+  - **New must-fix A**, a flat 2 px strip on the top edge: not in the page. `canvas-frames` warned that `#poster` sits at y 32.5 CSS px (the page centres it), so every capture was cropped 1 CSS px high and shows the page background in its top two rows. My earlier fix for "rules 2 px low" (the inner box moved up 1 CSS px) compensated for that crop, so in the page itself everything sits 1 CSS px high. That is listed under Still different. The page under review was published as checked.
+  - **New worth a look:** the orange wordmark box is lighter, with a seam.
+  - **New frame-only:** beads overshoot, event 2's tag fades a frame early, the orange sweep line is bright, a cross arm is 1 px long.
 
 ## Lessons to send
 - The worktree hook blocks subagents from writing into the main folder's `reference/` too: helpers wrote their notes to the scratchpad and the thread copied them across. Brief helpers to write to the scratchpad from the start.
