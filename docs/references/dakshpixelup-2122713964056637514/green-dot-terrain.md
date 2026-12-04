@@ -8,9 +8,9 @@ drawn_with: [Dots]
 material: [Flat]
 motion_feel: [Smooth, Stepped]
 libraries: []
-status: In review
+status: Making
 thread: local_d8f1f06a-bc8d-468b-9ea9-d1d9dcbc1a72
-slot: none (waiting for review; was piece-slot-3)
+slot: none
 made: [https://claude.ai/artifact/BjGzSU3G7PmsaCHWzaQBkj, https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa]
 analysed: 2026-12-02
 ---
@@ -141,9 +141,9 @@ No audio track.
 - **Changes (feel):** the colours, the dot shape and sizes, the ring's colour, origin, speed and cadence, the twinkles and their step rate.
 
 ## What we made from it
-### Handover (piece thread, 2026-12-03)
+### Handover (piece thread, 2026-12-04)
 
-> **Superseded 2026-12-03 (Main, rollout step 0).** The state is unchanged: round 2 is published and waits for the user's verdict in this thread (NOTES step 18). On "not good enough", follow the new brief, not "After a not good enough" in the old piece.md. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
+**Now:** round 2 was not good enough (the user's words are in round 2's verdict log). Making round 3: colours re-sampled as the browser shows the clip, and the poster framed as a rectangle on a black page.
 
 **Where the code lives:**
 - `app/green-dot-terrain/page.tsx` and `components/green-dot-terrain/`. Canvas 2D, no libraries.
@@ -193,6 +193,7 @@ Built at commit cb734cf. Libraries: none; Canvas 2D stays, as the dot-field comp
 | Round 1 | a2e3004 | never gated (built before the method) | — |
 | Gate 1 | round 2 before the breakup refit | good enough | none; 6 frame-only (the drain lingered at the bottom, which led to the refit) |
 | Gate 2 | cb734cf (exported) | good enough | none; 9 frame-only (listed under "Still different") |
+| User, round 2 | cb734cf | not good enough (reviewer: no must-fix) | 2026-12-04: "The colors used do not match the reference. The tones of our colors are different than the reference, very subtly, but they are different. On the reference, the base green appears slightly darker, and the circles seem to be slightly paler. Also, the reference is a rectangle. Ours seems to be a rectangle on a green background that is extended past the boundaries of what the reference is." |
 
 **Lessons, how each was applied:**
 1. **Frames beat the analysis:** every analysis value was re-measured. Four were wrong: the flash shape, the twinkles, the small-dot colour and the grid offset.
