@@ -31,4 +31,4 @@ concepts: [task-toast-stack]
 
 One concept. The Done button's squish and the ring are part of the card deck, not a concept of their own (the references README uses this very post as its example).
 
-The retired Atlas studied this post (`docs/studies/interaction-atlas.md`, study 3), and the Libraries thread has already built the ring as a lab experiment (`app/lab/paper-shaders/`, "Iridescent wipe"). Both were starting points; everything below was re-checked against the frames.
+The retired Atlas studied this post (`docs/history/interaction-atlas-2026-12-03.md`, study 3), and the Libraries thread has already built the ring as a lab experiment (`app/lab/paper-shaders/`, "Iridescent wipe"). Both were starting points; everything below was re-checked against the frames.
