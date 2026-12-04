@@ -118,6 +118,10 @@ export const led = {
   // Ahead of the edge the grey cells take the edge colour, most at the edge, fading over
   // `reach` cells (measured: ~18 % at the edge, gone by ~22).
   haze: { mix: 0.18, reach: 21 },
+  // The well itself glows in the edge colour around the edge, between the cells too:
+  // `behind` and `ahead` at the edge, easing out over `reach` cells each way (measured
+  // on the gaps between cells, round 3).
+  glow: { behind: 0.2, ahead: 0.18, reach: 22 },
   // A soft whitish pulse runs through the lit cells: its centre passes the first column
   // `first` s into the stage, then every `every` s, at `speed` cells/s, Gaussian `sigma`
   // cells; at its peak lit cells go `lit` of the way to `towards`, gaps `gap` (measured).

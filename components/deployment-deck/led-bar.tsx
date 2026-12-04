@@ -105,6 +105,20 @@ export function LedBar(props: Props) {
       const half = Math.floor(t / led.staticEvery + 0.5)
       const head = t * spark.speed
       // Pulse centres (cells) still on the bar.
+      // The well glows in the edge colour around the edge (seen between the cells).
+      if (!failed) {
+        const { behind, ahead, reach } = led.glow
+        const ex = (ox + edgeCol * pitch + cell / 2) * dpr
+        const span = reach * pitch * dpr
+        const g = ctx.createLinearGradient(ex - span, 0, ex + span, 0)
+        for (let i = 0; i <= 10; i++) {
+          const d = -1 + i / 5 // −1 … 1 of the reach
+          const a = (d < 0 ? behind : ahead) * (1 - smooth(Math.abs(d)))
+          g.addColorStop(i / 10, `rgba(${E[0]},${E[1]},${E[2]},${a.toFixed(3)})`)
+        }
+        ctx.fillStyle = g
+        ctx.fillRect(Math.max(0, ex - span), 0, span * 2, canvas.height)
+      }
       const pulses: number[] = []
       if (!reduced && !failed)
         for (let k = 0; ; k++) {
