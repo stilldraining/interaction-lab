@@ -87,11 +87,11 @@ On ownership: **Main should stay the owner, but most changes should stop needing
 
 - **Threads need tools now, and Main may be busy.** This has already gone wrong.
   - The toast, terrain and butterfly concept files all say their measuring scripts lived in a session scratch folder: "rebuild them from this", "temporary", "scratch files, not in the repo".
-  - Only the terrain's were rescued, by Main, after the fact (commit 68c4951).
+  - Only the terrain's were rescued, by Main, after the fact (commit 20e47bf).
   - **Fix:** a thread writes its own tools into a folder it owns and that's in git, such as `scripts/pieces/<piece>/`. They survive a lost session and a cleaned-up worktree, and Main can see them. The thread uses them straight away and waits for nobody.
 - **"What's reusable" as a rule rather than a judgement call: the rule of two.** A tool is promoted to `scripts/` when a second piece needs it, or when a step requires it for every piece. Until then it stays in the piece's folder. Promotion means Main (or a helper) generalises it, gives it an npm command and a row in scripts/README, and tests it on an existing piece, as scripts/README already asks.
 - **A bug in a shared tool.** The thread tells Main, and meanwhile works from a patched copy in its own folder, never the shared file. Missing today: **who tells the other threads that their earlier results were wrong?**
-  - The capture-clock fix (fc35337) changed every 60 fps capture by 2%.
+  - The capture-clock fix (aa512e5) changed every 60 fps capture by 2%.
   - Main's fix note should say which outputs were affected. If any thread now in Making used them, that's an urgent lesson (above).
 - **Shared scripts are being edited in the folder everyone runs them from.**
   - At the time of reading, six scripts in the main folder had uncommitted changes: `frame-sheets` (+832 lines), `ref-frames`, `reference`, `piece-frames`, `pair-frames` and `stack-edges`, 732 lines added in all.

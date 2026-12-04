@@ -28,7 +28,7 @@ Source: https://github.com/shadcn-ui/ui · MIT
 
 - (seen) Gives every standard control, owned as source in `components/ui/`. Reach for it first, per CLAUDE.md, and reach past it only for motion, material and field layers.
 - (read) Its registry format is how third-party parts install, and how our own kit could be packaged for our agents.
-- (seen) **Sizing a Switch from outside fails silently** (found by Making, 2 December 2026). The Switch sets its size with `data-[size=default]:h-[18.4px] data-[size=default]:w-[32px]`. A plain `size-full` in `className` loses to them (class plus attribute outranks one class), and `cn` doesn't drop them because the variants differ. Stretching a Switch over the particle toggle as an invisible hit layer left a 32×18 target in the corner. Pass the override with the same variant: `data-[size=default]:size-full` (fixed in `components/particle-toggle/particle-toggle.tsx`, commit 1794648).
+- (seen) **Sizing a Switch from outside fails silently** (found by Making, 2 December 2026). The Switch sets its size with `data-[size=default]:h-[18.4px] data-[size=default]:w-[32px]`. A plain `size-full` in `className` loses to them (class plus attribute outranks one class), and `cn` doesn't drop them because the variants differ. Stretching a Switch over the particle toggle as an invisible hit layer left a 32×18 target in the corner. Pass the override with the same variant: `data-[size=default]:size-full` (fixed in `components/particle-toggle/particle-toggle.tsx`, commit 22768ae).
 - (seen) Can't: anything "alive". It's the base the motion, material and field layers sit on.
 
 ## What we tried
@@ -43,4 +43,4 @@ Source: https://github.com/shadcn-ui/ui · MIT
 
 - **Path:** `components/particle-toggle/particle-toggle.tsx` (found by Making).
 - **What bit us:** a plain `size-full` lost to the Switch's own `data-[size=default]:h-[18.4px] data-[size=default]:w-[32px]`, leaving a 32×18 target in the corner.
-- **Fix:** pass the override with the same variant, `data-[size=default]:size-full` (commit 1794648).
+- **Fix:** pass the override with the same variant, `data-[size=default]:size-full` (commit 22768ae).

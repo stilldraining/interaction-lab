@@ -183,7 +183,7 @@ From gate 2 (round 2), unchanged since:
 
 ### 2026-12-04: round 3, https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9
 
-Built at commit e970823. Libraries: none.
+Built at commit 851bdee. Libraries: none.
 
 - **Fixed: colours.** The clip has no colour tag; browsers decode it as BT.709, while every earlier sample came from ffmpeg frames decoded as BT.601. Re-sampled from the clip played in Edge (13 quiet frames, 6 ring frames): the ground goes from #022512 to #002213 (darker), and the large dots are a touch darker and less vivid.
 - **Fixed: small dots.** They now have their own colours, paler than the large ones (mint #8ec8a0 against #7dd38f), as the video shows them. Round 2 kept the true palette because the paleness is only compression; the viewer sees it, so the replica copies it.
@@ -194,14 +194,14 @@ Built at commit e970823. Libraries: none.
 
 | Check | Build | Verdict | Notes |
 |---|---|---|---|
-| Check 1 | e970823 (exported) | no must-fix | 1 worth a look (the ground in ffmpeg's BT.709 decode reads 2 levels darker than in Edge; Edge is what the user sees), 3 frame-only. All three of the user's points: colours fixed, framing fixed |
-| User, round 3 | e970823 | good enough | 2026-12-04: "This is good enough." |
+| Check 1 | 851bdee (exported) | no must-fix | 1 worth a look (the ground in ffmpeg's BT.709 decode reads 2 levels darker than in Edge; Edge is what the user sees), 3 frame-only. All three of the user's points: colours fixed, framing fixed |
+| User, round 3 | 851bdee | good enough | 2026-12-04: "This is good enough." |
 
 **Lessons, how each was applied:** sample colours as the browser shows the clip (not ffmpeg frames); copy the colours the viewer sees, compression's paleness included; a poster sits on a neutral stage. All three went to Main on 2026-12-04, with the user's words.
 
 ### 2026-12-03: round 2, https://claude.ai/artifact/XFrq9MkzG5qn5bGEvBSfRa
 
-Built at commit cb734cf. Libraries: none; Canvas 2D stays, as the dot-field comparison picked it.
+Built at commit fed0594. Libraries: none; Canvas 2D stays, as the dot-field comparison picked it.
 
 - **Fixed: the shoreline.** Round 1 drew mint as a band of elevation, so it was one dot wide wherever the land rose steeply. Round 2 shows the clip's own map. The seeded generator now draws mint by straight-line distance from the water (about 2.45 ± 0.9 cells), with the clip's ragged fringe at the edge and inland strokes. Measured against the clip, the mint share at each distance is within a few points.
 - **Fixed: the map.** The clip's own, sampled from 76 quiet frames. Rendered and sampled back, it matches the clip in every one of the 8000 cells.
@@ -213,10 +213,10 @@ Built at commit cb734cf. Libraries: none; Canvas 2D stays, as the dot-field comp
 
 | Gate | Build | Verdict | Visible at normal speed |
 |---|---|---|---|
-| Round 1 | a2e3004 | never gated (built before the method) | — |
+| Round 1 | 3ffb3f5 | never gated (built before the method) | — |
 | Gate 1 | round 2 before the breakup refit | good enough | none; 6 frame-only (the drain lingered at the bottom, which led to the refit) |
-| Gate 2 | cb734cf (exported) | good enough | none; 9 frame-only (listed under "Still different") |
-| User, round 2 | cb734cf | not good enough (reviewer: no must-fix) | 2026-12-04: "The colors used do not match the reference. The tones of our colors are different than the reference, very subtly, but they are different. On the reference, the base green appears slightly darker, and the circles seem to be slightly paler. Also, the reference is a rectangle. Ours seems to be a rectangle on a green background that is extended past the boundaries of what the reference is." |
+| Gate 2 | fed0594 (exported) | good enough | none; 9 frame-only (listed under "Still different") |
+| User, round 2 | fed0594 | not good enough (reviewer: no must-fix) | 2026-12-04: "The colors used do not match the reference. The tones of our colors are different than the reference, very subtly, but they are different. On the reference, the base green appears slightly darker, and the circles seem to be slightly paler. Also, the reference is a rectangle. Ours seems to be a rectangle on a green background that is extended past the boundaries of what the reference is." |
 
 **Lessons, how each was applied:**
 1. **Frames beat the analysis:** every analysis value was re-measured. Four were wrong: the flash shape, the twinkles, the small-dot colour and the grid offset.

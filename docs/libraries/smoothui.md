@@ -42,7 +42,7 @@ Tried on 2 December 2026 with five items through shadcn 4.21.4, in Next 16.4, Re
   - three utilities (`focus-ring`, `focus-ring-within`, `overlay-surface`).
 
   It only adds, so none of our tokens changed. One generated name is doubled: `--color-color-destructive-hover`.
-- **Its CSS now lives on its lab page, not in `globals.css`** (2 December 2026). `globals.css` is built into every published piece, so library styles stay scoped: copied as installed into `components/lab-vendor/smoothui/smoothui.css`, a small Tailwind entry (`@reference "../../../app/globals.css"`, then `@import "tailwindcss/utilities.css" layer(utilities) source(none)` and `@source` on its folder and lab route, with no preflight) so its own utilities still compile. Only its lab pages import it. `/lab/smoothui` and `/lab/instrument-panel` import it; Making removed the originals (bf649e6).
+- **Its CSS now lives on its lab page, not in `globals.css`** (2 December 2026). `globals.css` is built into every published piece, so library styles stay scoped: copied as installed into `components/lab-vendor/smoothui/smoothui.css`, a small Tailwind entry (`@reference "../../../app/globals.css"`, then `@import "tailwindcss/utilities.css" layer(utilities) source(none)` and `@source` on its folder and lab route, with no preflight) so its own utilities still compile. Only its lab pages import it. `/lab/smoothui` and `/lab/instrument-panel` import it; Making removed the originals (ba80716).
 
 **What worked** (seen):
 - **Time Machine Stack** (the **depth stack with focus pull**):

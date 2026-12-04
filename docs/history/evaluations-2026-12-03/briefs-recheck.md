@@ -1,4 +1,4 @@
-# Briefs re-check after 7d2bf3a (2026-12-03)
+# Briefs re-check after a22cf7c (2026-12-03)
 
 Read fresh: docs/briefs/README.md, analyse.md, piece.md, main.md, document.md; CLAUDE.md "Interaction Lab"; docs/references/README.md; _template/concept.md; DEFINITION.md; NOTES.md 2026-12-03. Also checked against scripts/reference.mjs, scripts/export-piece.mjs, package.json and .claude/launch.json. Item 12 is excluded. Line numbers are current master.
 

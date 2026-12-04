@@ -1,4 +1,4 @@
-# Independent check: frame tool, grab change, sheets tool (commit 3bba043)
+# Independent check: frame tool, grab change, sheets tool (commit d231c56)
 
 Read-only check, 2026-12-03. Nothing in the project was edited or committed. Notion was not touched. I ran the tools on the toast clip (a1x45h), the three dakshpixelup clips, and synthetic clips I made in the scratchpad: a local .MOV with sound, a 3-frame clip, a 6-minute clip with 10,800 frames, a rotated clip, a 60 fps MKV, and an images-only folder. Every frames/ and sheets/ folder I made has been deleted. `source/` was never touched.
 

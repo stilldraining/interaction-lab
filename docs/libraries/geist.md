@@ -13,7 +13,7 @@ price: Free
 
 ## What it is
 
-Vercel's sans and mono typefaces, credited to The Geist Project Authors, under the SIL Open Font License 1.1. We load them from Fontsource's variable packages (`@fontsource-variable/geist` and `@fontsource-variable/geist-mono`, 5.3.0, pinned). Making added them in 45e358d for a1x45h's task-toast stack, whose reference is set in Geist.
+Vercel's sans and mono typefaces, credited to The Geist Project Authors, under the SIL Open Font License 1.1. We load them from Fontsource's variable packages (`@fontsource-variable/geist` and `@fontsource-variable/geist-mono`, 5.3.0, pinned). Making added them in 8176b4d for a1x45h's task-toast stack, whose reference is set in Geist.
 
 Source: https://github.com/vercel/geist-font · SIL Open Font License 1.1 (font); MIT (Fontsource packaging)
 
@@ -38,6 +38,6 @@ Used from 2 December 2026, with 5.3.0 in Next 16.4.
 
 - **Version:** 5.3.0, in Next 16.4.
 - **Install:** `npm i -E @fontsource-variable/geist@5.3.0 @fontsource-variable/geist-mono@5.3.0`.
-- **Path:** `components/task-toast-stack/`, shown at `app/task-toast-stack/`; added by Making in 45e358d, from a1x45h's clip.
+- **Path:** `components/task-toast-stack/`, shown at `app/task-toast-stack/`; added by Making in 8176b4d, from a1x45h's clip.
 - **What we saw:** every card's text in Geist, the code chips in Geist Mono.
 - **What bit us:** `next/font` doesn't travel with an exported artifact, so the piece loads the Fontsource WOFF2 through its own `toast-fonts.css`.

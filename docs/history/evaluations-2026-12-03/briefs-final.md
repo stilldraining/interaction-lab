@@ -1,4 +1,4 @@
-# Briefs final check after 9200a1a (2026-12-03)
+# Briefs final check after e0f5e88 (2026-12-03)
 
 Read fresh, as a new thread would: docs/briefs/README.md, analyse.md, piece.md, main.md and document.md; CLAUDE.md "Interaction Lab"; docs/references/README.md; _template/concept.md and post.md; DEFINITION.md; NOTES.md 2026-12-03. Spot-checked scripts/reference.mjs (it handles local files and refuses a folder that already exists), .claude/launch.json (slots 1-6, ports 3040-3090) and package.json (`reference`, `media:gif`, `frames:canvas` and `probe:gl` all exist). The duplicated-measuring question is left out, as asked.
 

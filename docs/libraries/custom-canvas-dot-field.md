@@ -50,7 +50,7 @@ All seen, in our own piece and comparison builds.
 
 ### 2026-12-03: Round 2, matched to the clip
 
-- **Where:** the green dot terrain's thread, commits 7199f93 and 0c3539f, in `components/green-dot-terrain/`. Round 1's map code is kept unchanged at `components/green-dot-terrain/round-1/`; the comparison pages have their own copy in `app/lab/compare/terrain/_terrain-round-1/`.
+- **Where:** the green dot terrain's thread, commits a0faec0 and ffd78b2, in `components/green-dot-terrain/`. Round 1's map code is kept unchanged at `components/green-dot-terrain/round-1/`; the comparison pages have their own copy in `app/lab/compare/terrain/_terrain-round-1/`.
 - **What changed:** the map is sampled from the clip, the shoreline is measured, and the flash and twinkles follow the clip.
 - **What we saw** (seen, in the clip by the thread): the flash is an expanding ring of per-dot 13-frame holds, not a noise band.
 - **What bit us** (seen): small dots in an H.264 4:2:0 clip read greyer than their true colour, so sampling a clip's small-dot colours undershoots. Proved by encoding our own frames at the clip's bitrate. Compare against our frames encoded the same way, not against raw canvas pixels.

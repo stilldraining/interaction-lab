@@ -97,7 +97,7 @@ Paper's vertex shader runs underneath, so its `v_objectUV` and `v_patternUV` are
 - **What we saw:** our own GLSL on `ShaderMount`, measured from the clip: a magenta tail outside the wavefront, a lavender peak on it, and a cool glow inside, pinker at the top and tealer at the lower left. Specks twinkle inside the ring.
 - **How:** the radius grows as √t and crosses the card in about 185 ms. One Motion value drives the shader, the two CSS masks and an SVG displacement filter that bends the text ahead of the band. It sits under `mix-blend-screen` with opaque output. **Use this one, not the lab wipe, as the reference iridescent ring.**
 - **What bit us:**
-  - The async mount (c57d01a to 14bcf66): uniforms sent before the mount existed were lost. Fixed by keeping the ring's `ShaderMount` mounted from the start of the press, not from when the ring appears (`components/task-toast-stack/task-card.tsx`).
+  - The async mount (06b868a to 097854b): uniforms sent before the mount existed were lost. Fixed by keeping the ring's `ShaderMount` mounted from the start of the press, not from when the ring appears (`components/task-toast-stack/task-card.tsx`).
   - Alpha set to the brightest channel came out fully saturated under `mix-blend-screen`; opaque output fixed it.
 - **Timing unverified** (noted 3 December 2026): X's MP4s have a variable frame rate, so frames extracted without an `fps=` filter make timings about 2.2× too slow. Re-measure from frames made with `npm run frames:ref`, which resamples, before trusting the 185 ms.
 

@@ -227,7 +227,7 @@ No audio track.
 - Colours: `--toast-*` in `app/globals.css`.
 
 **State:**
-- **Round 3** (https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY, code at 47e983d) is **In review** with the user. It passed review gate 3, which judged rest, hover-in and hover-out as well as Done and Skip.
+- **Round 3** (https://claude.ai/artifact/PSsdj6epS8p8APQfmsBLaY, code at c448185) is **In review** with the user. It passed review gate 3, which judged rest, hover-in and hover-out as well as Done and Skip.
 - Rounds 1 and 2 were rejected; their artifacts are kept as reviewed.
 
 **Still different from the clip (all frame-only, gate 3):**
@@ -295,7 +295,7 @@ Built in the project at `app/task-toast-stack/` and `components/task-toast-stack
 
 ### 2026-12-03: second study (Making's own table, before any code)
 
-Made from full-frame-rate contact sheets of a Done (4.55–6.03 s) and a Skip (12.70–13.30 s), 2× crops of the stack's top edges and of the text, and measurements with `npm run frames:ref`, `frames:piece` and `frames:pair` (committed d235669). Sizes in video px (× 0.6 for CSS). The clip renders every frame twice, so motion steps at ~27 fps.
+Made from full-frame-rate contact sheets of a Done (4.55–6.03 s) and a Skip (12.70–13.30 s), 2× crops of the stack's top edges and of the text, and measurements with `npm run frames:ref`, `frames:piece` and `frames:pair` (committed f9c1e03). Sizes in video px (× 0.6 for CSS). The clip renders every frame twice, so motion steps at ~27 fps.
 
 **Moments, measured on the 4.645 s Done and the 12.70 s Skip:** rest; hover; Done press (frames 1–3); grey pill (4–5); dark orb with specks (6); haze (7–9); ring sweep (10–28); band fading at the corner (28–35); Done state sharpening (26–40); hold; dim; vanish; next card arriving; Skip press (1–22); Skip release (23–30); new card sharpening (25–36); its Done pill lighting (~36–48).
 

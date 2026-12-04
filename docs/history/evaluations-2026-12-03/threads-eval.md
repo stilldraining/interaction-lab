@@ -148,7 +148,7 @@ Main is the right owner for the setup files: it's always there, does little buil
 ## 4. Migration
 
 **Making's queue**
-1. **Butterfly (round 2 half done, wip commit `adcad63`):** Making finishes it, because its context on this piece is fresh. You review it **in Making**, as the first test of reviewing in the piece's own thread.
+1. **Butterfly (round 2 half done, wip commit `37f4d2f`):** Making finishes it, because its context on this piece is fresh. You review it **in Making**, as the first test of reviewing in the piece's own thread.
 2. **Deployment deck (round 1 exists, round 2 to start):** the first real piece thread, slot A, as soon as `piece.md` exists.
 3. **Toggle drag variant (kaolti):** queued. It gets a chip when the butterfly is approved and Making closes. It's a variant beside the approved toggle, never a change to it.
 4. **The 3 reviews already waiting in Main:** finish them in Main. If one is rejected, the rework goes to a new piece thread for that piece, not to Making.

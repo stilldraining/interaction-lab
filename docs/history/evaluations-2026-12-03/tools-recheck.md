@@ -1,4 +1,4 @@
-# Independent re-check: frame and sheet tools after the fixes (commit 8242a76)
+# Independent re-check: frame and sheet tools after the fixes (commit 9a355c8)
 
 Read-only re-check, 2026-12-03. Nothing in the project was edited or committed. Notion was not touched, nothing was downloaded, and no sessions were messaged.
 

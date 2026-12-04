@@ -246,7 +246,7 @@ This is context, not a plan. None of it is agreed as the way forward.
 - ~~**More moments of use:**~~ **Answered (2026-12-02):** they get defined as they happen. "The difference between this project and another one is that the other one is very easy for me to define because I know exactly what I want, whereas with this, I don't know as much about what we're making here."
 
 ## The independent review (2026-12-02)
-An Opus 5.5 reviewer read the documents cold (commit 064d5b6), without Claude's opinions. It found 15 issues; 8 block the first run. Claude fixed the purely mechanical ones straight away:
+An Opus 5.5 reviewer read the documents cold (commit b7ebc6d), without Claude's opinions. It found 15 issues; 8 block the first run. Claude fixed the purely mechanical ones straight away:
 - the clip line in DEFINITION.md;
 - duplicate open questions in this file;
 - the folder naming in the reference library;

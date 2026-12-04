@@ -210,7 +210,7 @@ Round 2 was built to the study above (the clip's frames at 60 fps, the blind tab
   >
   > Also when you click one of the wings and the pulse travels from the left wing to the right wing or vice versa, when the pulse hits the body of the butterfly, it affects the pulse in the reference. On ours it doesn't affect the pulse.
 
-**Still different (known issues, 7):** the last review found these visible at normal speed. Each was adjusted afterwards (4630ce2 and the commit after it), but not re-checked:
+**Still different (known issues, 7):** the last review found these visible at normal speed. Each was adjusted afterwards (a480c40 and the commit after it), but not re-checked:
 1. the extra tracking lines on the scan half ended in the wrong places (now drawn from unmarked points at the wing's edge);
 2. the fold lit up early and greyer, and the hindwing barely paled (now lags ~5 frames and pales both wings);
 3. wave 1's ring on the scan was thinner and patchier (widened);
@@ -236,7 +236,7 @@ Frame-only: flaps 2–4 a few frames off, the drift ~8–10 px short, the antenn
 >
 > **2026-12-04 (earlier): In review, round 2, waiting for the user.** Round 2 published as it stands (https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX), checked in the viewer by Main, 7 known issues (see "Round 2" above). Everything below is history.
 
-> **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built and went through four review gates after this Handover was written (2a54705, a613713, d62c463, 4630ce2 "gate 4 fixes"); it has not been exported. The thread was paused there. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact for the user's review (round 1 stays as it is); no more gates. Steps 1–11 below are done or dropped. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
+> **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built and went through four review gates after this Handover was written (6ff20a4, f04255f, 4cb1039, a480c40 "gate 4 fixes"); it has not been exported. The thread was paused there. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact for the user's review (round 1 stays as it is); no more gates. Steps 1–11 below are done or dropped. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
 **Where the code lives:**
 - `app/tracked-butterfly/page.tsx`.
@@ -251,8 +251,8 @@ Frame-only: flaps 2–4 a few frames off, the drift ~8–10 px short, the antenn
 
 **State: round 2, part built, not gated, not exported as an artifact.**
 - **Round 1** (https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev) was pulled back by the main thread. It wasn't rejected by the user.
-- **Round 2's study is done and committed:** my table, the blind table and the merged list of 8 changes, all above (705e652, 63cc25b).
-- **The draft code is committed** after them (adcad63, WIP). It builds, lints and exports, and the probe passes (no WebGL).
+- **Round 2's study is done and committed:** my table, the blind table and the merged list of 8 changes, all above (0cbdda6, 14fc325).
+- **The draft code is committed** after them (37f4d2f, WIP). It builds, lints and exports, and the probe passes (no WebGL).
 
 **What the draft already has** (each checked against the clip as noted):
 - **Wing shape:** sampled from the clip's rest frame onto its cell grid, using the old row pitch (y = 405 + 9.5j). The body is at x ≈ 539, where round 1 had 595.

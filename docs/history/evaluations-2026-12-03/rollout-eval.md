@@ -40,14 +40,14 @@ Corrected order:
   - adds one Notion row per piece;
   - tags each piece (Kind, Looks …).
 
-  Step 2 was agreed 25 minutes after that brief was last edited (commit 4d8a626 at 21:19, against 211fdfe at 20:55). `docs/references/README.md` line 25 and DEFINITION.md line 36 ("tags to find it by") say the same old thing.
+  Step 2 was agreed 25 minutes after that brief was last edited (commit b1eced7 at 21:19, against 3ae52f9 at 20:55). `docs/references/README.md` line 25 and DEFINITION.md line 36 ("tags to find it by") say the same old thing.
 - **Why it matters:** if the user pastes a reference before the rewrite is done, the helper does exactly what they've said "about five times" it shouldn't.
 - **What to do (step 0):** one interim line from Main to itself: until the rewrite lands, a pasted reference is documented from the NOTES page's step 2, not from `document.md`. Or tell the user that pastes wait a day. Either way the rewrite replaces `document.md`.
 
 ### 3. The paused pieces' records don't say where they really are
 - **Butterfly** (`tracked-pixel-butterfly.md`):
   - Its Handover says "round 2, part built, not gated, not exported" and lists steps 1–11 still to do.
-  - Git shows four review gates since then (2a54705 → 4630ce2, "gate 4 fixes"), and the thread was cut off.
+  - Git shows four review gates since then (6ff20a4 → a480c40, "gate 4 fixes"), and the thread was cut off.
   - Its front matter still says `status: Making`, `slot: piece-slot-2`.
 - **Deck:** `status: Making`, `slot: piece-slot-1`. Its Handover says "finish the self-check, gate, export". Step 18 replaced that with "publish as it stands".
 - **Sonar** (`ascii-threat-map-hero.md`): `libraries: [textmode.js, d3 modules, Motion]`, which is wrong (the library evaluator flagged it). Sonar could be approved within minutes of its restart. At step 10 the thread tells Libraries "the libraries it used", so it would add Sonar to textmode.js's and d3's "made with it".

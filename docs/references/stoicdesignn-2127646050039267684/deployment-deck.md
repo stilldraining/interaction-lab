@@ -223,13 +223,13 @@ The user's four points were all about the bar, so the bar was studied again at t
 
 ### Handover (round 2, piece thread, 2026-12-03)
 
-> **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built; the self-check fixes, the sheet text (ae50686) and the failing-run fix (5fa34d4: a failing run no longer schedules Infinity timers that fire at once, which may be the "early reset") are in master; the licensing sentence is gone from the sheet text (2e14a9b). It has not been exported. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact, marked "(3 known issues)": the wrong stage showing for 1.6 s in run 2, the early reset (check whether 5fa34d4 fixed it), the LED texture. No further self-check or gate. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
+> **Superseded 2026-12-03 (Main, rollout step 0).** The state is: round 2 is built; the self-check fixes, the sheet text (ac9ea3f) and the failing-run fix (fb9d01b: a failing run no longer schedules Infinity timers that fire at once, which may be the "early reset") are in master; the licensing sentence is gone from the sheet text (94f0934). It has not been exported. The next step is NOTES step 18: publish round 2 **as it stands** as a new artifact, marked "(3 known issues)": the wrong stage showing for 1.6 s in run 2, the early reset (check whether fb9d01b fixed it), the LED texture. No further self-check or gate. This line and the new brief (`docs/briefs/piece.md`, once rewritten) beat everything below it in this Handover.
 
 **Handover: In review, round 2, waiting for the user** (https://claude.ai/artifact/JkFw2xGUhs4HzuwJHb9Xbq, 5 known issues, checked in the viewer by Main 2026-12-04).
 
 **2026-12-04: round 2 published as it stands.**
 - **Checked before publishing,** as the line above asks: a preview of the current code, filmed through the Redeploy press and run 2's first 2.5 s.
-  - **The wrong stage in run 2 is fixed by 5fa34d4.** Run 2 opens on Initializing with 11:34:45.415, changes its log line at ~1.4 s and folds to Cloning at ~2.4 s.
+  - **The wrong stage in run 2 is fixed by fb9d01b.** Run 2 opens on Initializing with 11:34:45.415, changes its log line at ~1.4 s and folds to Cloning at ~2.4 s.
   - **The early reset is fixed too.** The press cuts to a running Initializing card on one frame, as in the clip (clip f1108 → f1109). Both were the same bug: the Infinity timers.
 - **Still different from the original** (open; the same text ends the sheet's `how`):
   1. **The LED fill's texture.** The clip's lit cells form a regular herringbone of chevrons (an ordered dither), with dim, stage-tinted unlit cells. Here they read as patchier noise with darker gaps. The fill also has fewer of the brightest cells: 0–3 % of fill pixels above 100 luminance, against 7–12 %.

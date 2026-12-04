@@ -58,7 +58,7 @@ Bring the thread's copy up to date with `master` first. Then message it: "Re-rea
 ## The five paused pieces (step 18, once)
 Everything paused goes to the user for review:
 - **Butterfly:** round 2, published as it stands.
-- **Deployment deck:** published as it stands, marked "(3 known issues)" (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture), or "(2 known issues)" if the thread finds that commit 5fa34d4 fixed the early reset.
+- **Deployment deck:** published as it stands, marked "(3 known issues)" (the wrong stage showing for 1.6 s in run 2, the early reset, the LED texture), or "(2 known issues)" if the thread finds that commit fb9d01b fixed the early reset.
 - **Green terrain** (round 2) and **Sonar** (round 1): already published. In the restart message, also tell each to send the user the step 9 message again and add " · in review" to its title.
 - **Toast stack:** its thread is gone. Put up a card titled "Task toast stack (review)", whose prompt is exactly:
 

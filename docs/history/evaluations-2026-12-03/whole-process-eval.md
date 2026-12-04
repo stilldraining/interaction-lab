@@ -102,7 +102,7 @@ The first threads under the new process are the step 18 ones: the butterfly and 
 
 ### Before the first *new* piece thread (not needed for the step 18 reviews)
 - **The Notion link from a piece's row to its post's row.** A new piece thread creates its row at item 3.
-- **A re-check of the frame and sheet tools.** The tool fixes were committed (8242a76), but I found no report of the "then checked again" re-check. Run it before a thread captures frames, if it hasn't been run already.
+- **A re-check of the frame and sheet tools.** The tool fixes were committed (9a355c8), but I found no report of the "then checked again" re-check. Run it before a thread captures frames, if it hasn't been run already.
 
 ### Can wait
 - The Parked status (see issue 7); add it when you first say "park it".

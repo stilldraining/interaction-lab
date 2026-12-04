@@ -2,7 +2,7 @@
 
 Independent evaluator, read-only, 2026-12-03 (about 17:00). What I read: OVERVIEW.md (the plan), DEFINITION.md, NOTES.md (the last three sections), every brief, the two earlier reports (`threads-eval.md`, `libraries-fields-plan.md`), the five concept files, `launch.json`, `next.config.ts`, `app/globals.css`, git log and worktrees, the app's session list, settings and usage.
 
-**Making's handover landed while I was reading** (commit `e1d9650`, 16:47). It contains `docs/briefs/piece.md` (151 lines), a handover section in each of the five concept files, `scripts/README.md` and the butterfly mask script. Making's worktree is clean, so nothing it wrote is stranded. I've judged the plan with the handover in hand.
+**Making's handover landed while I was reading** (commit `4e498a6`, 16:47). It contains `docs/briefs/piece.md` (151 lines), a handover section in each of the five concept files, `scripts/README.md` and the butterfly mask script. Making's worktree is clean, so nothing it wrote is stranded. I've judged the plan with the handover in hand.
 
 ---
 
@@ -127,7 +127,7 @@ Independent evaluator, read-only, 2026-12-03 (about 17:00). What I read: OVERVIE
 ## 3. Main's checklist, now that the handover has arrived
 
 1. **Check the handover is complete.**
-   - Making's worktree is clean, and `e1d9650` is on master. Both checked.
+   - Making's worktree is clean, and `4e498a6` is on master. Both checked.
    - Ask Making one question: is anything it knows still only in its transcript or memory (its memory notes on worktrees and measuring)? It answers with file paths.
 2. **Fill in `piece.md`'s TODO:**
    - main folder or worktree (pending the test);
