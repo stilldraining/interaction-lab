@@ -128,9 +128,9 @@ export const led = {
   // A soft whitish pulse runs through the lit cells: its centre passes the first column
   // `first` s into the stage, then every `every` s, at `speed` cells/s, Gaussian `sigma`
   // cells; at its peak lit cells go `lit` of the way to `towards`, gaps `gap` (measured).
-  // Reaching the edge it washes over the solid edge block and fades there over `hold` s
-  // (seen in the clip; the reviewer's check 1, round 3).
-  pulse: { first: 0.5, every: 1.92, speed: 125, sigma: 9, lit: 0.5, gap: 0.08, towards: "#b4b4b4", hold: 0.4 },
+  // Reaching the edge it washes over the solid edge block, rests there `hold` s, then
+  // fades over `fadeOut` s (seen in the clip, Installing 5.45–5.85 s; reviewer's check 1).
+  pulse: { first: 0.5, every: 1.92, speed: 125, sigma: 9, lit: 0.5, gap: 0.08, towards: "#b4b4b4", hold: 0.3, fadeOut: 0.15 },
   // The spark sweeps the unfilled cells as a stage starts: a soft comet in the edge
   // colour, its weights from 4 cells behind its head to 2 ahead (measured).
   spark: { speed: 327, trail: [0.1, 0.2, 0.45, 0.71, 1, 0.7, 0.25] }, // cells/s

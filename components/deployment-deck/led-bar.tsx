@@ -120,14 +120,15 @@ export function LedBar(props: Props) {
         ctx.fillRect(Math.max(0, ex - span), ys[0], span * 2, ys[rows - 1] + size - ys[0])
       }
       // Pulses on the bar: [centre, strength]. A pulse that reaches the edge rests on the
-      // solid edge block and fades there over `hold` s, as the clip's do.
+      // solid edge block for `hold` s at full strength, then fades over `fadeOut` s, as the
+      // clip's do.
       const pulses: [number, number][] = []
       if (!reduced && !failed)
         for (let k = 0; ; k++) {
           const at = (t - pulse.first - k * pulse.every) * pulse.speed
           if (at < -4 * pulse.sigma) break
           const over = (at - edgeCol) / pulse.speed
-          if (over < pulse.hold) pulses.push([Math.min(at, edgeCol), over > 0 ? 1 - over / pulse.hold : 1])
+          if (over < pulse.hold + pulse.fadeOut) pulses.push([Math.min(at, edgeCol), clamp01(1 - (over - pulse.hold) / pulse.fadeOut)])
         }
       const pulseAt = (c: number) => {
         let w = 0
