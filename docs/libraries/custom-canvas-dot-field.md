@@ -4,7 +4,7 @@ use_it_for: Dot maps with several tones and sizes, twinkles and sweeps; won the 
 category: [Dot and dither fields]
 tags: [dots, flat, stepped, noise field, canvas 2d]
 tried: yes
-made_with: []
+made_with: ["[Green dot terrain](https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9)"]
 link: null
 price: Free
 ---
@@ -50,7 +50,13 @@ All seen, in our own piece and comparison builds.
 
 ### 2026-12-03: Round 2, matched to the clip
 
-- **Where:** the green dot terrain's thread, commits 7199f93 and 0c3539f, in `components/green-dot-terrain/`. Round 1's map code is kept unchanged at `components/green-dot-terrain/round-1/`, which the comparison pages now import.
+- **Where:** the green dot terrain's thread, commits 7199f93 and 0c3539f, in `components/green-dot-terrain/`. Round 1's map code is kept unchanged at `components/green-dot-terrain/round-1/`; the comparison pages have their own copy in `app/lab/compare/terrain/_terrain-round-1/`.
 - **What changed:** the map is sampled from the clip, the shoreline is measured, and the flash and twinkles follow the clip.
 - **What we saw** (seen, in the clip by the thread): the flash is an expanding ring of per-dot 13-frame holds, not a noise band.
 - **What bit us** (seen): small dots in an H.264 4:2:0 clip read greyer than their true colour, so sampling a clip's small-dot colours undershoots. Proved by encoding our own frames at the clip's bitrate. Compare against our frames encoded the same way, not against raw canvas pixels.
+
+### 2026-12-04: Round 3, approved
+
+- **Approved:** the user approved round 3, [Green dot terrain](https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9) (tag `approved/green-dot-terrain/round-3`). No library: Canvas 2D only.
+- **What bit us** (seen, by the thread): X clips carry no colour tag, so browsers decode them as BT.709. Sample a reference clip's colours that way, or every tone comes out shifted.
+- **The fix for paler small dots** (seen): H.264 makes small dots read paler than large ones, so the replica draws small dots from a second, paler palette instead of the large dots' colours.

@@ -11,7 +11,7 @@ Start here when a reference needs a part. Each section is one of the 25 categori
 
 **Rules:** only a comparison changes a pick, runner-up or Avoid. A solo trial can fill an empty pick, but not displace one. "Not tried yet" can be filled from reading alone. A **#n** is that library's place on the Try next list in [README.md](README.md#try-next).
 
-Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR)
+Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR), [Green dot terrain](https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9)
 
 ## Interface motion
 
@@ -75,7 +75,7 @@ Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Dot, dither or pixel field | [Canvas 2D dot field](custom-canvas-dot-field.md) (our own) | won comparison: [dot fields](comparisons/dot-fields.md) | [dotgrain](dotgrain.md) (tied by eye, but 12 layers and an image per frame; borrow its blue-noise edge); [dots-engine](dots-engine.md) (closest flash curve; bakes ahead, ~10 s block) | [Crucible UI](crucible-ui.md) stipple and [Componentry](componentry.md) for round-dot maps (square blocks, no map input) | — |
+| Dot, dither or pixel field | [Canvas 2D dot field](custom-canvas-dot-field.md) (our own) | won comparison: [dot fields](comparisons/dot-fields.md); proven in a piece: [Green dot terrain](https://claude.ai/artifact/GdDfeMzkH4DRt1afd5qgj9) | [dotgrain](dotgrain.md) (tied by eye, but 12 layers and an image per frame; borrow its blue-noise edge); [dots-engine](dots-engine.md) (closest flash curve; bakes ahead, ~10 s block) | [Crucible UI](crucible-ui.md) stipple and [Componentry](componentry.md) for round-dot maps (square blocks, no map input) | — |
 | Halftone or print texture | [Paper shaders](paper-shaders.md) halftone dots and CMYK | trial ([Paper shaders](paper-shaders.md#what-we-tried)) | [ns-ui](ns-ui.md) chart-bar-halftone (data as ink density) | — | [dotgrain](dotgrain.md) |
 
 ## Dot-matrix displays and loaders
