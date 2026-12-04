@@ -101,12 +101,14 @@ No text.
 
 | Property | S/F | In plain words | Exact values | How known |
 |---|---|---|---|---|
-| Ground | F | Very dark green | #022512 | measured |
-| Shoreline dots | F | Bright mint | #83de90 | measured (median of every large mint dot's centre) |
-| Interior dots | F | Mid and dark green | mid #419259, dark #23623f | measured |
-| Accent dots | F | Near-white and warm yellow | #eaf0e5, #f9d65c | measured |
-| Ring and twinkle white | F | A slightly greener white | #dff4df | measured |
-| Small dots | F | The same five colours (they read greyer in the clip only through H.264 chroma subsampling: our frames encoded the same way grey identically) | — | measured |
+| Ground | F | Very dark green | #002213 | measured (as a browser shows it) |
+| Shoreline dots | F | Bright mint | large #7dd38f, small #8ec8a0 | measured (median of every dot's centre) |
+| Interior dots | F | Mid and dark green | large mid #3c885a, dark #1f5c40; small mid #4a8067, dark #2b5644 | measured |
+| Accent dots | F | Near-white and warm yellow | large #ecf0e7, #fed458; small #daf2e3, #efd567 | measured |
+| Ring and twinkle white | F | A slightly greener white | large #dff2de, small #cff5e1 | measured |
+| Small dots | F | Paler than the large ones: the video's chroma blur mixes them with the ground. A replica copies what the viewer sees | see above | measured |
+
+*Colours corrected in place 2026-12-04 (round 3): the clip has no colour tag and browsers decode it as BT.709, while our ffmpeg frames used BT.601, so round 2's colours ran a touch light and vivid. All are now sampled from the clip played in Edge (`tools/green-dot-terrain/browser-colours.mjs`).*
 
 ### Drawn with
 

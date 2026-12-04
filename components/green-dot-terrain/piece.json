@@ -7,7 +7,7 @@
     "Three times a loop, a ring of white light ripples out from a point in the water: each dot it reaches snaps white for 13 frames, the ring breaks into sparkle as it spreads, and a few dots flash yellow as it leaves. A 6 s poster loop, like the clip."
   ],
   "how": [
-    "Canvas 2D, no libraries. The map is the clip's own, sampled cell by cell from its quiet frames (two dot sizes, five colours). It's drawn once to an offscreen canvas; each frame redraws only the lit dots.",
+    "Canvas 2D, no libraries. The map is the clip's own, sampled cell by cell from its quiet frames (two dot sizes, five colours). The colours are sampled from the clip as a browser plays it; the small dots get paler versions, as the video shows them. It's drawn once to an offscreen canvas; each frame redraws only the lit dots.",
     "The ring's centre, speed (17.5 px a frame), start times, 13-frame hold and breakup with distance are measured from a per-cell timeline of all 360 frames. The twinkles step on the clip's 10 Hz clock.",
     "A seeded generator follows the same measured rules (a mint band by distance from the water, a ragged fringe at the edge, small dots in patches), for new posters: set `map.source` to \"seed\" in `terrain-config.ts`."
   ],

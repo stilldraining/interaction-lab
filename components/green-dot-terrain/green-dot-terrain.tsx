@@ -56,7 +56,7 @@ export function GreenDotTerrain() {
         for (let i = 0; i < cells.length; i++) {
           const cell = cells[i]
           if (!cell.size) continue
-          const lit = ringAt(cell, i, t) ?? (twinkleAt(cell, step, i) ? palette.flash : null)
+          const lit = ringAt(cell, i, t) ?? (twinkleAt(cell, step, i) ? cell.ink.flash : null)
           if (lit) dotAt(ctx, cell, lit)
         }
       if (!reduced) raf = requestAnimationFrame(draw)
@@ -69,7 +69,7 @@ export function GreenDotTerrain() {
   }, [])
 
   return (
-    <main className="flex h-svh items-center justify-center bg-terrain-ground">
+    <main className="flex h-svh items-center justify-center bg-black">
       <canvas
         ref={ref}
         role="img"

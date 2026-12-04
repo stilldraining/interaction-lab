@@ -8,12 +8,15 @@ export type Cell = {
   land: boolean
   colour: string
   size: number
+  ink: Ink // the colours for this dot's size (small dots read paler in the clip)
   accent: boolean // a permanent white or yellow dot: twinkles skip it
   radius: number // distance from the ring's origin, px
   afterglow: boolean // shows yellow for a moment after the ring's white
 }
 
 type Tone = "mint" | "mid" | "dark"
+type Ink = typeof palette.large
+const inkFor = (small: boolean): Ink => (small ? palette.small : palette.large)
 
 // The map the piece shows: the clip's own, or one generated from a seed.
 export function terrainCells(): Cell[] {
@@ -22,7 +25,7 @@ export function terrainCells(): Cell[] {
 
 // The clip's own map, sampled cell by cell (clip-map.ts).
 export function clipCells(): Cell[] {
-  const look: Record<string, string> = { d: palette.dark, m: palette.mid, l: palette.mint, w: palette.white, y: palette.yellow }
+  const look: Record<string, keyof Ink> = { d: "dark", m: "mid", l: "mint", w: "white", y: "yellow" }
   const cells: Cell[] = []
   clipMap.forEach((row, r) => {
     for (let c = 0; c < grid.cols; c++) {
@@ -37,8 +40,9 @@ export function clipCells(): Cell[] {
         x,
         y,
         land: !empty && near,
-        colour: empty ? "" : look[k],
+        colour: empty ? "" : inkFor(code === k)[look[k]],
         size: empty ? 0 : code === k ? dot.small : dot.full,
+        ink: inkFor(code === k),
         accent: k === "w" || k === "y",
         radius: Math.hypot(x - ring.origin[0], y - ring.origin[1]),
         afterglow: clipAfterglow.has(r * grid.cols + c),
@@ -163,13 +167,15 @@ export function buildMap(seed = elevation.seed): Cell[] {
     // Permanent accents, scattered singly over the land.
     const a = hash(c, r, 11)
     const accent = land && a < accents.white + accents.yellow
-    const colour = !t ? "" : accent ? (a < accents.white ? palette.white : palette.yellow) : palette[t]
+    const ink = inkFor(small[i] === 1)
+    const colour = !t ? "" : accent ? (a < accents.white ? ink.white : ink.yellow) : ink[t]
     cells.push({
       x,
       y,
       land,
       colour,
       size: !t ? 0 : small[i] ? dot.small : dot.full,
+      ink,
       accent,
       radius: Math.hypot(x - ring.origin[0], y - ring.origin[1]),
       afterglow: hash(c, r, 12) < ring.afterglow,
@@ -204,8 +210,8 @@ export function ringAt(cell: Cell, index: number, t: number): string | null {
       if (hash(index, w, 16) < skip) continue
       off = on + (1 + Math.floor(hash(index, w, 17) * 12)) / poster.fps
     }
-    if (t < off) return palette.flash
-    if (full && cell.afterglow && t < off + ring.afterglowHold) return palette.yellow
+    if (t < off) return cell.ink.flash
+    if (full && cell.afterglow && t < off + ring.afterglowHold) return cell.ink.yellow
   }
   return null
 }

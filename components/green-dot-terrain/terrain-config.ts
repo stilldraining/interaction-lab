@@ -16,18 +16,32 @@ export const map = { source: "clip" as "clip" | "seed", seed: 24 }
 // Two dot sizes only (the clip's size histogram has nothing between): 11 px and 5.3 px.
 export const dot = { full: 11, small: 5.3 }
 
-// Colours: the ground sampled flat, and each tone the average of its large dots' centres.
-// Small dots use the same five colours (their centres read greyer only through the
-// video's chroma blur; their luma matches the large ones).
+// Colours as a browser shows the clip (round 3, 2026-12-04): the clip carries no colour
+// tag and browsers decode it as BT.709, so these are sampled from the clip played in
+// Edge, the median of every dot's centre per kind over 13 quiet frames (ring white and
+// afterglow from ring frames). Round 2's came from BT.601-decoded frames and ran a touch
+// light and vivid. Small dots have their own colours: the video's chroma blur makes
+// them paler than the large ones, and that's what the viewer sees.
 export const palette = {
-  ground: "#022512",
-  mint: "#83de90",
-  mid: "#419259",
-  dark: "#23623f",
-  white: "#eaf0e5", // the permanent white dots
-  yellow: "#f9d65c", // the permanent yellow dots
-  flash: "#dff4df", // the ring and the twinkles: a slightly greener white
+  ground: "#002213",
+  large: {
+    mint: "#7dd38f",
+    mid: "#3c885a",
+    dark: "#1f5c40",
+    white: "#ecf0e7", // the permanent white dots
+    yellow: "#fed458", // the permanent yellow dots and the afterglow
+    flash: "#dff2de", // the ring and the twinkles: a slightly greener white
+  },
+  small: {
+    mint: "#8ec8a0",
+    mid: "#4a8067",
+    dark: "#2b5644",
+    white: "#daf2e3",
+    yellow: "#efd567",
+    flash: "#cff5e1",
+  },
 }
+export type Tone = keyof typeof palette.large
 
 // Each kind's count among the 8000 cells, measured: water 3654 cells (with 54 more
 // single empty cells inside the land), small dots 1544, large dark 1227, large mint
