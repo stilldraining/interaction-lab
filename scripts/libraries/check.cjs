@@ -1,6 +1,6 @@
 // Checks library entries against the shape in docs/libraries/README.md ("How an entry is written"):
 // the 8 front-matter fields in order, categories from the 25, 5 to 12 tags from TAGS.md, the body sections,
-// made_with as artifact link plus video, a Source: line, seen/read marks, "What we tried" empty exactly when tried: no, no em dashes, LF endings.
+// made_with as artifact link plus video, a Source: line, seen/read marks, "What we tried" empty exactly when tried: no, no em dashes.
 //
 // Usage (from the project folder):
 //   node scripts/libraries/check.cjs                     every entry in docs/libraries/
@@ -26,9 +26,9 @@ const SECTIONS = ["What it is", "How to recognise it", "What it can do, and what
 const files = only.length ? only : fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !["README.md", "TAGS.md", "by-need.md"].includes(f))
 let failed = 0
 for (const f of files) {
-  const raw = fs.readFileSync(path.join(dir, f), "utf8")
+  // Git stores LF; a Windows checkout (core.autocrlf) gives CRLF, so read either.
+  const raw = fs.readFileSync(path.join(dir, f), "utf8").split("\r\n").join("\n")
   const errs = []
-  if (raw.includes("\r\n")) errs.push("CRLF line endings")
   const parts = raw.split(/^---$/m)
   const d = y.load(parts[1])
   const body = parts.slice(2).join("---")
