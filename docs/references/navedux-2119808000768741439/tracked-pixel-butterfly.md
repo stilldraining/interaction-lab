@@ -8,7 +8,7 @@ drawn_with: [Pixels, Dots, Vector]
 material: [Glow, Gradient]
 motion_feel: [Smooth, Springy]
 libraries: [Motion]
-status: Making
+status: In review
 thread: local_577f87b4-14f1-41b4-be38-668c2124b2b3
 slot: none
 made: [https://claude.ai/artifact/LGgRNM4gwnohYFzCH4QDev, https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX, https://claude.ai/artifact/Rezog9u7f8VVNjbx1xvWp4]
@@ -230,6 +230,8 @@ Frame-only: flaps 2–4 a few frames off, the drift ~8–10 px short, the antenn
 
 ### Handover (Making, 2026-12-03)
 
+> **2026-12-04: In review, round 3, waiting for the user.** Round 3 published (https://claude.ai/artifact/Rezog9u7f8VVNjbx1xvWp4), checked in the viewer by Main; check 2 found no must-fix (see "Round 3 verdict log"). Everything below is history.
+>
 > **2026-12-04: Making, round 3, built, not yet checked.** The user said round 2 is not good enough (their words in the verdict log): the drift skips instead of gliding, the scan's mint sparkles should travel outward to the wing's edge, the rendered wing's resting pattern (hindwing most) and its apparent resolution, and the wave should be changed by the body as it crosses. All four are measured and built (see "Round 3" above). Next: export round 3, film it with `tools/tracked-butterfly/capture.mjs`, reviewer check 1 (rest, drift and glide, sparkles, flap, waves 1–3 crossing the body), publish.
 >
 > **2026-12-04 (earlier): In review, round 2, waiting for the user.** Round 2 published as it stands (https://claude.ai/artifact/7MCrK9Z4eGyYuFoFnwCmUX), checked in the viewer by Main, 7 known issues (see "Round 2" above). Everything below is history.
