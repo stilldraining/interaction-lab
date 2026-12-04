@@ -39,4 +39,4 @@ A piece thread asks for one only when the look is the whole point, a library's o
 7. **Hand the winning trial build to the piece thread** as its starting code.
 
 ## Your own lab pages
-Pages in `app/lab/` that import a piece's code get their own copy of it instead (pieces never share code; the terrain's comparison pages still import its round-1 code). Do this when you next touch them.
+Pages in `app/lab/` never import a piece's code; a page that needs it gets its own copy (pieces never share code).
