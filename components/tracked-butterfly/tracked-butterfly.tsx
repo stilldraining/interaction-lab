@@ -9,7 +9,7 @@ import { hash } from "@/components/tracked-butterfly/noise"
 import "./butterfly-fonts.css"
 
 type Rgb = number[]
-type Wave = { x: number; y: number; born: number; quiet: number; end: number; cross: number; hitAge: number }
+type Wave = { x: number; y: number; born: number; quiet: number; end: number; cross: number; hitAge: number; hitY: number }
 type Ping = { i: number; born: number }
 
 const mix = (a: Rgb, b: Rgb, k: number) => a.map((v, i) => v + (b[i] - v) * k)
@@ -74,10 +74,13 @@ const sample = (kf: number, jf: number, out: Float32Array) => {
 }
 
 // The cell's shape, normalised so its core's middle 5 rows average 1.
+// The gap rows (4 px or more from the row's centre) are halved: averaging over rows the clip
+// rounds to whole pixels smears the core into them, so they measured about twice as bright
+// as the clip's gaps look (check 1, round 3).
 const norm = (s: number[][]) => {
   let m = 0
   for (let b = 5; b <= 15; b++) m += (s[b][3] + s[b][4]) / 22
-  return Float32Array.from(s.flat().map((v) => v / m))
+  return Float32Array.from(s.flatMap((row, b) => row.map((v) => (v / m) * (Math.abs(b - 10) >= 8 ? 0.5 : 1))))
 }
 const shapeRendered = norm(shape.rendered)
 const shapeScan = norm(shape.scan)
@@ -99,7 +102,29 @@ const AY = 290
 const AW = 836
 const AH = 598
 
-// The wing's width against rest, s seconds into a flap (the measured curve).
+// The wing's width against rest, s seconds into a flap: one smooth curve through the
+// measured points (a monotone cubic, so it never overshoots between them). Round 2 eased
+// each 4-frame segment on its own, which stopped the fold dead at every point: the
+// butterfly moved in 4-frame lurches whenever it flapped.
+const flapSlopes = (() => {
+  const tbl = flap.width
+  const d = tbl.slice(1).map(([f1, w1], i) => (w1 - tbl[i][1]) / (f1 - tbl[i][0]))
+  const m = tbl.map((_, i) => (i === 0 || i === tbl.length - 1 ? 0 : d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2))
+  for (let i = 0; i < d.length; i++) {
+    if (d[i] === 0) {
+      m[i] = m[i + 1] = 0
+      continue
+    }
+    const a = m[i] / d[i]
+    const b = m[i + 1] / d[i]
+    const h = a * a + b * b
+    if (h > 9) {
+      m[i] = (3 * a * d[i]) / Math.sqrt(h)
+      m[i + 1] = (3 * b * d[i]) / Math.sqrt(h)
+    }
+  }
+  return m
+})()
 function flapWidth(s: number) {
   const fr = s * 60
   const tbl = flap.width
@@ -108,8 +133,11 @@ function flapWidth(s: number) {
     if (fr <= tbl[i][0]) {
       const [f0, w0] = tbl[i - 1]
       const [f1, w1] = tbl[i]
-      const k = (fr - f0) / (f1 - f0)
-      return w0 + (w1 - w0) * (0.5 - Math.cos(Math.PI * k) / 2)
+      const h = f1 - f0
+      const k = (fr - f0) / h
+      const k2 = k * k
+      const k3 = k2 * k
+      return (2 * k3 - 3 * k2 + 1) * w0 + (k3 - 2 * k2 + k) * h * flapSlopes[i - 1] + (-2 * k3 + 3 * k2) * w1 + (k3 - k2) * h * flapSlopes[i]
     }
   return 1
 }
@@ -202,15 +230,13 @@ export function TrackedButterfly() {
       const by = Math.min(body.bottom + shift.y, Math.max(body.top + shift.y, p.y))
       const hit = Math.hypot(p.x - bx, p.y - by)
       const cross = Math.abs(p.x - bx) > wave.body.near ? Math.sign(p.x - bx) : 0
-      // The wave runs until its front leaves the furthest cell of the outline (the
-      // flaps wait for that); it's dropped once its wake has left too.
-      const far = Math.max(
-        ...[[198, 358], [893, 348], [210, 823], [893, 824], [540, 824], [540, 340]]
-          .filter(([x]) => !cross || Math.sign(x - bx) === cross)
-          .map(([x, y]) => Math.hypot(x - p.x, y - p.y)),
-        cross ? hit + 360 : 0,
-      )
-      waves.push({ ...p, born: t, quiet: t + ageAt(far), end: t + ageAt(far + wave.recover), cross, hitAge: ageAt(hit) })
+      // The flaps wait until a circle from the click would have left the furthest cell of
+      // the outline (fitted on the clip: flap 5 deepest at f685); the wave is dropped once
+      // its wake has left the wing, on whichever side runs longest.
+      const corners = [[198, 358], [893, 348], [210, 823], [893, 824], [540, 824], [540, 340]]
+      const far = Math.max(...corners.map(([x, y]) => Math.hypot(x - p.x, y - p.y)))
+      const last = cross ? Math.max(hit + 360, ...corners.filter(([x]) => Math.sign(x - bx) === cross).map(([x, y]) => Math.hypot(x - p.x, y - p.y))) : far
+      waves.push({ ...p, born: t, quiet: t + ageAt(far), end: t + ageAt(Math.max(far, last) + wave.recover), cross, hitAge: ageAt(hit), hitY: by - shift.y })
     }
     canvas.addEventListener("pointermove", move)
     canvas.addEventListener("pointerleave", leave)
@@ -268,7 +294,9 @@ export function TrackedButterfly() {
       const bobY = reduced ? 0 : bob.amp * Math.cos((2 * Math.PI * (s - bob.low)) / bob.period) * ease * settle
 
       // The drift toward the pointer.
-      const aim = pointer ? { x: (pointer.x - body.x) * drift.gain, y: (pointer.y - body.y) * drift.gain } : { x: 0, y: 0 }
+      const pd = pointer ? Math.hypot(pointer.x - body.x, pointer.y - body.y) : 0
+      const pull = drift.a + drift.b * pd
+      const aim = pointer ? { x: (pointer.x - body.x) * pull, y: (pointer.y - body.y) * pull } : { x: 0, y: 0 }
       const follow = 1 - Math.exp(-dt / drift.lag)
       shift.x += (aim.x - shift.x) * follow
       shift.y += (aim.y - shift.y) * follow
@@ -344,15 +372,15 @@ export function TrackedButterfly() {
               const age = t - wv.born
               const r = radius(age)
               const pal = scanSide ? wave.scan : wave.rendered
-              // The far side of a wave that crossed the body runs as a straight front from it.
+              // The far side of a wave that crossed the body runs from it as a nearly straight front.
               const farSide = wv.cross !== 0 && !bodyCell && Math.sign(us) !== wv.cross
               const hitR = radius(wv.hitAge)
-              const d = farSide ? r - hitR - Math.abs(us) : r - Math.hypot(x - wv.x, y - wv.y)
+              const d = farSide ? r - hitR - Math.hypot(us, (y - oy - wv.hitY) * wave.body.flat) : r - Math.hypot(x - wv.x, y - wv.y)
               if (bodyCell && wv.cross !== 0) {
                 // The body flares as the ring reaches it, then drops below rest and recovers.
                 const tb = age - wv.hitAge
                 const B = wave.body
-                bodyFlare = Math.max(bodyFlare, smooth(-B.rise, 0, tb) * (1 - smooth(B.hold, B.fall, tb)))
+                bodyFlare = Math.max(bodyFlare, smooth(-B.rise, B.peak, tb) * (1 - smooth(B.hold, B.fall, tb)))
                 if (tb > B.hold) dim = Math.min(dim, tb < B.dimUntil ? 1 - (1 - B.dim) * smooth(B.hold, B.fall, tb) : 1 - (1 - B.dim) * (1 - smooth(B.dimUntil, B.recover, tb)))
                 continue
               }
@@ -363,9 +391,8 @@ export function TrackedButterfly() {
               if (d < pal.front) {
                 a = clamp01((d + 4) / 10)
                 col = pal.colours.front
-              } else if (d < pal.core + (scanSide ? 0 : 14 * smooth(0.3, 0.8, age)) + Math.max(0, 60 - age * 400)) {
-                // (just after the press the core fills the whole disc, softly; on the rendered
-                // half the band broadens as it goes)
+              } else if (d < pal.core + Math.max(0, 60 - age * 400)) {
+                // (just after the press the core fills the whole disc, softly)
                 a = d > pal.core && age < 0.15 ? 0.75 : 1
                 // On the scan the pink only shows near the start; then the band runs teal.
                 // (counted from when the front reaches the scan half: a click on the rendered half
@@ -375,6 +402,8 @@ export function TrackedButterfly() {
                   // (a click on the scan keeps its pink ~0.45 s; one from the rendered half only briefly)
                   const pinkUntil = reach > 0 ? [reach + 0.15, reach + 0.3] : [0.38, 0.58]
                   col = hash(kk, i, 33) < 1 - smooth(pinkUntil[0], pinkUntil[1], age) ? pal.colours.core : wave.scan.colours.late
+                  // and a pink-white line runs just inside the front all the way across
+                  if (d < pal.front + wave.scan.line) col = wave.scan.colours.line
                 }
                 // On the rendered half it's a mix of lavender and deeper violet-pink cells.
                 else if (h > 0.4) col = wave.rendered.colours.pink
@@ -478,7 +507,8 @@ export function TrackedButterfly() {
             }
           }
           // The body flaring as a wave crosses it: its own colours, brighter and paler.
-          if (bodyFlare > 0) base = mix(base, wave.body.flash, 0.35 * bodyFlare).map((v) => v * (1 + wave.body.gain * bodyFlare))
+          // (its dim side columns light up too: in the clip the whole column runs near white)
+          if (bodyFlare > 0) base = base.map((v, q) => v * (1 + 0.4 * bodyFlare) + wave.body.flash[q] * wave.body.gain * 0.55 * bodyFlare)
           const lit = hot > 0.02 ? hot : 0
           const keep = alpha * dim * (1 - lit)
           const boost = (scanSide ? cells.hot.scan : cells.hot.rendered) * lit

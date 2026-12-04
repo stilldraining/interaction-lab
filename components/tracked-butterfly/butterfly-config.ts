@@ -22,10 +22,14 @@ export const grid = { x0: 3.5, dx: 7, y0: 351.41, dy: 9.3986 }
 // column either side, from y ≈ 501 to 680. The HUD locks onto (541, 545).
 export const body = { x: 539, y: 545, top: 501, bottom: 690, lock: { x: 541, y: 545 } }
 
-// The butterfly drifts toward the pointer by ~0.13 × its offset from the body,
-// lagging with a time constant of ~22 frames, and glides back the same way (a
-// half-life of ~15 frames) when the pointer leaves. It doesn't turn.
-export const drift = { gain: 0.13, lag: f(22) } // fitted to the wings' midpoint over the clip (~10 px RMS; reviewers saw it short at 0.12)
+// The butterfly drifts toward the pointer, lagging with a time constant of ~22 frames,
+// and glides back the same way (a half-life of ~15 frames) when the pointer leaves. It
+// doesn't turn. How far it goes grows faster than the pointer's distance d from the
+// body: a·d + b·d² px along the line to the pointer. Fitted (round 3) to where the body
+// settles with the pointer resting at (951, 587): 52 px; (321, 631): 18 px (body x ≈
+// 521); (790, 697): x 558–563 and 15–19 px lower. Round 2's straight 0.13 × d put it
+// ~10 px too far toward a near pointer.
+export const drift = { a: 0.0335, b: 0.000225, lag: f(22) }
 
 // The flap: the right wing's width past the body on the first flap, every few
 // frames from its start, against its width at rest (353 px): 347, 340, 312, 277,
@@ -137,20 +141,24 @@ export const wave = {
   // Each half's band, from the front inward (px): where each colour ends, then the
   // dark wake (cells at `dim`) and where they're back to full.
   flash: [252, 183, 231], // the first ~0.3 s of a wave are pink-white
-  // (round 3: the band's cells measured lavender-violet, mean core ~(150, 140, 212), the
-  // brightest tenth ~(210, 197, 246); round 2's ran pinker and near-white)
-  rendered: { front: 12, core: 54, back: 76, wake: 108, recover: 146, dim: 0.85, strength: 1, far: 0.8,
-    colours: { front: [212, 204, 254], core: [207, 188, 250], pink: [199, 160, 243], white: [241, 222, 255], late: [186, 176, 249], back: [147, 129, 234], inner: [112, 205, 211] } },
-  scan: { front: 20, core: 62, back: 125, wake: 104, recover: 150, dim: 0.05, strength: 1, far: 0.9,
-    colours: { front: [83, 229, 242], core: [255, 138, 208], late: [101, 230, 229], back: [13, 169, 182] } },
+  // (round 3: the band's cells measured lavender-violet with pink-white cores, mean core
+  // ~(165, 145, 210), the brightest tenth ~(240, 205, 249); 8–9 cells wide (wave 1 past the
+  // body, f326–334), with blue back behind it straight away)
+  rendered: { front: 12, core: 54, back: 76, wake: 108, recover: 146, dim: 0.85, strength: 1, far: 0.9,
+    colours: { front: [212, 204, 254], core: [222, 182, 248], pink: [230, 152, 238], white: [246, 224, 255], late: [198, 178, 250], back: [150, 128, 236], inner: [112, 205, 211] } },
+  // (on the scan the ring keeps a pink-white line along its middle all the way across,
+  // `line` px wide just inside the front: its brightest cells measured ~(210, 195, 232))
+  scan: { front: 20, core: 62, back: 125, wake: 104, recover: 150, dim: 0.05, strength: 1, far: 0.9, line: 22,
+    colours: { front: [83, 229, 242], core: [255, 138, 208], line: [236, 190, 236], late: [101, 230, 229], back: [13, 169, 182] } },
   // The scan's gaps: only some light as a wave passes, dimmer (its cells keep their pattern).
-  gaps: { share: 0.36, strength: 0.6 },
+  gaps: { share: 0.5, strength: 0.6 },
   // The body stops a wave that crosses it. When the ring reaches the body, the body
-  // flares (to ~1.75× at f309) and the far wing's band starts from the body as a
-  // straight front, running out at the wave's speed; then the body drops below rest
-  // (~0.77×, f321–325) and recovers by ~f335. A click within `near` px of the body
-  // stays one circle. Measured (round 3, waves 1 and 3).
-  body: { near: 30, half: 11, flash: [225, 233, 255], gain: 0.75, rise: 0.12, hold: 0.08, fall: 0.25, dim: 0.77, dimUntil: 0.36, recover: 0.52 },
+  // flares (climbing over ~6 frames to ~1.75× at f309) and the far wing's band starts
+  // from the body as a front that's nearly straight (a circle from the body squashed to
+  // `flat` of its height), running out at the wave's speed; then the body drops below
+  // rest (~0.77×, lowest ~f323) and recovers by ~f335. A click within `near` px of the
+  // body stays one circle. Measured (round 3, waves 1 and 3).
+  body: { near: 30, half: 11, flat: 0.6, flash: [225, 233, 255], gain: 1, rise: 0.1, peak: 0.03, hold: 0.09, fall: 0.25, dim: 0.77, dimUntil: 0.42, recover: 0.6 },
 }
 
 // Pings: one tracked point at a time lights up, 1–3 at once, each ~27 frames.
