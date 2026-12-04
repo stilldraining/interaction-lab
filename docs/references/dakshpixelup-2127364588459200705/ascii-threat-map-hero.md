@@ -182,7 +182,9 @@ No audio track.
 - the letter-pair fragments by the contours aren't drawn;
 - the bead colours shift by position, not along each line;
 - there's one colourway against the clip's three;
-- the per-frame redraw of every glyph hasn't been profiled on a slow machine.
+- the per-frame redraw of every glyph hasn't been profiled on a slow machine;
+- (found 2026-12-03 by this thread, clip states 01/07/17 against an 8 s capture of the export) the band shape: the clip's bands are 2–3 wide, smooth ribbons running parallel on the diagonal; Sonar's break into many jagged lobes with sharp corners, so there's far more edge and bead line on screen;
+- (same check) the bead spacing: the clip's beads have gaps and skip cells; Sonar's run as solid strings.
 
 **Next step:** wait for the user's verdict. If it's "not good enough":
 1. Fresh blind looks at the clip's structure. Normal speed matters most for a remix.
