@@ -24,20 +24,20 @@ Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
 | Shape morph | [flubber](flubber.md) driven by a Motion value | trial ([flubber](flubber.md#what-we-tried)) | [Motion](motion.md) path tween when the path commands match | Motion's `d` tween between unrelated shapes (jumps or warps) | — |
-| Morphing surface (an island, a panel that grows from its trigger) | [Motion](motion.md) layout and width morphs | trial: Collapsing Sidebar, old showcase | — | — | **#13** [Hairline UI](hairline-ui.md); [Kinematic](kinematic.md), [Cloudlet](cloudlet.md), [Rhoe UI](rhoe-ui.md) |
+| Morphing surface (an island, a panel that grows from its trigger) | [Motion](motion.md) layout and width morphs | trial: Collapsing Sidebar, old showcase | — | — | **#12** [Hairline UI](hairline-ui.md); [Kinematic](kinematic.md), [Cloudlet](cloudlet.md), [Rhoe UI](rhoe-ui.md) |
 
 ## Controls and dials
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Hold to confirm | None proven. Write it with [Motion](motion.md) (a progress value while pressed) | — | [Kokonut UI](kokonut-ui.md) slide to confirm (a slide, not a hold) | — | **#10** [Silicon UI](silicon-ui.md); [Doto UI](doto-ui.md) and [litt.md](litt.md) hold-confirm (in the lab, not compared) |
+| Hold to confirm | None proven. Write it with [Motion](motion.md) (a progress value while pressed) | — | [Kokonut UI](kokonut-ui.md) slide to confirm (a slide, not a hold) | — | **#9** [Silicon UI](silicon-ui.md); [Doto UI](doto-ui.md) and [litt.md](litt.md) hold-confirm (in the lab, not compared) |
 | Wheel picker or dial | [Kokonut UI](kokonut-ui.md) wheel picker (lens roller) and detent dial | trial ([Kokonut UI](kokonut-ui.md#what-we-tried)) | [Tactile UI](tactile-ui.md) compass; [Motion](motion.md) inertia-and-snap dial (`/lab/motion-extras`) | — | — |
 
 ## Hardware and instrument panels
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Hardware controls and instrument panels | [Bevel](bevel.md) and [Tactile UI](tactile-ui.md) | trial ([Bevel](bevel.md#what-we-tried), [Tactile UI](tactile-ui.md#what-we-tried)) | [litt.md](litt.md) (fader, step sequencer, spring editor); [audiocn](audiocn.md) (LCD, knob, meters) | [PluginUI](pluginui.md) (needs the 62 MB maruaudio toolchain) | **#7** [Relic UI](relic-ui.md); [Visant](visant.md) |
+| Hardware controls and instrument panels | [Bevel](bevel.md) and [Tactile UI](tactile-ui.md) | trial ([Bevel](bevel.md#what-we-tried), [Tactile UI](tactile-ui.md#what-we-tried)) | [litt.md](litt.md) (fader, step sequencer, spring editor); [audiocn](audiocn.md) (LCD, knob, meters) | [PluginUI](pluginui.md) (needs the 62 MB maruaudio toolchain) | **#6** [Relic UI](relic-ui.md); [Visant](visant.md) |
 
 ## Numbers and split-flap
 
@@ -56,19 +56,19 @@ Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Kinetic type | [Motion](motion.md) (blur text swaps, slot rolls) | trial: Reveal to Copy and Segmented Nav, old showcase | — | — | **#12** [0nlyType](0nlytype.md) text wakes and calligrams; [Corsair UI](corsair-ui.md) scramble and dissolve |
+| Kinetic type | [Motion](motion.md) (blur text swaps, slot rolls) | trial: Reveal to Copy and Segmented Nav, old showcase | — | — | **#11** [0nlyType](0nlytype.md) text wakes and calligrams; [Corsair UI](corsair-ui.md) scramble and dissolve |
 
 ## Glass and refraction
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Glass | Layered CSS (our custom technique) for rims and panels; [drei](drei.md) `MeshTransmissionMaterial` in 3D | proven in a piece: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR) (layered CSS); trial ([drei](drei.md#what-we-tried)) | [Kokonut UI](kokonut-ui.md) liquid glass card | [Liquid Charts](liquid-charts.md) glass (hangs the Claude app on Windows); [canvas-ui](canvas-ui.md) live-DOM glass in the in-app browser (needs Chrome 157) | **#3** [LiquiKit](liquikit.md); [Liquid-glass libraries](liquid-glass-libraries.md), [Liquefy UI](liquefy-ui.md) |
+| Glass | Layered CSS (our custom technique) for rims and panels; [drei](drei.md) `MeshTransmissionMaterial` in 3D | proven in a piece: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdzbcJR) (layered CSS); trial ([drei](drei.md#what-we-tried)) | [Kokonut UI](kokonut-ui.md) liquid glass card | [Liquid Charts](liquid-charts.md) glass (hangs the Claude app on Windows); [canvas-ui](canvas-ui.md) live-DOM glass in the in-app browser (needs Chrome 157) | **#2** [LiquiKit](liquikit.md); [Liquid-glass libraries](liquid-glass-libraries.md), [Liquefy UI](liquefy-ui.md) |
 
 ## Shaders and backgrounds
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Shader background or fill | [Paper shaders](paper-shaders.md) (stock, or our own GLSL on `ShaderMount`) | trial ([Paper shaders](paper-shaders.md#what-we-tried), lab page `app/lab/paper-shaders/`) | [Crucible UI](crucible-ui.md) OGL backgrounds; [lygia](lygia.md) as GLSL building blocks | [ShaderGradient](shadergradient.md) (covered by Paper); [Unicorn Studio](unicorn-studio.md) (authored outside code) | **#8** [Hazeglow](hazeglow.md) |
+| Shader background or fill | [Paper shaders](paper-shaders.md) (stock, or our own GLSL on `ShaderMount`) | trial ([Paper shaders](paper-shaders.md#what-we-tried), lab page `app/lab/paper-shaders/`) | [Crucible UI](crucible-ui.md) OGL backgrounds; [lygia](lygia.md) as GLSL building blocks | [ShaderGradient](shadergradient.md) (covered by Paper); [Unicorn Studio](unicorn-studio.md) (authored outside code) | **#7** [Hazeglow](hazeglow.md) |
 | Ring, sweep or reveal | [Paper shaders](paper-shaders.md) `ShaderMount` with our own GLSL, driven by one Motion value | trial ([Paper shaders](paper-shaders.md#what-we-tried)) | [Crucible UI](crucible-ui.md) sonar sweep | Paper's stock `SmokeRing` when the ring must sit on a DOM edge | — |
 
 ## Dot and dither fields
@@ -82,7 +82,7 @@ Approved pieces: [Particle Toggle](https://claude.ai/artifact/HzhJZry9tB1okrcBdz
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Dot-matrix display or loader | DOM dots (our custom technique) | trial: Halogen Timer, old showcase | [Doto UI](doto-ui.md) dots and dot font; [ns-ui](ns-ui.md) meter-matrix-scan | — | **#9** [AtomLoader](atomloader.md); [dotmatrix](dotmatrix.md), [Soonish](soonish.md), [Benday](benday.md), [Shadcn Loaders](shadcn-loaders.md) |
+| Dot-matrix display or loader | DOM dots (our custom technique) | trial: Halogen Timer, old showcase | [Doto UI](doto-ui.md) dots and dot font; [ns-ui](ns-ui.md) meter-matrix-scan | — | **#8** [AtomLoader](atomloader.md); [dotmatrix](dotmatrix.md), [Soonish](soonish.md), [Benday](benday.md), [Shadcn Loaders](shadcn-loaders.md) |
 
 ## Glyph and ASCII fields
 
@@ -105,13 +105,13 @@ No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Fr
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Controls driven by physics | [UI SDK](ui-sdk.md) controller (we wrote the physics) | trial ([UI SDK](ui-sdk.md#what-we-tried)) | — | [p5.js](p5.md) (rejected) | **#4** [Fancy Components](fancy-components.md) gravity; [React Bits](react-bits.md) |
+| Controls driven by physics | [UI SDK](ui-sdk.md) controller (we wrote the physics) | trial ([UI SDK](ui-sdk.md#what-we-tried)) | — | [p5.js](p5.md) (rejected) | **#3** [Fancy Components](fancy-components.md) gravity; [React Bits](react-bits.md) |
 
 ## Fluid and cursor effects
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Fluid, cursor and distortion effects | None proven | — | — | — | **#2** [Fancy UI](fancy-ui.md) fluid cursor and datamosh; [Unlumen UI](unlumen-ui.md) pixel fluid; [CrafterUI](crafterui.md) mercury metaballs |
+| Fluid, cursor and distortion effects | None proven | — | — | — | **#1** [Fancy UI](fancy-ui.md) fluid cursor and datamosh; [Unlumen UI](unlumen-ui.md) pixel fluid; [CrafterUI](crafterui.md) mercury metaballs |
 
 ## 3D and splats
 
@@ -124,7 +124,7 @@ No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Fr
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Dot globe or map | [cobe](cobe.md) | trial ([cobe](cobe.md#what-we-tried)) | — | — | **#11** [Terrae](terrae.md) |
+| Dot globe or map | [cobe](cobe.md) | trial ([cobe](cobe.md#what-we-tried)) | — | — | **#10** [Terrae](terrae.md) |
 | Contours and topography | [d3 modules](d3.md) contours | trial ([d3 modules](d3.md#what-we-tried)) | [Crucible UI](crucible-ui.md) marching squares | — | [Motiq](motiq.md) luminous-topography (looked at only) |
 
 ## Charts and data
@@ -137,7 +137,7 @@ No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Fr
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Self-drawing line art (plotter style) | None proven | — | — | — | **#5** [ScrollFX](scrollfx.md); [remotionui](remotionui.md) `pen-plot` |
+| Self-drawing line art (plotter style) | None proven | — | — | — | **#4** [ScrollFX](scrollfx.md); [remotionui](remotionui.md) `pen-plot` |
 | Animated spot illustrations | [illos.dev](illos.md) | trial ([illos.dev](illos.md#what-we-tried)) | — | — | — |
 
 ## Sound and sound-reactive
@@ -145,13 +145,13 @@ No job here has a pick yet. Untried, from reading: [mangacn](mangacn.md) and [Fr
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
 | UI sound | [Soundza](soundza.md) (hit-point timing with `syncMs`) | trial ([Soundza](soundza.md#what-we-tried)) | [soundcn](soundcn.md) | soundcn's Blizzard set | — |
-| Sound-reactive visual | [audiocn](audiocn.md) electric waveform on its demo signal (no microphone needed) | trial ([audiocn](audiocn.md#what-we-tried)) | — | — | **#6** [ElevenLabs UI](elevenlabs-ui.md) orb and bar visualizer |
+| Sound-reactive visual | [audiocn](audiocn.md) electric waveform on its demo signal (no microphone needed) | trial ([audiocn](audiocn.md#what-we-tried)) | — | — | **#5** [ElevenLabs UI](elevenlabs-ui.md) orb and bar visualizer |
 
 ## Video and MP4
 
 | Job | Pick | Evidence | Runner-up | Avoid | Not tried yet |
 |---|---|---|---|---|---|
-| Video (MP4 compositions) | None tried | — | — | — | **#1** [remocn](remocn.md); **#14** [remotionui](remotionui.md); **#15** [Eased](eased.md) demo cursor; [Soundza](soundza.md)'s Remotion component |
+| Video (MP4 compositions) | None tried | — | — | — | **#13** [Eased](eased.md) demo cursor; [remocn](remocn.md) and [remotionui](remotionui.md), set aside; [Soundza](soundza.md)'s Remotion component |
 
 ## Fonts
 

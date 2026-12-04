@@ -17,21 +17,21 @@ The Libraries thread's to-do list, ranked: the next libraries to try, each tied 
 
 | # | Library | Need | What the trial should answer |
 |---|---|---|---|
-| 1 | [remocn](remocn.md) | Video (MP4 compositions) | Can a lab piece go straight to MP4 through Remotion, with no screen recording, and do its shader and kinetic-text items hold up frame by frame? |
-| 2 | [Fancy UI](fancy-ui.md) | Fluid, cursor and distortion effects | Do `fluid-cursor` and `datamosh-transition` look as good running as in its demos? Probe them headless first (`npm run probe:gl`). |
-| 3 | [LiquiKit](liquikit.md) | Glass | Does its Snell's-law refraction beat our layered-CSS rims frame by frame, and does it really work in Chrome on Windows? |
-| 4 | [Fancy Components](fancy-components.md) | Physics | Is its matter-js `gravity` item good enough for draggable bodies in a piece, against writing the physics ourselves? |
-| 5 | [ScrollFX](scrollfx.md) | Self-drawing line art | Do its plotter-style drawings (flow fields, harmonographs, contours) make a generative piece on their own? |
-| 6 | [ElevenLabs UI](elevenlabs-ui.md) | Sound-reactive visual | Do `orb` and `bar-visualizer` react well to a looping audio file with no microphone, against audiocn's waveform? |
-| 7 | [Relic UI](relic-ui.md) | Hardware controls and instrument panels | Is its procedural WebAudio sound convincing enough to use instead of sound files? |
-| 8 | [Hazeglow](hazeglow.md) | Shader background or fill | Do its grain and dither-on-gradient looks give anything Paper shaders don't? |
-| 9 | [AtomLoader](atomloader.md) | Dot-matrix display or loader | Do its CSS loaders match our DOM dots (Halogen Timer) closely enough to save writing patterns? |
-| 10 | [Silicon UI](silicon-ui.md) | Hold to confirm | Does its hold-to-confirm (and `confirm-morph`) feel right, against one written with Motion? |
-| 11 | [Terrae](terrae.md) | Dot globe or map | Do its arc and weather effects over MapLibre (no token) work for a map piece next to cobe? |
-| 12 | [0nlyType](0nlytype.md) | Kinetic type | Do its text wakes and calligrams work as interactions, not just demos? |
-| 13 | [Hairline UI](hairline-ui.md) | Morphing surface | Do its single-file morphs hold up against Motion layout animations we'd write? |
-| 14 | [remotionui](remotionui.md) | Video (MP4 compositions) | Run with remocn's trial: are its frame-exact backgrounds and motion maths worth adding on top? |
-| 15 | [Eased](eased.md) | Video (MP4 compositions) | Does `demo-cursor` script a believable pointer for recorded pieces? |
+| 1 | [Fancy UI](fancy-ui.md) | Fluid, cursor and distortion effects | Do `fluid-cursor` and `datamosh-transition` look as good running as in its demos? Probe them headless first (`npm run probe:gl`). |
+| 2 | [LiquiKit](liquikit.md) | Glass | Does its Snell's-law refraction beat our layered-CSS rims frame by frame, and does it really work in Chrome on Windows? |
+| 3 | [Fancy Components](fancy-components.md) | Physics | Is its matter-js `gravity` item good enough for draggable bodies in a piece, against writing the physics ourselves? |
+| 4 | [ScrollFX](scrollfx.md) | Self-drawing line art | Do its plotter-style drawings (flow fields, harmonographs, contours) make a generative piece on their own? |
+| 5 | [ElevenLabs UI](elevenlabs-ui.md) | Sound-reactive visual | Do `orb` and `bar-visualizer` react well to a looping audio file with no microphone, against audiocn's waveform? |
+| 6 | [Relic UI](relic-ui.md) | Hardware controls and instrument panels | Is its procedural WebAudio sound convincing enough to use instead of sound files? |
+| 7 | [Hazeglow](hazeglow.md) | Shader background or fill | Do its grain and dither-on-gradient looks give anything Paper shaders don't? |
+| 8 | [AtomLoader](atomloader.md) | Dot-matrix display or loader | Do its CSS loaders match our DOM dots (Halogen Timer) closely enough to save writing patterns? |
+| 9 | [Silicon UI](silicon-ui.md) | Hold to confirm | Does its hold-to-confirm (and `confirm-morph`) feel right, against one written with Motion? |
+| 10 | [Terrae](terrae.md) | Dot globe or map | Do its arc and weather effects over MapLibre (no token) work for a map piece next to cobe? |
+| 11 | [0nlyType](0nlytype.md) | Kinetic type | Do its text wakes and calligrams work as interactions, not just demos? |
+| 12 | [Hairline UI](hairline-ui.md) | Morphing surface | Do its single-file morphs hold up against Motion layout animations we'd write? |
+| 13 | [Eased](eased.md) | Video (MP4 compositions) | Does `demo-cursor` script a believable pointer for recorded pieces? |
+
+Set aside (2026-12-04): [remocn](remocn.md) and [remotionui](remotionui.md). `npm run record` already renders a piece frame by frame on a frozen clock to an MP4, and Remotion only helps a piece written as a Remotion composition, which none are (NOTES 2026-12-02).
 
 ## How registries were chosen
 
